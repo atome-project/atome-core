@@ -1,0 +1,31 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 117 0 117 87 *)
+
+let%span satg_pav = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 111 11 112 24
+let%span satg_pav'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 113 11 114 59
+let%span satg_pav'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 115 10 116 44
+
+use real.Real
+use seq.Seq
+use creusot.int.UInt64
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant vals : Seq.seq Real.real
+
+constant block_of : Seq.seq UInt64.t
+
+constant n_blocks : int
+
+function pav_expanded_monotone_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 117 0 117 87] (vals: Seq.seq Real.real) (block_of: Seq.seq UInt64.t) (n_blocks: int) : ()
+
+goal vc_pav_expanded_monotone_real: ([%#satg_pav] forall b1: int, b2: int. 0 <= b1 /\ b1 <= b2 /\ b2 < n_blocks
+      -> Real.(<=) (Seq.get vals b1) (Seq.get vals b2))
+  -> ([%#satg_pav'0] forall i: int, j: int. 0 <= i /\ i <= j /\ j < Seq.length block_of
+      -> UInt64.t'int (Seq.get block_of i) <= UInt64.t'int (Seq.get block_of j)
+      /\ UInt64.t'int (Seq.get block_of j) < n_blocks)
+  -> ([@stop_split] [@expl:pav_expanded_monotone_real ensures] [%#satg_pav'1] forall i: int, j: int. 0 <= i
+      /\ i <= j /\ j < Seq.length block_of
+    -> Real.(<=) (Seq.get vals (UInt64.t'int (Seq.get block_of i))) (Seq.get vals (UInt64.t'int (Seq.get block_of j))))

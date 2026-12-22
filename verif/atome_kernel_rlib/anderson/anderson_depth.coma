@@ -1,0 +1,38 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 20 0 20 58 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sanderson = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 16 11 16 21
+let%span sanderson'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 17 10 17 48
+let%span sanderson'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 18 10 18 66
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let anderson_depth [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 20 0 20 58]
+  (iter_k: UInt64.t) (m_aa: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:anderson_depth requires] [%#sanderson] ge_log_Int (UInt64.t'int m_aa) 1}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_11 <- UInt64.lt iter_k m_aa ] s1 | s1 = any [ br0 -> {_11 = false} (! bb2) | br1 -> {_11} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- iter_k ] s1 | s1 = return {_ret} ]
+  | bb2 = s0 [ s0 = [ &_ret <- m_aa ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & iter_k: UInt64.t = iter_k
+  | & m_aa: UInt64.t = m_aa
+  | & _11: bool = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:anderson_depth ensures] ([@stop_split] [@expl:anderson_depth ensures #0] [%#sanderson'0] UInt64.t'int result
+        <= UInt64.t'int iter_k
+      /\ UInt64.t'int result <= UInt64.t'int m_aa)
+    /\ ([@stop_split] [@expl:anderson_depth ensures #1] [%#sanderson'1] UInt64.t'int result
+    = (if UInt64.t'int iter_k < UInt64.t'int m_aa then UInt64.t'int iter_k else UInt64.t'int m_aa))}
+    (! return {result}) ]

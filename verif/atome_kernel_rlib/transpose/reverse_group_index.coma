@@ -1,0 +1,42 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 27 0 27 65 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span stranspose = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 28 15 28 16
+let%span stranspose'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 28 4 28 16
+let%span stranspose'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 28 4 28 23
+let%span stranspose'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 23 11 23 45
+let%span stranspose'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 24 10 24 42
+let%span stranspose'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 25 10 25 29
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let reverse_group_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 27 0 27 65]
+  (n_groups: UInt64.t) (step: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:reverse_group_index requires] [%#stranspose'2] gt_log_Int (UInt64.t'int n_groups) 0
+  /\ UInt64.t'int step < UInt64.t'int n_groups}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.sub [%#stranspose'0] {n_groups} {[%#stranspose] (1: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_11 <- _x ] s1)
+    | s1 = UInt64.sub [%#stranspose'1] {_11} {step} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & n_groups: UInt64.t = n_groups
+  | & step: UInt64.t = step
+  | & _11: UInt64.t = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:reverse_group_index ensures] ([@stop_split] [@expl:reverse_group_index ensures #0] [%#stranspose'3] UInt64.t'int result
+      = UInt64.t'int n_groups - 1 - UInt64.t'int step)
+    /\ ([@stop_split] [@expl:reverse_group_index ensures #1] [%#stranspose'4] UInt64.t'int result
+    < UInt64.t'int n_groups)}
+    (! return {result}) ]

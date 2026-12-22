@@ -1,0 +1,69 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 135 0 135 48 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 134 10 134 15
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 132 11 132 27
+let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 133 10 133 60
+let%span shexsym'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 126 11 126 17
+let%span shexsym'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 127 10 127 88
+let%span shexsym'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 72 16 72 56
+let%span shexsym'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 128 41 128 43
+let%span shexsym'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 78 16 78 46
+
+use int.Int
+
+function sector120_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 71 0 71 42] (k: int) : int
+ = [%#shexsym'4] if k = 0 then 0 else k * (k - 1) + 1
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function sector120_ring_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 77 0 77 40] (k: int) : int
+ = [%#shexsym'6] if k = 0 then 1 else 2 * k
+
+function sector120_ring_start_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 128 0 128 40] (k: int) : ()
+ = [%#shexsym'5] ()
+
+axiom sector120_ring_start_step_spec: forall k: int. ([%#shexsym'2] ge_log_Int k 0)
+    -> ([%#shexsym'3] sector120_ring_start (k + 1) = sector120_ring_start k + sector120_ring_len k)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant a : int
+
+constant b : int
+
+function sector120_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 135 0 135 48] (a: int) (b: int) : ()
+
+goal vc_sector120_ring_start_mono: ([%#shexsym'0] 0 <= a /\ a <= b)
+  -> (if a < b then
+    ([@stop_split] [@expl:sector120_ring_start_step requires] [%#shexsym'2] ge_log_Int a 0)
+    /\ (([@stop_split] [@expl:sector120_ring_start_step ensures] [%#shexsym'3] sector120_ring_start (a + 1)
+      = sector120_ring_start a + sector120_ring_len a)
+    -> (let _ = sector120_ring_start_step a in (([@stop_split] [@expl:sector120_ring_start_mono requires] [%#shexsym'0] 0
+          <= a + 1
+        /\ a + 1 <= b)
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#shexsym] b - a) ([%#shexsym] b - (a + 1))))
+    /\ (([@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'1] sector120_ring_start (a + 1)
+      <= sector120_ring_start b)
+    -> (let _ = sector120_ring_start_mono (a
+    + 1) b in [@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'1] sector120_ring_start a
+    <= sector120_ring_start b))))
+  else
+    [@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'1] sector120_ring_start a
+    <= sector120_ring_start b
+  )

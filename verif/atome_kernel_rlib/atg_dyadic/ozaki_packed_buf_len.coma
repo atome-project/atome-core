@@ -1,0 +1,197 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 159 0 159 87 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
+let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
+let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span satg_dyadic = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 160 19 160 20
+let%span satg_dyadic'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 160 35 160 51
+let%span satg_dyadic'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 160 63 160 64
+let%span satg_dyadic'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 163 13 163 39
+let%span satg_dyadic'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 163 13 163 40
+let%span satg_dyadic'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 164 13 164 39
+let%span satg_dyadic'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 164 13 164 40
+let%span satg_dyadic'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 165 4 165 22
+let%span satg_dyadic'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 150 10 157 1
+let%span satg_dyadic'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 159 0 159 87
+let%span satg_dyadic'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 131 10 135 1
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.ComputerDivision
+use int.Int
+
+constant const_OZAKI_MAX_SLICES: UInt64.t = [%#satg_dyadic'8] (8: UInt64.t)
+
+type t_Option_usize = None | Some UInt64.t
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+let ozaki_packed_k_words (cols: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:ozaki_packed_k_words ensures] [%#satg_dyadic'9] match result with
+      | Some kw -> gt_log_Int (UInt64.t'int cols) 0
+      /\ UInt64.t'int cols <= UInt64.t'int const_MAX - 3
+      /\ ge_log_Int (UInt64.t'int kw) 1
+      /\ ge_log_Int (4 * UInt64.t'int kw) (UInt64.t'int cols) /\ 4 * (UInt64.t'int kw - 1) < UInt64.t'int cols
+      | None -> UInt64.t'int cols = 0 \/ gt_log_Int (UInt64.t'int cols) (UInt64.t'int const_MAX - 3)
+      end}
+    (! return {result}) ]
+
+type t_Option_Infallible = None'0 | Some'0 ()
+
+type t_ControlFlow_Option_Infallible_usize = Continue UInt64.t | Break t_Option_Infallible
+
+predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_Infallible
+
+predicate inv_Option_Infallible (_1: t_Option_Infallible)
+
+axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
+    = match x with
+      | None'0 -> true
+      | Some'0 f0 -> inv_Infallible f0
+      end
+
+predicate inv_ControlFlow_Option_Infallible_usize (_1: t_ControlFlow_Option_Infallible_usize)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall x: t_ControlFlow_Option_Infallible_usize [inv_ControlFlow_Option_Infallible_usize x]. inv_ControlFlow_Option_Infallible_usize x
+    = match x with
+      | Continue f0 -> true
+      | Break f0 -> inv_Option_Infallible f0
+      end
+
+let branch_Option_usize (self_: t_Option_usize) (return (x: t_ControlFlow_Option_Infallible_usize)) = any
+  [ return (result: t_ControlFlow_Option_Infallible_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+      | Some v -> result = Continue v
+      | None -> result = Break (None'0)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: t_Option_Infallible)) = any
+  [ _k (f0: t_Option_Infallible) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let from_residual_Option_usize (residual: t_Option_Infallible) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+  any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let ozaki_packed_buf_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 159 0 159 87]
+  (n_slices: UInt64.t) (rows: UInt64.t) (cols: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_9 <- n_slices = ([%#satg_dyadic] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb2) | br1 -> {_9} (! bb6) ] ]
+  | bb2 = s0
+    [ s0 = [ &_11 <- UInt64.gt n_slices ([%#satg_dyadic'0] const_OZAKI_MAX_SLICES) ] s1
+    | s1 = any [ br0 -> {_11 = false} (! bb4) | br1 -> {_11} (! bb6) ] ]
+  | bb4 = s0
+    [ s0 = [ &_13 <- rows = ([%#satg_dyadic'1] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_13 = false} (! bb7) | br1 -> {_13} (! bb6) ] ]
+  | bb6 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = ozaki_packed_k_words [%#satg_dyadic'2] {cols} (fun (_x: t_Option_usize) -> [ &_18 <- _x ] s1)
+    | s1 = branch_Option_usize [%#satg_dyadic'3] {_18}
+        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_17 <- _x ] s2)
+    | s2 = any
+      [ br0 (x0: UInt64.t) -> {_17 = Continue x0} (! bb12)
+      | br1 (x0: t_Option_Infallible) -> {_17 = Break x0} (! bb13) ] ]
+  | bb13 = s0
+    [ s0 = elim_Break {_17} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_usize [%#satg_dyadic'3] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb12 = s0
+    [ s0 = elim_Continue {_17} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
+    | s1 = [ &kw <- val' ] s2
+    | s2 = checked_mul [%#satg_dyadic'4] {n_slices} {rows} (fun (_x: t_Option_usize) -> [ &_27 <- _x ] s3)
+    | s3 = branch_Option_usize [%#satg_dyadic'5] {_27}
+        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_26 <- _x ] s4)
+    | s4 = any
+      [ br0 (x0: UInt64.t) -> {_26 = Continue x0} (! bb19)
+      | br1 (x0: t_Option_Infallible) -> {_26 = Break x0} (! bb20) ] ]
+  | bb20 = s0
+    [ s0 = elim_Break {_26} (fun (r0: t_Option_Infallible) -> [ &residual'0 <- r0 ] s1)
+    | s1 = from_residual_Option_usize [%#satg_dyadic'5] {residual'0} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb19 = s0
+    [ s0 = elim_Continue {_26} (fun (r0: UInt64.t) -> [ &val''0 <- r0 ] s1)
+    | s1 = [ &sr <- val''0 ] s2
+    | s2 = checked_mul [%#satg_dyadic'6] {sr} {kw} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s3)
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & n_slices: UInt64.t = n_slices
+  | & rows: UInt64.t = rows
+  | & cols: UInt64.t = cols
+  | & _9: bool = Any.any_l ()
+  | & _11: bool = Any.any_l ()
+  | & _13: bool = Any.any_l ()
+  | & kw: UInt64.t = Any.any_l ()
+  | & _17: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _18: t_Option_usize = Any.any_l ()
+  | & residual: t_Option_Infallible = Any.any_l ()
+  | & val': UInt64.t = Any.any_l ()
+  | & sr: UInt64.t = Any.any_l ()
+  | & _26: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _27: t_Option_usize = Any.any_l ()
+  | & residual'0: t_Option_Infallible = Any.any_l ()
+  | & val''0: UInt64.t = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:ozaki_packed_buf_len ensures] [%#satg_dyadic'7] match result with
+      | Some total -> 1 <= UInt64.t'int n_slices
+      /\ UInt64.t'int n_slices <= UInt64.t'int const_OZAKI_MAX_SLICES
+      /\ gt_log_Int (UInt64.t'int rows) 0
+      /\ gt_log_Int (UInt64.t'int cols) 0
+      /\ UInt64.t'int cols <= UInt64.t'int const_MAX - 3
+      /\ UInt64.t'int total = UInt64.t'int n_slices * UInt64.t'int rows * ComputerDivision.div (UInt64.t'int cols + 3) 4
+      | None -> UInt64.t'int n_slices = 0
+      \/ gt_log_Int (UInt64.t'int n_slices) (UInt64.t'int const_OZAKI_MAX_SLICES)
+      \/ UInt64.t'int rows = 0
+      \/ UInt64.t'int cols = 0
+      \/ gt_log_Int (UInt64.t'int cols) (UInt64.t'int const_MAX - 3)
+      \/ gt_log_Int (UInt64.t'int n_slices * UInt64.t'int rows
+      * ComputerDivision.div (UInt64.t'int cols + 3) 4) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

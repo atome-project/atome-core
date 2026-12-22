@@ -1,0 +1,39 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 34 0 34 56 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span satg_pav = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 33 10 33 13
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant cnts : Seq.seq UInt64.t
+
+constant len : int
+
+function pav_sum_counts [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 34 0 34 56] (cnts: Seq.seq UInt64.t) (len: int) : int
+
+goal vc_pav_sum_counts: if len <= 0 then
+    true
+  else
+    [@expl:variant decreases] well_founded_relation_Int ([%#satg_pav] len) ([%#satg_pav] len - 1)
+  

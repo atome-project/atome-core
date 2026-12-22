@@ -1,0 +1,57 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 118 0 118 87 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span satg_codec = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 122 22 122 23
+let%span satg_codec'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 122 4 122 24
+let%span satg_codec'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 112 10 116 1
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let checked_atgtt_f64_payload_bytes [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 118 0 118 87]
+  (count: UInt64.t) (max_elems: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- UInt64.gt count max_elems ] s1 | s1 = any [ br0 -> {_7 = false} (! bb2) | br1 -> {_7} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = checked_mul [%#satg_codec'0] {count} {[%#satg_codec] (8: UInt64.t)}
+        (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & count: UInt64.t = count
+  | & max_elems: UInt64.t = max_elems
+  | & _7: bool = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_atgtt_f64_payload_bytes ensures] [%#satg_codec'1] match result with
+      | Some nbytes -> UInt64.t'int count <= UInt64.t'int max_elems
+      /\ UInt64.t'int count * 8 <= UInt64.t'int const_MAX /\ UInt64.t'int nbytes = UInt64.t'int count * 8
+      | None -> gt_log_Int (UInt64.t'int count) (UInt64.t'int max_elems)
+      \/ gt_log_Int (UInt64.t'int count * 8) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

@@ -1,0 +1,35 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 341 0 341 68 *)
+
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 337 11 337 79
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 338 10 338 38
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 339 10 339 39
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 340 10 340 45
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 341 0 341 68
+
+use creusot.int.UInt64
+use int.ComputerDivision
+use int.Int
+
+constant const_MAX_BATCH: UInt64.t = [%#sbatch_layout'3] (64: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant n_lanes : int
+
+constant lane : int
+
+function shared_base_tile_partition_bijection [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 341 0 341 68] (n_lanes: int) (lane: int) : ()
+
+goal vc_shared_base_tile_partition_bijection: ([%#sbatch_layout] 1 <= n_lanes
+    /\ n_lanes <= UInt64.t'int const_MAX_BATCH /\ 0 <= lane /\ lane < n_lanes)
+  -> ([@stop_split] [@expl:shared_base_tile_partition_bijection ensures] ([@stop_split] [@expl:shared_base_tile_partition_bijection ensures #0] [%#sbatch_layout'0] ComputerDivision.div lane 4
+    < ComputerDivision.div (n_lanes + 3) 4)
+  /\ ([@stop_split] [@expl:shared_base_tile_partition_bijection ensures #1] [%#sbatch_layout'1] 0
+      <= ComputerDivision.mod lane 4
+    /\ ComputerDivision.mod lane 4 < 4)
+  /\ ([@stop_split] [@expl:shared_base_tile_partition_bijection ensures #2] [%#sbatch_layout'2] ComputerDivision.div lane 4
+      * 4
+    + ComputerDivision.mod lane 4
+  = lane))

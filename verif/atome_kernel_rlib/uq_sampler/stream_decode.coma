@@ -1,0 +1,75 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 100 0 100 82 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 101 15 101 32
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 102 14 102 31
+let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 103 5 103 19
+let%span suq_sampler'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 103 21 103 35
+let%span suq_sampler'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 96 11 96 40
+let%span suq_sampler'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 97 10 97 55
+let%span suq_sampler'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 98 10 98 80
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type tup3_u64_u64_u64 = { f0: UInt64.t; f1: UInt64.t; f2: UInt64.t }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let stream_decode [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 100 0 100 82]
+  (counter: UInt64.t) (n_params: UInt64.t) (n_draws: UInt64.t) (return (x: tup3_u64_u64_u64)) =
+{[@stop_split] [@expl:stream_decode requires] [%#suq_sampler'3] gt_log_Int (UInt64.t'int n_params) 0
+  /\ gt_log_Int (UInt64.t'int n_draws) 0}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_16 <- n_draws ] s1
+    | s1 = [ &_17 <- _16 = ([%#suq_sampler] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:remainder by zero] [%#suq_sampler] not _17} s3
+    | s3 = UInt64.rem [%#suq_sampler] {counter} {_16} (fun (_x: UInt64.t) -> [ &draw <- _x ] s4)
+    | s4 = [ &_20 <- n_draws ] s5
+    | s5 = [ &_21 <- _20 = ([%#suq_sampler'0] (0: UInt64.t)) ] s6
+    | s6 = {[@expl:division by zero] [%#suq_sampler'0] not _21} s7
+    | s7 = UInt64.div [%#suq_sampler'0] {counter} {_20} (fun (_x: UInt64.t) -> [ &row <- _x ] s8)
+    | s8 = [ &_24 <- n_params ] s9
+    | s9 = [ &_25 <- _24 = ([%#suq_sampler'1] (0: UInt64.t)) ] s10
+    | s10 = {[@expl:division by zero] [%#suq_sampler'1] not _25} s11
+    | s11 = UInt64.div [%#suq_sampler'1] {row} {_24} (fun (_x: UInt64.t) -> [ &_22 <- _x ] s12)
+    | s12 = [ &_28 <- n_params ] s13
+    | s13 = [ &_29 <- _28 = ([%#suq_sampler'2] (0: UInt64.t)) ] s14
+    | s14 = {[@expl:remainder by zero] [%#suq_sampler'2] not _29} s15
+    | s15 = UInt64.rem [%#suq_sampler'2] {row} {_28} (fun (_x: UInt64.t) -> [ &_26 <- _x ] s16)
+    | s16 = [ &_ret <- { f0 = _22; f1 = _26; f2 = draw } ] s17
+    | s17 = return {_ret} ] ]
+  [ & _ret: tup3_u64_u64_u64 = Any.any_l ()
+  | & counter: UInt64.t = counter
+  | & n_params: UInt64.t = n_params
+  | & n_draws: UInt64.t = n_draws
+  | & draw: UInt64.t = Any.any_l ()
+  | & _16: UInt64.t = Any.any_l ()
+  | & _17: bool = Any.any_l ()
+  | & row: UInt64.t = Any.any_l ()
+  | & _20: UInt64.t = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & _22: UInt64.t = Any.any_l ()
+  | & _24: UInt64.t = Any.any_l ()
+  | & _25: bool = Any.any_l ()
+  | & _26: UInt64.t = Any.any_l ()
+  | & _28: UInt64.t = Any.any_l ()
+  | & _29: bool = Any.any_l () ])
+  [ return (result: tup3_u64_u64_u64) ->
+  {[@stop_split] [@expl:stream_decode ensures] ([@stop_split] [@expl:stream_decode ensures #0] [%#suq_sampler'4] UInt64.t'int result.f1
+        < UInt64.t'int n_params
+      /\ UInt64.t'int result.f2 < UInt64.t'int n_draws)
+    /\ ([@stop_split] [@expl:stream_decode ensures #1] [%#suq_sampler'5] (UInt64.t'int result.f0 * UInt64.t'int n_params
+          + UInt64.t'int result.f1)
+        * UInt64.t'int n_draws
+      + UInt64.t'int result.f2
+    = UInt64.t'int counter)}
+    (! return {result}) ]

@@ -1,0 +1,25 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 105 0 105 35 *)
+
+let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 103 10 103 48
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 104 10 104 40
+let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 59 16 59 33
+
+use int.Int
+
+type tup2_Int_Int = { f0: int; f1: int }
+
+function rot120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 58 0 58 42] (p: tup2_Int_Int) : tup2_Int_Int
+ = [%#shexsym'1] { f0 = - p.f0 - p.f1; f1 = p.f0 }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant p : tup2_Int_Int
+
+function rot120_order3 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 105 0 105 35] (p: tup2_Int_Int) : ()
+
+goal vc_rot120_order3:
+  [@stop_split] [@expl:rot120_order3 ensures] ([@stop_split] [@expl:rot120_order3 ensures #0] [%#shexsym] rot120 (rot120 p)
+    = { f0 = p.f1; f1 = - p.f0 - p.f1 })
+  /\ ([@stop_split] [@expl:rot120_order3 ensures #1] [%#shexsym'0] rot120 (rot120 (rot120 p)) = p)

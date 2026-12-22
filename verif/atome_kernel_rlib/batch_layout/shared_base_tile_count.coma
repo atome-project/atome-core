@@ -1,0 +1,69 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 300 0 300 62 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 301 18 301 19
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 301 33 301 42
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 304 20 304 21
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 304 9 304 22
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 304 25 304 47
+let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 304 9 304 47
+let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 294 10 298 1
+let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 300 0 300 62
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX_BATCH: UInt64.t = [%#sbatch_layout'6] (64: UInt64.t)
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_SHARED_BASE_TILE_LANES: UInt64.t = [%#sbatch_layout'6] (4: UInt64.t)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let shared_base_tile_count [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 300 0 300 62]
+  (n_lanes: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- n_lanes = ([%#sbatch_layout] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_5 = false} (! bb2) | br1 -> {_5} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = [ &_7 <- UInt64.gt n_lanes ([%#sbatch_layout'0] const_MAX_BATCH) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb5) | br1 -> {_7} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = UInt64.add [%#sbatch_layout'2] {n_lanes} {[%#sbatch_layout'1] (3: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_11 <- _x ] s1)
+    | s1 = [ &_13 <- ([%#sbatch_layout'3] const_SHARED_BASE_TILE_LANES) = ([%#sbatch_layout'4] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:division by zero] [%#sbatch_layout'4] not _13} s3
+    | s3 = UInt64.div [%#sbatch_layout'4] {_11} {[%#sbatch_layout'3] const_SHARED_BASE_TILE_LANES}
+        (fun (_x: UInt64.t) -> [ &_10 <- _x ] s4)
+    | s4 = [ &_ret <- Some _10 ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & n_lanes: UInt64.t = n_lanes
+  | & _5: bool = Any.any_l ()
+  | & _7: bool = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & _11: UInt64.t = Any.any_l ()
+  | & _13: bool = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:shared_base_tile_count ensures] [%#sbatch_layout'5] match result with
+      | Some t -> 1 <= UInt64.t'int n_lanes
+      /\ UInt64.t'int n_lanes <= UInt64.t'int const_MAX_BATCH
+      /\ ge_log_Int (UInt64.t'int t) 1
+      /\ ge_log_Int (UInt64.t'int t * 4) (UInt64.t'int n_lanes) /\ (UInt64.t'int t - 1) * 4 < UInt64.t'int n_lanes
+      | None -> UInt64.t'int n_lanes = 0 \/ gt_log_Int (UInt64.t'int n_lanes) (UInt64.t'int const_MAX_BATCH)
+      end}
+    (! return {result}) ]

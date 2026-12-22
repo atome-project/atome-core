@@ -1,0 +1,48 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 52 0 52 42 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 51 10 51 15
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 49 11 49 27
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 50 10 50 48
+let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 32 16 32 60
+
+use int.Int
+
+function hex_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 31 0 31 36] (r: int) : int
+ = [%#shexgeom'2] if r = 0 then 0 else 3 * r * (r - 1) + 1
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant a : int
+
+constant b : int
+
+function hex_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 52 0 52 42] (a: int) (b: int) : ()
+
+goal vc_hex_ring_start_mono: ([%#shexgeom'0] 0 <= a /\ a <= b)
+  -> (if a < b then
+    (([@stop_split] [@expl:hex_ring_start_mono requires] [%#shexgeom'0] 0 <= a + 1 /\ a + 1 <= b)
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#shexgeom] b - a) ([%#shexgeom] b - (a + 1))))
+    /\ (([@stop_split] [@expl:hex_ring_start_mono ensures] [%#shexgeom'1] hex_ring_start (a + 1) <= hex_ring_start b)
+    -> (let _ = hex_ring_start_mono (a
+    + 1) b in [@stop_split] [@expl:hex_ring_start_mono ensures] [%#shexgeom'1] hex_ring_start a <= hex_ring_start b))
+  else
+    [@stop_split] [@expl:hex_ring_start_mono ensures] [%#shexgeom'1] hex_ring_start a <= hex_ring_start b
+  )

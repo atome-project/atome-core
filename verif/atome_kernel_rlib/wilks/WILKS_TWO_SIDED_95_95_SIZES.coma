@@ -1,0 +1,44 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 24 0 24 49 *)
+
+let%span sarray = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/array.rs" 9 20 9 51
+let%span swilks = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 24 53 24 55
+let%span swilks'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 24 57 24 60
+let%span swilks'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 24 0 24 49
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+
+predicate inv_Seq_usize [@inline:trivial] (_1: Seq.seq UInt64.t) = true
+
+meta "rewrite_def" predicate inv_Seq_usize
+
+predicate invariant_array_usize_2 (self: Slice64.array UInt64.t) =
+  [%#sarray] inv_Seq_usize (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (2: UInt64.t)
+
+predicate inv_array_usize_2 [@inline:trivial] (_1: Slice64.array UInt64.t) = invariant_array_usize_2 _1
+
+meta "rewrite_def" predicate inv_array_usize_2
+
+constant const_WILKS_TWO_SIDED_95_95_SIZES [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 24 0 24 49] : Slice64.array UInt64.t
+
+axiom const_WILKS_TWO_SIDED_95_95_SIZES_spec: [%#swilks'1] inv_array_usize_2 const_WILKS_TWO_SIDED_95_95_SIZES
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let const_WILKS_TWO_SIDED_95_95_SIZES_def [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 24 0 24 49]
+  (return (x: Slice64.array UInt64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = any
+      [ any_ (__arr_temp: Slice64.array UInt64.t) -> (! -{Seq.get __arr_temp.Slice64.elts 0
+          = ([%#swilks] (93: UInt64.t))
+        /\ Seq.get __arr_temp.Slice64.elts 1 = ([%#swilks'0] (153: UInt64.t))
+        /\ Seq.length __arr_temp.Slice64.elts = 2}-
+        [ &_ret <- __arr_temp ] s1) ]
+    | s1 = return {_ret} ] ] [ & _ret: Slice64.array UInt64.t = Any.any_l () ])
+  [ return (result: Slice64.array UInt64.t) -> -{const_WILKS_TWO_SIDED_95_95_SIZES = result}-
+    {[@stop_split] [@expl:WILKS_TWO_SIDED_95_95_SIZES result type invariant] [%#swilks'1] inv_array_usize_2 result}
+    (! return {result}) ]

@@ -1,0 +1,28 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 57 0 57 57 *)
+
+let%span swilks = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 58 4 58 13
+let%span swilks'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 53 11 53 38
+let%span swilks'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 54 10 54 32
+let%span swilks'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 55 10 55 22
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let wilks_upper_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 57 0 57 57]
+  (n: UInt64.t) (order: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:wilks_upper_index requires] [%#swilks'0] 1 <= UInt64.t'int order
+  /\ UInt64.t'int order <= UInt64.t'int n}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.sub [%#swilks] {n} {order} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s1) | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l () | & n: UInt64.t = n | & order: UInt64.t = order ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:wilks_upper_index ensures] ([@stop_split] [@expl:wilks_upper_index ensures #0] [%#swilks'1] UInt64.t'int result
+      = UInt64.t'int n - UInt64.t'int order)
+    /\ ([@stop_split] [@expl:wilks_upper_index ensures #1] [%#swilks'2] UInt64.t'int result < UInt64.t'int n)}
+    (! return {result}) ]

@@ -1,0 +1,295 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 62 0 62 58 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span satg_codec = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 63 7 63 18
+let%span satg_codec'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 63 21 63 38
+let%span satg_codec'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 66 13 66 14
+let%span satg_codec'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 66 7 66 15
+let%span satg_codec'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 66 19 66 21
+let%span satg_codec'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 67 17 67 18
+let%span satg_codec'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 67 11 67 19
+let%span satg_codec'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 67 23 67 25
+let%span satg_codec'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 68 17 68 18
+let%span satg_codec'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 68 11 68 19
+let%span satg_codec'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 68 23 68 25
+let%span satg_codec'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 69 17 69 18
+let%span satg_codec'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 69 11 69 19
+let%span satg_codec'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 69 23 69 25
+let%span satg_codec'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 70 17 70 18
+let%span satg_codec'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 70 11 70 19
+let%span satg_codec'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 70 23 70 25
+let%span satg_codec'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 71 17 71 18
+let%span satg_codec'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 71 11 71 19
+let%span satg_codec'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 71 23 71 25
+let%span satg_codec'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 72 17 72 18
+let%span satg_codec'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 72 11 72 19
+let%span satg_codec'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 72 23 72 25
+let%span satg_codec'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 73 17 73 18
+let%span satg_codec'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 73 11 73 19
+let%span satg_codec'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 73 23 73 25
+let%span satg_codec'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 13 77 14
+let%span satg_codec'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 7 77 15
+let%span satg_codec'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 19 77 20
+let%span satg_codec'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 30 77 31
+let%span satg_codec'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 24 77 32
+let%span satg_codec'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 36 77 37
+let%span satg_codec'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 47 77 49
+let%span satg_codec'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 41 77 50
+let%span satg_codec'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 54 77 55
+let%span satg_codec'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 65 77 67
+let%span satg_codec'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 59 77 68
+let%span satg_codec'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 77 72 77 73
+let%span satg_codec'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 80 20 80 22
+let%span satg_codec'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 80 14 80 23
+let%span satg_codec'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 81 14 81 15
+let%span satg_codec'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 82 13 82 18
+let%span satg_codec'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 83 21 83 22
+let%span satg_codec'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 84 13 84 17
+let%span satg_codec'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 48 10 60 1
+let%span satg_codec'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 62 0 62 58
+
+use creusot.slice.Slice64
+use creusot.int.UInt8
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_u8 (self_: Slice64.slice UInt8.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+constant const_ATG_TT_HEADER_LEN: UInt64.t = [%#satg_codec'44] (13: UInt64.t)
+
+type t_Option_bool = None | Some bool
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_atgtt_header [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 62 0 62 58]
+  (bytes: Slice64.slice UInt8.t) (return (x: t_Option_bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_u8 [%#satg_codec] {bytes} (fun (_x: UInt64.t) -> [ &_6 <- _x ] s1)
+    | s1 = [ &_5 <- UInt64.lt _6 ([%#satg_codec'0] const_ATG_TT_HEADER_LEN) ] s2
+    | s2 = any [ br0 -> {_5 = false} (! bb3) | br1 -> {_5} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb3 = s0
+    [ s0 = [ &_12 <- [%#satg_codec'1] (0: UInt64.t) ] s1
+    | s1 = [ &_13 <- Slice64.length bytes ] s2
+    | s2 = [ &_14 <- UInt64.lt _12 _13 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'2] _14} s4
+    | s4 = Slice64.get [%#satg_codec'2] <UInt8.t> {bytes} {_12} (fun (r: UInt8.t) -> [ &_11 <- r ] s5)
+    | s5 = [ &_10 <- _11 <> ([%#satg_codec'3] (65: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_10 = false} (! bb6) | br1 -> {_10} (! bb27) ] ]
+  | bb6 = s0
+    [ s0 = [ &_17 <- [%#satg_codec'4] (1: UInt64.t) ] s1
+    | s1 = [ &_18 <- Slice64.length bytes ] s2
+    | s2 = [ &_19 <- UInt64.lt _17 _18 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'5] _19} s4
+    | s4 = Slice64.get [%#satg_codec'5] <UInt8.t> {bytes} {_17} (fun (r: UInt8.t) -> [ &_16 <- r ] s5)
+    | s5 = [ &_15 <- _16 <> ([%#satg_codec'6] (84: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_15 = false} (! bb9) | br1 -> {_15} (! bb27) ] ]
+  | bb9 = s0
+    [ s0 = [ &_22 <- [%#satg_codec'7] (2: UInt64.t) ] s1
+    | s1 = [ &_23 <- Slice64.length bytes ] s2
+    | s2 = [ &_24 <- UInt64.lt _22 _23 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'8] _24} s4
+    | s4 = Slice64.get [%#satg_codec'8] <UInt8.t> {bytes} {_22} (fun (r: UInt8.t) -> [ &_21 <- r ] s5)
+    | s5 = [ &_20 <- _21 <> ([%#satg_codec'9] (79: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_20 = false} (! bb12) | br1 -> {_20} (! bb27) ] ]
+  | bb12 = s0
+    [ s0 = [ &_27 <- [%#satg_codec'10] (3: UInt64.t) ] s1
+    | s1 = [ &_28 <- Slice64.length bytes ] s2
+    | s2 = [ &_29 <- UInt64.lt _27 _28 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'11] _29} s4
+    | s4 = Slice64.get [%#satg_codec'11] <UInt8.t> {bytes} {_27} (fun (r: UInt8.t) -> [ &_26 <- r ] s5)
+    | s5 = [ &_25 <- _26 <> ([%#satg_codec'12] (77: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_25 = false} (! bb15) | br1 -> {_25} (! bb27) ] ]
+  | bb15 = s0
+    [ s0 = [ &_32 <- [%#satg_codec'13] (4: UInt64.t) ] s1
+    | s1 = [ &_33 <- Slice64.length bytes ] s2
+    | s2 = [ &_34 <- UInt64.lt _32 _33 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'14] _34} s4
+    | s4 = Slice64.get [%#satg_codec'14] <UInt8.t> {bytes} {_32} (fun (r: UInt8.t) -> [ &_31 <- r ] s5)
+    | s5 = [ &_30 <- _31 <> ([%#satg_codec'15] (69: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_30 = false} (! bb18) | br1 -> {_30} (! bb27) ] ]
+  | bb18 = s0
+    [ s0 = [ &_37 <- [%#satg_codec'16] (5: UInt64.t) ] s1
+    | s1 = [ &_38 <- Slice64.length bytes ] s2
+    | s2 = [ &_39 <- UInt64.lt _37 _38 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'17] _39} s4
+    | s4 = Slice64.get [%#satg_codec'17] <UInt8.t> {bytes} {_37} (fun (r: UInt8.t) -> [ &_36 <- r ] s5)
+    | s5 = [ &_35 <- _36 <> ([%#satg_codec'18] (65: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_35 = false} (! bb21) | br1 -> {_35} (! bb27) ] ]
+  | bb21 = s0
+    [ s0 = [ &_42 <- [%#satg_codec'19] (6: UInt64.t) ] s1
+    | s1 = [ &_43 <- Slice64.length bytes ] s2
+    | s2 = [ &_44 <- UInt64.lt _42 _43 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'20] _44} s4
+    | s4 = Slice64.get [%#satg_codec'20] <UInt8.t> {bytes} {_42} (fun (r: UInt8.t) -> [ &_41 <- r ] s5)
+    | s5 = [ &_40 <- _41 <> ([%#satg_codec'21] (84: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_40 = false} (! bb24) | br1 -> {_40} (! bb27) ] ]
+  | bb24 = s0
+    [ s0 = [ &_47 <- [%#satg_codec'22] (7: UInt64.t) ] s1
+    | s1 = [ &_48 <- Slice64.length bytes ] s2
+    | s2 = [ &_49 <- UInt64.lt _47 _48 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'23] _49} s4
+    | s4 = Slice64.get [%#satg_codec'23] <UInt8.t> {bytes} {_47} (fun (r: UInt8.t) -> [ &_46 <- r ] s5)
+    | s5 = [ &_45 <- _46 <> ([%#satg_codec'24] (71: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_45 = false} (! bb28) | br1 -> {_45} (! bb27) ] ]
+  | bb27 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb28 = s0
+    [ s0 = [ &_54 <- [%#satg_codec'25] (8: UInt64.t) ] s1
+    | s1 = [ &_55 <- Slice64.length bytes ] s2
+    | s2 = [ &_56 <- UInt64.lt _54 _55 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'26] _56} s4
+    | s4 = Slice64.get [%#satg_codec'26] <UInt8.t> {bytes} {_54} (fun (r: UInt8.t) -> [ &_53 <- r ] s5)
+    | s5 = [ &_52 <- _53 <> ([%#satg_codec'27] (1: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_52 = false} (! bb31) | br1 -> {_52} (! bb40) ] ]
+  | bb31 = s0
+    [ s0 = [ &_59 <- [%#satg_codec'28] (9: UInt64.t) ] s1
+    | s1 = [ &_60 <- Slice64.length bytes ] s2
+    | s2 = [ &_61 <- UInt64.lt _59 _60 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'29] _61} s4
+    | s4 = Slice64.get [%#satg_codec'29] <UInt8.t> {bytes} {_59} (fun (r: UInt8.t) -> [ &_58 <- r ] s5)
+    | s5 = [ &_57 <- _58 <> ([%#satg_codec'30] (0: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_57 = false} (! bb34) | br1 -> {_57} (! bb40) ] ]
+  | bb34 = s0
+    [ s0 = [ &_64 <- [%#satg_codec'31] (10: UInt64.t) ] s1
+    | s1 = [ &_65 <- Slice64.length bytes ] s2
+    | s2 = [ &_66 <- UInt64.lt _64 _65 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'32] _66} s4
+    | s4 = Slice64.get [%#satg_codec'32] <UInt8.t> {bytes} {_64} (fun (r: UInt8.t) -> [ &_63 <- r ] s5)
+    | s5 = [ &_62 <- _63 <> ([%#satg_codec'33] (0: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_62 = false} (! bb37) | br1 -> {_62} (! bb40) ] ]
+  | bb37 = s0
+    [ s0 = [ &_69 <- [%#satg_codec'34] (11: UInt64.t) ] s1
+    | s1 = [ &_70 <- Slice64.length bytes ] s2
+    | s2 = [ &_71 <- UInt64.lt _69 _70 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'35] _71} s4
+    | s4 = Slice64.get [%#satg_codec'35] <UInt8.t> {bytes} {_69} (fun (r: UInt8.t) -> [ &_68 <- r ] s5)
+    | s5 = [ &_67 <- _68 <> ([%#satg_codec'36] (0: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_67 = false} (! bb41) | br1 -> {_67} (! bb40) ] ]
+  | bb40 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb41 = s0
+    [ s0 = [ &_74 <- [%#satg_codec'37] (12: UInt64.t) ] s1
+    | s1 = [ &_75 <- Slice64.length bytes ] s2
+    | s2 = [ &_76 <- UInt64.lt _74 _75 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_codec'38] _76} s4
+    | s4 = Slice64.get [%#satg_codec'38] <UInt8.t> {bytes} {_74} (fun (r: UInt8.t) -> [ &tag <- r ] s5)
+    | s5 = [ &_77 <- tag = ([%#satg_codec'39] (0: UInt8.t)) ] s6
+    | s6 = any [ br0 -> {_77 = false} (! bb44) | br1 -> {_77} (! bb43) ] ]
+  | bb43 = s0 [ s0 = [ &_ret <- Some ([%#satg_codec'40] false) ] s1 | s1 = return {_ret} ]
+  | bb44 = s0
+    [ s0 = [ &_79 <- tag = ([%#satg_codec'41] (1: UInt8.t)) ] s1
+    | s1 = any [ br0 -> {_79 = false} (! bb46) | br1 -> {_79} (! bb45) ] ]
+  | bb45 = s0 [ s0 = [ &_ret <- Some ([%#satg_codec'42] true) ] s1 | s1 = return {_ret} ]
+  | bb46 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_bool = Any.any_l ()
+  | & bytes: Slice64.slice UInt8.t = bytes
+  | & _5: bool = Any.any_l ()
+  | & _6: UInt64.t = Any.any_l ()
+  | & _10: bool = Any.any_l ()
+  | & _11: UInt8.t = Any.any_l ()
+  | & _12: UInt64.t = Any.any_l ()
+  | & _13: UInt64.t = Any.any_l ()
+  | & _14: bool = Any.any_l ()
+  | & _15: bool = Any.any_l ()
+  | & _16: UInt8.t = Any.any_l ()
+  | & _17: UInt64.t = Any.any_l ()
+  | & _18: UInt64.t = Any.any_l ()
+  | & _19: bool = Any.any_l ()
+  | & _20: bool = Any.any_l ()
+  | & _21: UInt8.t = Any.any_l ()
+  | & _22: UInt64.t = Any.any_l ()
+  | & _23: UInt64.t = Any.any_l ()
+  | & _24: bool = Any.any_l ()
+  | & _25: bool = Any.any_l ()
+  | & _26: UInt8.t = Any.any_l ()
+  | & _27: UInt64.t = Any.any_l ()
+  | & _28: UInt64.t = Any.any_l ()
+  | & _29: bool = Any.any_l ()
+  | & _30: bool = Any.any_l ()
+  | & _31: UInt8.t = Any.any_l ()
+  | & _32: UInt64.t = Any.any_l ()
+  | & _33: UInt64.t = Any.any_l ()
+  | & _34: bool = Any.any_l ()
+  | & _35: bool = Any.any_l ()
+  | & _36: UInt8.t = Any.any_l ()
+  | & _37: UInt64.t = Any.any_l ()
+  | & _38: UInt64.t = Any.any_l ()
+  | & _39: bool = Any.any_l ()
+  | & _40: bool = Any.any_l ()
+  | & _41: UInt8.t = Any.any_l ()
+  | & _42: UInt64.t = Any.any_l ()
+  | & _43: UInt64.t = Any.any_l ()
+  | & _44: bool = Any.any_l ()
+  | & _45: bool = Any.any_l ()
+  | & _46: UInt8.t = Any.any_l ()
+  | & _47: UInt64.t = Any.any_l ()
+  | & _48: UInt64.t = Any.any_l ()
+  | & _49: bool = Any.any_l ()
+  | & _52: bool = Any.any_l ()
+  | & _53: UInt8.t = Any.any_l ()
+  | & _54: UInt64.t = Any.any_l ()
+  | & _55: UInt64.t = Any.any_l ()
+  | & _56: bool = Any.any_l ()
+  | & _57: bool = Any.any_l ()
+  | & _58: UInt8.t = Any.any_l ()
+  | & _59: UInt64.t = Any.any_l ()
+  | & _60: UInt64.t = Any.any_l ()
+  | & _61: bool = Any.any_l ()
+  | & _62: bool = Any.any_l ()
+  | & _63: UInt8.t = Any.any_l ()
+  | & _64: UInt64.t = Any.any_l ()
+  | & _65: UInt64.t = Any.any_l ()
+  | & _66: bool = Any.any_l ()
+  | & _67: bool = Any.any_l ()
+  | & _68: UInt8.t = Any.any_l ()
+  | & _69: UInt64.t = Any.any_l ()
+  | & _70: UInt64.t = Any.any_l ()
+  | & _71: bool = Any.any_l ()
+  | & tag: UInt8.t = Any.any_l ()
+  | & _74: UInt64.t = Any.any_l ()
+  | & _75: UInt64.t = Any.any_l ()
+  | & _76: bool = Any.any_l ()
+  | & _77: bool = Any.any_l ()
+  | & _79: bool = Any.any_l () ])
+  [ return (result: t_Option_bool) ->
+  {[@stop_split] [@expl:validate_atgtt_header ensures] [%#satg_codec'43] match result with
+      | Some is_tt -> ge_log_Int (Seq.length (Slice64.view bytes)) (UInt64.t'int const_ATG_TT_HEADER_LEN)
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 0) = 65
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 1) = 84
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 2) = 79
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 3) = 77
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 4) = 69
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 5) = 65
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 6) = 84
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 7) = 71
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 8) = 1
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 9) = 0
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 10) = 0
+      /\ UInt8.t'int (Seq.get (Slice64.view bytes) 11) = 0
+      /\ (UInt8.t'int (Seq.get (Slice64.view bytes) 12) = 0 \/ UInt8.t'int (Seq.get (Slice64.view bytes) 12) = 1)
+      /\ is_tt = (UInt8.t'int (Seq.get (Slice64.view bytes) 12) = 1)
+      | None -> Seq.length (Slice64.view bytes) < UInt64.t'int const_ATG_TT_HEADER_LEN
+      \/ not (UInt8.t'int (Seq.get (Slice64.view bytes) 0) = 65
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 1) = 84
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 2) = 79
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 3) = 77
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 4) = 69
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 5) = 65
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 6) = 84 /\ UInt8.t'int (Seq.get (Slice64.view bytes) 7) = 71)
+      \/ not (UInt8.t'int (Seq.get (Slice64.view bytes) 8) = 1
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 9) = 0
+        /\ UInt8.t'int (Seq.get (Slice64.view bytes) 10) = 0 /\ UInt8.t'int (Seq.get (Slice64.view bytes) 11) = 0)
+      \/ not (UInt8.t'int (Seq.get (Slice64.view bytes) 12) = 0 \/ UInt8.t'int (Seq.get (Slice64.view bytes) 12) = 1)
+      end}
+    (! return {result}) ]

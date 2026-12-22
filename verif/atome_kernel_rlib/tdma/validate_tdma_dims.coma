@@ -1,0 +1,50 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 103 0 110 9 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 111 9 111 10
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 111 4 111 80
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 96 10 101 20
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_tdma_dims [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 103 0 110 9]
+  (n: UInt64.t) (a_len: UInt64.t) (b_len: UInt64.t) (c_len: UInt64.t) (d_len: UInt64.t) (x_len: UInt64.t)
+  (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_14 <- UInt64.ge n ([%#stdma] (2: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_14 = false} (! bb11) | br1 -> {_14} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_16 <- a_len = n ] s1 | s1 = any [ br0 -> {_16 = false} (! bb11) | br1 -> {_16} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_19 <- b_len = n ] s1 | s1 = any [ br0 -> {_19 = false} (! bb11) | br1 -> {_19} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &_22 <- c_len = n ] s1 | s1 = any [ br0 -> {_22 = false} (! bb11) | br1 -> {_22} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_25 <- d_len = n ] s1 | s1 = any [ br0 -> {_25 = false} (! bb11) | br1 -> {_25} (! bb5) ] ]
+  | bb5 = s0 [ s0 = [ &_ret <- x_len = n ] s1 | s1 = return {_ret} ]
+  | bb11 = s0 [ s0 = [ &_ret <- [%#stdma'0] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & n: UInt64.t = n
+  | & a_len: UInt64.t = a_len
+  | & b_len: UInt64.t = b_len
+  | & c_len: UInt64.t = c_len
+  | & d_len: UInt64.t = d_len
+  | & x_len: UInt64.t = x_len
+  | & _14: bool = Any.any_l ()
+  | & _16: bool = Any.any_l ()
+  | & _19: bool = Any.any_l ()
+  | & _22: bool = Any.any_l ()
+  | & _25: bool = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_tdma_dims ensures] [%#stdma'1] result
+    = (ge_log_Int (UInt64.t'int n) 2
+    /\ UInt64.t'int a_len = UInt64.t'int n
+    /\ UInt64.t'int b_len = UInt64.t'int n
+    /\ UInt64.t'int c_len = UInt64.t'int n
+    /\ UInt64.t'int d_len = UInt64.t'int n /\ UInt64.t'int x_len = UInt64.t'int n)}
+    (! return {result}) ]

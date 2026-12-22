@@ -1,0 +1,450 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 382 0 388 9 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 389 18 389 19
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 389 42 389 43
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 389 32 389 43
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 390 15 390 20
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 392 25 392 38
+let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 392 51 392 52
+let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 392 25 392 53
+let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 393 15 393 20
+let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 395 26 395 44
+let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 395 57 395 58
+let%span sbatch_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 395 26 395 59
+let%span sbatch_layout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 396 15 396 20
+let%span sbatch_layout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 398 30 398 45
+let%span sbatch_layout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 399 15 399 20
+let%span sbatch_layout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 401 15 401 16
+let%span sbatch_layout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 401 7 401 17
+let%span sbatch_layout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 401 20 401 21
+let%span sbatch_layout'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 401 38 401 39
+let%span sbatch_layout'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 401 25 401 40
+let%span sbatch_layout'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 401 44 401 45
+let%span sbatch_layout'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 402 15 402 20
+let%span sbatch_layout'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 404 23 404 24
+let%span sbatch_layout'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 408 14 408 27
+let%span sbatch_layout'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 406 16 407 61
+let%span sbatch_layout'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 405 16 405 30
+let%span sbatch_layout'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 11 410 21
+let%span sbatch_layout'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 24 410 25
+let%span sbatch_layout'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 29 410 39
+let%span sbatch_layout'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 54 410 55
+let%span sbatch_layout'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 50 410 55
+let%span sbatch_layout'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 42 410 56
+let%span sbatch_layout'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 413 13 413 14
+let%span sbatch_layout'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 413 8 413 14
+let%span sbatch_layout'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 411 19 411 24
+let%span sbatch_layout'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 415 23 415 24
+let%span sbatch_layout'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 419 14 419 26
+let%span sbatch_layout'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 417 16 418 76
+let%span sbatch_layout'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 416 16 416 29
+let%span sbatch_layout'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 11 421 26
+let%span sbatch_layout'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 29 421 30
+let%span sbatch_layout'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 34 421 49
+let%span sbatch_layout'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 69 421 70
+let%span sbatch_layout'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 65 421 70
+let%span sbatch_layout'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 52 421 71
+let%span sbatch_layout'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 424 13 424 14
+let%span sbatch_layout'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 424 8 424 14
+let%span sbatch_layout'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 422 19 422 24
+let%span sbatch_layout'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 426 23 426 24
+let%span sbatch_layout'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 434 14 434 27
+let%span sbatch_layout'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 428 16 433 55
+let%span sbatch_layout'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 427 16 427 30
+let%span sbatch_layout'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 436 19 436 31
+let%span sbatch_layout'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 437 19 437 21
+let%span sbatch_layout'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 438 22 438 23
+let%span sbatch_layout'53 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 445 43 445 44
+let%span sbatch_layout'54 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 445 38 445 44
+let%span sbatch_layout'55 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 445 25 445 45
+let%span sbatch_layout'56 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 445 48 445 64
+let%span sbatch_layout'57 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 445 25 445 64
+let%span sbatch_layout'58 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 446 37 446 38
+let%span sbatch_layout'59 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 446 33 446 38
+let%span sbatch_layout'60 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 446 25 446 39
+let%span sbatch_layout'61 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 446 42 446 52
+let%span sbatch_layout'62 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 446 25 446 52
+let%span sbatch_layout'63 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 451 13 451 14
+let%span sbatch_layout'64 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 451 8 451 14
+let%span sbatch_layout'65 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 439 23 439 28
+let%span sbatch_layout'66 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 443 23 443 28
+let%span sbatch_layout'67 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 448 23 448 28
+let%span sbatch_layout'68 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 453 4 453 8
+let%span sbatch_layout'69 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 375 10 375 105
+let%span sbatch_layout'70 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 354 8 370 62
+
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use creusot.int.Int32
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_i32 (self_: Slice64.slice Int32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_sub (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_sub ensures] ([@stop_split] [@expl:checked_sub ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ - UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ - UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_sub ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ - UInt64.t'int rhs)}
+    (! return {result}) ]
+
+let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Some f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate is_valid_shared_base_pert_map [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 346 0 352 9] (n_cells: int) (off_ptr: Seq.seq Int32.t) (pert_slot: Seq.seq Int32.t) (pert_off_ptr: Seq.seq Int32.t) (n_pert: int) =
+  [%#sbatch_layout'70] gt_log_Int n_cells 0
+  /\ n_pert * 4 <= n_cells
+  /\ Seq.length off_ptr = n_cells + 1
+  /\ Seq.length pert_slot = n_cells
+  /\ Seq.length pert_off_ptr = n_pert + 1
+  /\ ge_log_Int (Int32.to_int (Seq.get off_ptr 0)) 0
+  /\ Int32.to_int (Seq.get pert_off_ptr 0) = 0
+  /\ (forall c: int. 0 <= c /\ c < n_cells
+      -> 0 <= Int32.to_int (Seq.get off_ptr c)
+      /\ Int32.to_int (Seq.get off_ptr c) <= Int32.to_int (Seq.get off_ptr (c + 1)))
+  /\ (forall s: int. 0 <= s /\ s < n_pert
+      -> 0 <= Int32.to_int (Seq.get pert_off_ptr s)
+      /\ Int32.to_int (Seq.get pert_off_ptr s) <= Int32.to_int (Seq.get pert_off_ptr (s + 1)))
+  /\ (forall c: int. 0 <= c /\ c < n_cells
+    -> Int32.to_int (Seq.get pert_slot c) = - 1
+    \/ 0 <= Int32.to_int (Seq.get pert_slot c)
+    /\ Int32.to_int (Seq.get pert_slot c) < n_pert
+    /\ Int32.to_int (Seq.get pert_off_ptr (Int32.to_int (Seq.get pert_slot c) + 1))
+      - Int32.to_int (Seq.get pert_off_ptr (Int32.to_int (Seq.get pert_slot c)))
+    = Int32.to_int (Seq.get off_ptr (c + 1)) - Int32.to_int (Seq.get off_ptr c))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_shared_base_pert_map [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 382 0 388 9]
+  (n_cells: UInt64.t) (off_ptr: Slice64.slice Int32.t) (pert_slot: Slice64.slice Int32.t)
+  (pert_off_ptr: Slice64.slice Int32.t) (n_pert: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_13 <- n_cells = ([%#sbatch_layout] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_13 = false} (! bb2) | br1 -> {_13} (! bb5) ] ]
+  | bb2 = s0
+    [ s0 = [ &_19 <- ([%#sbatch_layout'0] (4: UInt64.t)) = ([%#sbatch_layout'1] (0: UInt64.t)) ] s1
+    | s1 = {[@expl:division by zero] [%#sbatch_layout'1] not _19} s2
+    | s2 = UInt64.div [%#sbatch_layout'1] {n_cells} {[%#sbatch_layout'0] (4: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_17 <- _x ] s3)
+    | s3 = [ &_15 <- UInt64.gt n_pert _17 ] s4
+    | s4 = any [ br0 -> {_15 = false} (! bb6) | br1 -> {_15} (! bb5) ] ]
+  | bb5 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'2] false ] s1 | s1 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = len_i32 [%#sbatch_layout'3] {off_ptr} (fun (_x: UInt64.t) -> [ &_24 <- _x ] s1)
+    | s1 = checked_sub [%#sbatch_layout'5] {_24} {[%#sbatch_layout'4] (1: UInt64.t)}
+        (fun (_x: t_Option_usize) -> [ &_23 <- _x ] s2)
+    | s2 = any [ br0 -> {_23 = None} (! bb11) | br1 (x0: UInt64.t) -> {_23 = Some x0} (! bb10) ] ]
+  | bb11 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'6] false ] s1 | s1 = return {_ret} ]
+  | bb10 = s0
+    [ s0 = elim_Some {_23} (fun (r0: UInt64.t) -> [ &off_last <- r0 ] s1)
+    | s1 = len_i32 [%#sbatch_layout'7] {pert_off_ptr} (fun (_x: UInt64.t) -> [ &_30 <- _x ] s2)
+    | s2 = checked_sub [%#sbatch_layout'9] {_30} {[%#sbatch_layout'8] (1: UInt64.t)}
+        (fun (_x: t_Option_usize) -> [ &_29 <- _x ] s3)
+    | s3 = any [ br0 -> {_29 = None} (! bb16) | br1 (x0: UInt64.t) -> {_29 = Some x0} (! bb15) ] ]
+  | bb16 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'10] false ] s1 | s1 = return {_ret} ]
+  | bb15 = s0
+    [ s0 = elim_Some {_29} (fun (r0: UInt64.t) -> [ &pert_last <- r0 ] s1)
+    | s1 = [ &_34 <- off_last <> n_cells ] s2
+    | s2 = any [ br0 -> {_34 = false} (! bb18) | br1 -> {_34} (! bb23) ] ]
+  | bb18 = s0
+    [ s0 = len_i32 [%#sbatch_layout'11] {pert_slot} (fun (_x: UInt64.t) -> [ &_38 <- _x ] s1)
+    | s1 = [ &_37 <- _38 <> n_cells ] s2
+    | s2 = any [ br0 -> {_37 = false} (! bb21) | br1 -> {_37} (! bb23) ] ]
+  | bb21 = s0
+    [ s0 = [ &_41 <- pert_last <> n_pert ] s1 | s1 = any [ br0 -> {_41 = false} (! bb24) | br1 -> {_41} (! bb23) ] ]
+  | bb23 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'12] false ] s1 | s1 = return {_ret} ]
+  | bb24 = s0
+    [ s0 = [ &_48 <- [%#sbatch_layout'13] (0: UInt64.t) ] s1
+    | s1 = [ &_49 <- Slice64.length off_ptr ] s2
+    | s2 = [ &_50 <- UInt64.lt _48 _49 ] s3
+    | s3 = {[@expl:index in bounds] [%#sbatch_layout'14] _50} s4
+    | s4 = Slice64.get [%#sbatch_layout'14] <Int32.t> {off_ptr} {_48} (fun (r: Int32.t) -> [ &_47 <- r ] s5)
+    | s5 = [ &_46 <- Int32.lt _47 ([%#sbatch_layout'15] (0: Int32.t)) ] s6
+    | s6 = any [ br0 -> {_46 = false} (! bb27) | br1 -> {_46} (! bb30) ] ]
+  | bb27 = s0
+    [ s0 = [ &_53 <- [%#sbatch_layout'16] (0: UInt64.t) ] s1
+    | s1 = [ &_54 <- Slice64.length pert_off_ptr ] s2
+    | s2 = [ &_55 <- UInt64.lt _53 _54 ] s3
+    | s3 = {[@expl:index in bounds] [%#sbatch_layout'17] _55} s4
+    | s4 = Slice64.get [%#sbatch_layout'17] <Int32.t> {pert_off_ptr} {_53} (fun (r: Int32.t) -> [ &_52 <- r ] s5)
+    | s5 = [ &_51 <- _52 <> ([%#sbatch_layout'18] (0: Int32.t)) ] s6
+    | s6 = any [ br0 -> {_51 = false} (! bb31) | br1 -> {_51} (! bb30) ] ]
+  | bb30 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'19] false ] s1 | s1 = return {_ret} ]
+  | bb31 = s0 [ s0 = [ &c <- [%#sbatch_layout'20] (0: UInt64.t) ] s1 | s1 = bb32 ]
+  | bb32 = bb32invariant
+    [ bb32 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb32 ([%#sbatch_layout'21] UInt64.t'int n_cells
+      - UInt64.t'int c)}
+      bb32invariant
+    | bb32invariant = {[@expl:loop invariant #0] [%#sbatch_layout'23] UInt64.t'int c <= UInt64.t'int n_cells}
+      {[@expl:loop invariant #1] [%#sbatch_layout'22] forall k: int. 0 <= k /\ k < UInt64.t'int c
+        -> 0 <= Int32.to_int (Seq.get (Slice64.view off_ptr) k)
+        /\ Int32.to_int (Seq.get (Slice64.view off_ptr) k) <= Int32.to_int (Seq.get (Slice64.view off_ptr) (k + 1))}
+      (! [ &variant_old_bb32 <- [%#sbatch_layout'21] UInt64.t'int n_cells - UInt64.t'int c ] s0)
+      [ s0 = [ &_70 <- UInt64.lt c n_cells ] s1 | s1 = any [ br0 -> {_70 = false} (! bb43) | br1 -> {_70} (! bb34) ] ]
+      [ bb34 = s0
+        [ s0 = [ &_76 <- c ] s1
+        | s1 = [ &_77 <- Slice64.length off_ptr ] s2
+        | s2 = [ &_78 <- UInt64.lt _76 _77 ] s3
+        | s3 = {[@expl:index in bounds] [%#sbatch_layout'24] _78} s4
+        | s4 = Slice64.get [%#sbatch_layout'24] <Int32.t> {off_ptr} {_76} (fun (r: Int32.t) -> [ &_75 <- r ] s5)
+        | s5 = [ &_74 <- Int32.lt _75 ([%#sbatch_layout'25] (0: Int32.t)) ] s6
+        | s6 = any [ br0 -> {_74 = false} (! bb37) | br1 -> {_74} (! bb41) ] ]
+      | bb37 = s0
+        [ s0 = [ &_81 <- c ] s1
+        | s1 = [ &_82 <- Slice64.length off_ptr ] s2
+        | s2 = [ &_83 <- UInt64.lt _81 _82 ] s3
+        | s3 = {[@expl:index in bounds] [%#sbatch_layout'26] _83} s4
+        | s4 = Slice64.get [%#sbatch_layout'26] <Int32.t> {off_ptr} {_81} (fun (r: Int32.t) -> [ &_80 <- r ] s5)
+        | s5 = UInt64.add [%#sbatch_layout'28] {c} {[%#sbatch_layout'27] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_85 <- _x ] s6)
+        | s6 = [ &_87 <- Slice64.length off_ptr ] s7
+        | s7 = [ &_88 <- UInt64.lt _85 _87 ] s8
+        | s8 = {[@expl:index in bounds] [%#sbatch_layout'29] _88} s9
+        | s9 = Slice64.get [%#sbatch_layout'29] <Int32.t> {off_ptr} {_85} (fun (r: Int32.t) -> [ &_84 <- r ] s10)
+        | s10 = [ &_79 <- Int32.gt _80 _84 ] s11
+        | s11 = any [ br0 -> {_79 = false} (! bb42) | br1 -> {_79} (! bb41) ] ]
+      | bb42 = s0
+        [ s0 = UInt64.add [%#sbatch_layout'31] {c} {[%#sbatch_layout'30] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &c <- _x ] s1)
+        | s1 = bb32 ] ] ]
+  | bb41 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'32] false ] s1 | s1 = return {_ret} ]
+  | bb43 = s0 [ s0 = [ &s <- [%#sbatch_layout'33] (0: UInt64.t) ] s1 | s1 = bb44 ]
+  | bb44 = bb44invariant
+    [ bb44 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb44 ([%#sbatch_layout'34] UInt64.t'int n_pert
+      - UInt64.t'int s)}
+      bb44invariant
+    | bb44invariant = {[@expl:loop invariant #0] [%#sbatch_layout'36] UInt64.t'int s <= UInt64.t'int n_pert}
+      {[@expl:loop invariant #1] [%#sbatch_layout'35] forall k: int. 0 <= k /\ k < UInt64.t'int s
+        -> 0 <= Int32.to_int (Seq.get (Slice64.view pert_off_ptr) k)
+        /\ Int32.to_int (Seq.get (Slice64.view pert_off_ptr) k)
+        <= Int32.to_int (Seq.get (Slice64.view pert_off_ptr) (k + 1))}
+      (! [ &variant_old_bb44 <- [%#sbatch_layout'34] UInt64.t'int n_pert - UInt64.t'int s ] s0)
+      [ s0 = [ &_103 <- UInt64.lt s n_pert ] s1 | s1 = any [ br0 -> {_103 = false} (! bb55) | br1 -> {_103} (! bb46) ] ]
+      [ bb46 = s0
+        [ s0 = [ &_109 <- s ] s1
+        | s1 = [ &_110 <- Slice64.length pert_off_ptr ] s2
+        | s2 = [ &_111 <- UInt64.lt _109 _110 ] s3
+        | s3 = {[@expl:index in bounds] [%#sbatch_layout'37] _111} s4
+        | s4 = Slice64.get [%#sbatch_layout'37] <Int32.t> {pert_off_ptr} {_109} (fun (r: Int32.t) -> [ &_108 <- r ] s5)
+        | s5 = [ &_107 <- Int32.lt _108 ([%#sbatch_layout'38] (0: Int32.t)) ] s6
+        | s6 = any [ br0 -> {_107 = false} (! bb49) | br1 -> {_107} (! bb53) ] ]
+      | bb49 = s0
+        [ s0 = [ &_114 <- s ] s1
+        | s1 = [ &_115 <- Slice64.length pert_off_ptr ] s2
+        | s2 = [ &_116 <- UInt64.lt _114 _115 ] s3
+        | s3 = {[@expl:index in bounds] [%#sbatch_layout'39] _116} s4
+        | s4 = Slice64.get [%#sbatch_layout'39] <Int32.t> {pert_off_ptr} {_114} (fun (r: Int32.t) -> [ &_113 <- r ] s5)
+        | s5 = UInt64.add [%#sbatch_layout'41] {s} {[%#sbatch_layout'40] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_118 <- _x ] s6)
+        | s6 = [ &_120 <- Slice64.length pert_off_ptr ] s7
+        | s7 = [ &_121 <- UInt64.lt _118 _120 ] s8
+        | s8 = {[@expl:index in bounds] [%#sbatch_layout'42] _121} s9
+        | s9 = Slice64.get [%#sbatch_layout'42] <Int32.t> {pert_off_ptr} {_118} (fun (r: Int32.t) -> [ &_117 <- r ] s10)
+        | s10 = [ &_112 <- Int32.gt _113 _117 ] s11
+        | s11 = any [ br0 -> {_112 = false} (! bb54) | br1 -> {_112} (! bb53) ] ]
+      | bb54 = s0
+        [ s0 = UInt64.add [%#sbatch_layout'44] {s} {[%#sbatch_layout'43] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &s <- _x ] s1)
+        | s1 = bb44 ] ] ]
+  | bb53 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'45] false ] s1 | s1 = return {_ret} ]
+  | bb55 = s0 [ s0 = [ &i <- [%#sbatch_layout'46] (0: UInt64.t) ] s1 | s1 = bb56 ]
+  | bb56 = bb56invariant
+    [ bb56 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb56 ([%#sbatch_layout'47] UInt64.t'int n_cells
+      - UInt64.t'int i)}
+      bb56invariant
+    | bb56invariant = {[@expl:loop invariant #0] [%#sbatch_layout'49] UInt64.t'int i <= UInt64.t'int n_cells}
+      {[@expl:loop invariant #1] [%#sbatch_layout'48] forall k: int. 0 <= k /\ k < UInt64.t'int i
+        -> Int32.to_int (Seq.get (Slice64.view pert_slot) k) = - 1
+        \/ 0 <= Int32.to_int (Seq.get (Slice64.view pert_slot) k)
+        /\ Int32.to_int (Seq.get (Slice64.view pert_slot) k) < UInt64.t'int n_pert
+        /\ Int32.to_int (Seq.get (Slice64.view pert_off_ptr) (Int32.to_int (Seq.get (Slice64.view pert_slot) k) + 1))
+          - Int32.to_int (Seq.get (Slice64.view pert_off_ptr) (Int32.to_int (Seq.get (Slice64.view pert_slot) k)))
+        = Int32.to_int (Seq.get (Slice64.view off_ptr) (k + 1)) - Int32.to_int (Seq.get (Slice64.view off_ptr) k)}
+      (! [ &variant_old_bb56 <- [%#sbatch_layout'47] UInt64.t'int n_cells - UInt64.t'int i ] s0)
+      [ s0 = [ &_139 <- UInt64.lt i n_cells ] s1
+      | s1 = any [ br0 -> {_139 = false} (! bb73) | br1 -> {_139} (! bb58) ] ]
+      [ bb58 = s0
+        [ s0 = [ &_143 <- i ] s1
+        | s1 = [ &_144 <- Slice64.length pert_slot ] s2
+        | s2 = [ &_145 <- UInt64.lt _143 _144 ] s3
+        | s3 = {[@expl:index in bounds] [%#sbatch_layout'50] _145} s4
+        | s4 = Slice64.get [%#sbatch_layout'50] <Int32.t> {pert_slot} {_143} (fun (r: Int32.t) -> [ &slot <- r ] s5)
+        | s5 = [ &_147 <- slot <> ([%#sbatch_layout'51] (-1: Int32.t)) ] s6
+        | s6 = any [ br0 -> {_147 = false} (! bb72) | br1 -> {_147} (! bb60) ] ]
+      | bb60 = s0
+        [ s0 = [ &_150 <- Int32.lt slot ([%#sbatch_layout'52] (0: Int32.t)) ] s1
+        | s1 = any [ br0 -> {_150 = false} (! bb62) | br1 -> {_150} (! bb61) ] ]
+      | bb62 = s0
+        [ s0 = [ &su <- UInt64.of_int (Int32.to_int slot) ] s1
+        | s1 = [ &_156 <- UInt64.ge su n_pert ] s2
+        | s2 = any [ br0 -> {_156 = false} (! bb64) | br1 -> {_156} (! bb63) ] ]
+      | bb64 = s0
+        [ s0 = UInt64.add [%#sbatch_layout'54] {su} {[%#sbatch_layout'53] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_162 <- _x ] s1)
+        | s1 = [ &_164 <- Slice64.length pert_off_ptr ] s2
+        | s2 = [ &_165 <- UInt64.lt _162 _164 ] s3
+        | s3 = {[@expl:index in bounds] [%#sbatch_layout'55] _165} s4
+        | s4 = Slice64.get [%#sbatch_layout'55] <Int32.t> {pert_off_ptr} {_162} (fun (r: Int32.t) -> [ &_161 <- r ] s5)
+        | s5 = [ &_167 <- su ] s6
+        | s6 = [ &_168 <- Slice64.length pert_off_ptr ] s7
+        | s7 = [ &_169 <- UInt64.lt _167 _168 ] s8
+        | s8 = {[@expl:index in bounds] [%#sbatch_layout'56] _169} s9
+        | s9 = Slice64.get [%#sbatch_layout'56] <Int32.t> {pert_off_ptr} {_167} (fun (r: Int32.t) -> [ &_166 <- r ] s10)
+        | s10 = Int32.sub [%#sbatch_layout'57] {_161} {_166} (fun (_x: Int32.t) -> [ &w_pert <- _x ] s11)
+        | s11 = UInt64.add [%#sbatch_layout'59] {i} {[%#sbatch_layout'58] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_172 <- _x ] s12)
+        | s12 = [ &_174 <- Slice64.length off_ptr ] s13
+        | s13 = [ &_175 <- UInt64.lt _172 _174 ] s14
+        | s14 = {[@expl:index in bounds] [%#sbatch_layout'60] _175} s15
+        | s15 = Slice64.get [%#sbatch_layout'60] <Int32.t> {off_ptr} {_172} (fun (r: Int32.t) -> [ &_171 <- r ] s16)
+        | s16 = [ &_177 <- i ] s17
+        | s17 = [ &_178 <- Slice64.length off_ptr ] s18
+        | s18 = [ &_179 <- UInt64.lt _177 _178 ] s19
+        | s19 = {[@expl:index in bounds] [%#sbatch_layout'61] _179} s20
+        | s20 = Slice64.get [%#sbatch_layout'61] <Int32.t> {off_ptr} {_177} (fun (r: Int32.t) -> [ &_176 <- r ] s21)
+        | s21 = Int32.sub [%#sbatch_layout'62] {_171} {_176} (fun (_x: Int32.t) -> [ &w_base <- _x ] s22)
+        | s22 = [ &_180 <- w_pert <> w_base ] s23
+        | s23 = any [ br0 -> {_180 = false} (! bb72) | br1 -> {_180} (! bb69) ] ]
+      | bb72 = s0
+        [ s0 = UInt64.add [%#sbatch_layout'64] {i} {[%#sbatch_layout'63] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &i <- _x ] s1)
+        | s1 = bb56 ] ] ]
+  | bb61 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'65] false ] s1 | s1 = return {_ret} ]
+  | bb63 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'66] false ] s1 | s1 = return {_ret} ]
+  | bb69 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'67] false ] s1 | s1 = return {_ret} ]
+  | bb73 = s0 [ s0 = [ &_ret <- [%#sbatch_layout'68] true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & n_cells: UInt64.t = n_cells
+  | & off_ptr: Slice64.slice Int32.t = off_ptr
+  | & pert_slot: Slice64.slice Int32.t = pert_slot
+  | & pert_off_ptr: Slice64.slice Int32.t = pert_off_ptr
+  | & n_pert: UInt64.t = n_pert
+  | & _13: bool = Any.any_l ()
+  | & _15: bool = Any.any_l ()
+  | & _17: UInt64.t = Any.any_l ()
+  | & _19: bool = Any.any_l ()
+  | & off_last: UInt64.t = Any.any_l ()
+  | & _23: t_Option_usize = Any.any_l ()
+  | & _24: UInt64.t = Any.any_l ()
+  | & pert_last: UInt64.t = Any.any_l ()
+  | & _29: t_Option_usize = Any.any_l ()
+  | & _30: UInt64.t = Any.any_l ()
+  | & _34: bool = Any.any_l ()
+  | & _37: bool = Any.any_l ()
+  | & _38: UInt64.t = Any.any_l ()
+  | & _41: bool = Any.any_l ()
+  | & _46: bool = Any.any_l ()
+  | & _47: Int32.t = Any.any_l ()
+  | & _48: UInt64.t = Any.any_l ()
+  | & _49: UInt64.t = Any.any_l ()
+  | & _50: bool = Any.any_l ()
+  | & _51: bool = Any.any_l ()
+  | & _52: Int32.t = Any.any_l ()
+  | & _53: UInt64.t = Any.any_l ()
+  | & _54: UInt64.t = Any.any_l ()
+  | & _55: bool = Any.any_l ()
+  | & c: UInt64.t = Any.any_l ()
+  | & _70: bool = Any.any_l ()
+  | & _74: bool = Any.any_l ()
+  | & _75: Int32.t = Any.any_l ()
+  | & _76: UInt64.t = Any.any_l ()
+  | & _77: UInt64.t = Any.any_l ()
+  | & _78: bool = Any.any_l ()
+  | & _79: bool = Any.any_l ()
+  | & _80: Int32.t = Any.any_l ()
+  | & _81: UInt64.t = Any.any_l ()
+  | & _82: UInt64.t = Any.any_l ()
+  | & _83: bool = Any.any_l ()
+  | & _84: Int32.t = Any.any_l ()
+  | & _85: UInt64.t = Any.any_l ()
+  | & _87: UInt64.t = Any.any_l ()
+  | & _88: bool = Any.any_l ()
+  | & s: UInt64.t = Any.any_l ()
+  | & _103: bool = Any.any_l ()
+  | & _107: bool = Any.any_l ()
+  | & _108: Int32.t = Any.any_l ()
+  | & _109: UInt64.t = Any.any_l ()
+  | & _110: UInt64.t = Any.any_l ()
+  | & _111: bool = Any.any_l ()
+  | & _112: bool = Any.any_l ()
+  | & _113: Int32.t = Any.any_l ()
+  | & _114: UInt64.t = Any.any_l ()
+  | & _115: UInt64.t = Any.any_l ()
+  | & _116: bool = Any.any_l ()
+  | & _117: Int32.t = Any.any_l ()
+  | & _118: UInt64.t = Any.any_l ()
+  | & _120: UInt64.t = Any.any_l ()
+  | & _121: bool = Any.any_l ()
+  | & i: UInt64.t = Any.any_l ()
+  | & _139: bool = Any.any_l ()
+  | & slot: Int32.t = Any.any_l ()
+  | & _143: UInt64.t = Any.any_l ()
+  | & _144: UInt64.t = Any.any_l ()
+  | & _145: bool = Any.any_l ()
+  | & _147: bool = Any.any_l ()
+  | & _150: bool = Any.any_l ()
+  | & su: UInt64.t = Any.any_l ()
+  | & _156: bool = Any.any_l ()
+  | & w_pert: Int32.t = Any.any_l ()
+  | & _161: Int32.t = Any.any_l ()
+  | & _162: UInt64.t = Any.any_l ()
+  | & _164: UInt64.t = Any.any_l ()
+  | & _165: bool = Any.any_l ()
+  | & _166: Int32.t = Any.any_l ()
+  | & _167: UInt64.t = Any.any_l ()
+  | & _168: UInt64.t = Any.any_l ()
+  | & _169: bool = Any.any_l ()
+  | & w_base: Int32.t = Any.any_l ()
+  | & _171: Int32.t = Any.any_l ()
+  | & _172: UInt64.t = Any.any_l ()
+  | & _174: UInt64.t = Any.any_l ()
+  | & _175: bool = Any.any_l ()
+  | & _176: Int32.t = Any.any_l ()
+  | & _177: UInt64.t = Any.any_l ()
+  | & _178: UInt64.t = Any.any_l ()
+  | & _179: bool = Any.any_l ()
+  | & _180: bool = Any.any_l ()
+  | & variant_old_bb32: int = Any.any_l ()
+  | & variant_old_bb44: int = Any.any_l ()
+  | & variant_old_bb56: int = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_shared_base_pert_map ensures] [%#sbatch_layout'69] result
+    = is_valid_shared_base_pert_map (UInt64.t'int n_cells) (Slice64.view off_ptr) (Slice64.view pert_slot) (Slice64.view pert_off_ptr) (UInt64.t'int n_pert)}
+    (! return {result}) ]

@@ -1,0 +1,261 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 152 0 158 27 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sslab = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 159 23 159 36
+let%span sslab'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 165 14 165 22
+let%span sslab'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 164 16 164 72
+let%span sslab'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 163 16 163 38
+let%span sslab'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 166 21 166 31
+let%span sslab'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 167 13 167 14
+let%span sslab'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 167 8 167 14
+let%span sslab'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 173 14 173 22
+let%span sslab'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 172 16 172 94
+let%span sslab'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 171 16 171 49
+let%span sslab'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 170 16 170 37
+let%span sslab'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 174 21 174 31
+let%span sslab'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 175 12 175 22
+let%span sslab'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 181 13 181 14
+let%span sslab'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 181 8 181 14
+let%span sslab'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 176 28 176 35
+let%span sslab'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 177 28 177 75
+let%span sslab'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 178 28 178 67
+let%span sslab'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 187 14 187 22
+let%span sslab'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 186 16 186 72
+let%span sslab'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 185 16 185 49
+let%span sslab'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 184 16 184 37
+let%span sslab'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 189 12 189 22
+let%span sslab'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 195 13 195 14
+let%span sslab'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 195 8 195 14
+let%span sslab'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 190 28 190 35
+let%span sslab'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 191 28 191 75
+let%span sslab'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 192 28 192 67
+let%span sslab'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 141 10 146 1
+let%span sslab'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 120 16 120 86
+let%span sslab'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 132 8 135 70
+
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_u32 (self_: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
+
+type t_Option_tup2_usize_usize = None | Some tup2_usize_usize
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate strictly_ascending [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 119 0 119 70] (indices: Seq.seq UInt32.t) (rs: int) (re: int) =
+  [%#sslab'28] forall k: int. rs <= k /\ k + 1 < re
+    -> UInt32.t'int (Seq.get indices k) < UInt32.t'int (Seq.get indices (k + 1))
+
+type tup2_Int_Int = { f0'0: int; f1'0: int }
+
+predicate row_window_ok [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 125 0 130 9] (indices: Seq.seq UInt32.t) (_2: tup2_Int_Int) (_3: tup2_Int_Int) (_4: tup2_Int_Int) =
+  [%#sslab'29] let {f0'0 = rs; f1'0 = re} = _2 in let {f0'0 = lo; f1'0 = hi} = _3 in let {f0'0 = a; f1'0 = b} = _4 in rs
+    <= a
+  /\ a <= b
+  /\ b <= re
+  /\ (forall k: int. rs <= k /\ k < a -> UInt32.t'int (Seq.get indices k) < lo)
+  /\ (forall k: int. a <= k /\ k < b -> lo <= UInt32.t'int (Seq.get indices k) /\ UInt32.t'int (Seq.get indices k) < hi)
+  /\ (forall k: int. b <= k /\ k < re -> hi <= UInt32.t'int (Seq.get indices k))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let sorted_row_window [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 152 0 158 27]
+  (indices: Slice64.slice UInt32.t) (rs: UInt64.t) (re: UInt64.t) (lo: UInt64.t) (hi: UInt64.t)
+  (return (x: t_Option_tup2_usize_usize)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_13 <- UInt64.gt rs re ] s1 | s1 = any [ br0 -> {_13 = false} (! bb2) | br1 -> {_13} (! bb7) ] ]
+  | bb2 = s0
+    [ s0 = len_u32 [%#sslab] {indices} (fun (_x: UInt64.t) -> [ &_18 <- _x ] s1)
+    | s1 = [ &_16 <- UInt64.gt re _18 ] s2
+    | s2 = any [ br0 -> {_16 = false} (! bb5) | br1 -> {_16} (! bb7) ] ]
+  | bb5 = s0 [ s0 = [ &_20 <- UInt64.gt lo hi ] s1 | s1 = any [ br0 -> {_20 = false} (! bb8) | br1 -> {_20} (! bb7) ] ]
+  | bb7 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb8 = s0 [ s0 = [ &a <- rs ] s1 | s1 = bb9 ]
+  | bb9 = bb9invariant
+    [ bb9 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb9 ([%#sslab'0] UInt64.t'int re
+      - UInt64.t'int a)}
+      bb9invariant
+    | bb9invariant = {[@expl:loop invariant #0] [%#sslab'2] UInt64.t'int rs <= UInt64.t'int a
+      /\ UInt64.t'int a <= UInt64.t'int re}
+      {[@expl:loop invariant #1] [%#sslab'1] forall k'0: int. UInt64.t'int rs <= k'0 /\ k'0 < UInt64.t'int a
+        -> UInt32.t'int (Seq.get (Slice64.view indices) k'0) < UInt64.t'int lo}
+      (! [ &variant_old_bb9 <- [%#sslab'0] UInt64.t'int re - UInt64.t'int a ] s0)
+      [ s0 = [ &_40 <- UInt64.lt a re ] s1 | s1 = any [ br0 -> {_40 = false} (! bb16) | br1 -> {_40} (! bb11) ] ]
+      [ bb11 = s0
+        [ s0 = [ &_46 <- a ] s1
+        | s1 = [ &_47 <- Slice64.length indices ] s2
+        | s2 = [ &_48 <- UInt64.lt _46 _47 ] s3
+        | s3 = {[@expl:index in bounds] [%#sslab'3] _48} s4
+        | s4 = Slice64.get [%#sslab'3] <UInt32.t> {indices} {_46} (fun (r: UInt32.t) -> [ &_45 <- r ] s5)
+        | s5 = [ &_44 <- UInt64.of_int (UInt32.t'int _45) ] s6
+        | s6 = [ &_43 <- UInt64.lt _44 lo ] s7
+        | s7 = any [ br0 -> {_43 = false} (! bb16) | br1 -> {_43} (! bb13) ] ]
+      | bb13 = s0
+        [ s0 = UInt64.add [%#sslab'5] {a} {[%#sslab'4] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &a <- _x ] s1)
+        | s1 = bb9 ] ] ]
+  | bb16 = s0 [ s0 = [ &b <- a ] s1 | s1 = bb17 ]
+  | bb17 = bb17invariant
+    [ bb17 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb17 ([%#sslab'6] UInt64.t'int re
+      - UInt64.t'int b)}
+      bb17invariant
+    | bb17invariant = {[@expl:loop invariant #0] [%#sslab'9] UInt64.t'int a <= UInt64.t'int b
+      /\ UInt64.t'int b <= UInt64.t'int re}
+      {[@expl:loop invariant #1] [%#sslab'8] UInt64.t'int a = UInt64.t'int re
+      \/ UInt64.t'int lo <= UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int a))}
+      {[@expl:loop invariant #2] [%#sslab'7] forall k'0: int. UInt64.t'int a <= k'0 /\ k'0 < UInt64.t'int b
+        -> UInt64.t'int lo <= UInt32.t'int (Seq.get (Slice64.view indices) k'0)
+        /\ UInt32.t'int (Seq.get (Slice64.view indices) k'0) < UInt64.t'int hi}
+      (! [ &variant_old_bb17 <- [%#sslab'6] UInt64.t'int re - UInt64.t'int b ] s0)
+      [ s0 = [ &_72 <- UInt64.lt b re ] s1 | s1 = any [ br0 -> {_72 = false} (! bb27) | br1 -> {_72} (! bb19) ] ]
+      [ bb19 = s0
+        [ s0 = [ &_78 <- b ] s1
+        | s1 = [ &_79 <- Slice64.length indices ] s2
+        | s2 = [ &_80 <- UInt64.lt _78 _79 ] s3
+        | s3 = {[@expl:index in bounds] [%#sslab'10] _80} s4
+        | s4 = Slice64.get [%#sslab'10] <UInt32.t> {indices} {_78} (fun (r: UInt32.t) -> [ &_77 <- r ] s5)
+        | s5 = [ &_76 <- UInt64.of_int (UInt32.t'int _77) ] s6
+        | s6 = [ &_75 <- UInt64.lt _76 hi ] s7
+        | s7 = any [ br0 -> {_75 = false} (! bb27) | br1 -> {_75} (! bb21) ] ]
+      | bb21 = s0
+        [ s0 = [ &_86 <- b ] s1
+        | s1 = [ &_87 <- Slice64.length indices ] s2
+        | s2 = [ &_88 <- UInt64.lt _86 _87 ] s3
+        | s3 = {[@expl:index in bounds] [%#sslab'11] _88} s4
+        | s4 = Slice64.get [%#sslab'11] <UInt32.t> {indices} {_86} (fun (r: UInt32.t) -> [ &_85 <- r ] s5)
+        | s5 = [ &_84 <- UInt64.of_int (UInt32.t'int _85) ] s6
+        | s6 = [ &_83 <- UInt64.lt _84 lo ] s7
+        | s7 = any [ br0 -> {_83 = false} (! bb24) | br1 -> {_83} (! bb23) ] ]
+      | bb24 = s0
+        [ s0 = UInt64.add [%#sslab'13] {b} {[%#sslab'12] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &b <- _x ] s1)
+        | s1 = bb17 ] ] ]
+  | bb23 = s0
+    [ s0 = {[@expl:assertion] [%#sslab'14] UInt64.t'int a < UInt64.t'int b} s1
+    | s1 = {[@expl:assertion] [%#sslab'15] UInt64.t'int lo
+        <= UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int b - 1))
+      /\ UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int b)) < UInt64.t'int lo}
+      s2
+    | s2 =
+      {[@expl:assertion] [%#sslab'16] not strictly_ascending (Slice64.view indices) (UInt64.t'int rs) (UInt64.t'int re)}
+      s3
+    | s3 = [ &_ret <- None ] s4
+    | s4 = return {_ret} ]
+  | bb27 = s0 [ s0 = [ &k <- b ] s1 | s1 = bb28 ]
+  | bb28 = bb28invariant
+    [ bb28 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb28 ([%#sslab'17] UInt64.t'int re
+      - UInt64.t'int k)}
+      bb28invariant
+    | bb28invariant = {[@expl:loop invariant #0] [%#sslab'20] UInt64.t'int b <= UInt64.t'int k
+      /\ UInt64.t'int k <= UInt64.t'int re}
+      {[@expl:loop invariant #1] [%#sslab'19] UInt64.t'int b = UInt64.t'int re
+      \/ UInt64.t'int hi <= UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int b))}
+      {[@expl:loop invariant #2] [%#sslab'18] forall j: int. UInt64.t'int b <= j /\ j < UInt64.t'int k
+        -> UInt64.t'int hi <= UInt32.t'int (Seq.get (Slice64.view indices) j)}
+      (! [ &variant_old_bb28 <- [%#sslab'17] UInt64.t'int re - UInt64.t'int k ] s0)
+      [ s0 = [ &_126 <- UInt64.lt k re ] s1 | s1 = any [ br0 -> {_126 = false} (! bb34) | br1 -> {_126} (! bb30) ] ]
+      [ bb30 = s0
+        [ s0 = [ &_133 <- k ] s1
+        | s1 = [ &_134 <- Slice64.length indices ] s2
+        | s2 = [ &_135 <- UInt64.lt _133 _134 ] s3
+        | s3 = {[@expl:index in bounds] [%#sslab'21] _135} s4
+        | s4 = Slice64.get [%#sslab'21] <UInt32.t> {indices} {_133} (fun (r: UInt32.t) -> [ &_132 <- r ] s5)
+        | s5 = [ &_131 <- UInt64.of_int (UInt32.t'int _132) ] s6
+        | s6 = [ &_130 <- UInt64.lt _131 hi ] s7
+        | s7 = any [ br0 -> {_130 = false} (! bb33) | br1 -> {_130} (! bb32) ] ]
+      | bb33 = s0
+        [ s0 = UInt64.add [%#sslab'23] {k} {[%#sslab'22] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &k <- _x ] s1)
+        | s1 = bb28 ] ] ]
+  | bb32 = s0
+    [ s0 = {[@expl:assertion] [%#sslab'24] UInt64.t'int b < UInt64.t'int k} s1
+    | s1 = {[@expl:assertion] [%#sslab'25] UInt64.t'int hi
+        <= UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int k - 1))
+      /\ UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int k)) < UInt64.t'int hi}
+      s2
+    | s2 =
+      {[@expl:assertion] [%#sslab'26] not strictly_ascending (Slice64.view indices) (UInt64.t'int rs) (UInt64.t'int re)}
+      s3
+    | s3 = [ &_ret <- None ] s4
+    | s4 = return {_ret} ]
+  | bb34 = s0 [ s0 = [ &_153 <- { f0 = a; f1 = b } ] s1 | s1 = [ &_ret <- Some _153 ] s2 | s2 = return {_ret} ] ]
+  [ & _ret: t_Option_tup2_usize_usize = Any.any_l ()
+  | & indices: Slice64.slice UInt32.t = indices
+  | & rs: UInt64.t = rs
+  | & re: UInt64.t = re
+  | & lo: UInt64.t = lo
+  | & hi: UInt64.t = hi
+  | & _13: bool = Any.any_l ()
+  | & _16: bool = Any.any_l ()
+  | & _18: UInt64.t = Any.any_l ()
+  | & _20: bool = Any.any_l ()
+  | & a: UInt64.t = Any.any_l ()
+  | & _40: bool = Any.any_l ()
+  | & _43: bool = Any.any_l ()
+  | & _44: UInt64.t = Any.any_l ()
+  | & _45: UInt32.t = Any.any_l ()
+  | & _46: UInt64.t = Any.any_l ()
+  | & _47: UInt64.t = Any.any_l ()
+  | & _48: bool = Any.any_l ()
+  | & b: UInt64.t = Any.any_l ()
+  | & _72: bool = Any.any_l ()
+  | & _75: bool = Any.any_l ()
+  | & _76: UInt64.t = Any.any_l ()
+  | & _77: UInt32.t = Any.any_l ()
+  | & _78: UInt64.t = Any.any_l ()
+  | & _79: UInt64.t = Any.any_l ()
+  | & _80: bool = Any.any_l ()
+  | & _83: bool = Any.any_l ()
+  | & _84: UInt64.t = Any.any_l ()
+  | & _85: UInt32.t = Any.any_l ()
+  | & _86: UInt64.t = Any.any_l ()
+  | & _87: UInt64.t = Any.any_l ()
+  | & _88: bool = Any.any_l ()
+  | & k: UInt64.t = Any.any_l ()
+  | & _126: bool = Any.any_l ()
+  | & _130: bool = Any.any_l ()
+  | & _131: UInt64.t = Any.any_l ()
+  | & _132: UInt32.t = Any.any_l ()
+  | & _133: UInt64.t = Any.any_l ()
+  | & _134: UInt64.t = Any.any_l ()
+  | & _135: bool = Any.any_l ()
+  | & _153: tup2_usize_usize = Any.any_l ()
+  | & variant_old_bb9: int = Any.any_l ()
+  | & variant_old_bb17: int = Any.any_l ()
+  | & variant_old_bb28: int = Any.any_l () ])
+  [ return (result: t_Option_tup2_usize_usize) ->
+  {[@stop_split] [@expl:sorted_row_window ensures] [%#sslab'27] match result with
+      | Some {f0 = a; f1 = b} -> UInt64.t'int rs <= UInt64.t'int re
+      /\ UInt64.t'int re <= Seq.length (Slice64.view indices)
+      /\ UInt64.t'int lo <= UInt64.t'int hi
+      /\ row_window_ok (Slice64.view indices) { f0'0 = UInt64.t'int rs;
+                                                f1'0 = UInt64.t'int re } { f0'0 = UInt64.t'int lo;
+                                                                           f1'0 = UInt64.t'int hi } { f0'0 = UInt64.t'int a;
+                                                                                                      f1'0 = UInt64.t'int b }
+      | None -> not (UInt64.t'int rs <= UInt64.t'int re
+      /\ UInt64.t'int re <= Seq.length (Slice64.view indices)
+      /\ UInt64.t'int lo <= UInt64.t'int hi
+      /\ strictly_ascending (Slice64.view indices) (UInt64.t'int rs) (UInt64.t'int re))
+      end}
+    (! return {result}) ]

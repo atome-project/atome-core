@@ -1,0 +1,208 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 49 0 49 73 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 50 12 50 24
+let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 52 21 52 30
+let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 52 43 52 44
+let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 52 21 52 45
+let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 53 15 53 20
+let%span sprefix'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 56 15 56 20
+let%span sprefix'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 58 11 58 12
+let%span sprefix'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 58 7 58 13
+let%span sprefix'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 58 17 58 18
+let%span sprefix'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 59 15 59 20
+let%span sprefix'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 61 23 61 24
+let%span sprefix'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 64 14 64 21
+let%span sprefix'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 63 16 63 90
+let%span sprefix'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 62 16 62 24
+let%span sprefix'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 19 66 20
+let%span sprefix'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 15 66 20
+let%span sprefix'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 11 66 21
+let%span sprefix'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 24 66 30
+let%span sprefix'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 42 66 43
+let%span sprefix'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 38 66 43
+let%span sprefix'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 34 66 44
+let%span sprefix'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 47 66 53
+let%span sprefix'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 34 66 53
+let%span sprefix'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 66 57 66 66
+let%span sprefix'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 69 13 69 14
+let%span sprefix'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 69 8 69 14
+let%span sprefix'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 67 19 67 24
+let%span sprefix'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 71 4 71 8
+let%span sprefix'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 47 10 47 54
+let%span sprefix'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 27 8 29 96
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_usize (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_sub (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_sub ensures] ([@stop_split] [@expl:checked_sub ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ - UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ - UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_sub ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ - UInt64.t'int rhs)}
+    (! return {result}) ]
+
+let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Some f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate is_exclusive_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 25 0 25 71] (counts: Seq.seq UInt64.t) (ptr: Seq.seq UInt64.t) =
+  [%#sprefix'28] Seq.length ptr = Seq.length counts + 1
+  /\ UInt64.t'int (Seq.get ptr 0) = 0
+  /\ (forall i: int. 0 <= i /\ i < Seq.length counts
+    -> UInt64.t'int (Seq.get ptr (i + 1)) = UInt64.t'int (Seq.get ptr i) + UInt64.t'int (Seq.get counts i))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_exclusive_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 49 0 49 73]
+  (counts: Slice64.slice UInt64.t) (ptr: Slice64.slice UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_usize [%#sprefix] {counts} (fun (_x: UInt64.t) -> [ &n <- _x ] s1)
+    | s1 = len_usize [%#sprefix'0] {ptr} (fun (_x: UInt64.t) -> [ &_11 <- _x ] s2)
+    | s2 = checked_sub [%#sprefix'2] {_11} {[%#sprefix'1] (1: UInt64.t)} (fun (_x: t_Option_usize) -> [ &_10 <- _x ] s3)
+    | s3 = any [ br0 -> {_10 = None} (! bb6) | br1 (x0: UInt64.t) -> {_10 = Some x0} (! bb5) ] ]
+  | bb6 = s0 [ s0 = [ &_ret <- [%#sprefix'3] false ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = elim_Some {_10} (fun (r0: UInt64.t) -> [ &last <- r0 ] s1)
+    | s1 = [ &_15 <- last <> n ] s2
+    | s2 = any [ br0 -> {_15 = false} (! bb8) | br1 -> {_15} (! bb7) ] ]
+  | bb7 = s0 [ s0 = [ &_ret <- [%#sprefix'4] false ] s1 | s1 = return {_ret} ]
+  | bb8 = s0
+    [ s0 = [ &_22 <- [%#sprefix'5] (0: UInt64.t) ] s1
+    | s1 = [ &_23 <- Slice64.length ptr ] s2
+    | s2 = [ &_24 <- UInt64.lt _22 _23 ] s3
+    | s3 = {[@expl:index in bounds] [%#sprefix'6] _24} s4
+    | s4 = Slice64.get [%#sprefix'6] <UInt64.t> {ptr} {_22} (fun (r: UInt64.t) -> [ &_21 <- r ] s5)
+    | s5 = [ &_20 <- _21 <> ([%#sprefix'7] (0: UInt64.t)) ] s6
+    | s6 = any [ br0 -> {_20 = false} (! bb11) | br1 -> {_20} (! bb10) ] ]
+  | bb10 = s0 [ s0 = [ &_ret <- [%#sprefix'8] false ] s1 | s1 = return {_ret} ]
+  | bb11 = s0 [ s0 = [ &i <- [%#sprefix'9] (0: UInt64.t) ] s1 | s1 = bb12 ]
+  | bb12 = bb12invariant
+    [ bb12 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb12 ([%#sprefix'10] UInt64.t'int n
+      - UInt64.t'int i)}
+      bb12invariant
+    | bb12invariant = {[@expl:loop invariant #0] [%#sprefix'12] UInt64.t'int i <= UInt64.t'int n}
+      {[@expl:loop invariant #1] [%#sprefix'11] forall a: int. 0 <= a /\ a < UInt64.t'int i
+        -> UInt64.t'int (Seq.get (Slice64.view ptr) (a + 1))
+        = UInt64.t'int (Seq.get (Slice64.view ptr) a) + UInt64.t'int (Seq.get (Slice64.view counts) a)}
+      (! [ &variant_old_bb12 <- [%#sprefix'10] UInt64.t'int n - UInt64.t'int i ] s0)
+      [ s0 = [ &_40 <- UInt64.lt i n ] s1 | s1 = any [ br0 -> {_40 = false} (! bb25) | br1 -> {_40} (! bb14) ] ]
+      [ bb14 = s0
+        [ s0 = UInt64.add [%#sprefix'14] {i} {[%#sprefix'13] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_46 <- _x ] s1)
+        | s1 = [ &_48 <- Slice64.length ptr ] s2
+        | s2 = [ &_49 <- UInt64.lt _46 _48 ] s3
+        | s3 = {[@expl:index in bounds] [%#sprefix'15] _49} s4
+        | s4 = Slice64.get [%#sprefix'15] <UInt64.t> {ptr} {_46} (fun (r: UInt64.t) -> [ &_45 <- r ] s5)
+        | s5 = [ &_51 <- i ] s6
+        | s6 = [ &_52 <- Slice64.length ptr ] s7
+        | s7 = [ &_53 <- UInt64.lt _51 _52 ] s8
+        | s8 = {[@expl:index in bounds] [%#sprefix'16] _53} s9
+        | s9 = Slice64.get [%#sprefix'16] <UInt64.t> {ptr} {_51} (fun (r: UInt64.t) -> [ &_50 <- r ] s10)
+        | s10 = [ &_44 <- UInt64.lt _45 _50 ] s11
+        | s11 = any [ br0 -> {_44 = false} (! bb18) | br1 -> {_44} (! bb23) ] ]
+      | bb18 = s0
+        [ s0 = UInt64.add [%#sprefix'18] {i} {[%#sprefix'17] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_57 <- _x ] s1)
+        | s1 = [ &_59 <- Slice64.length ptr ] s2
+        | s2 = [ &_60 <- UInt64.lt _57 _59 ] s3
+        | s3 = {[@expl:index in bounds] [%#sprefix'19] _60} s4
+        | s4 = Slice64.get [%#sprefix'19] <UInt64.t> {ptr} {_57} (fun (r: UInt64.t) -> [ &_56 <- r ] s5)
+        | s5 = [ &_62 <- i ] s6
+        | s6 = [ &_63 <- Slice64.length ptr ] s7
+        | s7 = [ &_64 <- UInt64.lt _62 _63 ] s8
+        | s8 = {[@expl:index in bounds] [%#sprefix'20] _64} s9
+        | s9 = Slice64.get [%#sprefix'20] <UInt64.t> {ptr} {_62} (fun (r: UInt64.t) -> [ &_61 <- r ] s10)
+        | s10 = UInt64.sub [%#sprefix'21] {_56} {_61} (fun (_x: UInt64.t) -> [ &_55 <- _x ] s11)
+        | s11 = [ &_66 <- i ] s12
+        | s12 = [ &_67 <- Slice64.length counts ] s13
+        | s13 = [ &_68 <- UInt64.lt _66 _67 ] s14
+        | s14 = {[@expl:index in bounds] [%#sprefix'22] _68} s15
+        | s15 = Slice64.get [%#sprefix'22] <UInt64.t> {counts} {_66} (fun (r: UInt64.t) -> [ &_65 <- r ] s16)
+        | s16 = [ &_54 <- _55 <> _65 ] s17
+        | s17 = any [ br0 -> {_54 = false} (! bb24) | br1 -> {_54} (! bb23) ] ]
+      | bb24 = s0
+        [ s0 = UInt64.add [%#sprefix'24] {i} {[%#sprefix'23] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &i <- _x ] s1)
+        | s1 = bb12 ] ] ]
+  | bb23 = s0 [ s0 = [ &_ret <- [%#sprefix'25] false ] s1 | s1 = return {_ret} ]
+  | bb25 = s0 [ s0 = [ &_ret <- [%#sprefix'26] true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & counts: Slice64.slice UInt64.t = counts
+  | & ptr: Slice64.slice UInt64.t = ptr
+  | & n: UInt64.t = Any.any_l ()
+  | & last: UInt64.t = Any.any_l ()
+  | & _10: t_Option_usize = Any.any_l ()
+  | & _11: UInt64.t = Any.any_l ()
+  | & _15: bool = Any.any_l ()
+  | & _20: bool = Any.any_l ()
+  | & _21: UInt64.t = Any.any_l ()
+  | & _22: UInt64.t = Any.any_l ()
+  | & _23: UInt64.t = Any.any_l ()
+  | & _24: bool = Any.any_l ()
+  | & i: UInt64.t = Any.any_l ()
+  | & _40: bool = Any.any_l ()
+  | & _44: bool = Any.any_l ()
+  | & _45: UInt64.t = Any.any_l ()
+  | & _46: UInt64.t = Any.any_l ()
+  | & _48: UInt64.t = Any.any_l ()
+  | & _49: bool = Any.any_l ()
+  | & _50: UInt64.t = Any.any_l ()
+  | & _51: UInt64.t = Any.any_l ()
+  | & _52: UInt64.t = Any.any_l ()
+  | & _53: bool = Any.any_l ()
+  | & _54: bool = Any.any_l ()
+  | & _55: UInt64.t = Any.any_l ()
+  | & _56: UInt64.t = Any.any_l ()
+  | & _57: UInt64.t = Any.any_l ()
+  | & _59: UInt64.t = Any.any_l ()
+  | & _60: bool = Any.any_l ()
+  | & _61: UInt64.t = Any.any_l ()
+  | & _62: UInt64.t = Any.any_l ()
+  | & _63: UInt64.t = Any.any_l ()
+  | & _64: bool = Any.any_l ()
+  | & _65: UInt64.t = Any.any_l ()
+  | & _66: UInt64.t = Any.any_l ()
+  | & _67: UInt64.t = Any.any_l ()
+  | & _68: bool = Any.any_l ()
+  | & variant_old_bb12: int = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_exclusive_prefix ensures] [%#sprefix'27] result
+    = is_exclusive_prefix (Slice64.view counts) (Slice64.view ptr)}
+    (! return {result}) ]

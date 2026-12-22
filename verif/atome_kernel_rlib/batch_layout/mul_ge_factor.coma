@@ -1,0 +1,19 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 38 0 38 36 *)
+
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 36 11 36 27
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 37 10 37 20
+
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : int
+
+constant y : int
+
+function mul_ge_factor [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 38 0 38 36] (x: int) (y: int) : ()
+
+goal vc_mul_ge_factor: ([%#sbatch_layout] 0 <= x /\ 1 <= y)
+  -> ([@stop_split] [@expl:mul_ge_factor ensures] [%#sbatch_layout'0] x <= x * y)

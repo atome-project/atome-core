@@ -1,6 +1,6 @@
 # Overview — `atome-core`
 
-**`atome-core`** is the Rust and CUDA physics solver engine of [`atome-project`](https://github.com/atome-project). This overview reflects the current state of the repository and will be updated as solver crates and proofs are migrated and added.
+**`atome-core`** is the physics-agnostic, formally verified numerical foundation of [`atome-project`](https://github.com/atome-project). It contains zero nuclear-physics crates, types, or dependencies.
 
 ---
 
@@ -8,40 +8,34 @@
 
 ```text
 .
+├── .github/workflows/ci.yml              # CI (fmt, 90-col style checker, clippy, tests, Creusot)
 ├── CHANGELOG.md                          # Release history and version map (0.1.0 to 1.0.0)
+├── Cargo.toml / Cargo.lock               # Workspace manifest (4 crates)
 ├── LICENSE                               # MIT License (source code)
-├── Makefile                              # Commands to build, test, and run the solver (placeholder)
-├── README.md                             # Repository introduction and quick links
-├── ci/                                   # Continuous integration workflows (placeholder)
-├── doc/                                  # Repository documentation
-│   ├── DONE-MILESTONES.md                # Completed solver milestones (M0–M9)
+├── Makefile                              # build, test, clippy, fmt-check, creusot, kani
+├── README.md                             # Landing page and quick start
+├── crates/
+│   ├── atome-kernel/                     # Zero-dependency verified math, graph, UQ, GPU-layout, ATG kernels (216 Creusot, 11 Kani)
+│   ├── atome-mesh/                       # RZ, Hex2D, HexZ, conformal Voronoi cutouts, VtkGeometryData
+│   ├── atome-uq/                         # Seeded i.i.d. SRS/LHS sampling, Wilks 95/95, Spearman, covariances
+│   └── atome-viz/                        # Plotters SVG/PNG charts, heatmaps, VTU/PVD export, CSV telemetry
+├── doc/
+│   ├── DONE-MILESTONES.md                # Completed milestones (M0–M10, M15)
 │   ├── LICENSE                           # CC-BY 4.0 License (documentation)
-│   ├── OVERVIEW.md                       # This directory and component overview
-│   ├── ROADMAP-VALIDATION-THRESHOLDS.md  # Concrete numeric pass/fail targets (M10–M35)
-│   └── ROADMAP.md                        # Upcoming solver milestones (M10–M35)
-└── scripts/                              # Build and verification helper scripts (placeholder)
+│   ├── OVERVIEW.md                       # This document
+│   └── ROADMAP.md                        # Physics-agnostic foundation roadmap
+├── scripts/                              # check_rust_style.sh and ci.sh
+└── verif/                                # Replayed Creusot/Why3 proof artifacts (216 proof.json files)
 ```
-
----
-
-## Overview of the Repository
-
-- **`doc/`** — Holds the repository documentation and the `CC-BY 4.0` documentation license (`DONE-MILESTONES.md`, `OVERVIEW.md`, `ROADMAP.md`, `ROADMAP-VALIDATION-THRESHOLDS.md`, and `LICENSE`).
-- **`ci/`** — Placeholder directory for continuous integration workflows (build, lint, tests, and proof checks).
-- **`scripts/`** — Placeholder directory for helper scripts to build, verify, and benchmark `atome-core`.
-- **`Makefile`** — Root command entry point (currently a placeholder for build, test, and run targets).
-- **`CHANGELOG.md`** — Version history and shared milestone-to-version map (`0.1.0` = `M10` to `1.0.0` = `M35`).
-- **`LICENSE` & `README.md`** — Repository MIT code license and landing overview page.
 
 ---
 
 ## How It Connects
 
-`atome-core` sits at the center of the three-repository workflow:
-
 ```text
-atome-ndgen (HDF5 bundle) ──▶ atome-core (Rust + CUDA solver) ──▶ atome-results (Reactor studies via atome-sdk)
+atome-core (kernel, mesh, uq, viz)
+   ├──▶ atome-nuclear (nuclear-kernel, data, io, neutronics, depletion, th, sfr, sdk, cli, cuda)
+   │         └──▶ atome-results (superphenix/, phenix/, astrid/, benchmarks/)
+   ├──▶ future physics engines (CFD, thermo-mechanics, plasma)
+   └──▶ atome-proof-layering (M11 Rocq + SIMD Lane + host audit)
 ```
-
-- **Input:** Checksummed HDF5 nuclear data bundles built by [`atome-ndgen`](https://github.com/atome-project/atome-ndgen).
-- **Consumer:** Reactor models and validation suites inside [`atome-results`](https://github.com/atome-project/atome-results), calling `atome-core` through `atome-sdk`.

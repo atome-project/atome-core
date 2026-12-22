@@ -1,0 +1,148 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 45 0 45 85 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sgraph = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 46 13 46 25
+let%span sgraph'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 47 7 47 22
+let%span sgraph'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 48 15 48 20
+let%span sgraph'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 50 23 50 24
+let%span sgraph'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 56 14 56 22
+let%span sgraph'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 52 16 55 80
+let%span sgraph'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 51 16 51 25
+let%span sgraph'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 58 18 58 27
+let%span sgraph'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 62 24 62 36
+let%span sgraph'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 63 24 63 41
+let%span sgraph'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 69 13 69 14
+let%span sgraph'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 69 8 69 14
+let%span sgraph'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 60 19 60 24
+let%span sgraph'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 66 23 66 28
+let%span sgraph'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 71 4 71 8
+let%span sgraph'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 38 11 38 31
+let%span sgraph'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 39 10 39 67
+let%span sgraph'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 18 35 18 43
+let%span sgraph'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 27 8 33 85
+
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_u32 (self_: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+constant const_BOUNDARY_NEIGHBOR: UInt32.t = [%#sgraph'16] const_MAX
+
+predicate mesh_graph_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 25 0 25 84] (n_cells: int) (owners: Seq.seq UInt32.t) (neighbors: Seq.seq UInt32.t) =
+  [%#sgraph'17] 0 <= n_cells
+  /\ n_cells < UInt32.t'int const_MAX
+  /\ Seq.length owners = Seq.length neighbors
+  /\ (forall f: int. 0 <= f /\ f < Seq.length owners
+    -> UInt32.t'int (Seq.get owners f) < n_cells
+    /\ (UInt32.t'int (Seq.get neighbors f) = UInt32.t'int const_MAX
+    \/ UInt32.t'int (Seq.get neighbors f) < n_cells
+    /\ UInt32.t'int (Seq.get neighbors f) <> UInt32.t'int (Seq.get owners f)))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_mesh_graph [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 45 0 45 85]
+  (n_cells: UInt64.t) (owners: Slice64.slice UInt32.t) (neighbors: Slice64.slice UInt32.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_mesh_graph requires] [%#sgraph'14] UInt64.t'int n_cells < UInt32.t'int const_MAX}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = len_u32 [%#sgraph] {owners} (fun (_x: UInt64.t) -> [ &nf <- _x ] s1)
+    | s1 = len_u32 [%#sgraph'0] {neighbors} (fun (_x: UInt64.t) -> [ &_14 <- _x ] s2)
+    | s2 = [ &_13 <- _14 <> nf ] s3
+    | s3 = any [ br0 -> {_13 = false} (! bb4) | br1 -> {_13} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &_ret <- [%#sgraph'1] false ] s1 | s1 = return {_ret} ]
+  | bb4 = s0 [ s0 = [ &f <- [%#sgraph'2] (0: UInt64.t) ] s1 | s1 = bb5 ]
+  | bb5 = bb5invariant
+    [ bb5 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb5 ([%#sgraph'3] UInt64.t'int nf
+      - UInt64.t'int f)}
+      bb5invariant
+    | bb5invariant = {[@expl:loop invariant #0] [%#sgraph'5] UInt64.t'int f <= UInt64.t'int nf}
+      {[@expl:loop invariant #1] [%#sgraph'4] forall j: int. 0 <= j /\ j < UInt64.t'int f
+        -> UInt32.t'int (Seq.get (Slice64.view owners) j) < UInt64.t'int n_cells
+        /\ (UInt32.t'int (Seq.get (Slice64.view neighbors) j) = UInt32.t'int const_MAX
+        \/ UInt32.t'int (Seq.get (Slice64.view neighbors) j) < UInt64.t'int n_cells
+        /\ UInt32.t'int (Seq.get (Slice64.view neighbors) j) <> UInt32.t'int (Seq.get (Slice64.view owners) j))}
+      (! [ &variant_old_bb5 <- [%#sgraph'3] UInt64.t'int nf - UInt64.t'int f ] s0)
+      [ s0 = [ &_33 <- UInt64.lt f nf ] s1 | s1 = any [ br0 -> {_33 = false} (! bb20) | br1 -> {_33} (! bb7) ] ]
+      [ bb7 = s0
+        [ s0 = [ &_38 <- f ] s1
+        | s1 = [ &_39 <- Slice64.length owners ] s2
+        | s2 = [ &_40 <- UInt64.lt _38 _39 ] s3
+        | s3 = {[@expl:index in bounds] [%#sgraph'6] _40} s4
+        | s4 = Slice64.get [%#sgraph'6] <UInt32.t> {owners} {_38} (fun (r: UInt32.t) -> [ &_37 <- r ] s5)
+        | s5 = [ &own <- UInt64.of_int (UInt32.t'int _37) ] s6
+        | s6 = [ &_42 <- UInt64.ge own n_cells ] s7
+        | s7 = any [ br0 -> {_42 = false} (! bb10) | br1 -> {_42} (! bb9) ] ]
+      | bb10 = s0
+        [ s0 = [ &_47 <- f ] s1
+        | s1 = [ &_48 <- Slice64.length neighbors ] s2
+        | s2 = [ &_49 <- UInt64.lt _47 _48 ] s3
+        | s3 = {[@expl:index in bounds] [%#sgraph'7] _49} s4
+        | s4 = Slice64.get [%#sgraph'7] <UInt32.t> {neighbors} {_47} (fun (r: UInt32.t) -> [ &neigh_u32 <- r ] s5)
+        | s5 = [ &_51 <- neigh_u32 <> ([%#sgraph'8] const_BOUNDARY_NEIGHBOR) ] s6
+        | s6 = any [ br0 -> {_51 = false} (! bb19) | br1 -> {_51} (! bb12) ] ]
+      | bb12 = s0
+        [ s0 = [ &neigh <- UInt64.of_int (UInt32.t'int neigh_u32) ] s1
+        | s1 = [ &_55 <- UInt64.ge neigh n_cells ] s2
+        | s2 = any [ br0 -> {_55 = false} (! bb14) | br1 -> {_55} (! bb16) ] ]
+      | bb14 = s0
+        [ s0 = [ &_58 <- neigh = own ] s1 | s1 = any [ br0 -> {_58 = false} (! bb19) | br1 -> {_58} (! bb16) ] ]
+      | bb19 = s0
+        [ s0 = UInt64.add [%#sgraph'10] {f} {[%#sgraph'9] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &f <- _x ] s1)
+        | s1 = bb5 ] ] ]
+  | bb9 = s0 [ s0 = [ &_ret <- [%#sgraph'11] false ] s1 | s1 = return {_ret} ]
+  | bb16 = s0 [ s0 = [ &_ret <- [%#sgraph'12] false ] s1 | s1 = return {_ret} ]
+  | bb20 = s0 [ s0 = [ &_ret <- [%#sgraph'13] true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & n_cells: UInt64.t = n_cells
+  | & owners: Slice64.slice UInt32.t = owners
+  | & neighbors: Slice64.slice UInt32.t = neighbors
+  | & nf: UInt64.t = Any.any_l ()
+  | & _13: bool = Any.any_l ()
+  | & _14: UInt64.t = Any.any_l ()
+  | & f: UInt64.t = Any.any_l ()
+  | & _33: bool = Any.any_l ()
+  | & own: UInt64.t = Any.any_l ()
+  | & _37: UInt32.t = Any.any_l ()
+  | & _38: UInt64.t = Any.any_l ()
+  | & _39: UInt64.t = Any.any_l ()
+  | & _40: bool = Any.any_l ()
+  | & _42: bool = Any.any_l ()
+  | & neigh_u32: UInt32.t = Any.any_l ()
+  | & _47: UInt64.t = Any.any_l ()
+  | & _48: UInt64.t = Any.any_l ()
+  | & _49: bool = Any.any_l ()
+  | & _51: bool = Any.any_l ()
+  | & neigh: UInt64.t = Any.any_l ()
+  | & _55: bool = Any.any_l ()
+  | & _58: bool = Any.any_l ()
+  | & variant_old_bb5: int = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_mesh_graph ensures] [%#sgraph'15] result
+    = mesh_graph_valid (UInt64.t'int n_cells) (Slice64.view owners) (Slice64.view neighbors)}
+    (! return {result}) ]

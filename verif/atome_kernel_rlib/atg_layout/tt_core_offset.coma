@@ -1,0 +1,203 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 194 0 201 18 *)
+
+let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
+let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
+let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span satg_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 202 17 202 55
+let%span satg_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 202 17 202 56
+let%span satg_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 206 24 206 64
+let%span satg_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 207 24 207 48
+let%span satg_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 208 24 208 67
+let%span satg_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 210 8 210 79
+let%span satg_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 212 10 212 22
+let%span satg_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 212 9 212 29
+let%span satg_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 212 9 212 39
+let%span satg_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 212 9 212 43
+let%span satg_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 186 10 192 1
+let%span satg_layout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 169 10 174 1
+let%span satg_layout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 86 11 86 27
+let%span satg_layout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 87 10 87 20
+let%span satg_layout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 88 33 88 35
+let%span satg_layout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 79 11 79 49
+let%span satg_layout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 80 10 80 33
+let%span satg_layout'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 81 10 81 26
+let%span satg_layout'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 82 57 82 59
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let tt_core_len (r_left: UInt64.t) (mode_dim: UInt64.t) (r_right: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:tt_core_len ensures] [%#satg_layout'10] match result with
+      | Some total -> gt_log_Int (UInt64.t'int r_left) 0
+      /\ gt_log_Int (UInt64.t'int mode_dim) 0
+      /\ gt_log_Int (UInt64.t'int r_right) 0
+      /\ UInt64.t'int total = UInt64.t'int r_left * UInt64.t'int mode_dim * UInt64.t'int r_right
+      | None -> UInt64.t'int r_left = 0
+      \/ UInt64.t'int mode_dim = 0
+      \/ UInt64.t'int r_right = 0
+      \/ gt_log_Int (UInt64.t'int r_left * UInt64.t'int mode_dim * UInt64.t'int r_right) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]
+
+type t_Option_Infallible = None'0 | Some'0 ()
+
+type t_ControlFlow_Option_Infallible_usize = Continue UInt64.t | Break t_Option_Infallible
+
+predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_Infallible
+
+predicate inv_Option_Infallible (_1: t_Option_Infallible)
+
+axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
+    = match x with
+      | None'0 -> true
+      | Some'0 f0 -> inv_Infallible f0
+      end
+
+predicate inv_ControlFlow_Option_Infallible_usize (_1: t_ControlFlow_Option_Infallible_usize)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall x: t_ControlFlow_Option_Infallible_usize [inv_ControlFlow_Option_Infallible_usize x]. inv_ControlFlow_Option_Infallible_usize x
+    = match x with
+      | Continue f0 -> true
+      | Break f0 -> inv_Option_Infallible f0
+      end
+
+let branch_Option_usize (self_: t_Option_usize) (return (x: t_ControlFlow_Option_Infallible_usize)) = any
+  [ return (result: t_ControlFlow_Option_Infallible_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+      | Some v -> result = Continue v
+      | None -> result = Break (None'0)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: t_Option_Infallible)) = any
+  [ _k (f0: t_Option_Infallible) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let from_residual_Option_usize (residual: t_Option_Infallible) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+  any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+function tt_mul_ge [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 88 0 88 32] (x: int) (y: int) : ()
+ = [%#satg_layout'13] ()
+
+axiom tt_mul_ge_spec: forall x: int, y: int. ([%#satg_layout'11] 0 <= x /\ 1 <= y) -> ([%#satg_layout'12] x <= x * y)
+
+function tt_radix_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 82 0 82 56] (x: int) (x_n: int) (y: int) (y_n: int) : ()
+ = [%#satg_layout'17] ()
+
+axiom tt_radix_step_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#satg_layout'14] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#satg_layout'15] x * y_n + y < x_n * y_n)
+
+axiom tt_radix_step_spec'0: forall x: int, x_n: int, y: int, y_n: int. ([%#satg_layout'14] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#satg_layout'16] 0 <= x * y_n + y)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let tt_core_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 194 0 201 18]
+  (r_left: UInt64.t) (mode_dim: UInt64.t) (r_right: UInt64.t) (a: UInt64.t) (i_k: UInt64.t) (b: UInt64.t)
+  (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = tt_core_len [%#satg_layout] {r_left} {mode_dim} {r_right} (fun (_x: t_Option_usize) -> [ &_16 <- _x ] s1)
+    | s1 = branch_Option_usize [%#satg_layout'0] {_16}
+        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_15 <- _x ] s2)
+    | s2 = any
+      [ br0 (x0: UInt64.t) -> {_15 = Continue x0} (! bb5)
+      | br1 (x0: t_Option_Infallible) -> {_15 = Break x0} (! bb6) ] ]
+  | bb6 = s0
+    [ s0 = elim_Break {_15} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_usize [%#satg_layout'0] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = elim_Continue {_15} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
+    | s1 = [ &_26 <- UInt64.ge a r_left ] s2
+    | s2 = any [ br0 -> {_26 = false} (! bb9) | br1 -> {_26} (! bb14) ] ]
+  | bb9 = s0
+    [ s0 = [ &_29 <- UInt64.ge i_k mode_dim ] s1 | s1 = any [ br0 -> {_29 = false} (! bb11) | br1 -> {_29} (! bb14) ] ]
+  | bb11 = s0
+    [ s0 = [ &_32 <- UInt64.ge b r_right ] s1 | s1 = any [ br0 -> {_32 = false} (! bb13) | br1 -> {_32} (! bb14) ] ]
+  | bb14 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb13 = s0
+    [ s0 = [ &_36 <- [%#satg_layout'1] tt_mul_ge (UInt64.t'int r_left * UInt64.t'int mode_dim) (UInt64.t'int r_right) ]
+      s1
+    | s1 = [ &_41 <- [%#satg_layout'2] tt_mul_ge (UInt64.t'int a) (UInt64.t'int mode_dim) ] s2
+    | s2 =
+      [ &_45 <- [%#satg_layout'3] tt_radix_step (UInt64.t'int a) (UInt64.t'int r_left) (UInt64.t'int i_k) (UInt64.t'int mode_dim) ]
+      s3
+    | s3 = [ &_51 <- [%#satg_layout'4] tt_radix_step (UInt64.t'int a * UInt64.t'int mode_dim
+      + UInt64.t'int i_k) (UInt64.t'int r_left * UInt64.t'int mode_dim) (UInt64.t'int b) (UInt64.t'int r_right) ] s4
+    | s4 = UInt64.mul [%#satg_layout'5] {a} {mode_dim} (fun (_x: UInt64.t) -> [ &_62 <- _x ] s5)
+    | s5 = UInt64.add [%#satg_layout'6] {_62} {i_k} (fun (_x: UInt64.t) -> [ &_61 <- _x ] s6)
+    | s6 = UInt64.mul [%#satg_layout'7] {_61} {r_right} (fun (_x: UInt64.t) -> [ &_60 <- _x ] s7)
+    | s7 = UInt64.add [%#satg_layout'8] {_60} {b} (fun (_x: UInt64.t) -> [ &_59 <- _x ] s8)
+    | s8 = [ &_ret <- Some _59 ] s9
+    | s9 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & r_left: UInt64.t = r_left
+  | & mode_dim: UInt64.t = mode_dim
+  | & r_right: UInt64.t = r_right
+  | & a: UInt64.t = a
+  | & i_k: UInt64.t = i_k
+  | & b: UInt64.t = b
+  | & _15: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _16: t_Option_usize = Any.any_l ()
+  | & residual: t_Option_Infallible = Any.any_l ()
+  | & val': UInt64.t = Any.any_l ()
+  | & _26: bool = Any.any_l ()
+  | & _29: bool = Any.any_l ()
+  | & _32: bool = Any.any_l ()
+  | & _36: () = Any.any_l ()
+  | & _41: () = Any.any_l ()
+  | & _45: () = Any.any_l ()
+  | & _51: () = Any.any_l ()
+  | & _59: UInt64.t = Any.any_l ()
+  | & _60: UInt64.t = Any.any_l ()
+  | & _61: UInt64.t = Any.any_l ()
+  | & _62: UInt64.t = Any.any_l () ])
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:tt_core_offset ensures] [%#satg_layout'9] match result with
+      | Some off -> UInt64.t'int a < UInt64.t'int r_left
+      /\ UInt64.t'int i_k < UInt64.t'int mode_dim
+      /\ UInt64.t'int b < UInt64.t'int r_right
+      /\ UInt64.t'int off
+        = (UInt64.t'int a * UInt64.t'int mode_dim + UInt64.t'int i_k) * UInt64.t'int r_right + UInt64.t'int b
+      /\ UInt64.t'int off < UInt64.t'int r_left * UInt64.t'int mode_dim * UInt64.t'int r_right
+      | None -> ge_log_Int (UInt64.t'int a) (UInt64.t'int r_left)
+      \/ ge_log_Int (UInt64.t'int i_k) (UInt64.t'int mode_dim)
+      \/ ge_log_Int (UInt64.t'int b) (UInt64.t'int r_right)
+      \/ gt_log_Int (UInt64.t'int r_left * UInt64.t'int mode_dim * UInt64.t'int r_right) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

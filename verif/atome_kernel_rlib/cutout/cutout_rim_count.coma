@@ -1,0 +1,41 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 87 0 87 51 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 88 22 88 23
+let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 88 8 88 24
+let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 88 4 88 5
+let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 88 4 88 24
+let%span scutout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 83 11 83 62
+let%span scutout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 84 10 84 42
+let%span scutout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 85 10 85 23
+let%span scutout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 87 0 87 51
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+constant const_CUTOUT_MAX_RING: UInt64.t = [%#scutout'6] (64: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let cutout_rim_count [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 87 0 87 51]
+  (outer_ring: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:cutout_rim_count requires] [%#scutout'3] ge_log_Int (UInt64.t'int outer_ring) 1
+  /\ UInt64.t'int outer_ring <= UInt64.t'int const_CUTOUT_MAX_RING}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.add [%#scutout'0] {outer_ring} {[%#scutout] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_7 <- _x ] s1)
+    | s1 = UInt64.mul [%#scutout'2] {[%#scutout'1] (6: UInt64.t)} {_7} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l () | & outer_ring: UInt64.t = outer_ring | & _7: UInt64.t = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:cutout_rim_count ensures] ([@stop_split] [@expl:cutout_rim_count ensures #0] [%#scutout'4] UInt64.t'int result
+      = 6 * (UInt64.t'int outer_ring + 1))
+    /\ ([@stop_split] [@expl:cutout_rim_count ensures #1] [%#scutout'5] ge_log_Int (UInt64.t'int result) 12)}
+    (! return {result}) ]

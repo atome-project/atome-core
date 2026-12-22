@@ -1,0 +1,42 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 105 0 111 1 *)
+
+let%span sgraph = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 102 11 102 69
+let%span sgraph'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 103 11 103 79
+let%span sgraph'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 104 10 104 66
+let%span sgraph'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 27 8 33 85
+
+use creusot.int.UInt32
+use seq.Seq
+use int.Int
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+predicate mesh_graph_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 25 0 25 84] (n_cells: int) (owners: Seq.seq UInt32.t) (neighbors: Seq.seq UInt32.t) =
+  [%#sgraph'2] 0 <= n_cells
+  /\ n_cells < UInt32.t'int const_MAX
+  /\ Seq.length owners = Seq.length neighbors
+  /\ (forall f: int. 0 <= f /\ f < Seq.length owners
+    -> UInt32.t'int (Seq.get owners f) < n_cells
+    /\ (UInt32.t'int (Seq.get neighbors f) = UInt32.t'int const_MAX
+    \/ UInt32.t'int (Seq.get neighbors f) < n_cells
+    /\ UInt32.t'int (Seq.get neighbors f) <> UInt32.t'int (Seq.get owners f)))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant n_cells : int
+
+constant owners_before : Seq.seq UInt32.t
+
+constant neighbors_before : Seq.seq UInt32.t
+
+constant owners_after : Seq.seq UInt32.t
+
+constant neighbors_after : Seq.seq UInt32.t
+
+function expansion_preserves_mesh_graph [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 105 0 111 1] (n_cells: int) (owners_before: Seq.seq UInt32.t) (neighbors_before: Seq.seq UInt32.t) (owners_after: Seq.seq UInt32.t) (neighbors_after: Seq.seq UInt32.t) : ()
+
+goal vc_expansion_preserves_mesh_graph: ([%#sgraph] mesh_graph_valid n_cells owners_before neighbors_before)
+  -> ([%#sgraph'0] owners_after = owners_before /\ neighbors_after = neighbors_before)
+  -> ([@stop_split] [@expl:expansion_preserves_mesh_graph ensures] [%#sgraph'1] mesh_graph_valid n_cells owners_after neighbors_after)

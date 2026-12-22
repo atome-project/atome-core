@@ -1,0 +1,67 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 115 0 120 18 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 121 15 121 16
+let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 124 18 124 39
+let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 124 9 124 39
+let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 124 9 124 46
+let%span scutout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 104 11 104 31
+let%span scutout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 105 11 105 55
+let%span scutout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 106 10 113 1
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let cutout_local_rim_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 115 0 120 18]
+  (n_pins: UInt64.t) (flat: UInt64.t) (slot: UInt64.t) (slots_per_flat: UInt64.t) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:cutout_local_rim_index requires] ([@stop_split] [@expl:cutout_local_rim_index requires #0] [%#scutout'3] ge_log_Int (UInt64.t'int slots_per_flat) 1)
+  /\ ([@stop_split] [@expl:cutout_local_rim_index requires #1] [%#scutout'4] UInt64.t'int n_pins
+    + 6 * UInt64.t'int slots_per_flat
+  <= UInt64.t'int const_MAX)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_16 <- UInt64.ge flat ([%#scutout] (6: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_16 = false} (! bb2) | br1 -> {_16} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = [ &_18 <- UInt64.ge slot slots_per_flat ] s1
+    | s1 = any [ br0 -> {_18 = false} (! bb5) | br1 -> {_18} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = UInt64.mul [%#scutout'0] {flat} {slots_per_flat} (fun (_x: UInt64.t) -> [ &_25 <- _x ] s1)
+    | s1 = UInt64.add [%#scutout'1] {n_pins} {_25} (fun (_x: UInt64.t) -> [ &_23 <- _x ] s2)
+    | s2 = UInt64.add [%#scutout'2] {_23} {slot} (fun (_x: UInt64.t) -> [ &_22 <- _x ] s3)
+    | s3 = [ &_ret <- Some _22 ] s4
+    | s4 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & n_pins: UInt64.t = n_pins
+  | & flat: UInt64.t = flat
+  | & slot: UInt64.t = slot
+  | & slots_per_flat: UInt64.t = slots_per_flat
+  | & _16: bool = Any.any_l ()
+  | & _18: bool = Any.any_l ()
+  | & _22: UInt64.t = Any.any_l ()
+  | & _23: UInt64.t = Any.any_l ()
+  | & _25: UInt64.t = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:cutout_local_rim_index ensures] [%#scutout'5] match result with
+      | Some idx -> UInt64.t'int flat < 6
+      /\ UInt64.t'int slot < UInt64.t'int slots_per_flat
+      /\ UInt64.t'int idx = UInt64.t'int n_pins + UInt64.t'int flat * UInt64.t'int slots_per_flat + UInt64.t'int slot
+      /\ UInt64.t'int n_pins <= UInt64.t'int idx
+      /\ UInt64.t'int idx < UInt64.t'int n_pins + 6 * UInt64.t'int slots_per_flat
+      | None -> ge_log_Int (UInt64.t'int flat) 6 \/ ge_log_Int (UInt64.t'int slot) (UInt64.t'int slots_per_flat)
+      end}
+    (! return {result}) ]

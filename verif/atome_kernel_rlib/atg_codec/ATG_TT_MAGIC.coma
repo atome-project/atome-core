@@ -1,0 +1,57 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 0 15 31 *)
+
+let%span satg_codec = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 35 15 37
+let%span satg_codec'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 39 15 41
+let%span satg_codec'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 43 15 45
+let%span satg_codec'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 47 15 49
+let%span satg_codec'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 51 15 53
+let%span satg_codec'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 55 15 57
+let%span satg_codec'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 59 15 61
+let%span satg_codec'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 63 15 65
+let%span satg_codec'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 0 15 31
+let%span sarray = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/array.rs" 9 20 9 51
+
+use creusot.slice.Slice64
+use creusot.int.UInt8
+use seq.Seq
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+predicate inv_Seq_u8 [@inline:trivial] (_1: Seq.seq UInt8.t) = true
+
+meta "rewrite_def" predicate inv_Seq_u8
+
+predicate invariant_array_u8_8 (self: Slice64.array UInt8.t) =
+  [%#sarray] inv_Seq_u8 (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (8: UInt64.t)
+
+predicate inv_array_u8_8 [@inline:trivial] (_1: Slice64.array UInt8.t) = invariant_array_u8_8 _1
+
+meta "rewrite_def" predicate inv_array_u8_8
+
+constant const_ATG_TT_MAGIC [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 0 15 31] : Slice64.array UInt8.t
+
+axiom const_ATG_TT_MAGIC_spec: [%#satg_codec'7] inv_array_u8_8 const_ATG_TT_MAGIC
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let const_ATG_TT_MAGIC_def [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 15 0 15 31]
+  (return (x: Slice64.array UInt8.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = any
+      [ any_ (__arr_temp: Slice64.array UInt8.t) -> (! -{Seq.get __arr_temp.Slice64.elts 0
+          = ([%#satg_codec] (65: UInt8.t))
+        /\ Seq.get __arr_temp.Slice64.elts 1 = ([%#satg_codec'0] (84: UInt8.t))
+        /\ Seq.get __arr_temp.Slice64.elts 2 = ([%#satg_codec'1] (79: UInt8.t))
+        /\ Seq.get __arr_temp.Slice64.elts 3 = ([%#satg_codec'2] (77: UInt8.t))
+        /\ Seq.get __arr_temp.Slice64.elts 4 = ([%#satg_codec'3] (69: UInt8.t))
+        /\ Seq.get __arr_temp.Slice64.elts 5 = ([%#satg_codec'4] (65: UInt8.t))
+        /\ Seq.get __arr_temp.Slice64.elts 6 = ([%#satg_codec'5] (84: UInt8.t))
+        /\ Seq.get __arr_temp.Slice64.elts 7 = ([%#satg_codec'6] (71: UInt8.t))
+        /\ Seq.length __arr_temp.Slice64.elts = 8}-
+        [ &_ret <- __arr_temp ] s1) ]
+    | s1 = return {_ret} ] ] [ & _ret: Slice64.array UInt8.t = Any.any_l () ])
+  [ return (result: Slice64.array UInt8.t) -> -{const_ATG_TT_MAGIC = result}-
+    {[@stop_split] [@expl:ATG_TT_MAGIC result type invariant] [%#satg_codec'7] inv_array_u8_8 result}
+    (! return {result}) ]

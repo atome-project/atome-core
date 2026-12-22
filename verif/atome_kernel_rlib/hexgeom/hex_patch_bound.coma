@@ -1,0 +1,26 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 63 0 63 30 *)
+
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 60 11 60 32
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 61 10 61 46
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 62 10 62 36
+
+use creusot.int.UInt32
+use int.Int
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant r : int
+
+function hex_patch_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 63 0 63 30] (r: int) : ()
+
+goal vc_hex_patch_bound: ([%#shexgeom] 0 <= r /\ r <= 37836)
+  -> ([@stop_split] [@expl:hex_patch_bound ensures] ([@stop_split] [@expl:hex_patch_bound ensures #0] [%#shexgeom'0] 3
+          * r
+        * (r + 1)
+      + 1
+    <= 4294802197)
+  /\ ([@stop_split] [@expl:hex_patch_bound ensures #1] [%#shexgeom'1] 4294802197 <= UInt32.t'int const_MAX))

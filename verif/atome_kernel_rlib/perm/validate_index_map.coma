@@ -1,0 +1,99 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 64 0 64 84 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 65 7 65 16
+let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 66 15 66 20
+let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 68 23 68 24
+let%span sperm'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 71 14 71 29
+let%span sperm'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 70 16 70 73
+let%span sperm'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 69 16 69 32
+let%span sperm'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 73 11 73 17
+let%span sperm'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 76 13 76 14
+let%span sperm'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 76 8 76 14
+let%span sperm'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 74 19 74 24
+let%span sperm'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 78 4 78 8
+let%span sperm'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 62 10 62 86
+let%span sperm'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 49 16 49 78
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_usize (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate is_total_index_map [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 48 0 48 66] (map: Seq.seq UInt64.t) (n_targets: int) =
+  [%#sperm'11] forall c: int. 0 <= c /\ c < Seq.length map -> UInt64.t'int (Seq.get map c) < n_targets
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_index_map [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 64 0 64 84]
+  (map: Slice64.slice UInt64.t) (n_sources: UInt64.t) (n_targets: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_usize [%#sperm] {map} (fun (_x: UInt64.t) -> [ &_10 <- _x ] s1)
+    | s1 = [ &_9 <- _10 <> n_sources ] s2
+    | s2 = any [ br0 -> {_9 = false} (! bb3) | br1 -> {_9} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- [%#sperm'0] false ] s1 | s1 = return {_ret} ]
+  | bb3 = s0 [ s0 = [ &c <- [%#sperm'1] (0: UInt64.t) ] s1 | s1 = bb4 ]
+  | bb4 = bb4invariant
+    [ bb4 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb4 ([%#sperm'2] UInt64.t'int n_sources
+      - UInt64.t'int c)}
+      bb4invariant
+    | bb4invariant = {[@expl:loop invariant #0] [%#sperm'4] UInt64.t'int c <= UInt64.t'int n_sources}
+      {[@expl:loop invariant #1] [%#sperm'3] forall a: int. 0 <= a /\ a < UInt64.t'int c
+        -> UInt64.t'int (Seq.get (Slice64.view map) a) < UInt64.t'int n_targets}
+      (! [ &variant_old_bb4 <- [%#sperm'2] UInt64.t'int n_sources - UInt64.t'int c ] s0)
+      [ s0 = [ &_28 <- UInt64.lt c n_sources ] s1 | s1 = any [ br0 -> {_28 = false} (! bb10) | br1 -> {_28} (! bb6) ] ]
+      [ bb6 = s0
+        [ s0 = [ &_34 <- c ] s1
+        | s1 = [ &_35 <- Slice64.length map ] s2
+        | s2 = [ &_36 <- UInt64.lt _34 _35 ] s3
+        | s3 = {[@expl:index in bounds] [%#sperm'5] _36} s4
+        | s4 = Slice64.get [%#sperm'5] <UInt64.t> {map} {_34} (fun (r: UInt64.t) -> [ &_33 <- r ] s5)
+        | s5 = [ &_32 <- UInt64.ge _33 n_targets ] s6
+        | s6 = any [ br0 -> {_32 = false} (! bb9) | br1 -> {_32} (! bb8) ] ]
+      | bb9 = s0
+        [ s0 = UInt64.add [%#sperm'7] {c} {[%#sperm'6] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &c <- _x ] s1)
+        | s1 = bb4 ] ] ]
+  | bb8 = s0 [ s0 = [ &_ret <- [%#sperm'8] false ] s1 | s1 = return {_ret} ]
+  | bb10 = s0 [ s0 = [ &_ret <- [%#sperm'9] true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & map: Slice64.slice UInt64.t = map
+  | & n_sources: UInt64.t = n_sources
+  | & n_targets: UInt64.t = n_targets
+  | & _9: bool = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & c: UInt64.t = Any.any_l ()
+  | & _28: bool = Any.any_l ()
+  | & _32: bool = Any.any_l ()
+  | & _33: UInt64.t = Any.any_l ()
+  | & _34: UInt64.t = Any.any_l ()
+  | & _35: UInt64.t = Any.any_l ()
+  | & _36: bool = Any.any_l ()
+  | & variant_old_bb4: int = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_index_map ensures] [%#sperm'10] result
+    = (Seq.length (Slice64.view map) = UInt64.t'int n_sources
+    /\ is_total_index_map (Slice64.view map) (UInt64.t'int n_targets))}
+    (! return {result}) ]

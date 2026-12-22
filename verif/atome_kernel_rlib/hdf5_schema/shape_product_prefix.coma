@@ -1,0 +1,39 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 25 0 25 60 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span shdf5_schema = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 24 10 24 11
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant dims : Seq.seq UInt64.t
+
+constant k : int
+
+function shape_product_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 25 0 25 60] (dims: Seq.seq UInt64.t) (k: int) : int
+
+goal vc_shape_product_prefix: if k <= 0 then
+    true
+  else
+    [@expl:variant decreases] well_founded_relation_Int ([%#shdf5_schema] k) ([%#shdf5_schema] k - 1)
+  

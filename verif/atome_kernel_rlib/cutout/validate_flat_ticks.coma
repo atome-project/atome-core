@@ -1,0 +1,157 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 340 0 340 65 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 341 14 341 25
+let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 20 342 21
+let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 31 342 32
+let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 42 342 43
+let%span scutout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 36 342 44
+let%span scutout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 48 342 49
+let%span scutout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 65 342 66
+let%span scutout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 59 342 66
+let%span scutout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 342 53 342 67
+let%span scutout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 343 15 343 20
+let%span scutout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 345 23 345 24
+let%span scutout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 348 14 348 27
+let%span scutout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 349 14 349 15
+let%span scutout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 349 10 349 15
+let%span scutout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 347 16 347 79
+let%span scutout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 346 16 346 30
+let%span scutout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 350 11 350 19
+let%span scutout'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 350 33 350 34
+let%span scutout'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 350 29 350 34
+let%span scutout'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 350 23 350 35
+let%span scutout'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 353 13 353 14
+let%span scutout'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 353 8 353 14
+let%span scutout'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 351 19 351 24
+let%span scutout'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 355 4 355 8
+let%span scutout'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 338 10 338 53
+let%span scutout'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 292 8 296 91
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_u64 (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate is_valid_ticks [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 290 0 290 62] (ticks: Seq.seq UInt64.t) (total_len: UInt64.t) =
+  [%#scutout'24] gt_log_Int (UInt64.t'int total_len) 0
+  /\ ge_log_Int (Seq.length ticks) 2
+  /\ UInt64.t'int (Seq.get ticks 0) = 0
+  /\ UInt64.t'int (Seq.get ticks (Seq.length ticks - 1)) = UInt64.t'int total_len
+  /\ (forall i: int. 0 <= i /\ i + 1 < Seq.length ticks
+    -> UInt64.t'int (Seq.get ticks i) < UInt64.t'int (Seq.get ticks (i + 1)))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_flat_ticks [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 340 0 340 65]
+  (ticks: Slice64.slice UInt64.t) (total_len: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_u64 [%#scutout] {ticks} (fun (_x: UInt64.t) -> [ &len <- _x ] s1)
+    | s1 = [ &_9 <- total_len = ([%#scutout'0] (0: UInt64.t)) ] s2
+    | s2 = any [ br0 -> {_9 = false} (! bb3) | br1 -> {_9} (! bb11) ] ]
+  | bb3 = s0
+    [ s0 = [ &_11 <- UInt64.lt len ([%#scutout'1] (2: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_11 = false} (! bb5) | br1 -> {_11} (! bb11) ] ]
+  | bb5 = s0
+    [ s0 = [ &_15 <- [%#scutout'2] (0: UInt64.t) ] s1
+    | s1 = [ &_16 <- Slice64.length ticks ] s2
+    | s2 = [ &_17 <- UInt64.lt _15 _16 ] s3
+    | s3 = {[@expl:index in bounds] [%#scutout'3] _17} s4
+    | s4 = Slice64.get [%#scutout'3] <UInt64.t> {ticks} {_15} (fun (r: UInt64.t) -> [ &_14 <- r ] s5)
+    | s5 = [ &_13 <- _14 <> ([%#scutout'4] (0: UInt64.t)) ] s6
+    | s6 = any [ br0 -> {_13 = false} (! bb8) | br1 -> {_13} (! bb11) ] ]
+  | bb8 = s0
+    [ s0 = UInt64.sub [%#scutout'6] {len} {[%#scutout'5] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_20 <- _x ] s1)
+    | s1 = [ &_22 <- Slice64.length ticks ] s2
+    | s2 = [ &_23 <- UInt64.lt _20 _22 ] s3
+    | s3 = {[@expl:index in bounds] [%#scutout'7] _23} s4
+    | s4 = Slice64.get [%#scutout'7] <UInt64.t> {ticks} {_20} (fun (r: UInt64.t) -> [ &_19 <- r ] s5)
+    | s5 = [ &_18 <- _19 <> total_len ] s6
+    | s6 = any [ br0 -> {_18 = false} (! bb12) | br1 -> {_18} (! bb11) ] ]
+  | bb11 = s0 [ s0 = [ &_ret <- [%#scutout'8] false ] s1 | s1 = return {_ret} ]
+  | bb12 = s0 [ s0 = [ &i <- [%#scutout'9] (0: UInt64.t) ] s1 | s1 = bb13 ]
+  | bb13 = bb13invariant
+    [ bb13 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb13 ([%#scutout'10] UInt64.t'int len - 1
+      - UInt64.t'int i)}
+      bb13invariant
+    | bb13invariant = {[@expl:loop invariant #0] [%#scutout'14] UInt64.t'int i + 1 <= UInt64.t'int len}
+      {[@expl:loop invariant #1] [%#scutout'13] forall j: int. 0 <= j /\ j < UInt64.t'int i
+        -> UInt64.t'int (Seq.get (Slice64.view ticks) j) < UInt64.t'int (Seq.get (Slice64.view ticks) (j + 1))}
+      (! [ &variant_old_bb13 <- [%#scutout'10] UInt64.t'int len - 1 - UInt64.t'int i ] s0)
+      [ s0 = UInt64.add [%#scutout'12] {i} {[%#scutout'11] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_40 <- _x ] s1)
+      | s1 = [ &_39 <- UInt64.lt _40 len ] s2
+      | s2 = any [ br0 -> {_39 = false} (! bb20) | br1 -> {_39} (! bb15) ] ]
+      [ bb15 = s0
+        [ s0 = [ &_46 <- i ] s1
+        | s1 = [ &_47 <- Slice64.length ticks ] s2
+        | s2 = [ &_48 <- UInt64.lt _46 _47 ] s3
+        | s3 = {[@expl:index in bounds] [%#scutout'15] _48} s4
+        | s4 = Slice64.get [%#scutout'15] <UInt64.t> {ticks} {_46} (fun (r: UInt64.t) -> [ &_45 <- r ] s5)
+        | s5 = UInt64.add [%#scutout'17] {i} {[%#scutout'16] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_50 <- _x ] s6)
+        | s6 = [ &_52 <- Slice64.length ticks ] s7
+        | s7 = [ &_53 <- UInt64.lt _50 _52 ] s8
+        | s8 = {[@expl:index in bounds] [%#scutout'18] _53} s9
+        | s9 = Slice64.get [%#scutout'18] <UInt64.t> {ticks} {_50} (fun (r: UInt64.t) -> [ &_49 <- r ] s10)
+        | s10 = [ &_44 <- UInt64.ge _45 _49 ] s11
+        | s11 = any [ br0 -> {_44 = false} (! bb19) | br1 -> {_44} (! bb18) ] ]
+      | bb19 = s0
+        [ s0 = UInt64.add [%#scutout'20] {i} {[%#scutout'19] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &i <- _x ] s1)
+        | s1 = bb13 ] ] ]
+  | bb18 = s0 [ s0 = [ &_ret <- [%#scutout'21] false ] s1 | s1 = return {_ret} ]
+  | bb20 = s0 [ s0 = [ &_ret <- [%#scutout'22] true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & ticks: Slice64.slice UInt64.t = ticks
+  | & total_len: UInt64.t = total_len
+  | & len: UInt64.t = Any.any_l ()
+  | & _9: bool = Any.any_l ()
+  | & _11: bool = Any.any_l ()
+  | & _13: bool = Any.any_l ()
+  | & _14: UInt64.t = Any.any_l ()
+  | & _15: UInt64.t = Any.any_l ()
+  | & _16: UInt64.t = Any.any_l ()
+  | & _17: bool = Any.any_l ()
+  | & _18: bool = Any.any_l ()
+  | & _19: UInt64.t = Any.any_l ()
+  | & _20: UInt64.t = Any.any_l ()
+  | & _22: UInt64.t = Any.any_l ()
+  | & _23: bool = Any.any_l ()
+  | & i: UInt64.t = Any.any_l ()
+  | & _39: bool = Any.any_l ()
+  | & _40: UInt64.t = Any.any_l ()
+  | & _44: bool = Any.any_l ()
+  | & _45: UInt64.t = Any.any_l ()
+  | & _46: UInt64.t = Any.any_l ()
+  | & _47: UInt64.t = Any.any_l ()
+  | & _48: bool = Any.any_l ()
+  | & _49: UInt64.t = Any.any_l ()
+  | & _50: UInt64.t = Any.any_l ()
+  | & _52: UInt64.t = Any.any_l ()
+  | & _53: bool = Any.any_l ()
+  | & variant_old_bb13: int = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_flat_ticks ensures] [%#scutout'23] result
+    = is_valid_ticks (Slice64.view ticks) total_len}
+    (! return {result}) ]

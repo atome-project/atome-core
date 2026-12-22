@@ -1,0 +1,95 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 277 0 281 18 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 282 15 282 30
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 282 45 282 46
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 282 64 282 65
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 285 15 285 16
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 286 31 286 32
+let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 286 8 286 33
+let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 288 28 288 29
+let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 288 8 288 30
+let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 268 10 275 1
+let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 277 0 281 18
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAT_TABLE_SLOTS: UInt64.t = [%#sbatch_layout'8] (2: UInt64.t)
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let batched_mat_slot_min_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 277 0 281 18]
+  (slot: UInt64.t) (n_cells: UInt64.t) (nnz_blocks: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_9 <- UInt64.ge slot ([%#sbatch_layout] const_MAT_TABLE_SLOTS) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb2) | br1 -> {_9} (! bb6) ] ]
+  | bb2 = s0
+    [ s0 = [ &_11 <- n_cells = ([%#sbatch_layout'0] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_11 = false} (! bb4) | br1 -> {_11} (! bb6) ] ]
+  | bb4 = s0
+    [ s0 = [ &_13 <- nnz_blocks = ([%#sbatch_layout'1] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_13 = false} (! bb7) | br1 -> {_13} (! bb6) ] ]
+  | bb6 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = [ &_16 <- slot = ([%#sbatch_layout'2] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_16 = false} (! bb9) | br1 -> {_16} (! bb8) ] ]
+  | bb8 = s0
+    [ s0 = checked_mul [%#sbatch_layout'4] {nnz_blocks} {[%#sbatch_layout'3] (4: UInt64.t)}
+        (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ]
+  | bb9 = s0
+    [ s0 = checked_mul [%#sbatch_layout'6] {n_cells} {[%#sbatch_layout'5] (4: UInt64.t)}
+        (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & slot: UInt64.t = slot
+  | & n_cells: UInt64.t = n_cells
+  | & nnz_blocks: UInt64.t = nnz_blocks
+  | & _9: bool = Any.any_l ()
+  | & _11: bool = Any.any_l ()
+  | & _13: bool = Any.any_l ()
+  | & _16: bool = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:batched_mat_slot_min_len ensures] [%#sbatch_layout'7] match result with
+      | Some need -> UInt64.t'int slot < UInt64.t'int const_MAT_TABLE_SLOTS
+      /\ gt_log_Int (UInt64.t'int n_cells) 0
+      /\ gt_log_Int (UInt64.t'int nnz_blocks) 0
+      /\ (UInt64.t'int slot = 0 -> UInt64.t'int need = 4 * UInt64.t'int nnz_blocks)
+      /\ (UInt64.t'int slot = 1 -> UInt64.t'int need = 4 * UInt64.t'int n_cells)
+      | None -> ge_log_Int (UInt64.t'int slot) (UInt64.t'int const_MAT_TABLE_SLOTS)
+      \/ UInt64.t'int n_cells = 0
+      \/ UInt64.t'int nnz_blocks = 0
+      \/ UInt64.t'int slot = 0 /\ gt_log_Int (4 * UInt64.t'int nnz_blocks) (UInt64.t'int const_MAX)
+      \/ UInt64.t'int slot = 1 /\ gt_log_Int (4 * UInt64.t'int n_cells) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

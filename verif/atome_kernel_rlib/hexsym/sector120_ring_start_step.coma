@@ -1,0 +1,31 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 128 0 128 40 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 126 11 126 17
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 127 10 127 88
+let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 72 16 72 56
+let%span shexsym'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 78 16 78 46
+
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function sector120_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 71 0 71 42] (k: int) : int
+ = [%#shexsym'1] if k = 0 then 0 else k * (k - 1) + 1
+
+function sector120_ring_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 77 0 77 40] (k: int) : int
+ = [%#shexsym'2] if k = 0 then 1 else 2 * k
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant k : int
+
+function sector120_ring_start_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 128 0 128 40] (k: int) : ()
+
+goal vc_sector120_ring_start_step: ([%#shexsym] ge_log_Int k 0)
+  -> ([@stop_split] [@expl:sector120_ring_start_step ensures] [%#shexsym'0] sector120_ring_start (k + 1)
+  = sector120_ring_start k + sector120_ring_len k)

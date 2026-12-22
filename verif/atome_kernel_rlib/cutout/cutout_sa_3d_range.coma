@@ -1,0 +1,259 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 193 0 199 27 *)
+
+let%span saggregate = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 109 10 109 15
+let%span saggregate'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 106 11 106 57
+let%span saggregate'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 107 11 107 43
+let%span saggregate'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 108 10 108 34
+let%span saggregate'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 78 8 82 85
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span snum'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'2 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
+let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
+let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 203 21 203 43
+let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 203 21 203 44
+let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 204 24 204 82
+let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 205 18 205 34
+let%span scutout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 206 36 206 37
+let%span scutout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 206 31 206 37
+let%span scutout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 206 18 206 38
+let%span scutout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 207 12 207 43
+let%span scutout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 207 12 207 44
+let%span scutout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 208 12 208 43
+let%span scutout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 208 12 208 44
+let%span scutout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 183 11 183 59
+let%span scutout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 184 10 191 1
+
+use creusot.int.UInt64
+use seq.Seq
+use creusot.slice.Slice64
+use creusot.prelude.Any
+use int.Int
+
+type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
+
+type t_Option_tup2_usize_usize = None | Some tup2_usize_usize
+
+type t_Option_usize = None'0 | Some'0 UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None'0)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some'0 r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+type t_Option_Infallible = None'1 | Some'1 ()
+
+type t_ControlFlow_Option_Infallible_usize = Continue UInt64.t | Break t_Option_Infallible
+
+predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_Infallible
+
+predicate inv_Option_Infallible (_1: t_Option_Infallible)
+
+axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
+    = match x with
+      | None'1 -> true
+      | Some'1 f0'0 -> inv_Infallible f0'0
+      end
+
+predicate inv_ControlFlow_Option_Infallible_usize (_1: t_ControlFlow_Option_Infallible_usize)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall x: t_ControlFlow_Option_Infallible_usize [inv_ControlFlow_Option_Infallible_usize x]. inv_ControlFlow_Option_Infallible_usize x
+    = match x with
+      | Continue f0'0 -> true
+      | Break f0'0 -> inv_Option_Infallible f0'0
+      end
+
+let branch_Option_usize (self_: t_Option_usize) (return (x: t_ControlFlow_Option_Infallible_usize)) = any
+  [ return (result: t_ControlFlow_Option_Infallible_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+      | Some'0 v -> result = Continue v
+      | None'0 -> result = Break (None'1)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Option_Infallible_usize) (return (f0'0: t_Option_Infallible)) = any
+  [ _k (f0'0: t_Option_Infallible) -> {Break f0'0 = _x} (! return {f0'0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let from_residual_Option_tup2_usize_usize (residual: t_Option_Infallible) (return (x: t_Option_tup2_usize_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+  any
+  [ return (result: t_Option_tup2_usize_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0'0: UInt64.t)) = any
+  [ _k (f0'0: UInt64.t) -> {Continue f0'0 = _x} (! return {f0'0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate is_valid_node_indptr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 76 0 76 83] (indptr: Seq.seq UInt64.t) (n_cells: int) (n_nodes: int) =
+  [%#saggregate'3] gt_log_Int n_nodes 0
+  /\ Seq.length indptr = n_nodes + 1
+  /\ UInt64.t'int (Seq.get indptr 0) = 0
+  /\ UInt64.t'int (Seq.get indptr n_nodes) = n_cells
+  /\ (forall a: int. 0 <= a /\ a < n_nodes -> UInt64.t'int (Seq.get indptr a) < UInt64.t'int (Seq.get indptr (a + 1)))
+
+function node_indptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 110 0 110 85] (indptr: Seq.seq UInt64.t) (n_cells: int) (n_nodes: int) (a: int) (b: int) : ()
+
+axiom node_indptr_le_spec:
+  forall indptr: Seq.seq UInt64.t, n_cells: int, n_nodes: int, a: int, b: int. ([%#saggregate'0] is_valid_node_indptr indptr n_cells n_nodes)
+    -> ([%#saggregate'1] 0 <= a /\ a <= b /\ b <= n_nodes)
+    -> ([%#saggregate'2] UInt64.t'int (Seq.get indptr a) <= UInt64.t'int (Seq.get indptr b))
+
+let checked_add (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_add ensures] ([@stop_split] [@expl:checked_add ensures #0] [%#snum'1] (result = None'0)
+      = (UInt64.t'int self_ + UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ + UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_add ensures #1] [%#snum'2] forall r: UInt64.t. result = Some'0 r
+      -> UInt64.t'int r = UInt64.t'int self_ + UInt64.t'int rhs)}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let cutout_sa_3d_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 193 0 199 27]
+  (layer: UInt64.t) (sa: UInt64.t) (n_sa: UInt64.t) (n2d: UInt64.t) (sa_2d_indptr: Slice64.slice UInt64.t)
+  (return (x: t_Option_tup2_usize_usize)) =
+{[@stop_split] [@expl:cutout_sa_3d_range requires] [%#scutout'10] is_valid_node_indptr (Slice64.view sa_2d_indptr) (UInt64.t'int n2d) (UInt64.t'int n_sa)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_17 <- UInt64.ge sa n_sa ] s1 | s1 = any [ br0 -> {_17 = false} (! bb2) | br1 -> {_17} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = checked_mul [%#scutout] {layer} {n2d} (fun (_x: t_Option_usize) -> [ &_23 <- _x ] s1)
+    | s1 = branch_Option_usize [%#scutout'0] {_23}
+        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_22 <- _x ] s2)
+    | s2 = any
+      [ br0 (x0: UInt64.t) -> {_22 = Continue x0} (! bb7)
+      | br1 (x0: t_Option_Infallible) -> {_22 = Break x0} (! bb8) ] ]
+  | bb8 = s0
+    [ s0 = elim_Break {_22} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_tup2_usize_usize [%#scutout'0] {residual}
+        (fun (_x: t_Option_tup2_usize_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = elim_Continue {_22} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
+    | s1 = [ &layer_base <- val' ] s2
+    | s2 =
+      [ &_31 <- [%#scutout'1] node_indptr_le (Slice64.view sa_2d_indptr) (UInt64.t'int n2d) (UInt64.t'int n_sa) (UInt64.t'int sa
+      + 1) (UInt64.t'int n_sa) ] s3
+    | s3 = [ &_38 <- sa ] s4
+    | s4 = [ &_39 <- Slice64.length sa_2d_indptr ] s5
+    | s5 = [ &_40 <- UInt64.lt _38 _39 ] s6
+    | s6 = {[@expl:index in bounds] [%#scutout'2] _40} s7
+    | s7 = Slice64.get [%#scutout'2] <UInt64.t> {sa_2d_indptr} {_38} (fun (r: UInt64.t) -> [ &local_s <- r ] s8)
+    | s8 = UInt64.add [%#scutout'4] {sa} {[%#scutout'3] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_42 <- _x ] s9)
+    | s9 = [ &_44 <- Slice64.length sa_2d_indptr ] s10
+    | s10 = [ &_45 <- UInt64.lt _42 _44 ] s11
+    | s11 = {[@expl:index in bounds] [%#scutout'5] _45} s12
+    | s12 = Slice64.get [%#scutout'5] <UInt64.t> {sa_2d_indptr} {_42} (fun (r: UInt64.t) -> [ &local_e <- r ] s13)
+    | s13 = checked_add [%#scutout'6] {layer_base} {local_s} (fun (_x: t_Option_usize) -> [ &_48 <- _x ] s14)
+    | s14 = branch_Option_usize [%#scutout'7] {_48}
+        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_47 <- _x ] s15)
+    | s15 = any
+      [ br0 (x0: UInt64.t) -> {_47 = Continue x0} (! bb17)
+      | br1 (x0: t_Option_Infallible) -> {_47 = Break x0} (! bb18) ] ]
+  | bb18 = s0
+    [ s0 = elim_Break {_47} (fun (r0: t_Option_Infallible) -> [ &residual'0 <- r0 ] s1)
+    | s1 = from_residual_Option_tup2_usize_usize [%#scutout'7] {residual'0}
+        (fun (_x: t_Option_tup2_usize_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb17 = s0
+    [ s0 = elim_Continue {_47} (fun (r0: UInt64.t) -> [ &val''0 <- r0 ] s1)
+    | s1 = [ &s <- val''0 ] s2
+    | s2 = checked_add [%#scutout'8] {layer_base} {local_e} (fun (_x: t_Option_usize) -> [ &_58 <- _x ] s3)
+    | s3 = branch_Option_usize [%#scutout'9] {_58}
+        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_57 <- _x ] s4)
+    | s4 = any
+      [ br0 (x0: UInt64.t) -> {_57 = Continue x0} (! bb24)
+      | br1 (x0: t_Option_Infallible) -> {_57 = Break x0} (! bb25) ] ]
+  | bb25 = s0
+    [ s0 = elim_Break {_57} (fun (r0: t_Option_Infallible) -> [ &residual'1 <- r0 ] s1)
+    | s1 = from_residual_Option_tup2_usize_usize [%#scutout'9] {residual'1}
+        (fun (_x: t_Option_tup2_usize_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb24 = s0
+    [ s0 = elim_Continue {_57} (fun (r0: UInt64.t) -> [ &val''1 <- r0 ] s1)
+    | s1 = [ &e <- val''1 ] s2
+    | s2 = [ &_66 <- { f0 = s; f1 = e } ] s3
+    | s3 = [ &_ret <- Some _66 ] s4
+    | s4 = return {_ret} ] ]
+  [ & _ret: t_Option_tup2_usize_usize = Any.any_l ()
+  | & layer: UInt64.t = layer
+  | & sa: UInt64.t = sa
+  | & n_sa: UInt64.t = n_sa
+  | & n2d: UInt64.t = n2d
+  | & sa_2d_indptr: Slice64.slice UInt64.t = sa_2d_indptr
+  | & _17: bool = Any.any_l ()
+  | & layer_base: UInt64.t = Any.any_l ()
+  | & _22: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _23: t_Option_usize = Any.any_l ()
+  | & residual: t_Option_Infallible = Any.any_l ()
+  | & val': UInt64.t = Any.any_l ()
+  | & _31: () = Any.any_l ()
+  | & local_s: UInt64.t = Any.any_l ()
+  | & _38: UInt64.t = Any.any_l ()
+  | & _39: UInt64.t = Any.any_l ()
+  | & _40: bool = Any.any_l ()
+  | & local_e: UInt64.t = Any.any_l ()
+  | & _42: UInt64.t = Any.any_l ()
+  | & _44: UInt64.t = Any.any_l ()
+  | & _45: bool = Any.any_l ()
+  | & s: UInt64.t = Any.any_l ()
+  | & _47: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _48: t_Option_usize = Any.any_l ()
+  | & residual'0: t_Option_Infallible = Any.any_l ()
+  | & val''0: UInt64.t = Any.any_l ()
+  | & e: UInt64.t = Any.any_l ()
+  | & _57: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _58: t_Option_usize = Any.any_l ()
+  | & residual'1: t_Option_Infallible = Any.any_l ()
+  | & val''1: UInt64.t = Any.any_l ()
+  | & _66: tup2_usize_usize = Any.any_l () ])
+  [ return (result: t_Option_tup2_usize_usize) ->
+  {[@stop_split] [@expl:cutout_sa_3d_range ensures] [%#scutout'11] match result with
+      | Some {f0 = s; f1 = e} -> UInt64.t'int sa < UInt64.t'int n_sa
+      /\ UInt64.t'int s
+        = UInt64.t'int layer * UInt64.t'int n2d + UInt64.t'int (Seq.get (Slice64.view sa_2d_indptr) (UInt64.t'int sa))
+      /\ UInt64.t'int e
+        = UInt64.t'int layer * UInt64.t'int n2d
+        + UInt64.t'int (Seq.get (Slice64.view sa_2d_indptr) (UInt64.t'int sa + 1))
+      /\ UInt64.t'int s < UInt64.t'int e /\ UInt64.t'int e <= (UInt64.t'int layer + 1) * UInt64.t'int n2d
+      | None -> ge_log_Int (UInt64.t'int sa) (UInt64.t'int n_sa)
+      \/ gt_log_Int (UInt64.t'int layer * UInt64.t'int n2d
+      + UInt64.t'int (Seq.get (Slice64.view sa_2d_indptr) (UInt64.t'int sa + 1))) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

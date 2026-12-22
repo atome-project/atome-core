@@ -1,0 +1,37 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 90 0 97 1 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span satg_pav = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 84 11 84 59
+let%span satg_pav'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 85 11 85 67
+let%span satg_pav'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 87 4 87 44
+
+use real.Real
+use real.FromInt
+
+predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<) other self
+
+meta "rewrite_def" predicate gt_log_Real
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant v1 : Real.real
+
+constant w1 : Real.real
+
+constant v2 : Real.real
+
+constant w2 : Real.real
+
+constant lo : Real.real
+
+constant hi : Real.real
+
+function pav_weighted_merge_bounds_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 90 0 97 1] (v1: Real.real) (w1: Real.real) (v2: Real.real) (w2: Real.real) (lo: Real.real) (hi: Real.real) : ()
+
+goal vc_pav_weighted_merge_bounds_real: ([%#satg_pav] gt_log_Real w1 (FromInt.from_int 0)
+    /\ gt_log_Real w2 (FromInt.from_int 0))
+  -> ([%#satg_pav'0] Real.(<=) lo v1 /\ Real.(<=) v1 hi /\ Real.(<=) lo v2 /\ Real.(<=) v2 hi /\ Real.(<=) v2 v1)
+  -> ([@stop_split] [@expl:pav_weighted_merge_bounds_real ensures] [%#satg_pav'1] let m = Real.(/) (Real.(+) (Real.(*) v1 w1) (Real.(*) v2 w2)) (Real.(+) w1 w2) in Real.(<=) v2 m
+  /\ Real.(<=) m v1 /\ Real.(<=) lo m /\ Real.(<=) m hi)

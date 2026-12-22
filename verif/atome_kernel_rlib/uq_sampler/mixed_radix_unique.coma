@@ -1,0 +1,60 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 53 0 53 67 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 50 11 50 56
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 51 11 51 35
+let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 52 10 52 28
+let%span suq_sampler'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 43 11 43 30
+let%span suq_sampler'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 44 10 44 28
+let%span suq_sampler'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 47 45 49
+
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function high_digit_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 0 45 46] (a: int) (b: int) (n: int) : ()
+ = [%#suq_sampler'4] ()
+
+axiom high_digit_step_spec: forall a: int, b: int, n: int. ([%#suq_sampler'2] ge_log_Int a (b + 1) /\ gt_log_Int n 0)
+    -> ([%#suq_sampler'3] ge_log_Int (a * n) (b * n + n))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : int
+
+constant y : int
+
+constant x2 : int
+
+constant y2 : int
+
+constant n : int
+
+function mixed_radix_unique [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 53 0 53 67] (x: int) (y: int) (x2: int) (y2: int) (n: int) : ()
+
+goal vc_mixed_radix_unique: ([%#suq_sampler] 0 < n /\ 0 <= y /\ y < n /\ 0 <= y2 /\ y2 < n)
+  -> ([%#suq_sampler'0] x * n + y = x2 * n + y2)
+  -> (if gt_log_Int x x2 then
+    ([@stop_split] [@expl:high_digit_step requires] [%#suq_sampler'2] ge_log_Int x (x2 + 1) /\ gt_log_Int n 0)
+    /\ (([@stop_split] [@expl:high_digit_step ensures] [%#suq_sampler'3] ge_log_Int (x * n) (x2 * n + n))
+    -> (let _ = high_digit_step x x2 n in [@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2
+    /\ y = y2))
+  else
+    if gt_log_Int x2 x then
+      ([@stop_split] [@expl:high_digit_step requires] [%#suq_sampler'2] ge_log_Int x2 (x + 1) /\ gt_log_Int n 0)
+      /\ (([@stop_split] [@expl:high_digit_step ensures] [%#suq_sampler'3] ge_log_Int (x2 * n) (x * n + n))
+      -> (let _ = high_digit_step x2 x n in [@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2
+      /\ y = y2))
+    else
+      [@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2 /\ y = y2
+  
+  )

@@ -1,0 +1,68 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 105 0 105 66 *)
+
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 106 5 106 16
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 106 40 106 41
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 106 34 106 41
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 106 27 106 42
+let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 95 11 95 35
+let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 96 11 96 47
+let%span scsr'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 97 10 97 37
+let%span scsr'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 98 10 98 41
+let%span scsr'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 99 10 99 32
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use creusot.int.UInt32
+use creusot.prelude.Any
+use seq.Seq
+use int.Int
+
+type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let csr_row_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 105 0 105 66]
+  (indptr: Slice64.slice UInt32.t) (row: UInt64.t) (return (x: tup2_usize_usize)) =
+{[@stop_split] [@expl:csr_row_range requires] ([@stop_split] [@expl:csr_row_range requires #0] [%#scsr'3] UInt64.t'int row
+      + 1
+    < Seq.length (Slice64.view indptr))
+  /\ ([@stop_split] [@expl:csr_row_range requires #1] [%#scsr'4] UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int row))
+  <= UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int row + 1)))}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_18 <- row ] s1
+    | s1 = [ &_19 <- Slice64.length indptr ] s2
+    | s2 = [ &_20 <- UInt64.lt _18 _19 ] s3
+    | s3 = {[@expl:index in bounds] [%#scsr] _20} s4
+    | s4 = Slice64.get [%#scsr] <UInt32.t> {indptr} {_18} (fun (r: UInt32.t) -> [ &_17 <- r ] s5)
+    | s5 = [ &_16 <- UInt64.of_int (UInt32.t'int _17) ] s6
+    | s6 = UInt64.add [%#scsr'1] {row} {[%#scsr'0] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_23 <- _x ] s7)
+    | s7 = [ &_25 <- Slice64.length indptr ] s8
+    | s8 = [ &_26 <- UInt64.lt _23 _25 ] s9
+    | s9 = {[@expl:index in bounds] [%#scsr'2] _26} s10
+    | s10 = Slice64.get [%#scsr'2] <UInt32.t> {indptr} {_23} (fun (r: UInt32.t) -> [ &_22 <- r ] s11)
+    | s11 = [ &_21 <- UInt64.of_int (UInt32.t'int _22) ] s12
+    | s12 = [ &_ret <- { f0 = _16; f1 = _21 } ] s13
+    | s13 = return {_ret} ] ]
+  [ & _ret: tup2_usize_usize = Any.any_l ()
+  | & indptr: Slice64.slice UInt32.t = indptr
+  | & row: UInt64.t = row
+  | & _16: UInt64.t = Any.any_l ()
+  | & _17: UInt32.t = Any.any_l ()
+  | & _18: UInt64.t = Any.any_l ()
+  | & _19: UInt64.t = Any.any_l ()
+  | & _20: bool = Any.any_l ()
+  | & _21: UInt64.t = Any.any_l ()
+  | & _22: UInt32.t = Any.any_l ()
+  | & _23: UInt64.t = Any.any_l ()
+  | & _25: UInt64.t = Any.any_l ()
+  | & _26: bool = Any.any_l () ])
+  [ return (result: tup2_usize_usize) ->
+  {[@stop_split] [@expl:csr_row_range ensures] ([@stop_split] [@expl:csr_row_range ensures #0] [%#scsr'5] UInt64.t'int result.f0
+      = UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int row)))
+    /\ ([@stop_split] [@expl:csr_row_range ensures #1] [%#scsr'6] UInt64.t'int result.f1
+      = UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int row + 1)))
+    /\ ([@stop_split] [@expl:csr_row_range ensures #2] [%#scsr'7] UInt64.t'int result.f0 <= UInt64.t'int result.f1)}
+    (! return {result}) ]

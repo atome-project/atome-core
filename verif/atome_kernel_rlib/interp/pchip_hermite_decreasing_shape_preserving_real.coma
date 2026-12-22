@@ -1,0 +1,74 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 278 0 285 1 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sinterp = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 261 11 261 59
+let%span sinterp'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 262 11 262 44
+let%span sinterp'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 263 11 263 81
+let%span sinterp'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 264 11 264 81
+let%span sinterp'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 266 4 266 32
+let%span sinterp'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 183 11 183 59
+let%span sinterp'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 184 11 184 44
+let%span sinterp'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 185 11 185 81
+let%span sinterp'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 186 11 186 81
+let%span sinterp'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 188 4 188 32
+let%span sinterp'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 208 4 208 32
+
+use real.Real
+use real.FromInt
+
+predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<) other self
+
+meta "rewrite_def" predicate gt_log_Real
+
+function pchip_hermite_shape_preserving_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 200 0 207 1] (t: Real.real) (h: Real.real) (y0: Real.real) (y1: Real.real) (d0: Real.real) (d1: Real.real) : ()
+ =
+  [%#sinterp'9] let one = FromInt.from_int 1 in let two = FromInt.from_int 2 in let three = FromInt.from_int 3 in let s = Real.(-) one t in let t2 = Real.(*) t t in let t3 = Real.(*) t2 t in let b0 = Real.(*) (Real.(*) s s) s in let b1 = Real.(*) (Real.(*) (Real.(*) three t) s) s in let b2 = Real.(*) (Real.(*) three t2) s in let b3 = t3 in let c1 = Real.(+) y0 (Real.(/) (Real.(*) h d0) three) in let c2 = Real.(-) y1 (Real.(/) (Real.(*) h d1) three) in let h00 = Real.(+) (Real.(-) (Real.(*) two t3) (Real.(*) three t2)) one in let h10 = Real.(+) (Real.(-) t3 (Real.(*) two t2)) t in let h01 = Real.(+) (Real.(*) (Real.(-_) two) t3) (Real.(*) three t2) in let h11 = Real.(-) t3 t2 in let p = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00 y0) (Real.(*) (Real.(*) h10 h) d0)) (Real.(*) h01 y1)) (Real.(*) (Real.(*) h11 h) d1) in ()
+
+axiom pchip_hermite_shape_preserving_real_spec:
+  forall t: Real.real, h: Real.real, y0: Real.real, y1: Real.real, d0: Real.real, d1: Real.real. ([%#sinterp'4] Real.(<=) (FromInt.from_int 0) t
+      /\ Real.(<=) t (FromInt.from_int 1))
+    -> ([%#sinterp'5] gt_log_Real h (FromInt.from_int 0) /\ Real.(<=) y0 y1)
+    -> ([%#sinterp'6] Real.(<=) (FromInt.from_int 0) (Real.(*) d0 h)
+      /\ Real.(<=) (Real.(*) d0 h) (Real.(*) (FromInt.from_int 3) (Real.(-) y1 y0)))
+    -> ([%#sinterp'7] Real.(<=) (FromInt.from_int 0) (Real.(*) d1 h)
+      /\ Real.(<=) (Real.(*) d1 h) (Real.(*) (FromInt.from_int 3) (Real.(-) y1 y0)))
+    -> ([%#sinterp'8] let one = FromInt.from_int 1 in let two = FromInt.from_int 2 in let three = FromInt.from_int 3 in let t2 = Real.(*) t t in let t3 = Real.(*) t2 t in let h00 = Real.(+) (Real.(-) (Real.(*) two t3) (Real.(*) three t2)) one in let h10 = Real.(+) (Real.(-) t3 (Real.(*) two t2)) t in let h01 = Real.(+) (Real.(*) (Real.(-_) two) t3) (Real.(*) three t2) in let h11 = Real.(-) t3 t2 in let p = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00 y0) (Real.(*) (Real.(*) h10 h) d0)) (Real.(*) h01 y1)) (Real.(*) (Real.(*) h11 h) d1) in Real.(<=) y0 p
+    /\ Real.(<=) p y1)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant t : Real.real
+
+constant h : Real.real
+
+constant y0 : Real.real
+
+constant y1 : Real.real
+
+constant d0 : Real.real
+
+constant d1 : Real.real
+
+function pchip_hermite_decreasing_shape_preserving_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 278 0 285 1] (t: Real.real) (h: Real.real) (y0: Real.real) (y1: Real.real) (d0: Real.real) (d1: Real.real) : ()
+
+goal vc_pchip_hermite_decreasing_shape_preserving_real: ([%#sinterp] Real.(<=) (FromInt.from_int 0) t
+    /\ Real.(<=) t (FromInt.from_int 1))
+  -> ([%#sinterp'0] gt_log_Real h (FromInt.from_int 0) /\ Real.(<=) y1 y0)
+  -> ([%#sinterp'1] Real.(<=) (Real.(*) (FromInt.from_int 3) (Real.(-) y1 y0)) (Real.(*) d0 h)
+    /\ Real.(<=) (Real.(*) d0 h) (FromInt.from_int 0))
+  -> ([%#sinterp'2] Real.(<=) (Real.(*) (FromInt.from_int 3) (Real.(-) y1 y0)) (Real.(*) d1 h)
+    /\ Real.(<=) (Real.(*) d1 h) (FromInt.from_int 0))
+  -> ([@stop_split] [@expl:pchip_hermite_shape_preserving_real requires] ([@stop_split] [@expl:pchip_hermite_shape_preserving_real requires #0] [%#sinterp'4] Real.(<=) (FromInt.from_int 0) t
+      /\ Real.(<=) t (FromInt.from_int 1))
+    /\ ([@stop_split] [@expl:pchip_hermite_shape_preserving_real requires #1] [%#sinterp'5] gt_log_Real h (FromInt.from_int 0)
+      /\ Real.(<=) (Real.(-_) y0) (Real.(-_) y1))
+    /\ ([@stop_split] [@expl:pchip_hermite_shape_preserving_real requires #2] [%#sinterp'6] Real.(<=) (FromInt.from_int 0) (Real.(*) (Real.(-_) d0) h)
+      /\ Real.(<=) (Real.(*) (Real.(-_) d0) h) (Real.(*) (FromInt.from_int 3) (Real.(-) (Real.(-_) y1) (Real.(-_) y0))))
+    /\ ([@stop_split] [@expl:pchip_hermite_shape_preserving_real requires #3] [%#sinterp'7] Real.(<=) (FromInt.from_int 0) (Real.(*) (Real.(-_) d1) h)
+    /\ Real.(<=) (Real.(*) (Real.(-_) d1) h) (Real.(*) (FromInt.from_int 3) (Real.(-) (Real.(-_) y1) (Real.(-_) y0)))))
+  /\ (([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'8] let one = FromInt.from_int 1 in let two = FromInt.from_int 2 in let three = FromInt.from_int 3 in let t2 = Real.(*) t t in let t3 = Real.(*) t2 t in let h00 = Real.(+) (Real.(-) (Real.(*) two t3) (Real.(*) three t2)) one in let h10 = Real.(+) (Real.(-) t3 (Real.(*) two t2)) t in let h01 = Real.(+) (Real.(*) (Real.(-_) two) t3) (Real.(*) three t2) in let h11 = Real.(-) t3 t2 in let p = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00 (Real.(-_) y0)) (Real.(*) (Real.(*) h10 h) (Real.(-_) d0))) (Real.(*) h01 (Real.(-_) y1))) (Real.(*) (Real.(*) h11 h) (Real.(-_) d1)) in Real.(<=) (Real.(-_) y0) p
+    /\ Real.(<=) p (Real.(-_) y1))
+  -> (let _ = pchip_hermite_shape_preserving_real t h (Real.(-_) y0) (Real.(-_) y1) (Real.(-_) d0) (Real.(-_) d1) in [@stop_split] [@expl:pchip_hermite_decreasing_shape_preserving_real ensures] [%#sinterp'3] let one = FromInt.from_int 1 in let two = FromInt.from_int 2 in let three = FromInt.from_int 3 in let t2 = Real.(*) t t in let t3 = Real.(*) t2 t in let h00 = Real.(+) (Real.(-) (Real.(*) two t3) (Real.(*) three t2)) one in let h10 = Real.(+) (Real.(-) t3 (Real.(*) two t2)) t in let h01 = Real.(+) (Real.(*) (Real.(-_) two) t3) (Real.(*) three t2) in let h11 = Real.(-) t3 t2 in let p = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00 y0) (Real.(*) (Real.(*) h10 h) d0)) (Real.(*) h01 y1)) (Real.(*) (Real.(*) h11 h) d1) in Real.(<=) y1 p
+  /\ Real.(<=) p y0))

@@ -1,0 +1,17 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 49 9 49 14 *)
+
+(* <units::JPerKgK as std::clone::Clone> *)
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_JPerKgK = { f0: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_JPerKgK [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 49 9 49 14]
+  (self: t_JPerKgK) (return (x: t_JPerKgK)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_JPerKgK = Any.any_l () | & self: t_JPerKgK = self ]) [ return (result: t_JPerKgK) -> (! return {result}) ]

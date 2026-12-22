@@ -1,0 +1,45 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 107 0 107 59 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span slaunch = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 108 4 108 20
+let%span slaunch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 102 10 105 1
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let checked_extent2 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 107 0 107 59]
+  (a: UInt64.t) (b: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = checked_mul [%#slaunch] {a} {b} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s1) | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l () | & a: UInt64.t = a | & b: UInt64.t = b ])
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:checked_extent2 ensures] [%#slaunch'0] match result with
+      | Some e -> UInt64.t'int e = UInt64.t'int a * UInt64.t'int b
+      | None -> gt_log_Int (UInt64.t'int a * UInt64.t'int b) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

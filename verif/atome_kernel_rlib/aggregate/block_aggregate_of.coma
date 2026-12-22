@@ -1,0 +1,67 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 43 0 43 76 *)
+
+let%span saggregate = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 44 12 44 13
+let%span saggregate'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 47 12 47 17
+let%span saggregate'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 48 20 48 75
+let%span saggregate'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 50 24 50 46
+let%span saggregate'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 53 20 53 48
+let%span saggregate'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 38 10 41 1
+
+use creusot.int.UInt64
+use int.ComputerDivision
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let block_aggregate_of [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 43 0 43 76]
+  (i: UInt64.t) (b: UInt64.t) (n_agg: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_9 <- b = ([%#saggregate] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb2) | br1 -> {_9} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = [ &_14 <- b ] s1
+    | s1 = [ &_15 <- _14 = ([%#saggregate'0] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:division by zero] [%#saggregate'0] not _15} s3
+    | s3 = UInt64.div [%#saggregate'0] {i} {_14} (fun (_x: UInt64.t) -> [ &a <- _x ] s4)
+    | s4 = {[@expl:assertion] [%#saggregate'1] UInt64.t'int i
+        = UInt64.t'int b * UInt64.t'int a + ComputerDivision.mod (UInt64.t'int i) (UInt64.t'int b)
+      /\ 0 <= ComputerDivision.mod (UInt64.t'int i) (UInt64.t'int b)
+      /\ ComputerDivision.mod (UInt64.t'int i) (UInt64.t'int b) < UInt64.t'int b}
+      s5
+    | s5 = [ &_22 <- UInt64.ge a n_agg ] s6
+    | s6 = any [ br0 -> {_22 = false} (! bb5) | br1 -> {_22} (! bb4) ] ]
+  | bb4 = s0
+    [ s0 = {[@expl:assertion] [%#saggregate'2] UInt64.t'int n_agg * UInt64.t'int b <= UInt64.t'int a * UInt64.t'int b}
+      s1
+    | s1 = [ &_ret <- None ] s2
+    | s2 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = {[@expl:assertion] [%#saggregate'3] (UInt64.t'int a + 1) * UInt64.t'int b
+      <= UInt64.t'int n_agg * UInt64.t'int b}
+      s1
+    | s1 = [ &_ret <- Some a ] s2
+    | s2 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & i: UInt64.t = i
+  | & b: UInt64.t = b
+  | & n_agg: UInt64.t = n_agg
+  | & _9: bool = Any.any_l ()
+  | & a: UInt64.t = Any.any_l ()
+  | & _14: UInt64.t = Any.any_l ()
+  | & _15: bool = Any.any_l ()
+  | & _22: bool = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:block_aggregate_of ensures] [%#saggregate'4] match result with
+      | Some a -> 1 <= UInt64.t'int b
+      /\ UInt64.t'int a < UInt64.t'int n_agg
+      /\ UInt64.t'int a * UInt64.t'int b <= UInt64.t'int i
+      /\ UInt64.t'int i < UInt64.t'int a * UInt64.t'int b + UInt64.t'int b
+      | None -> UInt64.t'int b = 0 \/ UInt64.t'int n_agg * UInt64.t'int b <= UInt64.t'int i
+      end}
+    (! return {result}) ]

@@ -1,0 +1,183 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 105 0 105 58 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span satg_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 106 12 106 22
+let%span satg_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 107 12 107 13
+let%span satg_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 107 21 107 34
+let%span satg_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 110 25 110 26
+let%span satg_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 111 23 111 24
+let%span satg_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 118 14 118 21
+let%span satg_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 116 16 117 51
+let%span satg_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 115 16 115 66
+let%span satg_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 114 16 114 53
+let%span satg_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 113 16 113 25
+let%span satg_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 112 16 112 24
+let%span satg_layout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 120 17 120 24
+let%span satg_layout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 121 17 121 18
+let%span satg_layout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 124 25 124 44
+let%span satg_layout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 129 13 129 14
+let%span satg_layout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 129 8 129 14
+let%span satg_layout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 125 28 125 75
+let%span satg_layout'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 92 10 103 1
+let%span satg_layout'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 105 0 105 58
+let%span satg_layout'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 32 10 32 11
+let%span satg_layout'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 35 8 39 9
+let%span satg_layout'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 52 16 52 73
+let%span satg_layout'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 46 16 46 52
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_usize (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+constant const_ATG_MAX_MODES: UInt64.t = [%#satg_layout'17] (16: UInt64.t)
+
+type t_Option_usize = None | Some UInt64.t
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+function tensor_prod_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 33 0 33 58] (dims: Seq.seq UInt64.t) (k: int) : int
+
+axiom tensor_prod_prefix_def:
+  forall dims: Seq.seq UInt64.t, k: int [tensor_prod_prefix dims k]. tensor_prod_prefix dims k
+    = ([%#satg_layout'19] if k <= 0 then 1 else tensor_prod_prefix dims (k - 1) * UInt64.t'int (Seq.get dims (k - 1)))
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Some f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate all_positive_dims [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 51 0 51 50] (dims: Seq.seq UInt64.t) =
+  [%#satg_layout'20] forall i: int. 0 <= i /\ i < Seq.length dims -> ge_log_Int (UInt64.t'int (Seq.get dims i)) 1
+
+function tensor_prod [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 45 0 45 43] (dims: Seq.seq UInt64.t) : int
+ = [%#satg_layout'21] tensor_prod_prefix dims (Seq.length dims)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let checked_tensor_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 105 0 105 58]
+  (dims: Slice64.slice UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_usize [%#satg_layout] {dims} (fun (_x: UInt64.t) -> [ &n <- _x ] s1)
+    | s1 = [ &_7 <- n = ([%#satg_layout'0] (0: UInt64.t)) ] s2
+    | s2 = any [ br0 -> {_7 = false} (! bb3) | br1 -> {_7} (! bb5) ] ]
+  | bb3 = s0
+    [ s0 = [ &_9 <- UInt64.gt n ([%#satg_layout'1] const_ATG_MAX_MODES) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb6) | br1 -> {_9} (! bb5) ] ]
+  | bb5 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = [ &acc <- [%#satg_layout'2] (1: UInt64.t) ] s1
+    | s1 = [ &i <- [%#satg_layout'3] (0: UInt64.t) ] s2
+    | s2 = bb7 ]
+  | bb7 = bb7invariant
+    [ bb7 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb7 ([%#satg_layout'4] UInt64.t'int n
+      - UInt64.t'int i)}
+      bb7invariant
+    | bb7invariant = {[@expl:loop invariant #0] [%#satg_layout'9] UInt64.t'int i <= UInt64.t'int n}
+      {[@expl:loop invariant #1] [%#satg_layout'8] ge_log_Int (UInt64.t'int acc) 1}
+      {[@expl:loop invariant #2] [%#satg_layout'7] UInt64.t'int acc
+      = tensor_prod_prefix (Slice64.view dims) (UInt64.t'int i)}
+      {[@expl:loop invariant #3] [%#satg_layout'6] forall j: int. 0 <= j /\ j < UInt64.t'int i
+        -> ge_log_Int (UInt64.t'int (Seq.get (Slice64.view dims) j)) 1}
+      {[@expl:loop invariant #4] [%#satg_layout'5] forall k: int. 1 <= k /\ k <= UInt64.t'int i
+        -> tensor_prod_prefix (Slice64.view dims) k <= UInt64.t'int const_MAX}
+      (! [ &variant_old_bb7 <- [%#satg_layout'4] UInt64.t'int n - UInt64.t'int i ] s0)
+      [ s0 = [ &_35 <- UInt64.lt i n ] s1 | s1 = any [ br0 -> {_35 = false} (! bb17) | br1 -> {_35} (! bb9) ] ]
+      [ bb9 = s0
+        [ s0 = [ &_39 <- i ] s1
+        | s1 = [ &_40 <- Slice64.length dims ] s2
+        | s2 = [ &_41 <- UInt64.lt _39 _40 ] s3
+        | s3 = {[@expl:index in bounds] [%#satg_layout'10] _41} s4
+        | s4 = Slice64.get [%#satg_layout'10] <UInt64.t> {dims} {_39} (fun (r: UInt64.t) -> [ &di <- r ] s5)
+        | s5 = [ &_43 <- di = ([%#satg_layout'11] (0: UInt64.t)) ] s6
+        | s6 = any [ br0 -> {_43 = false} (! bb12) | br1 -> {_43} (! bb11) ] ]
+      | bb12 = s0
+        [ s0 = checked_mul [%#satg_layout'12] {acc} {di} (fun (_x: t_Option_usize) -> [ &_52 <- _x ] s1)
+        | s1 = any [ br0 -> {_52 = None} (! bb16) | br1 (x0: UInt64.t) -> {_52 = Some x0} (! bb15) ] ]
+      | bb15 = s0
+        [ s0 = elim_Some {_52} (fun (r0: UInt64.t) -> [ &next <- r0 ] s1)
+        | s1 = [ &acc <- next ] s2
+        | s2 = UInt64.add [%#satg_layout'14] {i} {[%#satg_layout'13] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &i <- _x ] s3)
+        | s3 = bb7 ] ] ]
+  | bb11 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb16 = s0
+    [ s0 = {[@expl:assertion] [%#satg_layout'15] gt_log_Int (tensor_prod_prefix (Slice64.view dims) (UInt64.t'int i
+      + 1)) (UInt64.t'int const_MAX)}
+      s1
+    | s1 = [ &_ret <- None ] s2
+    | s2 = return {_ret} ]
+  | bb17 = s0 [ s0 = [ &_ret <- Some acc ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & dims: Slice64.slice UInt64.t = dims
+  | & n: UInt64.t = Any.any_l ()
+  | & _7: bool = Any.any_l ()
+  | & _9: bool = Any.any_l ()
+  | & acc: UInt64.t = Any.any_l ()
+  | & i: UInt64.t = Any.any_l ()
+  | & _35: bool = Any.any_l ()
+  | & di: UInt64.t = Any.any_l ()
+  | & _39: UInt64.t = Any.any_l ()
+  | & _40: UInt64.t = Any.any_l ()
+  | & _41: bool = Any.any_l ()
+  | & _43: bool = Any.any_l ()
+  | & next: UInt64.t = Any.any_l ()
+  | & _52: t_Option_usize = Any.any_l ()
+  | & variant_old_bb7: int = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_tensor_len ensures] [%#satg_layout'16] match result with
+      | Some total -> 1 <= Seq.length (Slice64.view dims)
+      /\ Seq.length (Slice64.view dims) <= UInt64.t'int const_ATG_MAX_MODES
+      /\ all_positive_dims (Slice64.view dims)
+      /\ ge_log_Int (UInt64.t'int total) 1
+      /\ UInt64.t'int total = tensor_prod (Slice64.view dims)
+      /\ (forall k: int. 1 <= k /\ k <= Seq.length (Slice64.view dims)
+        -> tensor_prod_prefix (Slice64.view dims) k <= UInt64.t'int const_MAX)
+      | None -> Seq.length (Slice64.view dims) = 0
+      \/ gt_log_Int (Seq.length (Slice64.view dims)) (UInt64.t'int const_ATG_MAX_MODES)
+      \/ not all_positive_dims (Slice64.view dims)
+      \/ (exists k: int. 1 <= k
+        /\ k <= Seq.length (Slice64.view dims)
+        /\ gt_log_Int (tensor_prod_prefix (Slice64.view dims) k) (UInt64.t'int const_MAX))
+      end}
+    (! return {result}) ]

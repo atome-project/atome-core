@@ -1,0 +1,41 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 94 0 94 41 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span slaunch = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 95 11 95 19
+let%span slaunch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 82 10 85 1
+
+use creusot.int.Int64
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX: Int64.t = (9223372036854775807: Int64.t)
+
+type t_Option_i64 = None | Some Int64.t
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let i64_count [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 94 0 94 41]
+  (n: UInt64.t) (return (x: t_Option_i64)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- UInt64.of_int (Int64.to_int ([%#slaunch] const_MAX)) ] s1
+    | s1 = [ &_5 <- UInt64.gt n _7 ] s2
+    | s2 = any [ br0 -> {_5 = false} (! bb2) | br1 -> {_5} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb2 = s0 [ s0 = [ &_9 <- Int64.of_int (UInt64.t'int n) ] s1 | s1 = [ &_ret <- Some _9 ] s2 | s2 = return {_ret} ] ]
+  [ & _ret: t_Option_i64 = Any.any_l ()
+  | & n: UInt64.t = n
+  | & _5: bool = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _9: Int64.t = Any.any_l () ])
+  [ return (result: t_Option_i64) -> {[@stop_split] [@expl:i64_count ensures] [%#slaunch'0] match result with
+      | Some v -> Int64.to_int v = UInt64.t'int n /\ UInt64.t'int n <= Int64.to_int const_MAX
+      | None -> gt_log_Int (UInt64.t'int n) (Int64.to_int const_MAX)
+      end}
+    (! return {result}) ]

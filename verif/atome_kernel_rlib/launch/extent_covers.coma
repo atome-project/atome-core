@@ -1,0 +1,19 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 125 0 125 53 *)
+
+let%span slaunch = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 123 10 123 35
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let extent_covers [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 125 0 125 53]
+  (len: UInt64.t) (need: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- UInt64.le need len ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l () | & len: UInt64.t = len | & need: UInt64.t = need ])
+  [ return (result: bool) -> {[@stop_split] [@expl:extent_covers ensures] [%#slaunch] result
+    = (UInt64.t'int need <= UInt64.t'int len)}
+    (! return {result}) ]

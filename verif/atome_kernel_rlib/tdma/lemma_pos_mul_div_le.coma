@@ -1,0 +1,33 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 0 68 54 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 66 11 66 67
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 67 10 67 26
+
+use real.Real
+use real.FromInt
+
+predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<) other self
+
+meta "rewrite_def" predicate gt_log_Real
+
+predicate ge_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord'0] Real.(<=) other self
+
+meta "rewrite_def" predicate ge_log_Real
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : Real.real
+
+constant y : Real.real
+
+constant z : Real.real
+
+function lemma_pos_mul_div_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 0 68 54] (x: Real.real) (y: Real.real) (z: Real.real) : ()
+
+goal vc_lemma_pos_mul_div_le: ([%#stdma] gt_log_Real x (FromInt.from_int 0)
+    /\ gt_log_Real y (FromInt.from_int 0) /\ ge_log_Real z y)
+  -> ([@stop_split] [@expl:lemma_pos_mul_div_le ensures] [%#stdma'0] Real.(<=) (Real.(/) (Real.(*) x y) z) x)

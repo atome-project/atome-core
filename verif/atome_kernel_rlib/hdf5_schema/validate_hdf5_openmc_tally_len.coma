@@ -1,0 +1,76 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 118 0 122 9 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span shdf5_schema = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 123 19 123 47
+let%span shdf5_schema'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 124 15 124 20
+let%span shdf5_schema'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 126 37 126 38
+let%span shdf5_schema'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 126 22 126 39
+let%span shdf5_schema'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 127 15 127 20
+let%span shdf5_schema'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 114 10 116 43
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Some f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_hdf5_openmc_tally_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 118 0 122 9]
+  (n_bins: UInt64.t) (n_scores: UInt64.t) (buf_len: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = checked_mul [%#shdf5_schema] {n_bins} {n_scores} (fun (_x: t_Option_usize) -> [ &_10 <- _x ] s1)
+    | s1 = any [ br0 -> {_10 = None} (! bb4) | br1 (x0: UInt64.t) -> {_10 = Some x0} (! bb3) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- [%#shdf5_schema'0] false ] s1 | s1 = return {_ret} ]
+  | bb3 = s0
+    [ s0 = elim_Some {_10} (fun (r0: UInt64.t) -> [ &bs <- r0 ] s1)
+    | s1 = checked_mul [%#shdf5_schema'2] {bs} {[%#shdf5_schema'1] (2: UInt64.t)}
+        (fun (_x: t_Option_usize) -> [ &_16 <- _x ] s2)
+    | s2 = any [ br0 -> {_16 = None} (! bb8) | br1 (x0: UInt64.t) -> {_16 = Some x0} (! bb7) ] ]
+  | bb8 = s0 [ s0 = [ &_ret <- [%#shdf5_schema'3] false ] s1 | s1 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = elim_Some {_16} (fun (r0: UInt64.t) -> [ &total <- r0 ] s1)
+    | s1 = [ &_ret <- total = buf_len ] s2
+    | s2 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & n_bins: UInt64.t = n_bins
+  | & n_scores: UInt64.t = n_scores
+  | & buf_len: UInt64.t = buf_len
+  | & bs: UInt64.t = Any.any_l ()
+  | & _10: t_Option_usize = Any.any_l ()
+  | & total: UInt64.t = Any.any_l ()
+  | & _16: t_Option_usize = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_hdf5_openmc_tally_len ensures] [%#shdf5_schema'4] result
+    = (UInt64.t'int n_bins * UInt64.t'int n_scores <= UInt64.t'int const_MAX
+    /\ UInt64.t'int n_bins * UInt64.t'int n_scores * 2 <= UInt64.t'int const_MAX
+    /\ UInt64.t'int n_bins * UInt64.t'int n_scores * 2 = UInt64.t'int buf_len)}
+    (! return {result}) ]

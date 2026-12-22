@@ -1,0 +1,38 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 68 0 73 1 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 61 11 61 72
+let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 62 11 63 25
+let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 64 11 65 41
+let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 66 10 67 47
+
+use real.Real
+use seq.Seq
+use int.Int
+
+predicate ge_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<=) other self
+
+meta "rewrite_def" predicate ge_log_Real
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant merged : Seq.seq Real.real
+
+constant truth : Seq.seq Real.real
+
+constant is_exact : Seq.seq bool
+
+constant bound : Real.real
+
+function conditional_wilks_upper_tail_equiv_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 68 0 73 1] (merged: Seq.seq Real.real) (truth: Seq.seq Real.real) (is_exact: Seq.seq bool) (bound: Real.real) : ()
+
+goal vc_conditional_wilks_upper_tail_equiv_real: ([%#satg_screen] Seq.length merged = Seq.length truth
+    /\ Seq.length merged = Seq.length is_exact)
+  -> ([%#satg_screen'0] forall i: int. 0 <= i /\ i < Seq.length merged /\ Seq.get is_exact i
+      -> Seq.get truth i = Seq.get merged i)
+  -> ([%#satg_screen'1] forall i: int. 0 <= i /\ i < Seq.length merged /\ not Seq.get is_exact i
+      -> Real.(<) (Seq.get merged i) bound /\ Real.(<) (Seq.get truth i) bound)
+  -> ([@stop_split] [@expl:conditional_wilks_upper_tail_equiv_real ensures] [%#satg_screen'2] forall i: int. 0 <= i
+      /\ i < Seq.length merged -> ge_log_Real (Seq.get truth i) bound = ge_log_Real (Seq.get merged i) bound)

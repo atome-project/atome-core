@@ -1,0 +1,60 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 120 0 120 41 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 115 11 115 34
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 116 10 116 87
+let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 117 10 117 55
+let%span shexsym'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 118 10 118 63
+let%span shexsym'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 119 10 119 71
+let%span shexsym'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 103 10 103 48
+let%span shexsym'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 104 10 104 40
+let%span shexsym'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 53 16 53 69
+let%span shexsym'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 59 16 59 33
+let%span shexsym'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 105 36 105 38
+
+use int.Int
+
+type tup2_Int_Int = { f0: int; f1: int }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate in_sector120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 52 0 52 42] (p: tup2_Int_Int) =
+  [%#shexsym'6] p.f0 = 0 /\ p.f1 = 0 \/ gt_log_Int p.f1 0 /\ ge_log_Int (p.f0 + p.f1) 0
+
+function rot120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 58 0 58 42] (p: tup2_Int_Int) : tup2_Int_Int
+ = [%#shexsym'7] { f0 = - p.f0 - p.f1; f1 = p.f0 }
+
+function rot120_order3 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 105 0 105 35] (p: tup2_Int_Int) : ()
+ = [%#shexsym'8] ()
+
+axiom rot120_order3_spec: forall p: tup2_Int_Int. [%#shexsym'4] rot120 (rot120 p) = { f0 = p.f1; f1 = - p.f0 - p.f1 }
+
+axiom rot120_order3_spec'0: forall p: tup2_Int_Int. [%#shexsym'5] rot120 (rot120 (rot120 p)) = p
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant p : tup2_Int_Int
+
+function sector120_partition [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 120 0 120 41] (p: tup2_Int_Int) : ()
+
+goal vc_sector120_partition: ([%#shexsym] not (p.f0 = 0 /\ p.f1 = 0))
+  -> ([@stop_split] [@expl:rot120_order3 ensures] ([@stop_split] [@expl:rot120_order3 ensures #0] [%#shexsym'4] rot120 (rot120 p)
+      = { f0 = p.f1; f1 = - p.f0 - p.f1 })
+    /\ ([@stop_split] [@expl:rot120_order3 ensures #1] [%#shexsym'5] rot120 (rot120 (rot120 p)) = p))
+  -> (let _ = rot120_order3 p in [@stop_split] [@expl:sector120_partition ensures] ([@stop_split] [@expl:sector120_partition ensures #0] [%#shexsym'0] in_sector120 p
+    \/ in_sector120 (rot120 p) \/ in_sector120 (rot120 (rot120 p)))
+  /\ ([@stop_split] [@expl:sector120_partition ensures #1] [%#shexsym'1] not (in_sector120 p
+    /\ in_sector120 (rot120 p)))
+  /\ ([@stop_split] [@expl:sector120_partition ensures #2] [%#shexsym'2] not (in_sector120 p
+    /\ in_sector120 (rot120 (rot120 p))))
+  /\ ([@stop_split] [@expl:sector120_partition ensures #3] [%#shexsym'3] not (in_sector120 (rot120 p)
+  /\ in_sector120 (rot120 (rot120 p)))))

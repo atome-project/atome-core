@@ -1,0 +1,48 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 335 0 335 74 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 330 11 330 43
+let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 331 11 331 35
+let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 332 11 333 55
+let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 334 10 334 40
+let%span scutout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 292 8 296 91
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate is_valid_ticks [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 290 0 290 62] (ticks: Seq.seq UInt64.t) (total_len: UInt64.t) =
+  [%#scutout'3] gt_log_Int (UInt64.t'int total_len) 0
+  /\ ge_log_Int (Seq.length ticks) 2
+  /\ UInt64.t'int (Seq.get ticks 0) = 0
+  /\ UInt64.t'int (Seq.get ticks (Seq.length ticks - 1)) = UInt64.t'int total_len
+  /\ (forall i: int. 0 <= i /\ i + 1 < Seq.length ticks
+    -> UInt64.t'int (Seq.get ticks i) < UInt64.t'int (Seq.get ticks (i + 1)))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant ticks : Seq.seq UInt64.t
+
+constant rev : Seq.seq UInt64.t
+
+constant total_len : UInt64.t
+
+function ticks_reverse_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 335 0 335 74] (ticks: Seq.seq UInt64.t) (rev: Seq.seq UInt64.t) (total_len: UInt64.t) : ()
+
+goal vc_ticks_reverse_valid: ([%#scutout] is_valid_ticks ticks total_len)
+  -> ([%#scutout'0] Seq.length rev = Seq.length ticks)
+  -> ([%#scutout'1] forall i: int. 0 <= i /\ i < Seq.length ticks
+      -> UInt64.t'int (Seq.get rev i)
+      = UInt64.t'int total_len - UInt64.t'int (Seq.get ticks (Seq.length ticks - 1 - i)))
+  -> ([@stop_split] [@expl:ticks_reverse_valid ensures] [%#scutout'2] is_valid_ticks rev total_len)

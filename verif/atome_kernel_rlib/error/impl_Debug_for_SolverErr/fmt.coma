@@ -1,0 +1,262 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 26 16 26 21 *)
+
+(* <error::SolverErr as std::fmt::Debug> *)
+
+let%span sfmt = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/fmt.rs" 72 20 72 24
+let%span sinvariant = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/invariant.rs" 93 20 93 44
+let%span sinvariant'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/invariant.rs" 85 8 85 18
+let%span serror = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 26 16 26 21
+
+use creusot.float.Float64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_String
+
+type t_Kelvin
+
+type t_SolverErr =
+  | NonConverged t_String
+  | InvalidInput t_String
+  | BoilingAlarm t_Kelvin
+  | MeltAlarm t_Kelvin
+  | MinStepExceeded Float64.t
+  | IntegrityError t_String
+
+let elim_IntegrityError (_x: t_SolverErr) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {IntegrityError f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim IntegrityError] match _x with
+      | IntegrityError _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+type dyn_Debug
+
+function dyn_Debug_of_ref_String (x: t_String) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_tuple_field1_finish (self_: MutBorrow.t t_Formatter) (name: string) (value1: dyn_Debug)
+  (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_tuple_field1_finish 'self_' type invariant] [%#sfmt] inv_refmut_Formatter self_}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+let elim_MinStepExceeded (_x: t_SolverErr) (return (f0: Float64.t)) = any
+  [ _k (f0: Float64.t) -> {MinStepExceeded f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim MinStepExceeded] match _x with
+      | MinStepExceeded _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+function dyn_Debug_of_ref_f64 (x: Float64.t) : dyn_Debug
+
+let elim_MeltAlarm (_x: t_SolverErr) (return (f0: t_Kelvin)) = any
+  [ _k (f0: t_Kelvin) -> {MeltAlarm f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim MeltAlarm] match _x with
+      | MeltAlarm _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+function dyn_Debug_of_ref_Kelvin (x: t_Kelvin) : dyn_Debug
+
+let elim_BoilingAlarm (_x: t_SolverErr) (return (f0: t_Kelvin)) = any
+  [ _k (f0: t_Kelvin) -> {BoilingAlarm f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim BoilingAlarm] match _x with
+      | BoilingAlarm _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_InvalidInput (_x: t_SolverErr) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {InvalidInput f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim InvalidInput] match _x with
+      | InvalidInput _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_NonConverged (_x: t_SolverErr) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {NonConverged f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim NonConverged] match _x with
+      | NonConverged _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate inv_String (_1: t_String)
+
+predicate inv_Kelvin (_1: t_Kelvin)
+
+predicate inv_SolverErr (_1: t_SolverErr)
+
+axiom inv_axiom [@rewrite]: forall x: t_SolverErr [inv_SolverErr x]. inv_SolverErr x
+    = match x with
+      | NonConverged f0 -> inv_String f0
+      | InvalidInput f0 -> inv_String f0
+      | BoilingAlarm f0 -> inv_Kelvin f0
+      | MeltAlarm f0 -> inv_Kelvin f0
+      | MinStepExceeded f0 -> true
+      | IntegrityError f0 -> inv_String f0
+      end
+
+predicate invariant_ref_SolverErr [@inline:trivial] (self: t_SolverErr) = [%#sinvariant'0] inv_SolverErr self
+
+meta "rewrite_def" predicate invariant_ref_SolverErr
+
+predicate inv_ref_SolverErr [@inline:trivial] (_1: t_SolverErr) = invariant_ref_SolverErr _1
+
+meta "rewrite_def" predicate inv_ref_SolverErr
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_SolverErr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 26 16 26 21]
+  (self: t_SolverErr) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt_SolverErr requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#serror] inv_ref_SolverErr self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#serror] inv_refmut_Formatter f)}
+  (! bb0
+  [ bb0 = any
+    [ br0 (x0: t_String) -> {self = NonConverged x0} (! bb12)
+    | br1 (x0: t_String) -> {self = InvalidInput x0} (! bb11)
+    | br2 (x0: t_Kelvin) -> {self = BoilingAlarm x0} (! bb10)
+    | br3 (x0: t_Kelvin) -> {self = MeltAlarm x0} (! bb9)
+    | br4 (x0: Float64.t) -> {self = MinStepExceeded x0} (! bb8)
+    | br5 (x0: t_String) -> {self = IntegrityError x0} (! bb7) ]
+  | bb7 = s0
+    [ s0 = elim_IntegrityError {self} (fun (r0: t_String) -> [ &__self_0'4 <- r0 ] s1)
+    | s1 = [ &_42 <- [%#serror] "IntegrityError" ] s2
+    | s2 = [ &_45 <- __self_0'4 ] s3
+    | s3 = [ &_43 <- dyn_Debug_of_ref_String _45 ] s4
+    | s4 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_40 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s5)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s5 = debug_tuple_field1_finish [%#serror] {_40} {_42} {_43} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s6)
+    | s6 = s7 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s7 = -{resolve_refmut_Formatter f}- s8
+    | s8 = return {_ret} ]
+  | bb8 = s0
+    [ s0 = elim_MinStepExceeded {self} (fun (r0: Float64.t) -> [ &__self_0'3 <- r0 ] s1)
+    | s1 = [ &_35 <- [%#serror] "MinStepExceeded" ] s2
+    | s2 = [ &_38 <- __self_0'3 ] s3
+    | s3 = [ &_36 <- dyn_Debug_of_ref_f64 _38 ] s4
+    | s4 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_33 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s5)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s5 = debug_tuple_field1_finish [%#serror] {_33} {_35} {_36} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s6)
+    | s6 = s7 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s7 = -{resolve_refmut_Formatter f}- s8
+    | s8 = return {_ret} ]
+  | bb9 = s0
+    [ s0 = elim_MeltAlarm {self} (fun (r0: t_Kelvin) -> [ &__self_0'2 <- r0 ] s1)
+    | s1 = [ &_28 <- [%#serror] "MeltAlarm" ] s2
+    | s2 = [ &_31 <- __self_0'2 ] s3
+    | s3 = [ &_29 <- dyn_Debug_of_ref_Kelvin _31 ] s4
+    | s4 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_26 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s5)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s5 = debug_tuple_field1_finish [%#serror] {_26} {_28} {_29} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s6)
+    | s6 = s7 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s7 = -{resolve_refmut_Formatter f}- s8
+    | s8 = return {_ret} ]
+  | bb10 = s0
+    [ s0 = elim_BoilingAlarm {self} (fun (r0: t_Kelvin) -> [ &__self_0'1 <- r0 ] s1)
+    | s1 = [ &_21 <- [%#serror] "BoilingAlarm" ] s2
+    | s2 = [ &_24 <- __self_0'1 ] s3
+    | s3 = [ &_22 <- dyn_Debug_of_ref_Kelvin _24 ] s4
+    | s4 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_19 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s5)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s5 = debug_tuple_field1_finish [%#serror] {_19} {_21} {_22} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s6)
+    | s6 = s7 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s7 = -{resolve_refmut_Formatter f}- s8
+    | s8 = return {_ret} ]
+  | bb11 = s0
+    [ s0 = elim_InvalidInput {self} (fun (r0: t_String) -> [ &__self_0'0 <- r0 ] s1)
+    | s1 = [ &_14 <- [%#serror] "InvalidInput" ] s2
+    | s2 = [ &_17 <- __self_0'0 ] s3
+    | s3 = [ &_15 <- dyn_Debug_of_ref_String _17 ] s4
+    | s4 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_12 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s5)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s5 = debug_tuple_field1_finish [%#serror] {_12} {_14} {_15} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s6)
+    | s6 = s7 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s7 = -{resolve_refmut_Formatter f}- s8
+    | s8 = return {_ret} ]
+  | bb12 = s0
+    [ s0 = elim_NonConverged {self} (fun (r0: t_String) -> [ &__self_0 <- r0 ] s1)
+    | s1 = [ &_7 <- [%#serror] "NonConverged" ] s2
+    | s2 = [ &_10 <- __self_0 ] s3
+    | s3 = [ &_8 <- dyn_Debug_of_ref_String _10 ] s4
+    | s4 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_5 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s5)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s5 = debug_tuple_field1_finish [%#serror] {_5} {_7} {_8} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s6)
+    | s6 = s7 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s7 = -{resolve_refmut_Formatter f}- s8
+    | s8 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_SolverErr = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & __self_0: t_String = Any.any_l ()
+  | & _5: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: dyn_Debug = Any.any_l ()
+  | & _10: t_String = Any.any_l ()
+  | & __self_0'0: t_String = Any.any_l ()
+  | & _12: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _14: string = Any.any_l ()
+  | & _15: dyn_Debug = Any.any_l ()
+  | & _17: t_String = Any.any_l ()
+  | & __self_0'1: t_Kelvin = Any.any_l ()
+  | & _19: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _21: string = Any.any_l ()
+  | & _22: dyn_Debug = Any.any_l ()
+  | & _24: t_Kelvin = Any.any_l ()
+  | & __self_0'2: t_Kelvin = Any.any_l ()
+  | & _26: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _28: string = Any.any_l ()
+  | & _29: dyn_Debug = Any.any_l ()
+  | & _31: t_Kelvin = Any.any_l ()
+  | & __self_0'3: Float64.t = Any.any_l ()
+  | & _33: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _35: string = Any.any_l ()
+  | & _36: dyn_Debug = Any.any_l ()
+  | & _38: Float64.t = Any.any_l ()
+  | & __self_0'4: t_String = Any.any_l ()
+  | & _40: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _42: string = Any.any_l ()
+  | & _43: dyn_Debug = Any.any_l ()
+  | & _45: t_String = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

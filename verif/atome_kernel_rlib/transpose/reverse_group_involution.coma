@@ -1,0 +1,25 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 35 0 35 57 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span stranspose = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 33 11 33 55
+let%span stranspose'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 34 10 34 54
+
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant n_groups : int
+
+constant step : int
+
+function reverse_group_involution [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 35 0 35 57] (n_groups: int) (step: int) : ()
+
+goal vc_reverse_group_involution: ([%#stranspose] gt_log_Int n_groups 0 /\ 0 <= step /\ step < n_groups)
+  -> ([@stop_split] [@expl:reverse_group_involution ensures] [%#stranspose'0] n_groups - 1 - (n_groups - 1 - step)
+  = step)

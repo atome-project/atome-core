@@ -1,0 +1,95 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 118 0 123 33 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 124 12 124 23
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 125 19 125 30
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 126 12 126 29
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 127 14 127 31
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 128 12 128 25
+let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 129 12 129 25
+let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 114 11 114 52
+let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 115 10 115 75
+let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 116 10 116 97
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type tup4_usize_usize_usize_usize = { f0: UInt64.t; f1: UInt64.t; f2: UInt64.t; f3: UInt64.t }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let batch_decode [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 118 0 123 33]
+  (idx: UInt64.t) (n_cells: UInt64.t) (n_comp: UInt64.t) (batch: UInt64.t) (return (x: tup4_usize_usize_usize_usize)) =
+{[@stop_split] [@expl:batch_decode requires] [%#sbatch_layout'5] gt_log_Int (UInt64.t'int n_cells) 0
+  /\ gt_log_Int (UInt64.t'int n_comp) 0 /\ gt_log_Int (UInt64.t'int batch) 0}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_20 <- batch ] s1
+    | s1 = [ &_21 <- _20 = ([%#sbatch_layout] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:remainder by zero] [%#sbatch_layout] not _21} s3
+    | s3 = UInt64.rem [%#sbatch_layout] {idx} {_20} (fun (_x: UInt64.t) -> [ &r <- _x ] s4)
+    | s4 = [ &_24 <- batch ] s5
+    | s5 = [ &_25 <- _24 = ([%#sbatch_layout'0] (0: UInt64.t)) ] s6
+    | s6 = {[@expl:division by zero] [%#sbatch_layout'0] not _25} s7
+    | s7 = UInt64.div [%#sbatch_layout'0] {idx} {_24} (fun (_x: UInt64.t) -> [ &lane_row <- _x ] s8)
+    | s8 = [ &_28 <- n_comp ] s9
+    | s9 = [ &_29 <- _28 = ([%#sbatch_layout'1] (0: UInt64.t)) ] s10
+    | s10 = {[@expl:remainder by zero] [%#sbatch_layout'1] not _29} s11
+    | s11 = UInt64.rem [%#sbatch_layout'1] {lane_row} {_28} (fun (_x: UInt64.t) -> [ &k <- _x ] s12)
+    | s12 = [ &_32 <- n_comp ] s13
+    | s13 = [ &_33 <- _32 = ([%#sbatch_layout'2] (0: UInt64.t)) ] s14
+    | s14 = {[@expl:division by zero] [%#sbatch_layout'2] not _33} s15
+    | s15 = UInt64.div [%#sbatch_layout'2] {lane_row} {_32} (fun (_x: UInt64.t) -> [ &col <- _x ] s16)
+    | s16 = [ &_36 <- n_cells ] s17
+    | s17 = [ &_37 <- _36 = ([%#sbatch_layout'3] (0: UInt64.t)) ] s18
+    | s18 = {[@expl:remainder by zero] [%#sbatch_layout'3] not _37} s19
+    | s19 = UInt64.rem [%#sbatch_layout'3] {col} {_36} (fun (_x: UInt64.t) -> [ &c <- _x ] s20)
+    | s20 = [ &_40 <- n_cells ] s21
+    | s21 = [ &_41 <- _40 = ([%#sbatch_layout'4] (0: UInt64.t)) ] s22
+    | s22 = {[@expl:division by zero] [%#sbatch_layout'4] not _41} s23
+    | s23 = UInt64.div [%#sbatch_layout'4] {col} {_40} (fun (_x: UInt64.t) -> [ &g <- _x ] s24)
+    | s24 = [ &_ret <- { f0 = g; f1 = c; f2 = k; f3 = r } ] s25
+    | s25 = return {_ret} ] ]
+  [ & _ret: tup4_usize_usize_usize_usize = Any.any_l ()
+  | & idx: UInt64.t = idx
+  | & n_cells: UInt64.t = n_cells
+  | & n_comp: UInt64.t = n_comp
+  | & batch: UInt64.t = batch
+  | & r: UInt64.t = Any.any_l ()
+  | & _20: UInt64.t = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & lane_row: UInt64.t = Any.any_l ()
+  | & _24: UInt64.t = Any.any_l ()
+  | & _25: bool = Any.any_l ()
+  | & k: UInt64.t = Any.any_l ()
+  | & _28: UInt64.t = Any.any_l ()
+  | & _29: bool = Any.any_l ()
+  | & col: UInt64.t = Any.any_l ()
+  | & _32: UInt64.t = Any.any_l ()
+  | & _33: bool = Any.any_l ()
+  | & c: UInt64.t = Any.any_l ()
+  | & _36: UInt64.t = Any.any_l ()
+  | & _37: bool = Any.any_l ()
+  | & g: UInt64.t = Any.any_l ()
+  | & _40: UInt64.t = Any.any_l ()
+  | & _41: bool = Any.any_l () ])
+  [ return (result: tup4_usize_usize_usize_usize) ->
+  {[@stop_split] [@expl:batch_decode ensures] ([@stop_split] [@expl:batch_decode ensures #0] [%#sbatch_layout'6] UInt64.t'int result.f1
+        < UInt64.t'int n_cells
+      /\ UInt64.t'int result.f2 < UInt64.t'int n_comp /\ UInt64.t'int result.f3 < UInt64.t'int batch)
+    /\ ([@stop_split] [@expl:batch_decode ensures #1] [%#sbatch_layout'7] ((UInt64.t'int result.f0
+                * UInt64.t'int n_cells
+              + UInt64.t'int result.f1)
+            * UInt64.t'int n_comp
+          + UInt64.t'int result.f2)
+        * UInt64.t'int batch
+      + UInt64.t'int result.f3
+    = UInt64.t'int idx)}
+    (! return {result}) ]

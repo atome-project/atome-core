@@ -1,0 +1,31 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 45 0 45 34 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 43 11 43 17
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 44 10 44 70
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 32 16 32 60
+let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 38 16 38 46
+
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function hex_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 31 0 31 36] (r: int) : int
+ = [%#shexgeom'1] if r = 0 then 0 else 3 * r * (r - 1) + 1
+
+function hex_ring_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 37 0 37 34] (r: int) : int
+ = [%#shexgeom'2] if r = 0 then 1 else 6 * r
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant r : int
+
+function hex_ring_start_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 45 0 45 34] (r: int) : ()
+
+goal vc_hex_ring_start_step: ([%#shexgeom] ge_log_Int r 0)
+  -> ([@stop_split] [@expl:hex_ring_start_step ensures] [%#shexgeom'0] hex_ring_start (r + 1)
+  = hex_ring_start r + hex_ring_len r)

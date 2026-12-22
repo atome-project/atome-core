@@ -1,0 +1,147 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 63 0 63 80 *)
+
+let%span saggregate = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 67 16 67 36
+let%span saggregate'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 67 16 67 37
+let%span saggregate'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 68 20 68 48
+let%span saggregate'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 70 9 70 14
+let%span saggregate'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 70 9 70 18
+let%span saggregate'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 58 10 61 1
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
+let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
+let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+type t_Option_Infallible = None'0 | Some'0 ()
+
+type t_ControlFlow_Option_Infallible_usize = Continue UInt64.t | Break t_Option_Infallible
+
+predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_Infallible
+
+predicate inv_Option_Infallible (_1: t_Option_Infallible)
+
+axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
+    = match x with
+      | None'0 -> true
+      | Some'0 f0 -> inv_Infallible f0
+      end
+
+predicate inv_ControlFlow_Option_Infallible_usize (_1: t_ControlFlow_Option_Infallible_usize)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall x: t_ControlFlow_Option_Infallible_usize [inv_ControlFlow_Option_Infallible_usize x]. inv_ControlFlow_Option_Infallible_usize x
+    = match x with
+      | Continue f0 -> true
+      | Break f0 -> inv_Option_Infallible f0
+      end
+
+let branch_Option_usize (self_: t_Option_usize) (return (x: t_ControlFlow_Option_Infallible_usize)) = any
+  [ return (result: t_ControlFlow_Option_Infallible_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+      | Some v -> result = Continue v
+      | None -> result = Break (None'0)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: t_Option_Infallible)) = any
+  [ _k (f0: t_Option_Infallible) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let from_residual_Option_usize (residual: t_Option_Infallible) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+  any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let block_member [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 63 0 63 80]
+  (a: UInt64.t) (k: UInt64.t) (b: UInt64.t) (n_agg: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_11 <- UInt64.ge k b ] s1 | s1 = any [ br0 -> {_11 = false} (! bb2) | br1 -> {_11} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = [ &_14 <- UInt64.ge a n_agg ] s1 | s1 = any [ br0 -> {_14 = false} (! bb5) | br1 -> {_14} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = checked_mul [%#saggregate] {n_agg} {b} (fun (_x: t_Option_usize) -> [ &_20 <- _x ] s1)
+    | s1 = branch_Option_usize [%#saggregate'0] {_20}
+        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_19 <- _x ] s2)
+    | s2 = any
+      [ br0 (x0: UInt64.t) -> {_19 = Continue x0} (! bb10)
+      | br1 (x0: t_Option_Infallible) -> {_19 = Break x0} (! bb11) ] ]
+  | bb11 = s0
+    [ s0 = elim_Break {_19} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_usize [%#saggregate'0] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb10 = s0
+    [ s0 = elim_Continue {_19} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
+    | s1 = {[@expl:assertion] [%#saggregate'1] (UInt64.t'int a + 1) * UInt64.t'int b
+      <= UInt64.t'int n_agg * UInt64.t'int b}
+      s2
+    | s2 = UInt64.mul [%#saggregate'2] {a} {b} (fun (_x: UInt64.t) -> [ &_34 <- _x ] s3)
+    | s3 = UInt64.add [%#saggregate'3] {_34} {k} (fun (_x: UInt64.t) -> [ &_33 <- _x ] s4)
+    | s4 = [ &_ret <- Some _33 ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & a: UInt64.t = a
+  | & k: UInt64.t = k
+  | & b: UInt64.t = b
+  | & n_agg: UInt64.t = n_agg
+  | & _11: bool = Any.any_l ()
+  | & _14: bool = Any.any_l ()
+  | & _19: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _20: t_Option_usize = Any.any_l ()
+  | & residual: t_Option_Infallible = Any.any_l ()
+  | & val': UInt64.t = Any.any_l ()
+  | & _33: UInt64.t = Any.any_l ()
+  | & _34: UInt64.t = Any.any_l () ])
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:block_member ensures] [%#saggregate'4] match result with
+      | Some i -> UInt64.t'int k < UInt64.t'int b
+      /\ UInt64.t'int a < UInt64.t'int n_agg
+      /\ UInt64.t'int i = UInt64.t'int a * UInt64.t'int b + UInt64.t'int k
+      /\ UInt64.t'int i < UInt64.t'int n_agg * UInt64.t'int b
+      | None -> UInt64.t'int b <= UInt64.t'int k
+      \/ UInt64.t'int n_agg <= UInt64.t'int a
+      \/ gt_log_Int (UInt64.t'int n_agg * UInt64.t'int b) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

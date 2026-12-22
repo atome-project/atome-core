@@ -1,0 +1,67 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 90 0 95 9 *)
+
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 47 11 47 32
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 48 11 48 31
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 49 10 49 66
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 19 8 23 84
+let%span sgraph = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 96 4 96 71
+let%span sgraph'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 86 11 86 33
+let%span sgraph'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 87 11 87 32
+let%span sgraph'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 88 10 88 99
+let%span sgraph'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 82 16 82 80
+
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+constant const_MAX'0: UInt32.t = (4294967295: UInt32.t)
+
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 17 0 17 87] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
+  [%#scsr'2] Seq.length indptr = n_rows + 1
+  /\ UInt32.t'int (Seq.get indptr 0) = 0
+  /\ UInt32.t'int (Seq.get indptr n_rows) = Seq.length indices
+  /\ (forall r: int. 0 <= r /\ r < n_rows -> UInt32.t'int (Seq.get indptr r) <= UInt32.t'int (Seq.get indptr (r + 1)))
+  /\ (forall k: int. 0 <= k /\ k < Seq.length indices -> UInt32.t'int (Seq.get indices k) < n_cols)
+
+let validate_csr (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t)
+  (indices: Slice64.slice UInt32.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr requires] ([@stop_split] [@expl:validate_csr requires #0] [%#scsr] UInt64.t'int n_rows
+    < UInt64.t'int const_MAX)
+  /\ ([@stop_split] [@expl:validate_csr requires #1] [%#scsr'0] UInt64.t'int n_cols <= UInt32.t'int const_MAX'0)}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr ensures] [%#scsr'1] result
+    = csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices)}
+    (! return {result}) ]
+
+predicate cell_face_refs_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 76 0 81 9] (n_cells: int) (n_faces: int) (cell_face_indptr: Seq.seq UInt32.t) (cell_face_indices: Seq.seq UInt32.t) =
+  [%#sgraph'3] csr_valid n_cells n_faces cell_face_indptr cell_face_indices
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_cell_face_refs [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/graph.rs" 90 0 95 9]
+  (n_cells: UInt64.t) (n_faces: UInt64.t) (cell_face_indptr: Slice64.slice UInt32.t)
+  (cell_face_indices: Slice64.slice UInt32.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_cell_face_refs requires] ([@stop_split] [@expl:validate_cell_face_refs requires #0] [%#sgraph'0] UInt64.t'int n_cells
+    < UInt64.t'int const_MAX)
+  /\ ([@stop_split] [@expl:validate_cell_face_refs requires #1] [%#sgraph'1] UInt64.t'int n_faces
+  <= UInt32.t'int const_MAX'0)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = validate_csr [%#sgraph] {n_cells} {n_faces} {cell_face_indptr} {cell_face_indices}
+        (fun (_x: bool) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & n_cells: UInt64.t = n_cells
+  | & n_faces: UInt64.t = n_faces
+  | & cell_face_indptr: Slice64.slice UInt32.t = cell_face_indptr
+  | & cell_face_indices: Slice64.slice UInt32.t = cell_face_indices ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_cell_face_refs ensures] [%#sgraph'2] result
+    = cell_face_refs_valid (UInt64.t'int n_cells) (UInt64.t'int n_faces) (Slice64.view cell_face_indptr) (Slice64.view cell_face_indices)}
+    (! return {result}) ]

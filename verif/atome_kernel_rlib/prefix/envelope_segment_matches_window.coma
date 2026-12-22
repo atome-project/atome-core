@@ -1,0 +1,39 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 105 0 105 86 *)
+
+let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 101 11 101 45
+let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 102 11 102 36
+let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 103 10 103 56
+let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 104 10 104 42
+let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 79 8 82 82
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate is_envelope_layout [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 77 0 77 73] (first: Seq.seq UInt64.t) (row_ptr: Seq.seq UInt64.t) =
+  [%#sprefix'3] Seq.length row_ptr = Seq.length first + 1
+  /\ UInt64.t'int (Seq.get row_ptr 0) = 0
+  /\ (forall i: int. 0 <= i /\ i < Seq.length first
+    -> UInt64.t'int (Seq.get first i) <= i
+    /\ UInt64.t'int (Seq.get row_ptr (i + 1)) = UInt64.t'int (Seq.get row_ptr i) + (i - UInt64.t'int (Seq.get first i)))
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant first : Seq.seq UInt64.t
+
+constant row_ptr : Seq.seq UInt64.t
+
+constant i : int
+
+function envelope_segment_matches_window [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 105 0 105 86] (first: Seq.seq UInt64.t) (row_ptr: Seq.seq UInt64.t) (i: int) : ()
+
+goal vc_envelope_segment_matches_window: ([%#sprefix] is_envelope_layout first row_ptr)
+  -> ([%#sprefix'0] 0 <= i /\ i < Seq.length first)
+  -> ([@stop_split] [@expl:envelope_segment_matches_window ensures] ([@stop_split] [@expl:envelope_segment_matches_window ensures #0] [%#sprefix'1] UInt64.t'int (Seq.get row_ptr (i
+        + 1))
+      - UInt64.t'int (Seq.get row_ptr i)
+    = i - UInt64.t'int (Seq.get first i))
+  /\ ([@stop_split] [@expl:envelope_segment_matches_window ensures #1] [%#sprefix'2] 0 <= UInt64.t'int (Seq.get first i)
+  /\ UInt64.t'int (Seq.get first i) <= i))

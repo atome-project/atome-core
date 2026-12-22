@@ -1,0 +1,75 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 76 0 76 75 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 77 15 77 16
+let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 77 15 77 29
+let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 77 46 77 47
+let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 77 32 77 48
+let%span scutout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 77 15 77 48
+let%span scutout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 77 51 77 52
+let%span scutout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 77 15 77 52
+let%span scutout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 78 33 78 34
+let%span scutout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 78 26 78 34
+let%span scutout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 69 11 69 42
+let%span scutout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 70 11 70 48
+let%span scutout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 71 10 71 22
+let%span scutout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 72 10 72 73
+let%span scutout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 73 10 73 82
+let%span scutout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 74 10 74 81
+let%span scutout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 76 0 76 75
+let%span scutout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 58 8 62 9
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_CUTOUT_MAX_RING: UInt64.t = [%#scutout'14] (64: UInt64.t)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function cutout_pin_count_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 56 0 56 76] (outer_ring: int) (truncate_corners: bool) : int
+ = [%#scutout'15] if truncate_corners then
+    3 * outer_ring * (outer_ring + 1) - 5
+  else
+    3 * outer_ring * (outer_ring + 1) + 1
+
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let cutout_pin_count [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 76 0 76 75]
+  (outer_ring: UInt64.t) (truncate_corners: bool) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:cutout_pin_count requires] ([@stop_split] [@expl:cutout_pin_count requires #0] [%#scutout'8] UInt64.t'int outer_ring
+    <= UInt64.t'int const_CUTOUT_MAX_RING)
+  /\ ([@stop_split] [@expl:cutout_pin_count requires #1] [%#scutout'9] not truncate_corners
+  \/ ge_log_Int (UInt64.t'int outer_ring) 2)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.mul [%#scutout'0] {[%#scutout] (3: UInt64.t)} {outer_ring} (fun (_x: UInt64.t) -> [ &_20 <- _x ] s1)
+    | s1 = UInt64.add [%#scutout'2] {outer_ring} {[%#scutout'1] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_22 <- _x ] s2)
+    | s2 = UInt64.mul [%#scutout'3] {_20} {_22} (fun (_x: UInt64.t) -> [ &_19 <- _x ] s3)
+    | s3 = UInt64.add [%#scutout'5] {_19} {[%#scutout'4] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &full <- _x ] s4)
+    | s4 = any [ br0 -> {truncate_corners = false} (! bb2) | br1 -> {truncate_corners} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = UInt64.sub [%#scutout'7] {full} {[%#scutout'6] (6: UInt64.t)} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ]
+  | bb2 = s0 [ s0 = [ &_ret <- full ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & outer_ring: UInt64.t = outer_ring
+  | & truncate_corners: bool = truncate_corners
+  | & full: UInt64.t = Any.any_l ()
+  | & _19: UInt64.t = Any.any_l ()
+  | & _20: UInt64.t = Any.any_l ()
+  | & _22: UInt64.t = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:cutout_pin_count ensures] ([@stop_split] [@expl:cutout_pin_count ensures #0] [%#scutout'10] ge_log_Int (UInt64.t'int result) 1)
+    /\ ([@stop_split] [@expl:cutout_pin_count ensures #1] [%#scutout'11] UInt64.t'int result
+      = cutout_pin_count_spec (UInt64.t'int outer_ring) truncate_corners)
+    /\ ([@stop_split] [@expl:cutout_pin_count ensures #2] [%#scutout'12] not truncate_corners
+      -> UInt64.t'int result = 3 * UInt64.t'int outer_ring * (UInt64.t'int outer_ring + 1) + 1)
+    /\ ([@stop_split] [@expl:cutout_pin_count ensures #3] [%#scutout'13] truncate_corners
+    -> UInt64.t'int result = 3 * UInt64.t'int outer_ring * (UInt64.t'int outer_ring + 1) - 5)}
+    (! return {result}) ]

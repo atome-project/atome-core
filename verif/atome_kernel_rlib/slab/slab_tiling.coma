@@ -1,0 +1,47 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 111 0 111 52 *)
+
+let%span sslab = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 106 11 106 66
+let%span sslab'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 107 11 107 28
+let%span sslab'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 108 10 108 19
+let%span sslab'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 109 10 109 41
+let%span sslab'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 110 10 110 43
+let%span sslab'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 37 11 37 27
+let%span sslab'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 38 10 38 24
+let%span sslab'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 43 39 45
+
+use int.Int
+
+function mul_le_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 0 39 42] (a: int) (b: int) (c: int) : ()
+ = [%#sslab'6] ()
+
+axiom mul_le_mono_spec: forall a: int, b: int, c: int. ([%#sslab'4] a <= b /\ 0 <= c) -> ([%#sslab'5] a * c <= b * c)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant n : int
+
+constant n_s : int
+
+constant c : int
+
+constant s : int
+
+function slab_tiling [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 111 0 111 52] (n: int) (n_s: int) (c: int) (s: int) : ()
+
+goal vc_slab_tiling: ([%#sslab] 1 <= c /\ 1 <= n_s /\ (n_s - 1) * c < n /\ n <= n_s * c)
+  -> ([%#sslab'0] 0 <= s /\ s < n_s)
+  -> (if s + 1 < n_s then
+    ([@stop_split] [@expl:mul_le_mono requires] [%#sslab'4] s + 1 <= n_s - 1 /\ 0 <= c)
+    /\ (([@stop_split] [@expl:mul_le_mono ensures] [%#sslab'5] (s + 1) * c <= (n_s - 1) * c)
+    -> (let _ = mul_le_mono (s + 1) (n_s
+    - 1) c in [@stop_split] [@expl:slab_tiling ensures] ([@stop_split] [@expl:slab_tiling ensures #0] [%#sslab'1] s * c
+      < n)
+    /\ ([@stop_split] [@expl:slab_tiling ensures #1] [%#sslab'2] s + 1 < n_s -> (s + 1) * c < n)
+    /\ ([@stop_split] [@expl:slab_tiling ensures #2] [%#sslab'3] s + 1 = n_s -> n <= (s + 1) * c)))
+  else
+    [@stop_split] [@expl:slab_tiling ensures] ([@stop_split] [@expl:slab_tiling ensures #0] [%#sslab'1] s * c < n)
+    /\ ([@stop_split] [@expl:slab_tiling ensures #1] [%#sslab'2] s + 1 < n_s -> (s + 1) * c < n)
+    /\ ([@stop_split] [@expl:slab_tiling ensures #2] [%#sslab'3] s + 1 = n_s -> n <= (s + 1) * c)
+  )

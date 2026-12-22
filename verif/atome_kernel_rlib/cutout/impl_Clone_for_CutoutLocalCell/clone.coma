@@ -1,0 +1,18 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 38 9 38 26 *)
+
+(* <cutout::CutoutLocalCell as std::clone::Clone> *)
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_CutoutLocalCell = Pin UInt64.t | Rim UInt64.t UInt64.t
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_CutoutLocalCell [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 38 9 38 26]
+  (self: t_CutoutLocalCell) (return (x: t_CutoutLocalCell)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_CutoutLocalCell = Any.any_l () | & self: t_CutoutLocalCell = self ])
+  [ return (result: t_CutoutLocalCell) -> (! return {result}) ]

@@ -1,0 +1,64 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 39 0 39 79 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 38 10 38 15
+let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 35 11 35 43
+let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 36 11 36 48
+let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 37 10 37 28
+let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 27 8 29 96
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate is_exclusive_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 25 0 25 71] (counts: Seq.seq UInt64.t) (ptr: Seq.seq UInt64.t) =
+  [%#sprefix'3] Seq.length ptr = Seq.length counts + 1
+  /\ UInt64.t'int (Seq.get ptr 0) = 0
+  /\ (forall i: int. 0 <= i /\ i < Seq.length counts
+    -> UInt64.t'int (Seq.get ptr (i + 1)) = UInt64.t'int (Seq.get ptr i) + UInt64.t'int (Seq.get counts i))
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant counts : Seq.seq UInt64.t
+
+constant ptr : Seq.seq UInt64.t
+
+constant a : int
+
+constant b : int
+
+function exclusive_prefix_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 39 0 39 79] (counts: Seq.seq UInt64.t) (ptr: Seq.seq UInt64.t) (a: int) (b: int) : ()
+
+goal vc_exclusive_prefix_le: ([%#sprefix'0] is_exclusive_prefix counts ptr)
+  -> ([%#sprefix'1] 0 <= a /\ a <= b /\ b <= Seq.length counts)
+  -> (if a < b then
+    (([@stop_split] [@expl:exclusive_prefix_le requires] ([@stop_split] [@expl:exclusive_prefix_le requires #0] [%#sprefix'0] is_exclusive_prefix counts ptr)
+        /\ ([@stop_split] [@expl:exclusive_prefix_le requires #1] [%#sprefix'1] 0 <= a + 1
+        /\ a + 1 <= b /\ b <= Seq.length counts))
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#sprefix] b - a) ([%#sprefix] b - (a + 1))))
+    /\ (([@stop_split] [@expl:exclusive_prefix_le ensures] [%#sprefix'2] UInt64.t'int (Seq.get ptr (a + 1))
+      <= UInt64.t'int (Seq.get ptr b))
+    -> (let _ = exclusive_prefix_le counts ptr (a
+    + 1) b in [@stop_split] [@expl:exclusive_prefix_le ensures] [%#sprefix'2] UInt64.t'int (Seq.get ptr a)
+    <= UInt64.t'int (Seq.get ptr b)))
+  else
+    [@stop_split] [@expl:exclusive_prefix_le ensures] [%#sprefix'2] UInt64.t'int (Seq.get ptr a)
+    <= UInt64.t'int (Seq.get ptr b)
+  )

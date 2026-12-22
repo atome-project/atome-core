@@ -1,0 +1,52 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 64 0 64 87 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sanderson = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 66 19 66 30
+let%span sanderson'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 68 8 68 22
+let%span sanderson'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 70 8 70 26
+let%span sanderson'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 59 11 59 74
+let%span sanderson'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 60 10 60 25
+let%span sanderson'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 61 10 62 73
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let anderson_ring_col [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/anderson.rs" 64 0 64 87]
+  (head: UInt64.t) (len: UInt64.t) (m_aa: UInt64.t) (age_idx: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:anderson_ring_col requires] [%#sanderson'2] ge_log_Int (UInt64.t'int m_aa) 1
+  /\ UInt64.t'int head < UInt64.t'int m_aa
+  /\ UInt64.t'int len <= UInt64.t'int m_aa /\ UInt64.t'int age_idx < UInt64.t'int len}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.sub [%#sanderson] {m_aa} {head} (fun (_x: UInt64.t) -> [ &tail_cap <- _x ] s1)
+    | s1 = [ &_19 <- UInt64.lt age_idx tail_cap ] s2
+    | s2 = any [ br0 -> {_19 = false} (! bb2) | br1 -> {_19} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = UInt64.add [%#sanderson'0] {head} {age_idx} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s1) | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = UInt64.sub [%#sanderson'1] {age_idx} {tail_cap} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & head: UInt64.t = head
+  | & m_aa: UInt64.t = m_aa
+  | & age_idx: UInt64.t = age_idx
+  | & tail_cap: UInt64.t = Any.any_l ()
+  | & _19: bool = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:anderson_ring_col ensures] ([@stop_split] [@expl:anderson_ring_col ensures #0] [%#sanderson'3] UInt64.t'int result
+      < UInt64.t'int m_aa)
+    /\ ([@stop_split] [@expl:anderson_ring_col ensures #1] [%#sanderson'4] UInt64.t'int head + UInt64.t'int age_idx
+        < UInt64.t'int m_aa
+      /\ UInt64.t'int result = UInt64.t'int head + UInt64.t'int age_idx
+    \/ ge_log_Int (UInt64.t'int head + UInt64.t'int age_idx) (UInt64.t'int m_aa)
+    /\ UInt64.t'int result = UInt64.t'int head + UInt64.t'int age_idx - UInt64.t'int m_aa)}
+    (! return {result}) ]

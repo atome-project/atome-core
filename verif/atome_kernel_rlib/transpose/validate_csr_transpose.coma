@@ -1,0 +1,206 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 297 0 305 9 *)
+
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sbsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 25 8 28 41
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 47 11 47 32
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 48 11 48 31
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 49 10 49 66
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 19 8 23 84
+let%span stranspose = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 306 4 306 49
+let%span stranspose'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 307 11 307 67
+let%span stranspose'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 308 11 308 26
+let%span stranspose'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 308 30 308 43
+let%span stranspose'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 309 11 309 21
+let%span stranspose'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 309 25 309 38
+let%span stranspose'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 310 11 312 9
+let%span stranspose'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 313 11 315 9
+let%span stranspose'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 306 4 315 9
+let%span stranspose'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 293 11 293 30
+let%span stranspose'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 294 11 294 30
+let%span stranspose'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 295 10 295 106
+let%span stranspose'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 125 11 125 32
+let%span stranspose'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 126 11 126 31
+let%span stranspose'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 127 10 127 73
+let%span stranspose'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 171 11 171 53
+let%span stranspose'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 172 11 172 57
+let%span stranspose'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 173 11 173 68
+let%span stranspose'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 174 11 174 42
+let%span stranspose'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 175 10 175 101
+let%span stranspose'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 226 11 226 53
+let%span stranspose'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 227 11 227 57
+let%span stranspose'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 228 11 228 68
+let%span stranspose'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 229 11 229 42
+let%span stranspose'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 230 10 230 100
+let%span stranspose'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 115 8 120 89
+let%span stranspose'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 55 8 56 64
+let%span stranspose'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 72 8 76 43
+let%span stranspose'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 92 8 98 37
+
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+constant const_MAX'0: UInt32.t = (4294967295: UInt32.t)
+
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 17 0 17 87] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
+  [%#scsr'2] Seq.length indptr = n_rows + 1
+  /\ UInt32.t'int (Seq.get indptr 0) = 0
+  /\ UInt32.t'int (Seq.get indptr n_rows) = Seq.length indices
+  /\ (forall r: int. 0 <= r /\ r < n_rows -> UInt32.t'int (Seq.get indptr r) <= UInt32.t'int (Seq.get indptr (r + 1)))
+  /\ (forall k: int. 0 <= k /\ k < Seq.length indices -> UInt32.t'int (Seq.get indices k) < n_cols)
+
+let validate_csr (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t)
+  (indices: Slice64.slice UInt32.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr requires] ([@stop_split] [@expl:validate_csr requires #0] [%#scsr] UInt64.t'int n_rows
+    < UInt64.t'int const_MAX)
+  /\ ([@stop_split] [@expl:validate_csr requires #1] [%#scsr'0] UInt64.t'int n_cols <= UInt32.t'int const_MAX'0)}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr ensures] [%#scsr'1] result
+    = csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices)}
+    (! return {result}) ]
+
+predicate row_cols_strictly_sorted [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 19 0 23 9] (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (n_rows: int) =
+  [%#sbsr] forall r: int, a: int, b: int. 0 <= r
+      /\ r < n_rows /\ UInt32.t'int (Seq.get indptr r) <= a /\ a < b /\ b < UInt32.t'int (Seq.get indptr (r + 1))
+    -> UInt32.t'int (Seq.get indices a) < UInt32.t'int (Seq.get indices b)
+
+predicate csr_sorted_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 48 0 53 9] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
+  [%#stranspose'25] csr_valid n_rows n_cols indptr indices /\ row_cols_strictly_sorted indptr indices n_rows
+
+let validate_csr_sorted (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t)
+  (indices: Slice64.slice UInt32.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr_sorted requires] ([@stop_split] [@expl:validate_csr_sorted requires #0] [%#stranspose'11] UInt64.t'int n_rows
+    < UInt64.t'int const_MAX)
+  /\ ([@stop_split] [@expl:validate_csr_sorted requires #1] [%#stranspose'12] UInt64.t'int n_cols
+  <= UInt32.t'int const_MAX'0)}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr_sorted ensures] [%#stranspose'13] result
+    = csr_sorted_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices)}
+    (! return {result}) ]
+
+let len_u32 (self_: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+let len_usize (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate csr_transpose_map_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 63 0 70 9] (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (t_indptr: Seq.seq UInt32.t) (t_indices: Seq.seq UInt32.t) (perm: Seq.seq UInt64.t) =
+  [%#stranspose'26] forall c: int, kt: int. 0 <= c
+      /\ c < n_cols /\ UInt32.t'int (Seq.get t_indptr c) <= kt /\ kt < UInt32.t'int (Seq.get t_indptr (c + 1))
+    -> UInt32.t'int (Seq.get indptr (UInt32.t'int (Seq.get t_indices kt))) <= UInt64.t'int (Seq.get perm kt)
+    /\ UInt64.t'int (Seq.get perm kt) < UInt32.t'int (Seq.get indptr (UInt32.t'int (Seq.get t_indices kt) + 1))
+    /\ UInt32.t'int (Seq.get indices (UInt64.t'int (Seq.get perm kt))) = c
+
+let validate_csr_transpose_map (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t)
+  (indices: Slice64.slice UInt32.t) (t_indptr: Slice64.slice UInt32.t) (t_indices: Slice64.slice UInt32.t)
+  (perm: Slice64.slice UInt64.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr_transpose_map requires] ([@stop_split] [@expl:validate_csr_transpose_map requires #0] [%#stranspose'14] UInt64.t'int n_rows
+      < UInt32.t'int const_MAX'0
+    /\ UInt64.t'int n_cols < UInt32.t'int const_MAX'0)
+  /\ ([@stop_split] [@expl:validate_csr_transpose_map requires #1] [%#stranspose'15] csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices))
+  /\ ([@stop_split] [@expl:validate_csr_transpose_map requires #2] [%#stranspose'16] csr_sorted_valid (UInt64.t'int n_cols) (UInt64.t'int n_rows) (Slice64.view t_indptr) (Slice64.view t_indices))
+  /\ ([@stop_split] [@expl:validate_csr_transpose_map requires #3] [%#stranspose'17] Seq.length (Slice64.view perm)
+  = Seq.length (Slice64.view t_indices))}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr_transpose_map ensures] [%#stranspose'18] result
+    = csr_transpose_map_valid (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices) (Slice64.view t_indptr) (Slice64.view t_indices) (Slice64.view perm)}
+    (! return {result}) ]
+
+predicate csr_transpose_complete [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 83 0 90 9] (n_rows: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (t_indptr: Seq.seq UInt32.t) (t_indices: Seq.seq UInt32.t) (perm: Seq.seq UInt64.t) =
+  [%#stranspose'27] forall r: int, k: int. 0 <= r
+      /\ r < n_rows /\ UInt32.t'int (Seq.get indptr r) <= k /\ k < UInt32.t'int (Seq.get indptr (r + 1))
+    -> (exists kt: int. UInt32.t'int (Seq.get t_indptr (UInt32.t'int (Seq.get indices k))) <= kt
+      /\ kt < UInt32.t'int (Seq.get t_indptr (UInt32.t'int (Seq.get indices k) + 1))
+      /\ UInt32.t'int (Seq.get t_indices kt) = r /\ UInt64.t'int (Seq.get perm kt) = k)
+
+let validate_csr_transpose_complete (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t)
+  (indices: Slice64.slice UInt32.t) (t_indptr: Slice64.slice UInt32.t) (t_indices: Slice64.slice UInt32.t)
+  (perm: Slice64.slice UInt64.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr_transpose_complete requires] ([@stop_split] [@expl:validate_csr_transpose_complete requires #0] [%#stranspose'19] UInt64.t'int n_rows
+      < UInt32.t'int const_MAX'0
+    /\ UInt64.t'int n_cols < UInt32.t'int const_MAX'0)
+  /\ ([@stop_split] [@expl:validate_csr_transpose_complete requires #1] [%#stranspose'20] csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices))
+  /\ ([@stop_split] [@expl:validate_csr_transpose_complete requires #2] [%#stranspose'21] csr_sorted_valid (UInt64.t'int n_cols) (UInt64.t'int n_rows) (Slice64.view t_indptr) (Slice64.view t_indices))
+  /\ ([@stop_split] [@expl:validate_csr_transpose_complete requires #3] [%#stranspose'22] Seq.length (Slice64.view perm)
+  = Seq.length (Slice64.view t_indices))}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr_transpose_complete ensures] [%#stranspose'23] result
+    = csr_transpose_complete (UInt64.t'int n_rows) (Slice64.view indptr) (Slice64.view indices) (Slice64.view t_indptr) (Slice64.view t_indices) (Slice64.view perm)}
+    (! return {result}) ]
+
+predicate csr_transpose_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 105 0 113 9] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (t_indptr: Seq.seq UInt32.t) (t_indices: Seq.seq UInt32.t) (perm: Seq.seq UInt64.t) =
+  [%#stranspose'24] csr_valid n_rows n_cols indptr indices
+  /\ csr_sorted_valid n_cols n_rows t_indptr t_indices
+  /\ Seq.length t_indices = Seq.length indices
+  /\ Seq.length perm = Seq.length indices
+  /\ csr_transpose_map_valid n_cols indptr indices t_indptr t_indices perm
+  /\ csr_transpose_complete n_rows indptr indices t_indptr t_indices perm
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_csr_transpose [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 297 0 305 9]
+  (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t) (indices: Slice64.slice UInt32.t)
+  (t_indptr: Slice64.slice UInt32.t) (t_indices: Slice64.slice UInt32.t) (perm: Slice64.slice UInt64.t)
+  (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr_transpose requires] ([@stop_split] [@expl:validate_csr_transpose requires #0] [%#stranspose'8] UInt64.t'int n_rows
+    < UInt32.t'int const_MAX'0)
+  /\ ([@stop_split] [@expl:validate_csr_transpose requires #1] [%#stranspose'9] UInt64.t'int n_cols
+  < UInt32.t'int const_MAX'0)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = validate_csr [%#stranspose] {n_rows} {n_cols} {indptr} {indices} (fun (_x: bool) -> [ &_20 <- _x ] s1)
+    | s1 = any [ br0 -> {_20 = false} (! bb18) | br1 -> {_20} (! bb2) ] ]
+  | bb2 = s0
+    [ s0 = validate_csr_sorted [%#stranspose'0] {n_cols} {n_rows} {t_indptr} {t_indices}
+        (fun (_x: bool) -> [ &_25 <- _x ] s1)
+    | s1 = any [ br0 -> {_25 = false} (! bb18) | br1 -> {_25} (! bb4) ] ]
+  | bb4 = s0
+    [ s0 = len_u32 [%#stranspose'1] {t_indices} (fun (_x: UInt64.t) -> [ &_31 <- _x ] s1)
+    | s1 = len_u32 [%#stranspose'2] {indices} (fun (_x: UInt64.t) -> [ &_33 <- _x ] s2)
+    | s2 = [ &_30 <- _31 = _33 ] s3
+    | s3 = any [ br0 -> {_30 = false} (! bb18) | br1 -> {_30} (! bb7) ] ]
+  | bb7 = s0
+    [ s0 = len_usize [%#stranspose'3] {perm} (fun (_x: UInt64.t) -> [ &_36 <- _x ] s1)
+    | s1 = len_u32 [%#stranspose'4] {indices} (fun (_x: UInt64.t) -> [ &_38 <- _x ] s2)
+    | s2 = [ &_35 <- _36 = _38 ] s3
+    | s3 = any [ br0 -> {_35 = false} (! bb18) | br1 -> {_35} (! bb10) ] ]
+  | bb10 = s0
+    [ s0 = validate_csr_transpose_map [%#stranspose'5] {n_rows} {n_cols} {indptr} {indices} {t_indptr} {t_indices}
+        {perm} (fun (_x: bool) -> [ &_40 <- _x ] s1)
+    | s1 = any [ br0 -> {_40 = false} (! bb18) | br1 -> {_40} (! bb12) ] ]
+  | bb12 = s0
+    [ s0 = validate_csr_transpose_complete [%#stranspose'6] {n_rows} {n_cols} {indptr} {indices} {t_indptr} {t_indices}
+        {perm} (fun (_x: bool) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ]
+  | bb18 = s0 [ s0 = [ &_ret <- [%#stranspose'7] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & n_rows: UInt64.t = n_rows
+  | & n_cols: UInt64.t = n_cols
+  | & indptr: Slice64.slice UInt32.t = indptr
+  | & indices: Slice64.slice UInt32.t = indices
+  | & t_indptr: Slice64.slice UInt32.t = t_indptr
+  | & t_indices: Slice64.slice UInt32.t = t_indices
+  | & perm: Slice64.slice UInt64.t = perm
+  | & _20: bool = Any.any_l ()
+  | & _25: bool = Any.any_l ()
+  | & _30: bool = Any.any_l ()
+  | & _31: UInt64.t = Any.any_l ()
+  | & _33: UInt64.t = Any.any_l ()
+  | & _35: bool = Any.any_l ()
+  | & _36: UInt64.t = Any.any_l ()
+  | & _38: UInt64.t = Any.any_l ()
+  | & _40: bool = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr_transpose ensures] [%#stranspose'10] result
+    = csr_transpose_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices) (Slice64.view t_indptr) (Slice64.view t_indices) (Slice64.view perm)}
+    (! return {result}) ]

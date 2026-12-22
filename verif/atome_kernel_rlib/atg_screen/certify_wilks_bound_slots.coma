@@ -1,0 +1,194 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 209 0 209 74 *)
+
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 210 12 210 33
+let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 211 13 211 33
+let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 212 34 212 35
+let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 213 8 213 13
+let%span satg_screen'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 215 21 215 45
+let%span satg_screen'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 216 8 216 31
+let%span satg_screen'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 218 13 218 43
+let%span satg_screen'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 219 35 219 36
+let%span satg_screen'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 220 8 220 13
+let%span satg_screen'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 222 21 222 45
+let%span satg_screen'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 223 21 223 45
+let%span satg_screen'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 224 8 224 31
+let%span satg_screen'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 224 35 224 58
+let%span satg_screen'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 224 8 224 58
+let%span satg_screen'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 195 10 195 64
+let%span satg_screen'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 196 10 197 13
+let%span satg_screen'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 198 10 199 60
+let%span satg_screen'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 200 10 201 60
+let%span satg_screen'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 202 10 203 60
+let%span satg_screen'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 204 10 205 85
+let%span satg_screen'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 206 10 207 85
+let%span swilks = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 30 10 30 39
+let%span swilks'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 31 10 31 34
+let%span swilks'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 32 10 32 46
+let%span swilks'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 33 10 33 47
+let%span swilks'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 34 10 34 36
+let%span swilks'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 53 11 53 38
+let%span swilks'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 54 10 54 32
+let%span swilks'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 55 10 55 22
+let%span swilks'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 79 10 79 43
+let%span swilks'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 80 10 80 34
+let%span swilks'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 81 10 81 47
+let%span swilks'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 82 10 82 36
+let%span swilks'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 62 11 62 38
+let%span swilks'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 63 10 63 31
+let%span swilks'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 64 10 64 22
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_bool (self_: Slice64.slice bool) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+let wilks_order_95_95 (n: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:wilks_order_95_95 ensures] ([@stop_split] [@expl:wilks_order_95_95 ensures #0] [%#swilks] UInt64.t'int result
+        <= 3
+      /\ UInt64.t'int result <= UInt64.t'int n)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #1] [%#swilks'0] UInt64.t'int n < 59 -> UInt64.t'int result = 0)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #2] [%#swilks'1] 59 <= UInt64.t'int n /\ UInt64.t'int n < 93
+      -> UInt64.t'int result = 1)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #3] [%#swilks'2] 93 <= UInt64.t'int n /\ UInt64.t'int n < 124
+      -> UInt64.t'int result = 2)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #4] [%#swilks'3] 124 <= UInt64.t'int n
+    -> UInt64.t'int result = 3)}
+    (! return {result}) ]
+
+let wilks_upper_index (n: UInt64.t) (order: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:wilks_upper_index requires] [%#swilks'4] 1 <= UInt64.t'int order
+  /\ UInt64.t'int order <= UInt64.t'int n}
+  any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:wilks_upper_index ensures] ([@stop_split] [@expl:wilks_upper_index ensures #0] [%#swilks'5] UInt64.t'int result
+      = UInt64.t'int n - UInt64.t'int order)
+    /\ ([@stop_split] [@expl:wilks_upper_index ensures #1] [%#swilks'6] UInt64.t'int result < UInt64.t'int n)}
+    (! return {result}) ]
+
+let wilks_two_sided_order_95_95 (n: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:wilks_two_sided_order_95_95 ensures] ([@stop_split] [@expl:wilks_two_sided_order_95_95 ensures #0] [%#swilks'7] UInt64.t'int result
+        <= 2
+      /\ 2 * UInt64.t'int result <= UInt64.t'int n)
+    /\ ([@stop_split] [@expl:wilks_two_sided_order_95_95 ensures #1] [%#swilks'8] UInt64.t'int n < 93
+      -> UInt64.t'int result = 0)
+    /\ ([@stop_split] [@expl:wilks_two_sided_order_95_95 ensures #2] [%#swilks'9] 93 <= UInt64.t'int n
+        /\ UInt64.t'int n < 153 -> UInt64.t'int result = 1)
+    /\ ([@stop_split] [@expl:wilks_two_sided_order_95_95 ensures #3] [%#swilks'10] 153 <= UInt64.t'int n
+    -> UInt64.t'int result = 2)}
+    (! return {result}) ]
+
+let wilks_lower_index (n: UInt64.t) (order: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:wilks_lower_index requires] [%#swilks'11] 1 <= UInt64.t'int order
+  /\ UInt64.t'int order <= UInt64.t'int n}
+  any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:wilks_lower_index ensures] ([@stop_split] [@expl:wilks_lower_index ensures #0] [%#swilks'12] UInt64.t'int result
+      = UInt64.t'int order - 1)
+    /\ ([@stop_split] [@expl:wilks_lower_index ensures #1] [%#swilks'13] UInt64.t'int result < UInt64.t'int n)}
+    (! return {result}) ]
+
+type tup2_bool_bool = { f0: bool; f1: bool }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let certify_wilks_bound_slots [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 209 0 209 74]
+  (is_exact_sorted: Slice64.slice bool) (return (x: tup2_bool_bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_bool [%#satg_screen] {is_exact_sorted} (fun (_x: UInt64.t) -> [ &n <- _x ] s1)
+    | s1 = wilks_order_95_95 [%#satg_screen'0] {n} (fun (_x: UInt64.t) -> [ &m1 <- _x ] s2)
+    | s2 = [ &_21 <- m1 = ([%#satg_screen'1] (0: UInt64.t)) ] s3
+    | s3 = any [ br0 -> {_21 = false} (! bb4) | br1 -> {_21} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &upper_1s_exact <- [%#satg_screen'2] false ] s1 | s1 = bb7 ]
+  | bb4 = s0
+    [ s0 = wilks_upper_index [%#satg_screen'3] {n} {m1} (fun (_x: UInt64.t) -> [ &hi_idx <- _x ] s1)
+    | s1 = [ &_26 <- hi_idx ] s2
+    | s2 = [ &_27 <- Slice64.length is_exact_sorted ] s3
+    | s3 = [ &_28 <- UInt64.lt _26 _27 ] s4
+    | s4 = {[@expl:index in bounds] [%#satg_screen'4] _28} s5
+    | s5 = Slice64.get [%#satg_screen'4] <bool> {is_exact_sorted} {_26} (fun (r: bool) -> [ &upper_1s_exact <- r ] s6)
+    | s6 = bb7 ]
+  | bb7 = s0
+    [ s0 = wilks_two_sided_order_95_95 [%#satg_screen'5] {n} (fun (_x: UInt64.t) -> [ &m2 <- _x ] s1)
+    | s1 = [ &_32 <- m2 = ([%#satg_screen'6] (0: UInt64.t)) ] s2
+    | s2 = any [ br0 -> {_32 = false} (! bb10) | br1 -> {_32} (! bb9) ] ]
+  | bb9 = s0 [ s0 = [ &two_sided_exact <- [%#satg_screen'7] false ] s1 | s1 = bb18 ]
+  | bb10 = s0
+    [ s0 = wilks_lower_index [%#satg_screen'8] {n} {m2} (fun (_x: UInt64.t) -> [ &lo_idx <- _x ] s1)
+    | s1 = wilks_upper_index [%#satg_screen'9] {n} {m2} (fun (_x: UInt64.t) -> [ &hi_idx'0 <- _x ] s2)
+    | s2 = [ &_41 <- lo_idx ] s3
+    | s3 = [ &_42 <- Slice64.length is_exact_sorted ] s4
+    | s4 = [ &_43 <- UInt64.lt _41 _42 ] s5
+    | s5 = {[@expl:index in bounds] [%#satg_screen'10] _43} s6
+    | s6 = Slice64.get [%#satg_screen'10] <bool> {is_exact_sorted} {_41} (fun (r: bool) -> [ &_40 <- r ] s7)
+    | s7 = any [ br0 -> {_40 = false} (! bb15) | br1 -> {_40} (! bb14) ] ]
+  | bb14 = s0
+    [ s0 = [ &_44 <- hi_idx'0 ] s1
+    | s1 = [ &_45 <- Slice64.length is_exact_sorted ] s2
+    | s2 = [ &_46 <- UInt64.lt _44 _45 ] s3
+    | s3 = {[@expl:index in bounds] [%#satg_screen'11] _46} s4
+    | s4 = Slice64.get [%#satg_screen'11] <bool> {is_exact_sorted} {_44} (fun (r: bool) -> [ &two_sided_exact <- r ] s5)
+    | s5 = bb18 ]
+  | bb15 = s0 [ s0 = [ &two_sided_exact <- [%#satg_screen'12] false ] s1 | s1 = bb18 ]
+  | bb18 = s0 [ s0 = [ &_ret <- { f0 = upper_1s_exact; f1 = two_sided_exact } ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: tup2_bool_bool = Any.any_l ()
+  | & is_exact_sorted: Slice64.slice bool = is_exact_sorted
+  | & n: UInt64.t = Any.any_l ()
+  | & m1: UInt64.t = Any.any_l ()
+  | & upper_1s_exact: bool = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & hi_idx: UInt64.t = Any.any_l ()
+  | & _26: UInt64.t = Any.any_l ()
+  | & _27: UInt64.t = Any.any_l ()
+  | & _28: bool = Any.any_l ()
+  | & m2: UInt64.t = Any.any_l ()
+  | & two_sided_exact: bool = Any.any_l ()
+  | & _32: bool = Any.any_l ()
+  | & lo_idx: UInt64.t = Any.any_l ()
+  | & hi_idx'0: UInt64.t = Any.any_l ()
+  | & _40: bool = Any.any_l ()
+  | & _41: UInt64.t = Any.any_l ()
+  | & _42: UInt64.t = Any.any_l ()
+  | & _43: bool = Any.any_l ()
+  | & _44: UInt64.t = Any.any_l ()
+  | & _45: UInt64.t = Any.any_l ()
+  | & _46: bool = Any.any_l () ])
+  [ return (result: tup2_bool_bool) ->
+  {[@stop_split] [@expl:certify_wilks_bound_slots ensures] ([@stop_split] [@expl:certify_wilks_bound_slots ensures #0] [%#satg_screen'13] Seq.length (Slice64.view is_exact_sorted)
+        < 59 -> not result.f0 /\ not result.f1)
+    /\ ([@stop_split] [@expl:certify_wilks_bound_slots ensures #1] [%#satg_screen'14] 59
+          <= Seq.length (Slice64.view is_exact_sorted)
+        /\ Seq.length (Slice64.view is_exact_sorted) < 93 -> not result.f1)
+    /\ ([@stop_split] [@expl:certify_wilks_bound_slots ensures #2] [%#satg_screen'15] 59
+          <= Seq.length (Slice64.view is_exact_sorted)
+        /\ Seq.length (Slice64.view is_exact_sorted) < 93
+      -> result.f0 = Seq.get (Slice64.view is_exact_sorted) (Seq.length (Slice64.view is_exact_sorted) - 1))
+    /\ ([@stop_split] [@expl:certify_wilks_bound_slots ensures #3] [%#satg_screen'16] 93
+          <= Seq.length (Slice64.view is_exact_sorted)
+        /\ Seq.length (Slice64.view is_exact_sorted) < 124
+      -> result.f0 = Seq.get (Slice64.view is_exact_sorted) (Seq.length (Slice64.view is_exact_sorted) - 2))
+    /\ ([@stop_split] [@expl:certify_wilks_bound_slots ensures #4] [%#satg_screen'17] 124
+        <= Seq.length (Slice64.view is_exact_sorted)
+      -> result.f0 = Seq.get (Slice64.view is_exact_sorted) (Seq.length (Slice64.view is_exact_sorted) - 3))
+    /\ ([@stop_split] [@expl:certify_wilks_bound_slots ensures #5] [%#satg_screen'18] 93
+          <= Seq.length (Slice64.view is_exact_sorted)
+        /\ Seq.length (Slice64.view is_exact_sorted) < 153
+      -> result.f1
+      = (Seq.get (Slice64.view is_exact_sorted) 0
+      /\ Seq.get (Slice64.view is_exact_sorted) (Seq.length (Slice64.view is_exact_sorted) - 1)))
+    /\ ([@stop_split] [@expl:certify_wilks_bound_slots ensures #6] [%#satg_screen'19] 153
+      <= Seq.length (Slice64.view is_exact_sorted)
+    -> result.f1
+    = (Seq.get (Slice64.view is_exact_sorted) 1
+    /\ Seq.get (Slice64.view is_exact_sorted) (Seq.length (Slice64.view is_exact_sorted) - 2)))}
+    (! return {result}) ]

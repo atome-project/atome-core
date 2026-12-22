@@ -1,0 +1,97 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 223 0 223 77 *)
+
+let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
+let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span satg_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 224 23 224 24
+let%span satg_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 225 15 225 20
+let%span satg_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 227 42 227 56
+let%span satg_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 227 20 227 57
+let%span satg_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 228 15 228 20
+let%span satg_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 230 45 230 59
+let%span satg_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 230 20 230 60
+let%span satg_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 231 15 231 20
+let%span satg_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 217 10 217 105
+let%span satg_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 218 10 221 83
+let%span satg_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 223 0 223 77
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_ANTI_BLOAT_DEN: UInt64.t = [%#satg_layout'9] (20: UInt64.t)
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+    (! return {result}) ]
+
+let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Some f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+constant const_ANTI_BLOAT_NUM: UInt64.t = [%#satg_layout'9] (17: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let passes_anti_bloat_ratio [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 223 0 223 77]
+  (tt_params: UInt64.t) (dense_params: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_10 <- dense_params = ([%#satg_layout] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_10 = false} (! bb2) | br1 -> {_10} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- [%#satg_layout'0] false ] s1 | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = checked_mul [%#satg_layout'2] {tt_params} {[%#satg_layout'1] const_ANTI_BLOAT_DEN}
+        (fun (_x: t_Option_usize) -> [ &_15 <- _x ] s1)
+    | s1 = any [ br0 -> {_15 = None} (! bb6) | br1 (x0: UInt64.t) -> {_15 = Some x0} (! bb5) ] ]
+  | bb6 = s0 [ s0 = [ &_ret <- [%#satg_layout'3] false ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = elim_Some {_15} (fun (r0: UInt64.t) -> [ &lhs <- r0 ] s1)
+    | s1 = checked_mul [%#satg_layout'5] {dense_params} {[%#satg_layout'4] const_ANTI_BLOAT_NUM}
+        (fun (_x: t_Option_usize) -> [ &_20 <- _x ] s2)
+    | s2 = any [ br0 -> {_20 = None} (! bb10) | br1 (x0: UInt64.t) -> {_20 = Some x0} (! bb9) ] ]
+  | bb10 = s0 [ s0 = [ &_ret <- [%#satg_layout'6] false ] s1 | s1 = return {_ret} ]
+  | bb9 = s0
+    [ s0 = elim_Some {_20} (fun (r0: UInt64.t) -> [ &rhs <- r0 ] s1)
+    | s1 = [ &_ret <- UInt64.le lhs rhs ] s2
+    | s2 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & tt_params: UInt64.t = tt_params
+  | & dense_params: UInt64.t = dense_params
+  | & _10: bool = Any.any_l ()
+  | & lhs: UInt64.t = Any.any_l ()
+  | & _15: t_Option_usize = Any.any_l ()
+  | & rhs: UInt64.t = Any.any_l ()
+  | & _20: t_Option_usize = Any.any_l () ])
+  [ return (result: bool) ->
+  {[@stop_split] [@expl:passes_anti_bloat_ratio ensures] ([@stop_split] [@expl:passes_anti_bloat_ratio ensures #0] [%#satg_layout'7] result
+      -> gt_log_Int (UInt64.t'int dense_params) 0
+      /\ UInt64.t'int tt_params * UInt64.t'int const_ANTI_BLOAT_DEN
+      <= UInt64.t'int dense_params * UInt64.t'int const_ANTI_BLOAT_NUM)
+    /\ ([@stop_split] [@expl:passes_anti_bloat_ratio ensures #1] [%#satg_layout'8] gt_log_Int (UInt64.t'int dense_params) 0
+      /\ UInt64.t'int tt_params * UInt64.t'int const_ANTI_BLOAT_DEN <= UInt64.t'int const_MAX
+      /\ UInt64.t'int dense_params * UInt64.t'int const_ANTI_BLOAT_NUM <= UInt64.t'int const_MAX
+    -> result
+    = (UInt64.t'int tt_params * UInt64.t'int const_ANTI_BLOAT_DEN
+    <= UInt64.t'int dense_params * UInt64.t'int const_ANTI_BLOAT_NUM))}
+    (! return {result}) ]

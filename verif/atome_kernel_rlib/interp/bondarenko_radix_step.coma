@@ -1,0 +1,28 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 99 0 99 64 *)
+
+let%span sinterp = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 96 11 96 49
+let%span sinterp'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 97 10 97 33
+let%span sinterp'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 98 10 98 26
+
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : int
+
+constant x_n : int
+
+constant y : int
+
+constant y_n : int
+
+function bondarenko_radix_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 99 0 99 64] (x: int) (x_n: int) (y: int) (y_n: int) : ()
+
+goal vc_bondarenko_radix_step: ([%#sinterp] 0 <= x /\ x < x_n /\ 0 <= y /\ y < y_n)
+  -> ([@stop_split] [@expl:bondarenko_radix_step ensures] ([@stop_split] [@expl:bondarenko_radix_step ensures #0] [%#sinterp'0] x
+        * y_n
+      + y
+    < x_n * y_n)
+  /\ ([@stop_split] [@expl:bondarenko_radix_step ensures #1] [%#sinterp'1] 0 <= x * y_n + y))

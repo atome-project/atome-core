@@ -1,0 +1,56 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 46 0 46 60 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span shdf5_schema = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 45 10 45 11
+let%span shdf5_schema'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 43 11 43 36
+let%span shdf5_schema'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 44 10 44 44
+let%span shdf5_schema'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 24 10 24 11
+let%span shdf5_schema'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 27 8 31 9
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function shape_product_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 25 0 25 60] (dims: Seq.seq UInt64.t) (k: int) : int
+
+axiom shape_product_prefix_def:
+  forall dims: Seq.seq UInt64.t, k: int [shape_product_prefix dims k]. shape_product_prefix dims k
+    = ([%#shdf5_schema'3] if k <= 0 then 1 else shape_product_prefix dims (k - 1) * UInt64.t'int (Seq.get dims (k - 1)))
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant dims : Seq.seq UInt64.t
+
+constant k : int
+
+function shape_product_prefix_nonneg [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 46 0 46 60] (dims: Seq.seq UInt64.t) (k: int) : ()
+
+goal vc_shape_product_prefix_nonneg: ([%#shdf5_schema'0] 0 <= k /\ k <= Seq.length dims)
+  -> (if gt_log_Int k 0 then
+    (([@stop_split] [@expl:shape_product_prefix_nonneg requires] [%#shdf5_schema'0] 0 <= k - 1
+        /\ k - 1 <= Seq.length dims)
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#shdf5_schema] k) ([%#shdf5_schema] k - 1)))
+    /\ (([@stop_split] [@expl:shape_product_prefix_nonneg ensures] [%#shdf5_schema'1] ge_log_Int (shape_product_prefix dims (k
+      - 1)) 0)
+    -> (let _ = shape_product_prefix_nonneg dims (k
+    - 1) in [@stop_split] [@expl:shape_product_prefix_nonneg ensures] [%#shdf5_schema'1] ge_log_Int (shape_product_prefix dims k) 0))
+  else
+    [@stop_split] [@expl:shape_product_prefix_nonneg ensures] [%#shdf5_schema'1] ge_log_Int (shape_product_prefix dims k) 0
+  )

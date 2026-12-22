@@ -1,0 +1,28 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 0 32 59 *)
+
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
+
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : int
+
+constant x_n : int
+
+constant y : int
+
+constant y_n : int
+
+function radix_step_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 0 32 59] (x: int) (x_n: int) (y: int) (y_n: int) : ()
+
+goal vc_radix_step_bound: ([%#sbatch_layout] 0 <= x /\ x < x_n /\ 0 <= y /\ y < y_n)
+  -> ([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'0] x
+        * y_n
+      + y
+    < x_n * y_n)
+  /\ ([@stop_split] [@expl:radix_step_bound ensures #1] [%#sbatch_layout'1] 0 <= x * y_n + y))

@@ -1,0 +1,52 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 98 0 103 9 *)
+
+let%span satg_codec = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 104 13 104 14
+let%span satg_codec'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 105 20 105 36
+let%span satg_codec'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 107 29 107 30
+let%span satg_codec'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 107 21 107 30
+let%span satg_codec'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 104 4 108 26
+let%span satg_codec'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 91 10 92 70
+let%span satg_codec'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 98 0 103 9
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_ATG_TT_MAX_MODES: UInt64.t = [%#satg_codec'5] (16: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_atgtt_tt_meta [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_codec.rs" 98 0 103 9]
+  (ndims: UInt64.t) (nperm: UInt64.t) (nranks: UInt64.t) (ncores: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_10 <- UInt64.ge ndims ([%#satg_codec] (2: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_10 = false} (! bb9) | br1 -> {_10} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = [ &_12 <- UInt64.le ndims ([%#satg_codec'0] const_ATG_TT_MAX_MODES) ] s1
+    | s1 = any [ br0 -> {_12 = false} (! bb9) | br1 -> {_12} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_14 <- nperm = ndims ] s1 | s1 = any [ br0 -> {_14 = false} (! bb9) | br1 -> {_14} (! bb3) ] ]
+  | bb3 = s0
+    [ s0 = UInt64.sub [%#satg_codec'2] {ndims} {[%#satg_codec'1] (1: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_19 <- _x ] s1)
+    | s1 = [ &_17 <- nranks = _19 ] s2
+    | s2 = any [ br0 -> {_17 = false} (! bb9) | br1 -> {_17} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- ncores = ndims ] s1 | s1 = return {_ret} ]
+  | bb9 = s0 [ s0 = [ &_ret <- [%#satg_codec'3] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & ndims: UInt64.t = ndims
+  | & nperm: UInt64.t = nperm
+  | & nranks: UInt64.t = nranks
+  | & ncores: UInt64.t = ncores
+  | & _10: bool = Any.any_l ()
+  | & _12: bool = Any.any_l ()
+  | & _14: bool = Any.any_l ()
+  | & _17: bool = Any.any_l ()
+  | & _19: UInt64.t = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_atgtt_tt_meta ensures] [%#satg_codec'4] result
+    = (2 <= UInt64.t'int ndims
+    /\ UInt64.t'int ndims <= UInt64.t'int const_ATG_TT_MAX_MODES
+    /\ UInt64.t'int nperm = UInt64.t'int ndims
+    /\ UInt64.t'int nranks = UInt64.t'int ndims - 1 /\ UInt64.t'int ncores = UInt64.t'int ndims)}
+    (! return {result}) ]

@@ -1,0 +1,60 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 199 0 199 49 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 200 10 200 11
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 200 20 200 21
+let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 200 4 200 44
+let%span shexsym'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 200 31 200 32
+let%span shexsym'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 200 26 200 44
+let%span shexsym'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 197 10 197 42
+let%span shexsym'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 53 16 53 69
+
+use creusot.int.Int32
+use creusot.prelude.Any
+use int.Int
+
+type tup2_Int_Int = { f0: int; f1: int }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate in_sector120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 52 0 52 42] (p: tup2_Int_Int) =
+  [%#shexsym'5] p.f0 = 0 /\ p.f1 = 0 \/ gt_log_Int p.f1 0 /\ ge_log_Int (p.f0 + p.f1) 0
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let sector120_contains [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 199 0 199 49]
+  (q: Int32.t) (r: Int32.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_6 <- q = ([%#shexsym] (0: Int32.t)) ] s1
+    | s1 = any [ br0 -> {_6 = false} (! bb5) | br1 -> {_6} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = [ &_8 <- r = ([%#shexsym'0] (0: Int32.t)) ] s1
+    | s1 = any [ br0 -> {_8 = false} (! bb5) | br1 -> {_8} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- [%#shexsym'1] true ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = [ &_10 <- Int32.gt r ([%#shexsym'2] (0: Int32.t)) ] s1
+    | s1 = any [ br0 -> {_10 = false} (! bb7) | br1 -> {_10} (! bb6) ] ]
+  | bb6 = s0
+    [ s0 = Int32.neg {r} (fun (_x: Int32.t) -> [ &_13 <- _x ] s1)
+    | s1 = [ &_ret <- Int32.ge q _13 ] s2
+    | s2 = return {_ret} ]
+  | bb7 = s0 [ s0 = [ &_ret <- [%#shexsym'3] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & q: Int32.t = q
+  | & r: Int32.t = r
+  | & _6: bool = Any.any_l ()
+  | & _8: bool = Any.any_l ()
+  | & _10: bool = Any.any_l ()
+  | & _13: Int32.t = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:sector120_contains ensures] [%#shexsym'4] result
+    = in_sector120 { f0 = Int32.to_int q; f1 = Int32.to_int r }}
+    (! return {result}) ]

@@ -1,0 +1,89 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 101 0 105 9 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span shdf5_schema = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 106 10 106 49
+let%span shdf5_schema'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 108 16 108 21
+let%span shdf5_schema'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 95 10 99 57
+let%span shdf5_schema'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 55 10 65 1
+let%span shdf5_schema'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 101 0 105 9
+let%span shdf5_schema'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 38 16 38 54
+let%span shdf5_schema'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 24 10 24 11
+let%span shdf5_schema'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 27 8 31 9
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+constant const_HDF5_MAX_RANK: UInt64.t = [%#shdf5_schema'3] (16: UInt64.t)
+
+function shape_product_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 25 0 25 60] (dims: Seq.seq UInt64.t) (k: int) : int
+
+axiom shape_product_prefix_def:
+  forall dims: Seq.seq UInt64.t, k: int [shape_product_prefix dims k]. shape_product_prefix dims k
+    = ([%#shdf5_schema'6] if k <= 0 then 1 else shape_product_prefix dims (k - 1) * UInt64.t'int (Seq.get dims (k - 1)))
+
+function shape_product [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 37 0 37 45] (dims: Seq.seq UInt64.t) : int
+ = [%#shdf5_schema'4] shape_product_prefix dims (Seq.length dims)
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+let checked_hdf5_shape_len (dims: Slice64.slice UInt64.t) (max_elems: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:checked_hdf5_shape_len ensures] [%#shdf5_schema'2] match result with
+      | Some total -> Seq.length (Slice64.view dims) <= UInt64.t'int const_HDF5_MAX_RANK
+      /\ UInt64.t'int total = shape_product (Slice64.view dims)
+      /\ UInt64.t'int total <= UInt64.t'int max_elems
+      /\ (forall k: int. 1 <= k /\ k <= Seq.length (Slice64.view dims)
+        -> shape_product_prefix (Slice64.view dims) k <= UInt64.t'int const_MAX)
+      | None -> gt_log_Int (Seq.length (Slice64.view dims)) (UInt64.t'int const_HDF5_MAX_RANK)
+      \/ gt_log_Int (shape_product (Slice64.view dims)) (UInt64.t'int max_elems)
+      \/ (exists k: int. 1 <= k
+        /\ k <= Seq.length (Slice64.view dims)
+        /\ gt_log_Int (shape_product_prefix (Slice64.view dims) k) (UInt64.t'int const_MAX))
+      end}
+    (! return {result}) ]
+
+let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Some f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_hdf5_buffer_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hdf5_schema.rs" 101 0 105 9]
+  (dims: Slice64.slice UInt64.t) (expected_len: UInt64.t) (max_elems: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = checked_hdf5_shape_len [%#shdf5_schema] {dims} {max_elems} (fun (_x: t_Option_usize) -> [ &_8 <- _x ] s1)
+    | s1 = any [ br0 -> {_8 = None} (! bb4) | br1 (x0: UInt64.t) -> {_8 = Some x0} (! bb5) ] ]
+  | bb5 = s0
+    [ s0 = elim_Some {_8} (fun (r0: UInt64.t) -> [ &total <- r0 ] s1)
+    | s1 = [ &_ret <- total = expected_len ] s2
+    | s2 = return {_ret} ]
+  | bb4 = s0 [ s0 = [ &_ret <- [%#shdf5_schema'0] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & dims: Slice64.slice UInt64.t = dims
+  | & expected_len: UInt64.t = expected_len
+  | & max_elems: UInt64.t = max_elems
+  | & _8: t_Option_usize = Any.any_l ()
+  | & total: UInt64.t = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_hdf5_buffer_len ensures] [%#shdf5_schema'1] result
+    = (Seq.length (Slice64.view dims) <= UInt64.t'int const_HDF5_MAX_RANK
+    /\ shape_product (Slice64.view dims) = UInt64.t'int expected_len
+    /\ UInt64.t'int expected_len <= UInt64.t'int max_elems
+    /\ not (exists k: int. 1 <= k
+      /\ k <= Seq.length (Slice64.view dims)
+      /\ gt_log_Int (shape_product_prefix (Slice64.view dims) k) (UInt64.t'int const_MAX)))}
+    (! return {result}) ]

@@ -1,0 +1,66 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 110 0 110 85 *)
+
+let%span saggregate = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 109 10 109 15
+let%span saggregate'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 106 11 106 57
+let%span saggregate'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 107 11 107 43
+let%span saggregate'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 108 10 108 34
+let%span saggregate'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 78 8 82 85
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate is_valid_node_indptr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 76 0 76 83] (indptr: Seq.seq UInt64.t) (n_cells: int) (n_nodes: int) =
+  [%#saggregate'3] gt_log_Int n_nodes 0
+  /\ Seq.length indptr = n_nodes + 1
+  /\ UInt64.t'int (Seq.get indptr 0) = 0
+  /\ UInt64.t'int (Seq.get indptr n_nodes) = n_cells
+  /\ (forall a: int. 0 <= a /\ a < n_nodes -> UInt64.t'int (Seq.get indptr a) < UInt64.t'int (Seq.get indptr (a + 1)))
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant indptr : Seq.seq UInt64.t
+
+constant n_cells : int
+
+constant n_nodes : int
+
+constant a : int
+
+constant b : int
+
+function node_indptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 110 0 110 85] (indptr: Seq.seq UInt64.t) (n_cells: int) (n_nodes: int) (a: int) (b: int) : ()
+
+goal vc_node_indptr_le: ([%#saggregate'0] is_valid_node_indptr indptr n_cells n_nodes)
+  -> ([%#saggregate'1] 0 <= a /\ a <= b /\ b <= n_nodes)
+  -> (if a < b then
+    (([@stop_split] [@expl:node_indptr_le requires] ([@stop_split] [@expl:node_indptr_le requires #0] [%#saggregate'0] is_valid_node_indptr indptr n_cells n_nodes)
+        /\ ([@stop_split] [@expl:node_indptr_le requires #1] [%#saggregate'1] 0 <= a + 1 /\ a + 1 <= b /\ b <= n_nodes))
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#saggregate] b - a) ([%#saggregate] b - (a + 1))))
+    /\ (([@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'2] UInt64.t'int (Seq.get indptr (a + 1))
+      <= UInt64.t'int (Seq.get indptr b))
+    -> (let _ = node_indptr_le indptr n_cells n_nodes (a
+    + 1) b in [@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'2] UInt64.t'int (Seq.get indptr a)
+    <= UInt64.t'int (Seq.get indptr b)))
+  else
+    [@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'2] UInt64.t'int (Seq.get indptr a)
+    <= UInt64.t'int (Seq.get indptr b)
+  )

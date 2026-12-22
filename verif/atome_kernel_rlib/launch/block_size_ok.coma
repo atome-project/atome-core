@@ -1,0 +1,75 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 137 0 137 50 *)
+
+let%span slaunch = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 138 16 138 17
+let%span slaunch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 138 29 138 33
+let%span slaunch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 138 44 138 45
+let%span slaunch'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 139 15 139 20
+let%span slaunch'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 144 13 144 17
+let%span slaunch'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 142 22 142 25
+let%span slaunch'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 131 10 135 18
+
+use creusot.int.UInt32
+use creusot.int.UInt8
+use creusot.prelude.Any
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let block_size_ok [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 137 0 137 50]
+  (rule: UInt8.t) (block: UInt32.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- block = ([%#slaunch] (0: UInt32.t)) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb2) | br1 -> {_7} (! bb6) ] ]
+  | bb2 = s0
+    [ s0 = [ &_9 <- UInt32.gt block ([%#slaunch'0] (1024: UInt32.t)) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb4) | br1 -> {_9} (! bb6) ] ]
+  | bb4 = s0
+    [ s0 = [ &_11 <- UInt8.gt rule ([%#slaunch'1] (2: UInt8.t)) ] s1
+    | s1 = any [ br0 -> {_11 = false} (! bb7) | br1 -> {_11} (! bb6) ] ]
+  | bb6 = s0 [ s0 = [ &_ret <- [%#slaunch'2] false ] s1 | s1 = return {_ret} ]
+  | bb7 = any
+    [ br0 -> {rule = (1: UInt8.t)} (! bb12)
+    | br1 -> {rule = (2: UInt8.t)} (! bb11)
+    | default -> -{rule <> (1: UInt8.t) /\ rule <> (2: UInt8.t)}- (! bb8) ]
+  | bb8 = s0 [ s0 = [ &_ret <- [%#slaunch'3] true ] s1 | s1 = return {_ret} ]
+  | bb11 = any
+    [ br0 -> {block = (1: UInt32.t)} (! bb15)
+    | br1 -> {block = (2: UInt32.t)} (! bb15)
+    | br2 -> {block = (4: UInt32.t)} (! bb15)
+    | br3 -> {block = (8: UInt32.t)} (! bb15)
+    | br4 -> {block = (16: UInt32.t)} (! bb15)
+    | br5 -> {block = (32: UInt32.t)} (! bb15)
+    | br6 -> {block = (64: UInt32.t)} (! bb15)
+    | br7 -> {block = (128: UInt32.t)} (! bb15)
+    | br8 -> {block = (256: UInt32.t)} (! bb15)
+    | default -> -{block <> (1: UInt32.t)
+      /\ block <> (2: UInt32.t)
+      /\ block <> (4: UInt32.t)
+      /\ block <> (8: UInt32.t)
+      /\ block <> (16: UInt32.t)
+      /\ block <> (32: UInt32.t) /\ block <> (64: UInt32.t) /\ block <> (128: UInt32.t) /\ block <> (256: UInt32.t)}-
+      (! bb13) ]
+  | bb13 = s0 [ s0 = [ &_ret <- false ] s1 | s1 = return {_ret} ]
+  | bb15 = s0 [ s0 = [ &_ret <- true ] s1 | s1 = return {_ret} ]
+  | bb12 = s0 [ s0 = [ &_ret <- block = ([%#slaunch'4] (256: UInt32.t)) ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & rule: UInt8.t = rule
+  | & block: UInt32.t = block
+  | & _7: bool = Any.any_l ()
+  | & _9: bool = Any.any_l ()
+  | & _11: bool = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:block_size_ok ensures] [%#slaunch'5] result
+    = (1 <= UInt32.t'int block
+    /\ UInt32.t'int block <= 1024
+    /\ (UInt8.t'int rule = 1 -> UInt32.t'int block = 256)
+    /\ (UInt8.t'int rule <> 2
+      \/ UInt32.t'int block = 1
+      \/ UInt32.t'int block = 2
+      \/ UInt32.t'int block = 4
+      \/ UInt32.t'int block = 8
+      \/ UInt32.t'int block = 16
+      \/ UInt32.t'int block = 32 \/ UInt32.t'int block = 64 \/ UInt32.t'int block = 128 \/ UInt32.t'int block = 256)
+    /\ UInt8.t'int rule <= 2)}
+    (! return {result}) ]

@@ -1,0 +1,19 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 88 0 88 32 *)
+
+let%span satg_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 86 11 86 27
+let%span satg_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 87 10 87 20
+
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : int
+
+constant y : int
+
+function tt_mul_ge [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 88 0 88 32] (x: int) (y: int) : ()
+
+goal vc_tt_mul_ge: ([%#satg_layout] 0 <= x /\ 1 <= y)
+  -> ([@stop_split] [@expl:tt_mul_ge ensures] [%#satg_layout'0] x <= x * y)

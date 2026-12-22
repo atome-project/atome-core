@@ -1,47 +1,25 @@
 # Roadmap — `atome-core`
 
-This roadmap tracks how `atome-core` evolves from a fast-reactor prototype into a general, self-contained multiphysics reactor solver (`M10` to `M35`).
-
-For completed work (`M0`–`M9`), see [Done Milestones](DONE-MILESTONES.md). For release versions (`0.1.0` = `M10` through `1.0.0` = `M35`), see [Changelog](../CHANGELOG.md). For exact numeric pass/fail targets, see [Validation Thresholds](ROADMAP-VALIDATION-THRESHOLDS.md).
+This roadmap covers the **physics-agnostic** numerical foundation (`atome-kernel`, `atome-mesh`, `atome-uq`, `atome-viz`). Nuclear solver and reactor-family milestones live in [`atome-nuclear/doc/ROADMAP.md`](https://github.com/atome-project/atome-nuclear/blob/main/doc/ROADMAP.md).
 
 ---
 
 ## Milestones
 
-### M10 (`v0.1.0`) — Finish the Current Prototype (Before the Repo Split)
-- Fix slow CPU 33-group nodal solves and speed up GPU batch runs by sharing unchanged reactor data across parallel runs.
-- Wire full-core 33-group fuel depletion and transient simulations on GPU.
-- Complete the H100 GPU benchmark alongside G4 Blackwell, A100, L4, and Apple M2 CPU.
+### M15 (`v0.2.0`) — Physics-Agnostic Split *(Status: Complete)*
+- Separated `atome-core` (4 general crates: `atome-kernel`, `atome-mesh`, `atome-uq`, `atome-viz`; `216` Creusot proofs, `11` Kani harnesses) from `atome-nuclear`.
+- Removed `atome-data` dependency from `atome-mesh`; moved `VtkGeometryData` and pure hexagonal symmetry helpers into `atome-mesh`.
 
-### M15 (`v0.2.0`) — Repository Split & Public `atome-sdk`
-- Move the verified solver crates and formal specification documents cleanly into `atome-core`.
-- Introduce the public `atome-sdk` API so reactors are configured from outside the solver.
-- Remove all hard-coded Superphénix constants and move them to `atome-results`.
+### M11 (`v0.3.0`) — Layered Formal Verification *(Status: Next — in [`atome-proof-layering`](https://github.com/atome-project/atome-proof-layering))*
+- Discharge `Rocq` Layer 1 theorems covering Ozaki arithmetic, TT+dyadic quantization, PAV monotonicity, and conditional Wilks screening.
+- Prototype opaque-op SIMD `Lane` traits and host panic-freedom audits for `atome-kernel`, `atome-mesh`, and `atome-uq`.
 
-### M20 (`v0.4.0`) — Support Any Reactor Type (`XYZ` Mesh & New Coolants)
-- Add 3D square/Cartesian `XYZ` geometry alongside hexagonal fast-reactor geometry.
-- Add thermal neutron upscatter, soluble boron searches, and assembly discontinuity factors needed for Light Water Reactors (PWR/BWR/SMR).
-- Support Water/Steam, Lead/LBE, Helium, and Molten Salt coolants in addition to liquid sodium.
-- Extend Creusot and Kani formal proofs to cover the new geometry and coolant models.
+### M20 (`v0.4.0`) — General 3D `XYZ` & Unstructured Meshes *(Status: Planned)*
+- Add Cartesian `XYZ` finite-volume meshes alongside `RZ` and hexagonal meshes in `atome-mesh`.
+- Extend Creusot/Kani contracts for 3D structured indexing and general face-graph topology checks.
 
-### M25 (`v0.6.0`) — Built-In 2D Lattice Solver & Multi-Cycle Burnup
-- Build a native 2D Method of Characteristics (`2D MOC`) lattice solver inside `atome-core` to compute pin form factors and equivalence factors directly.
-- Remove any production reliance on OpenMC for generating lattice data (OpenMC remains an external verification check only).
-- Support multi-cycle refueling, assembly shuffling, cooling periods, and 150–300 tracked isotopes.
+### M30 (`v0.8.0`) — Continuum Mechanics & Multi-Physics Mesh Primitives *(Status: Planned)*
+- Support non-uniform 3D mesh deformation and contact-interface primitives reusable by CFD and thermo-mechanics solvers.
 
-### M30 (`v0.8.0`) — Whole-Plant Thermal-Hydraulics & Core Mechanics
-- Model the full primary and secondary cooling loops (pumps, heat exchangers, plenums, and natural circulation).
-- Add two-phase boiling physics (sodium boiling and water departure from nucleate boiling).
-- Add 3D core mechanics such as wrapper bowing and assembly contact feedback.
-
-### M35 (`v1.0.0`) — Exact Adjoint Sensitivity, Data Assimilation & Optimization
-- Compute exact adjoint sensitivities for power peaks, reactivity coefficients, and end-of-cycle burnup in under a second on GPU.
-- Cross-check analytical sensitivities against Monte Carlo ensemble runs.
-- Add data assimilation (`GLLS`) and gradient-based core design optimization through `atome-sdk`.
-
----
-
-## Companion Roadmaps
-
-- [`atome-ndgen` Roadmap](https://github.com/atome-project/atome-ndgen/blob/main/doc/ROADMAP.md)
-- [`atome-results` Roadmap](https://github.com/atome-project/atome-results/blob/main/doc/ROADMAP.md)
+### M35 (`v1.0.0`) — Differentiable Sparse Linear Algebra *(Status: Planned)*
+- Add verified sparse transpose/adjoint primitives supporting gradient-based optimization across physics domains.

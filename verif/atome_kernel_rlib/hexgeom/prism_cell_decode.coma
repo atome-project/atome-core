@@ -1,0 +1,75 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 198 0 202 26 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 203 14 203 34
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 204 14 204 34
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 205 16 205 27
+let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 206 14 206 25
+let%span shexgeom'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 194 11 194 43
+let%span shexgeom'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 195 10 195 58
+let%span shexgeom'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 196 10 196 80
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type tup3_usize_usize_usize = { f0: UInt64.t; f1: UInt64.t; f2: UInt64.t }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let prism_cell_decode [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 198 0 202 26]
+  (cell: UInt64.t) (n_hex: UInt64.t) (cells_per_hex: UInt64.t) (return (x: tup3_usize_usize_usize)) =
+{[@stop_split] [@expl:prism_cell_decode requires] [%#shexgeom'3] gt_log_Int (UInt64.t'int n_hex) 0
+  /\ gt_log_Int (UInt64.t'int cells_per_hex) 0}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_16 <- cells_per_hex ] s1
+    | s1 = [ &_17 <- _16 = ([%#shexgeom] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:division by zero] [%#shexgeom] not _17} s3
+    | s3 = UInt64.div [%#shexgeom] {cell} {_16} (fun (_x: UInt64.t) -> [ &col <- _x ] s4)
+    | s4 = [ &_20 <- cells_per_hex ] s5
+    | s5 = [ &_21 <- _20 = ([%#shexgeom'0] (0: UInt64.t)) ] s6
+    | s6 = {[@expl:remainder by zero] [%#shexgeom'0] not _21} s7
+    | s7 = UInt64.rem [%#shexgeom'0] {cell} {_20} (fun (_x: UInt64.t) -> [ &sub <- _x ] s8)
+    | s8 = [ &_24 <- n_hex ] s9
+    | s9 = [ &_25 <- _24 = ([%#shexgeom'1] (0: UInt64.t)) ] s10
+    | s10 = {[@expl:division by zero] [%#shexgeom'1] not _25} s11
+    | s11 = UInt64.div [%#shexgeom'1] {col} {_24} (fun (_x: UInt64.t) -> [ &layer <- _x ] s12)
+    | s12 = [ &_28 <- n_hex ] s13
+    | s13 = [ &_29 <- _28 = ([%#shexgeom'2] (0: UInt64.t)) ] s14
+    | s14 = {[@expl:remainder by zero] [%#shexgeom'2] not _29} s15
+    | s15 = UInt64.rem [%#shexgeom'2] {col} {_28} (fun (_x: UInt64.t) -> [ &hex <- _x ] s16)
+    | s16 = [ &_ret <- { f0 = layer; f1 = hex; f2 = sub } ] s17
+    | s17 = return {_ret} ] ]
+  [ & _ret: tup3_usize_usize_usize = Any.any_l ()
+  | & cell: UInt64.t = cell
+  | & n_hex: UInt64.t = n_hex
+  | & cells_per_hex: UInt64.t = cells_per_hex
+  | & col: UInt64.t = Any.any_l ()
+  | & _16: UInt64.t = Any.any_l ()
+  | & _17: bool = Any.any_l ()
+  | & sub: UInt64.t = Any.any_l ()
+  | & _20: UInt64.t = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & layer: UInt64.t = Any.any_l ()
+  | & _24: UInt64.t = Any.any_l ()
+  | & _25: bool = Any.any_l ()
+  | & hex: UInt64.t = Any.any_l ()
+  | & _28: UInt64.t = Any.any_l ()
+  | & _29: bool = Any.any_l () ])
+  [ return (result: tup3_usize_usize_usize) ->
+  {[@stop_split] [@expl:prism_cell_decode ensures] ([@stop_split] [@expl:prism_cell_decode ensures #0] [%#shexgeom'4] UInt64.t'int result.f1
+        < UInt64.t'int n_hex
+      /\ UInt64.t'int result.f2 < UInt64.t'int cells_per_hex)
+    /\ ([@stop_split] [@expl:prism_cell_decode ensures #1] [%#shexgeom'5] (UInt64.t'int result.f0 * UInt64.t'int n_hex
+          + UInt64.t'int result.f1)
+        * UInt64.t'int cells_per_hex
+      + UInt64.t'int result.f2
+    = UInt64.t'int cell)}
+    (! return {result}) ]

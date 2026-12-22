@@ -1,0 +1,118 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 113 0 113 84 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span satg_dyadic = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 114 19 114 20
+let%span satg_dyadic'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 114 35 114 51
+let%span satg_dyadic'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 117 20 117 28
+let%span satg_dyadic'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 119 21 119 29
+let%span satg_dyadic'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 119 31 119 36
+let%span satg_dyadic'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 123 24 123 40
+let%span satg_dyadic'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 123 16 123 40
+let%span satg_dyadic'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 124 21 124 34
+let%span satg_dyadic'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 125 25 125 33
+let%span satg_dyadic'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 125 69 125 70
+let%span satg_dyadic'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 125 58 125 70
+let%span satg_dyadic'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 125 58 125 66
+let%span satg_dyadic'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 125 15 125 70
+let%span satg_dyadic'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 99 10 105 1
+let%span satg_dyadic'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 113 0 113 84
+
+use creusot.int.UInt64
+use creusot.int.Int64
+use creusot.int.Int32
+use creusot.prelude.Bool
+use creusot.prelude.Any
+use int.ComputerDivision
+use int.Int
+
+constant const_OZAKI_MAX_SLICES: UInt64.t = [%#satg_dyadic'13] (8: UInt64.t)
+
+type tup2_i64_bool = { f0: Int64.t; f1: bool }
+
+type t_Option_tup2_i64_bool = None | Some tup2_i64_bool
+
+constant const_MAX: Int32.t = (2147483647: Int32.t)
+
+constant const_MAX'0: Int64.t = (9223372036854775807: Int64.t)
+
+constant const_OZAKI_PROD_BOUND: Int64.t = [%#satg_dyadic'13] (16129: Int64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let ozaki_slice_dot_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 113 0 113 84]
+  (n_slices: UInt64.t) (k_inner: UInt64.t) (return (x: t_Option_tup2_i64_bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- n_slices = ([%#satg_dyadic] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb2) | br1 -> {_7} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = [ &_9 <- UInt64.gt n_slices ([%#satg_dyadic'0] const_OZAKI_MAX_SLICES) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb5) | br1 -> {_9} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = [ &max_i32_u <- UInt64.of_int (Int32.to_int ([%#satg_dyadic'1] const_MAX)) ] s1
+    | s1 = [ &_14 <- UInt64.gt k_inner max_i32_u ] s2
+    | s2 = any [ br0 -> {_14 = false} (! bb7) | br1 -> {_14} (! bb6) ] ]
+  | bb6 = s0
+    [ s0 = [ &_18 <- { f0 = ([%#satg_dyadic'2] const_MAX'0); f1 = ([%#satg_dyadic'3] false) } ] s1
+    | s1 = [ &_ret <- Some _18 ] s2
+    | s2 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = [ &k_i64 <- Int64.of_int (UInt64.t'int k_inner) ] s1
+    | s1 = [ &s_i64 <- Int64.of_int (UInt64.t'int n_slices) ] s2
+    | s2 = Int64.mul [%#satg_dyadic'5] {k_i64} {[%#satg_dyadic'4] const_OZAKI_PROD_BOUND}
+        (fun (_x: Int64.t) -> [ &bound <- _x ] s3)
+    | s3 = Int64.mul [%#satg_dyadic'6] {s_i64} {bound} (fun (_x: Int64.t) -> [ &diag_bound <- _x ] s4)
+    | s4 = [ &_31 <- Int64.of_int (Int32.to_int ([%#satg_dyadic'7] const_MAX)) ] s5
+    | s5 = [ &_29 <- Int64.le bound _31 ] s6
+    | s6 = any [ br0 -> {_29 = false} (! bb9) | br1 -> {_29} (! bb8) ] ]
+  | bb8 = s0
+    [ s0 = [ &_34 <- ([%#satg_dyadic'8] (2: Int64.t)) = ([%#satg_dyadic'9] (0: Int64.t)) ] s1
+    | s1 = {[@expl:division by zero] [%#satg_dyadic'9] not _34} s2
+    | s2 = [ &_35 <- ([%#satg_dyadic'8] (2: Int64.t)) = ([%#satg_dyadic'9] (-1: Int64.t)) ] s3
+    | s3 = [ &_36 <- ([%#satg_dyadic'10] const_MAX'0) = ([%#satg_dyadic'9] (-9223372036854775808: Int64.t)) ] s4
+    | s4 = [ &_37 <- Bool.bw_and _35 _36 ] s5
+    | s5 = {[@expl:Div overflow] [%#satg_dyadic'9] not _37} s6
+    | s6 = Int64.div [%#satg_dyadic'9] {[%#satg_dyadic'10] const_MAX'0} {[%#satg_dyadic'8] (2: Int64.t)}
+        (fun (_x: Int64.t) -> [ &_33 <- _x ] s7)
+    | s7 = [ &safe <- Int64.lt diag_bound _33 ] s8
+    | s8 = bb12 ]
+  | bb9 = s0 [ s0 = [ &safe <- [%#satg_dyadic'11] false ] s1 | s1 = bb12 ]
+  | bb12 = s0 [ s0 = [ &_38 <- { f0 = bound; f1 = safe } ] s1 | s1 = [ &_ret <- Some _38 ] s2 | s2 = return {_ret} ] ]
+  [ & _ret: t_Option_tup2_i64_bool = Any.any_l ()
+  | & n_slices: UInt64.t = n_slices
+  | & k_inner: UInt64.t = k_inner
+  | & _7: bool = Any.any_l ()
+  | & _9: bool = Any.any_l ()
+  | & max_i32_u: UInt64.t = Any.any_l ()
+  | & _14: bool = Any.any_l ()
+  | & _18: tup2_i64_bool = Any.any_l ()
+  | & k_i64: Int64.t = Any.any_l ()
+  | & s_i64: Int64.t = Any.any_l ()
+  | & bound: Int64.t = Any.any_l ()
+  | & diag_bound: Int64.t = Any.any_l ()
+  | & safe: bool = Any.any_l ()
+  | & _29: bool = Any.any_l ()
+  | & _31: Int64.t = Any.any_l ()
+  | & _33: Int64.t = Any.any_l ()
+  | & _34: bool = Any.any_l ()
+  | & _35: bool = Any.any_l ()
+  | & _36: bool = Any.any_l ()
+  | & _37: bool = Any.any_l ()
+  | & _38: tup2_i64_bool = Any.any_l () ])
+  [ return (result: t_Option_tup2_i64_bool) ->
+  {[@stop_split] [@expl:ozaki_slice_dot_bound ensures] [%#satg_dyadic'12] match result with
+      | Some {f0 = bound; f1 = safe} -> 1 <= UInt64.t'int n_slices
+      /\ UInt64.t'int n_slices <= UInt64.t'int const_OZAKI_MAX_SLICES
+      /\ safe
+        = (UInt64.t'int k_inner * 16129 <= Int32.to_int const_MAX
+        /\ UInt64.t'int n_slices * UInt64.t'int k_inner * 16129 < ComputerDivision.div (Int64.to_int const_MAX'0) 2)
+      /\ (safe -> Int64.to_int bound = UInt64.t'int k_inner * 16129)
+      | None -> UInt64.t'int n_slices = 0 \/ gt_log_Int (UInt64.t'int n_slices) (UInt64.t'int const_OZAKI_MAX_SLICES)
+      end}
+    (! return {result}) ]

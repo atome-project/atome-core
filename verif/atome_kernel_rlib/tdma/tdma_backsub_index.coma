@@ -1,0 +1,50 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 119 0 119 66 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 120 16 120 17
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 120 12 120 17
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 120 12 120 24
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 121 12 121 13
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 121 8 121 13
+let%span stdma'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 115 11 115 36
+let%span stdma'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 116 10 116 37
+let%span stdma'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 117 10 117 54
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let tdma_backsub_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 119 0 119 66]
+  (step: UInt64.t) (n: UInt64.t) (return (x: tup2_usize_usize)) =
+{[@stop_split] [@expl:tdma_backsub_index requires] [%#stdma'4] ge_log_Int (UInt64.t'int n) 2
+  /\ UInt64.t'int step < UInt64.t'int n - 1}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.sub [%#stdma'0] {n} {[%#stdma] (2: UInt64.t)} (fun (_x: UInt64.t) -> [ &_12 <- _x ] s1)
+    | s1 = UInt64.sub [%#stdma'1] {_12} {step} (fun (_x: UInt64.t) -> [ &i <- _x ] s2)
+    | s2 = UInt64.add [%#stdma'3] {i} {[%#stdma'2] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_16 <- _x ] s3)
+    | s3 = [ &_ret <- { f0 = i; f1 = _16 } ] s4
+    | s4 = return {_ret} ] ]
+  [ & _ret: tup2_usize_usize = Any.any_l ()
+  | & step: UInt64.t = step
+  | & n: UInt64.t = n
+  | & i: UInt64.t = Any.any_l ()
+  | & _12: UInt64.t = Any.any_l ()
+  | & _16: UInt64.t = Any.any_l () ])
+  [ return (result: tup2_usize_usize) ->
+  {[@stop_split] [@expl:tdma_backsub_index ensures] ([@stop_split] [@expl:tdma_backsub_index ensures #0] [%#stdma'5] UInt64.t'int result.f0
+      = UInt64.t'int n - 2 - UInt64.t'int step)
+    /\ ([@stop_split] [@expl:tdma_backsub_index ensures #1] [%#stdma'6] UInt64.t'int result.f1
+      = UInt64.t'int result.f0 + 1
+    /\ UInt64.t'int result.f1 < UInt64.t'int n)}
+    (! return {result}) ]

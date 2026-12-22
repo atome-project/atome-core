@@ -1,0 +1,19 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 105 0 105 40 *)
+
+let%span sinterp = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 103 11 103 27
+let%span sinterp'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 104 10 104 20
+
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : int
+
+constant y : int
+
+function bondarenko_mul_ge [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 105 0 105 40] (x: int) (y: int) : ()
+
+goal vc_bondarenko_mul_ge: ([%#sinterp] 0 <= x /\ 1 <= y)
+  -> ([@stop_split] [@expl:bondarenko_mul_ge ensures] [%#sinterp'0] x <= x * y)

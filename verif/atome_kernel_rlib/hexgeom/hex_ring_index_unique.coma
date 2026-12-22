@@ -1,0 +1,64 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 73 0 73 52 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 69 11 69 60
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 70 11 70 53
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 71 11 71 56
+let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 72 10 72 16
+let%span shexgeom'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 49 11 49 27
+let%span shexgeom'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 50 10 50 48
+let%span shexgeom'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 38 16 38 46
+let%span shexgeom'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 32 16 32 60
+let%span shexgeom'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 51 10 51 15
+let%span shexgeom'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 53 4 55 5
+
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function hex_ring_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 37 0 37 34] (r: int) : int
+ = [%#shexgeom'5] if r = 0 then 1 else 6 * r
+
+function hex_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 31 0 31 36] (r: int) : int
+ = [%#shexgeom'6] if r = 0 then 0 else 3 * r * (r - 1) + 1
+
+function hex_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 52 0 52 42] (a: int) (b: int) : ()
+
+axiom hex_ring_start_mono_def: forall a: int, b: int [hex_ring_start_mono a b]. ([%#shexgeom'3] 0 <= a /\ a <= b)
+    -> hex_ring_start_mono a b = ([%#shexgeom'8] if a < b then let _ = hex_ring_start_mono (a + 1) b in () else ())
+
+axiom hex_ring_start_mono_spec: forall a: int, b: int. ([%#shexgeom'3] 0 <= a /\ a <= b)
+    -> ([%#shexgeom'4] hex_ring_start a <= hex_ring_start b)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant r : int
+
+constant s : int
+
+constant p : int
+
+function hex_ring_index_unique [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 73 0 73 52] (r: int) (s: int) (p: int) : ()
+
+goal vc_hex_ring_index_unique: ([%#shexgeom] ge_log_Int r 0 /\ ge_log_Int s 0 /\ 0 <= p /\ p < hex_ring_len r)
+  -> ([%#shexgeom'0] hex_ring_start s <= hex_ring_start r + p)
+  -> ([%#shexgeom'1] hex_ring_start r + p < hex_ring_start (s + 1))
+  -> (if s < r then
+    ([@stop_split] [@expl:hex_ring_start_mono requires] [%#shexgeom'3] 0 <= s + 1 /\ s + 1 <= r)
+    /\ (([@stop_split] [@expl:hex_ring_start_mono ensures] [%#shexgeom'4] hex_ring_start (s + 1) <= hex_ring_start r)
+    -> (let _ = hex_ring_start_mono (s + 1) r in [@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s
+    = r))
+  else
+    if r < s then
+      ([@stop_split] [@expl:hex_ring_start_mono requires] [%#shexgeom'3] 0 <= r + 1 /\ r + 1 <= s)
+      /\ (([@stop_split] [@expl:hex_ring_start_mono ensures] [%#shexgeom'4] hex_ring_start (r + 1) <= hex_ring_start s)
+      -> (let _ = hex_ring_start_mono (r + 1) s in [@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s
+      = r))
+    else
+      [@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s = r
+  
+  )

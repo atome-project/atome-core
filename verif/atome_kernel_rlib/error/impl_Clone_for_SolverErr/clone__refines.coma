@@ -1,0 +1,53 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 26 9 26 14 *)
+
+(* <error::SolverErr as std::clone::Clone> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/invariant.rs" 85 8 85 18
+let%span serror = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 26 9 26 14
+let%span sclone = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/clone.rs" 13 26 13 30
+
+use creusot.float.Float64
+
+type t_String
+
+type t_Kelvin
+
+type t_SolverErr =
+  | NonConverged t_String
+  | InvalidInput t_String
+  | BoilingAlarm t_Kelvin
+  | MeltAlarm t_Kelvin
+  | MinStepExceeded Float64.t
+  | IntegrityError t_String
+
+predicate inv_String (_1: t_String)
+
+predicate inv_Kelvin (_1: t_Kelvin)
+
+predicate inv_SolverErr (_1: t_SolverErr)
+
+axiom inv_axiom [@rewrite]: forall x: t_SolverErr [inv_SolverErr x]. inv_SolverErr x
+    = match x with
+      | NonConverged f0 -> inv_String f0
+      | InvalidInput f0 -> inv_String f0
+      | BoilingAlarm f0 -> inv_Kelvin f0
+      | MeltAlarm f0 -> inv_Kelvin f0
+      | MinStepExceeded f0 -> true
+      | IntegrityError f0 -> inv_String f0
+      end
+
+predicate invariant_ref_SolverErr [@inline:trivial] (self: t_SolverErr) = [%#sinvariant] inv_SolverErr self
+
+meta "rewrite_def" predicate invariant_ref_SolverErr
+
+predicate inv_ref_SolverErr [@inline:trivial] (_1: t_SolverErr) = invariant_ref_SolverErr _1
+
+meta "rewrite_def" predicate inv_ref_SolverErr
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines: forall self_: t_SolverErr. ([%#sclone] inv_ref_SolverErr self_)
+    -> ([%#serror] inv_ref_SolverErr self_)
+    /\ (forall result: t_SolverErr. ([%#serror] inv_SolverErr result) -> inv_SolverErr result)

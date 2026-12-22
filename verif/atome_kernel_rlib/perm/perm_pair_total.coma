@@ -1,0 +1,35 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 56 0 56 57 *)
+
+let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 54 11 54 34
+let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 55 10 55 84
+let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 23 8 27 60
+let%span sperm'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 49 16 49 78
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 21 0 21 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
+  [%#sperm'1] Seq.length perm = Seq.length inv
+  /\ (forall i: int. 0 <= i /\ i < Seq.length perm
+      -> UInt64.t'int (Seq.get perm i) < Seq.length inv
+      /\ UInt64.t'int (Seq.get inv (UInt64.t'int (Seq.get perm i))) = i)
+  /\ (forall j: int. 0 <= j /\ j < Seq.length inv
+    -> UInt64.t'int (Seq.get inv j) < Seq.length perm /\ UInt64.t'int (Seq.get perm (UInt64.t'int (Seq.get inv j))) = j)
+
+predicate is_total_index_map [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 48 0 48 66] (map: Seq.seq UInt64.t) (n_targets: int) =
+  [%#sperm'2] forall c: int. 0 <= c /\ c < Seq.length map -> UInt64.t'int (Seq.get map c) < n_targets
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant perm : Seq.seq UInt64.t
+
+constant inv : Seq.seq UInt64.t
+
+function perm_pair_total [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 56 0 56 57] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) : ()
+
+goal vc_perm_pair_total: ([%#sperm] is_perm_pair perm inv)
+  -> ([@stop_split] [@expl:perm_pair_total ensures] [%#sperm'0] is_total_index_map perm (Seq.length inv)
+  /\ is_total_index_map inv (Seq.length perm))

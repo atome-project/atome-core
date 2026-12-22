@@ -1,0 +1,86 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 113 0 122 1 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 108 11 108 38
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 109 11 109 68
+let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 110 11 110 73
+let%span suq_sampler'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 111 11 111 82
+let%span suq_sampler'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 112 10 112 39
+let%span suq_sampler'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 50 11 50 56
+let%span suq_sampler'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 51 11 51 35
+let%span suq_sampler'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 52 10 52 28
+let%span suq_sampler'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 54 4 58 5
+let%span suq_sampler'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 43 11 43 30
+let%span suq_sampler'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 44 10 44 28
+let%span suq_sampler'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 47 45 49
+
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function high_digit_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 0 45 46] (a: int) (b: int) (n: int) : ()
+ = [%#suq_sampler'10] ()
+
+axiom high_digit_step_spec: forall a: int, b: int, n: int. ([%#suq_sampler'8] ge_log_Int a (b + 1) /\ gt_log_Int n 0)
+    -> ([%#suq_sampler'9] ge_log_Int (a * n) (b * n + n))
+
+function mixed_radix_unique [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 53 0 53 67] (x: int) (y: int) (x2: int) (y2: int) (n: int) : ()
+ = [%#suq_sampler'7] if gt_log_Int x x2 then
+    let _ = high_digit_step x x2 n in ()
+  else
+    if gt_log_Int x2 x then let _ = high_digit_step x2 x n in () else ()
+
+
+axiom mixed_radix_unique_spec: forall x: int, y: int, x2: int, y2: int, n: int. ([%#suq_sampler'4] 0 < n
+      /\ 0 <= y /\ y < n /\ 0 <= y2 /\ y2 < n)
+    -> ([%#suq_sampler'5] x * n + y = x2 * n + y2) -> ([%#suq_sampler'6] x = x2 /\ y = y2)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant r : int
+
+constant p : int
+
+constant d : int
+
+constant r2 : int
+
+constant p2 : int
+
+constant d2 : int
+
+constant n_params : int
+
+constant n_draws : int
+
+function stream_counter_injective [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 113 0 122 1] (r: int) (p: int) (d: int) (r2: int) (p2: int) (d2: int) (n_params: int) (n_draws: int) : ()
+
+goal vc_stream_counter_injective: ([%#suq_sampler] 0 < n_params /\ 0 < n_draws)
+  -> ([%#suq_sampler'0] 0 <= r /\ 0 <= p /\ p < n_params /\ 0 <= d /\ d < n_draws)
+  -> ([%#suq_sampler'1] 0 <= r2 /\ 0 <= p2 /\ p2 < n_params /\ 0 <= d2 /\ d2 < n_draws)
+  -> ([%#suq_sampler'2] (r * n_params + p) * n_draws + d = (r2 * n_params + p2) * n_draws + d2)
+  -> ([@stop_split] [@expl:mixed_radix_unique requires] ([@stop_split] [@expl:mixed_radix_unique requires #0] [%#suq_sampler'4] 0
+        < n_draws
+      /\ 0 <= d /\ d < n_draws /\ 0 <= d2 /\ d2 < n_draws)
+    /\ ([@stop_split] [@expl:mixed_radix_unique requires #1] [%#suq_sampler'5] (r * n_params + p) * n_draws + d
+    = (r2 * n_params + p2) * n_draws + d2))
+  /\ (([@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'6] r * n_params + p = r2 * n_params + p2
+    /\ d = d2)
+  -> (let _ = mixed_radix_unique (r * n_params + p) d (r2 * n_params
+  + p2) d2 n_draws in ([@stop_split] [@expl:mixed_radix_unique requires] ([@stop_split] [@expl:mixed_radix_unique requires #0] [%#suq_sampler'4] 0
+        < n_params
+      /\ 0 <= p /\ p < n_params /\ 0 <= p2 /\ p2 < n_params)
+    /\ ([@stop_split] [@expl:mixed_radix_unique requires #1] [%#suq_sampler'5] r * n_params + p = r2 * n_params + p2))
+  /\ (([@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'6] r = r2 /\ p = p2)
+  -> (let _ = mixed_radix_unique r p r2 p2 n_params in [@stop_split] [@expl:stream_counter_injective ensures] [%#suq_sampler'3] r
+    = r2
+  /\ p = p2 /\ d = d2))))

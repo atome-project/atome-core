@@ -1,0 +1,36 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 132 0 132 47 *)
+
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 133 16 133 17
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 133 11 133 18
+let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 133 4 133 18
+let%span suq_sampler'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 129 11 129 25
+let%span suq_sampler'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 130 10 130 23
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let lhs_swap_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 132 0 132 47]
+  (word: UInt64.t) (i: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:lhs_swap_index requires] [%#suq_sampler'2] UInt64.t'int i < UInt64.t'int const_MAX}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.add [%#suq_sampler'0] {i} {[%#suq_sampler] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_8 <- _x ] s1)
+    | s1 = [ &_10 <- _8 = ([%#suq_sampler'1] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:remainder by zero] [%#suq_sampler'1] not _10} s3
+    | s3 = UInt64.rem [%#suq_sampler'1] {word} {_8} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s4)
+    | s4 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & word: UInt64.t = word
+  | & i: UInt64.t = i
+  | & _8: UInt64.t = Any.any_l ()
+  | & _10: bool = Any.any_l () ])
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:lhs_swap_index ensures] [%#suq_sampler'3] UInt64.t'int result
+    <= UInt64.t'int i}
+    (! return {result}) ]

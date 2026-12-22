@@ -1,0 +1,58 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 49 0 49 60 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span satg_pav = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 48 10 48 15
+let%span satg_pav'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 46 11 46 46
+let%span satg_pav'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 47 10 47 60
+let%span satg_pav'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 33 10 33 13
+let%span satg_pav'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 36 8 40 9
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+function pav_sum_counts [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 34 0 34 56] (cnts: Seq.seq UInt64.t) (len: int) : int
+
+axiom pav_sum_counts_def: forall cnts: Seq.seq UInt64.t, len: int [pav_sum_counts cnts len]. pav_sum_counts cnts len
+    = ([%#satg_pav'3] if len <= 0 then 0 else pav_sum_counts cnts (len - 1) + UInt64.t'int (Seq.get cnts (len - 1)))
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant cnts : Seq.seq UInt64.t
+
+constant a : int
+
+constant b : int
+
+function pav_sum_counts_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 49 0 49 60] (cnts: Seq.seq UInt64.t) (a: int) (b: int) : ()
+
+goal vc_pav_sum_counts_mono: ([%#satg_pav'0] 0 <= a /\ a <= b /\ b <= Seq.length cnts)
+  -> (if a < b then
+    (([@stop_split] [@expl:pav_sum_counts_mono requires] [%#satg_pav'0] 0 <= a
+        /\ a <= b - 1 /\ b - 1 <= Seq.length cnts)
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#satg_pav] b - a) ([%#satg_pav] b - 1 - a)))
+    /\ (([@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'1] pav_sum_counts cnts a
+      <= pav_sum_counts cnts (b - 1))
+    -> (let _ = pav_sum_counts_mono cnts a (b
+    - 1) in [@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'1] pav_sum_counts cnts a
+    <= pav_sum_counts cnts b))
+  else
+    [@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'1] pav_sum_counts cnts a <= pav_sum_counts cnts b
+  )

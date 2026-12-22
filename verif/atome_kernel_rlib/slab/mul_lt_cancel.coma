@@ -1,0 +1,21 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 0 33 44 *)
+
+let%span sslab = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 31 11 31 34
+let%span sslab'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 32 10 32 15
+
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant a : int
+
+constant b : int
+
+constant c : int
+
+function mul_lt_cancel [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 0 33 44] (a: int) (b: int) (c: int) : ()
+
+goal vc_mul_lt_cancel: ([%#sslab] 1 <= c /\ a * c < b * c)
+  -> ([@stop_split] [@expl:mul_lt_cancel ensures] [%#sslab'0] a < b)

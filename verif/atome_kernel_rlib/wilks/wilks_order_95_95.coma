@@ -1,0 +1,55 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 40 0 40 43 *)
+
+let%span swilks = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 41 12 41 15
+let%span swilks'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 42 8 42 9
+let%span swilks'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 43 19 43 21
+let%span swilks'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 44 8 44 9
+let%span swilks'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 45 19 45 21
+let%span swilks'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 46 8 46 9
+let%span swilks'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 48 8 48 9
+let%span swilks'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 30 10 30 39
+let%span swilks'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 31 10 31 34
+let%span swilks'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 32 10 32 46
+let%span swilks'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 33 10 33 47
+let%span swilks'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 34 10 34 36
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let wilks_order_95_95 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 40 0 40 43]
+  (n: UInt64.t) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_12 <- UInt64.ge n ([%#swilks] (124: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_12 = false} (! bb2) | br1 -> {_12} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- [%#swilks'0] (3: UInt64.t) ] s1 | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = [ &_14 <- UInt64.ge n ([%#swilks'1] (93: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_14 = false} (! bb4) | br1 -> {_14} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &_ret <- [%#swilks'2] (2: UInt64.t) ] s1 | s1 = return {_ret} ]
+  | bb4 = s0
+    [ s0 = [ &_16 <- UInt64.ge n ([%#swilks'3] (59: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_16 = false} (! bb6) | br1 -> {_16} (! bb5) ] ]
+  | bb5 = s0 [ s0 = [ &_ret <- [%#swilks'4] (1: UInt64.t) ] s1 | s1 = return {_ret} ]
+  | bb6 = s0 [ s0 = [ &_ret <- [%#swilks'5] (0: UInt64.t) ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & n: UInt64.t = n
+  | & _12: bool = Any.any_l ()
+  | & _14: bool = Any.any_l ()
+  | & _16: bool = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:wilks_order_95_95 ensures] ([@stop_split] [@expl:wilks_order_95_95 ensures #0] [%#swilks'6] UInt64.t'int result
+        <= 3
+      /\ UInt64.t'int result <= UInt64.t'int n)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #1] [%#swilks'7] UInt64.t'int n < 59 -> UInt64.t'int result = 0)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #2] [%#swilks'8] 59 <= UInt64.t'int n /\ UInt64.t'int n < 93
+      -> UInt64.t'int result = 1)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #3] [%#swilks'9] 93 <= UInt64.t'int n /\ UInt64.t'int n < 124
+      -> UInt64.t'int result = 2)
+    /\ ([@stop_split] [@expl:wilks_order_95_95 ensures #4] [%#swilks'10] 124 <= UInt64.t'int n
+    -> UInt64.t'int result = 3)}
+    (! return {result}) ]

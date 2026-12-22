@@ -1,0 +1,64 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 61 0 61 55 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span satg_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 60 10 60 11
+let%span satg_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 57 11 57 36
+let%span satg_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 58 11 58 34
+let%span satg_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 59 10 59 42
+let%span satg_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 52 16 52 73
+let%span satg_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 32 10 32 11
+let%span satg_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 35 8 39 9
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate all_positive_dims [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 51 0 51 50] (dims: Seq.seq UInt64.t) =
+  [%#satg_layout'3] forall i: int. 0 <= i /\ i < Seq.length dims -> ge_log_Int (UInt64.t'int (Seq.get dims i)) 1
+
+function tensor_prod_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 33 0 33 58] (dims: Seq.seq UInt64.t) (k: int) : int
+
+axiom tensor_prod_prefix_def:
+  forall dims: Seq.seq UInt64.t, k: int [tensor_prod_prefix dims k]. tensor_prod_prefix dims k
+    = ([%#satg_layout'5] if k <= 0 then 1 else tensor_prod_prefix dims (k - 1) * UInt64.t'int (Seq.get dims (k - 1)))
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant dims : Seq.seq UInt64.t
+
+constant k : int
+
+function tensor_prod_prefix_pos [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 61 0 61 55] (dims: Seq.seq UInt64.t) (k: int) : ()
+
+goal vc_tensor_prod_prefix_pos: ([%#satg_layout'0] 0 <= k /\ k <= Seq.length dims)
+  -> ([%#satg_layout'1] all_positive_dims dims)
+  -> (if gt_log_Int k 0 then
+    (([@stop_split] [@expl:tensor_prod_prefix_pos requires] ([@stop_split] [@expl:tensor_prod_prefix_pos requires #0] [%#satg_layout'0] 0
+            <= k - 1
+          /\ k - 1 <= Seq.length dims)
+        /\ ([@stop_split] [@expl:tensor_prod_prefix_pos requires #1] [%#satg_layout'1] all_positive_dims dims))
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#satg_layout] k) ([%#satg_layout] k - 1)))
+    /\ (([@stop_split] [@expl:tensor_prod_prefix_pos ensures] [%#satg_layout'2] ge_log_Int (tensor_prod_prefix dims (k
+      - 1)) 1)
+    -> (let _ = tensor_prod_prefix_pos dims (k
+    - 1) in [@stop_split] [@expl:tensor_prod_prefix_pos ensures] [%#satg_layout'2] ge_log_Int (tensor_prod_prefix dims k) 1))
+  else
+    [@stop_split] [@expl:tensor_prod_prefix_pos ensures] [%#satg_layout'2] ge_log_Int (tensor_prod_prefix dims k) 1
+  )

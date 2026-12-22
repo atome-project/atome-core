@@ -1,0 +1,70 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 87 0 87 55 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span satg_dyadic = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 88 19 88 20
+let%span satg_dyadic'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 88 35 88 51
+let%span satg_dyadic'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 92 13 92 29
+let%span satg_dyadic'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 92 9 92 29
+let%span satg_dyadic'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 92 32 92 52
+let%span satg_dyadic'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 92 9 92 52
+let%span satg_dyadic'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 75 10 80 1
+let%span satg_dyadic'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 87 0 87 55
+
+use creusot.int.UInt64
+use creusot.int.UInt32
+use creusot.prelude.Any
+use int.Int
+
+constant const_OZAKI_MAX_SLICES: UInt64.t = [%#satg_dyadic'6] (8: UInt64.t)
+
+type t_Option_u32 = None | Some UInt32.t
+
+constant const_OZAKI_SLICE_BITS: UInt32.t = [%#satg_dyadic'6] (7: UInt32.t)
+
+constant const_OZAKI_GUARD_BITS_MIN: UInt32.t = [%#satg_dyadic'6] (2: UInt32.t)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let ozaki_guard_bits [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 87 0 87 55]
+  (n_slices: UInt64.t) (return (x: t_Option_u32)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- n_slices = ([%#satg_dyadic] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_5 = false} (! bb2) | br1 -> {_5} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = [ &_7 <- UInt64.gt n_slices ([%#satg_dyadic'0] const_OZAKI_MAX_SLICES) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb5) | br1 -> {_7} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = [ &s <- UInt32.of_int (UInt64.t'int n_slices) ] s1
+    | s1 = UInt32.mul [%#satg_dyadic'2] {s} {[%#satg_dyadic'1] const_OZAKI_SLICE_BITS}
+        (fun (_x: UInt32.t) -> [ &_13 <- _x ] s2)
+    | s2 = UInt32.add [%#satg_dyadic'4] {_13} {[%#satg_dyadic'3] const_OZAKI_GUARD_BITS_MIN}
+        (fun (_x: UInt32.t) -> [ &_12 <- _x ] s3)
+    | s3 = [ &_ret <- Some _12 ] s4
+    | s4 = return {_ret} ] ]
+  [ & _ret: t_Option_u32 = Any.any_l ()
+  | & n_slices: UInt64.t = n_slices
+  | & _5: bool = Any.any_l ()
+  | & _7: bool = Any.any_l ()
+  | & s: UInt32.t = Any.any_l ()
+  | & _12: UInt32.t = Any.any_l ()
+  | & _13: UInt32.t = Any.any_l () ])
+  [ return (result: t_Option_u32) -> {[@stop_split] [@expl:ozaki_guard_bits ensures] [%#satg_dyadic'5] match result with
+      | Some q -> 1 <= UInt64.t'int n_slices
+      /\ UInt64.t'int n_slices <= UInt64.t'int const_OZAKI_MAX_SLICES
+      /\ UInt32.t'int q = 7 * UInt64.t'int n_slices + 2
+      /\ ge_log_Int (UInt32.t'int q) (7 * UInt64.t'int n_slices - 1 + 2)
+      | None -> UInt64.t'int n_slices = 0 \/ gt_log_Int (UInt64.t'int n_slices) (UInt64.t'int const_OZAKI_MAX_SLICES)
+      end}
+    (! return {result}) ]

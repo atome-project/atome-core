@@ -1,0 +1,82 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 45 0 45 67 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span slaunch = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 46 21 46 22
+let%span slaunch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 49 12 49 13
+let%span slaunch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 50 20 50 21
+let%span slaunch'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 52 20 52 21
+let%span slaunch'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 52 15 52 22
+let%span slaunch'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 52 25 52 28
+let%span slaunch'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 52 15 52 28
+let%span slaunch'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 52 31 52 32
+let%span slaunch'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 52 15 52 32
+let%span slaunch'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 53 20 53 50
+let%span slaunch'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 56 20 56 48
+let%span slaunch'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 57 20 57 55
+let%span slaunch'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 35 10 38 1
+
+use creusot.int.UInt32
+use creusot.int.UInt64
+use int.ComputerDivision
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_u32 = None | Some UInt32.t
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let reduce_launch_grid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/launch.rs" 45 0 45 67]
+  (n: UInt64.t) (max_blocks: UInt32.t) (return (x: t_Option_u32)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- max_blocks = ([%#slaunch] (0: UInt32.t)) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb2) | br1 -> {_7} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = [ &_11 <- n = ([%#slaunch'0] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_11 = false} (! bb4) | br1 -> {_11} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &_ret <- Some ([%#slaunch'1] (1: UInt32.t)) ] s1 | s1 = return {_ret} ]
+  | bb4 = s0
+    [ s0 = UInt64.sub [%#slaunch'3] {n} {[%#slaunch'2] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_16 <- _x ] s1)
+    | s1 = [ &_18 <- ([%#slaunch'4] (256: UInt64.t)) = ([%#slaunch'5] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:division by zero] [%#slaunch'5] not _18} s3
+    | s3 = UInt64.div [%#slaunch'5] {_16} {[%#slaunch'4] (256: UInt64.t)} (fun (_x: UInt64.t) -> [ &_15 <- _x ] s4)
+    | s4 = UInt64.add [%#slaunch'7] {_15} {[%#slaunch'6] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &need <- _x ] s5)
+    | s5 = {[@expl:assertion] [%#slaunch'8] ComputerDivision.div (UInt64.t'int n - 1) 256 * 256 <= UInt64.t'int n - 1}
+      s6
+    | s6 = [ &cap <- UInt64.of_int (UInt32.t'int max_blocks) ] s7
+    | s7 = [ &_25 <- UInt64.lt need cap ] s8
+    | s8 = any [ br0 -> {_25 = false} (! bb7) | br1 -> {_25} (! bb6) ] ]
+  | bb6 = s0 [ s0 = [ &g <- need ] s1 | s1 = bb8 ]
+  | bb7 = s0 [ s0 = [ &g <- cap ] s1 | s1 = bb8 ]
+  | bb8 = s0
+    [ s0 = {[@expl:assertion] [%#slaunch'9] UInt64.t'int g <= UInt32.t'int max_blocks /\ 1 <= UInt64.t'int g} s1
+    | s1 = {[@expl:assertion] [%#slaunch'10] (UInt64.t'int g - 1) * 256 <= (UInt64.t'int need - 1) * 256} s2
+    | s2 = [ &_36 <- UInt32.of_int (UInt64.t'int g) ] s3
+    | s3 = [ &_ret <- Some _36 ] s4
+    | s4 = return {_ret} ] ]
+  [ & _ret: t_Option_u32 = Any.any_l ()
+  | & n: UInt64.t = n
+  | & max_blocks: UInt32.t = max_blocks
+  | & _7: bool = Any.any_l ()
+  | & _11: bool = Any.any_l ()
+  | & need: UInt64.t = Any.any_l ()
+  | & _15: UInt64.t = Any.any_l ()
+  | & _16: UInt64.t = Any.any_l ()
+  | & _18: bool = Any.any_l ()
+  | & cap: UInt64.t = Any.any_l ()
+  | & g: UInt64.t = Any.any_l ()
+  | & _25: bool = Any.any_l ()
+  | & _36: UInt32.t = Any.any_l () ])
+  [ return (result: t_Option_u32) -> {[@stop_split] [@expl:reduce_launch_grid ensures] [%#slaunch'11] match result with
+      | Some g -> 1 <= UInt32.t'int g
+      /\ UInt32.t'int g <= UInt32.t'int max_blocks
+      /\ (ge_log_Int (UInt64.t'int n) 1 -> (UInt32.t'int g - 1) * 256 < UInt64.t'int n)
+      | None -> UInt32.t'int max_blocks = 0
+      end}
+    (! return {result}) ]

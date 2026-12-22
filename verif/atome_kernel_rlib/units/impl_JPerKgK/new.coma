@@ -1,0 +1,17 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 166 4 166 36 *)
+
+(* units::JPerKgK *)
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_JPerKgK = { f0: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 166 4 166 36]
+  (v: Float64.t) (return (x: t_JPerKgK)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- { f0 = v } ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_JPerKgK = Any.any_l () | & v: Float64.t = v ]) [ return (result: t_JPerKgK) -> (! return {result}) ]

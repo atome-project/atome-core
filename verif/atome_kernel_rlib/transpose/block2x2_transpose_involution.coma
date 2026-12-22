@@ -1,0 +1,31 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 44 0 44 67 *)
+
+let%span stranspose = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 40 4 40 30
+
+type t_T
+
+type tup4_T_T_T_T = { f0: t_T; f1: t_T; f2: t_T; f3: t_T }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant b0 : t_T
+
+constant b1 : t_T
+
+constant b2 : t_T
+
+constant b3 : t_T
+
+function block2x2_transpose_involution_T [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 44 0 44 67] (b0: t_T) (b1: t_T) (b2: t_T) (b3: t_T) : ()
+
+goal vc_block2x2_transpose_involution_T:
+  [@stop_split] [@expl:block2x2_transpose_involution ensures] [%#stranspose] let t1 = { f0 = b0;
+                                                                                        f1 = b2;
+                                                                                        f2 = b1;
+                                                                                        f3 = b3 } in let t2 = { f0 = t1.f0;
+                                                                                                                f1 = t1.f2;
+                                                                                                                f2 = t1.f1;
+                                                                                                                f3 = t1.f3 } in t2
+  = { f0 = b0; f1 = b1; f2 = b2; f3 = b3 }

@@ -1,0 +1,21 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 0 39 42 *)
+
+let%span sslab = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 37 11 37 27
+let%span sslab'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 38 10 38 24
+
+use int.Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant a : int
+
+constant b : int
+
+constant c : int
+
+function mul_le_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 0 39 42] (a: int) (b: int) (c: int) : ()
+
+goal vc_mul_le_mono: ([%#sslab] a <= b /\ 0 <= c)
+  -> ([@stop_split] [@expl:mul_le_mono ensures] [%#sslab'0] a * c <= b * c)

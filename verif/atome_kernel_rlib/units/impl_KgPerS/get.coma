@@ -1,0 +1,17 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 138 4 138 33 *)
+
+(* units::KgPerS *)
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_KgPerS = { f0: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let get [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 138 4 138 33]
+  (self: t_KgPerS) (return (x: Float64.t)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self.f0 ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: Float64.t = Any.any_l () | & self: t_KgPerS = self ]) [ return (result: Float64.t) -> (! return {result}) ]

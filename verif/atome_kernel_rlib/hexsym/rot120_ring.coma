@@ -1,0 +1,38 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 110 0 110 33 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 109 10 109 50
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 47 16 47 65
+let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 59 16 59 33
+let%span shexsym'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 41 16 41 42
+let%span shexsym'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 35 16 35 43
+
+use int.Int
+
+type tup2_Int_Int = { f0: int; f1: int }
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function imax [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 40 0 40 34] (a: int) (b: int) : int
+ = [%#shexsym'2] if ge_log_Int a b then a else b
+
+function iabs [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 34 0 34 26] (x: int) : int
+ = [%#shexsym'3] if ge_log_Int x 0 then x else - x
+
+function hex_ring_of [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 46 0 46 40] (p: tup2_Int_Int) : int
+ = [%#shexsym'0] imax (imax (iabs p.f0) (iabs p.f1)) (iabs (p.f0 + p.f1))
+
+function rot120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 58 0 58 42] (p: tup2_Int_Int) : tup2_Int_Int
+ = [%#shexsym'1] { f0 = - p.f0 - p.f1; f1 = p.f0 }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant p : tup2_Int_Int
+
+function rot120_ring [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 110 0 110 33] (p: tup2_Int_Int) : ()
+
+goal vc_rot120_ring: [@stop_split] [@expl:rot120_ring ensures] [%#shexsym] hex_ring_of (rot120 p) = hex_ring_of p

@@ -1,0 +1,27 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 81 0 81 48 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span slib = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 78 11 78 32
+let%span slib'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 79 11 79 32
+let%span slib'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 80 10 80 35
+
+use real.Real
+use real.FromInt
+
+predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<) other self
+
+meta "rewrite_def" predicate gt_log_Real
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant x : Real.real
+
+constant y : Real.real
+
+function smoke_positive_real_sum [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 81 0 81 48] (x: Real.real) (y: Real.real) : ()
+
+goal vc_smoke_positive_real_sum: ([%#slib] gt_log_Real x (FromInt.from_int 0))
+  -> ([%#slib'0] gt_log_Real y (FromInt.from_int 0))
+  -> ([@stop_split] [@expl:smoke_positive_real_sum ensures] [%#slib'1] gt_log_Real (Real.(+) x y) (FromInt.from_int 0))

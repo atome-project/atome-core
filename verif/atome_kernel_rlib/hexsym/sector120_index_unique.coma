@@ -1,0 +1,630 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 178 0 178 59 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 175 11 175 45
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 176 11 176 51
+let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 177 10 177 16
+let%span shexsym'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 162 11 162 26
+let%span shexsym'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 163 10 163 68
+let%span shexsym'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 164 10 164 71
+let%span shexsym'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 132 11 132 27
+let%span shexsym'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 133 10 133 60
+let%span shexsym'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 154 11 154 53
+let%span shexsym'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 155 10 155 29
+let%span shexsym'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 156 10 156 88
+let%span shexsym'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 157 10 157 72
+let%span shexsym'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 53 16 53 69
+let%span shexsym'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 95 8 97 9
+let%span shexsym'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 166 4 166 45
+let%span shexsym'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 72 16 72 56
+let%span shexsym'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 47 16 47 65
+let%span shexsym'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 134 10 134 15
+let%span shexsym'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 136 4 139 5
+let%span shexsym'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 158 46 158 48
+let%span shexsym'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 86 8 86 97
+let%span shexsym'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 126 11 126 17
+let%span shexsym'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 127 10 127 88
+let%span shexsym'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 128 41 128 43
+let%span shexsym'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 41 16 41 42
+let%span shexsym'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 35 16 35 43
+let%span shexsym'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 78 16 78 46
+
+use int.Int
+
+type tup2_Int_Int = { f0: int; f1: int }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate in_sector120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 52 0 52 42] (p: tup2_Int_Int) =
+  [%#shexsym'11] p.f0 = 0 /\ p.f1 = 0 \/ gt_log_Int p.f1 0 /\ ge_log_Int (p.f0 + p.f1) 0
+
+function sector120_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 71 0 71 42] (k: int) : int
+ = [%#shexsym'14] if k = 0 then 0 else k * (k - 1) + 1
+
+function imax [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 40 0 40 34] (a: int) (b: int) : int
+ = [%#shexsym'23] if ge_log_Int a b then a else b
+
+function iabs [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 34 0 34 26] (x: int) : int
+ = [%#shexsym'24] if ge_log_Int x 0 then x else - x
+
+function hex_ring_of [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 46 0 46 40] (p: tup2_Int_Int) : int
+ = [%#shexsym'15] imax (imax (iabs p.f0) (iabs p.f1)) (iabs (p.f0 + p.f1))
+
+function sector120_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 93 0 93 44] (p: tup2_Int_Int) : int
+ = [%#shexsym'12] if p.f0 = 0 /\ p.f1 = 0 then 0 else sector120_ring_start (hex_ring_of p) + hex_ring_of p - 1 - p.f0
+
+function sector120_ring_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 77 0 77 40] (k: int) : int
+ = [%#shexsym'25] if k = 0 then 1 else 2 * k
+
+function sector120_ring_start_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 128 0 128 40] (k: int) : ()
+ = [%#shexsym'22] ()
+
+axiom sector120_ring_start_step_spec: forall k: int. ([%#shexsym'20] ge_log_Int k 0)
+    -> ([%#shexsym'21] sector120_ring_start (k + 1) = sector120_ring_start k + sector120_ring_len k)
+
+function sector120_coord [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 84 0 84 54] (k: int) (pos: int) : tup2_Int_Int
+ = [%#shexsym'19] if k = 0 then
+    { f0 = 0; f1 = 0 }
+  else
+    if pos < k then { f0 = k - 1 - pos; f1 = pos + 1 } else { f0 = k - 1 - pos; f1 = k }
+
+
+function sector120_enum_complete [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 158 0 158 45] (p: tup2_Int_Int) : ()
+ = [%#shexsym'18] ()
+
+axiom sector120_enum_complete_spec: forall p: tup2_Int_Int. ([%#shexsym'7] in_sector120 p /\ not (p.f0 = 0 /\ p.f1 = 0))
+    -> ([%#shexsym'8] ge_log_Int (hex_ring_of p) 1)
+
+axiom sector120_enum_complete_spec'0: forall p: tup2_Int_Int. ([%#shexsym'7] in_sector120 p
+      /\ not (p.f0 = 0 /\ p.f1 = 0))
+    -> ([%#shexsym'9] 0 <= hex_ring_of p - 1 - p.f0 /\ hex_ring_of p - 1 - p.f0 < 2 * hex_ring_of p)
+
+axiom sector120_enum_complete_spec'1: forall p: tup2_Int_Int. ([%#shexsym'7] in_sector120 p
+      /\ not (p.f0 = 0 /\ p.f1 = 0)) -> ([%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p - 1 - p.f0) = p)
+
+function sector120_index_window [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 165 0 165 44] (p: tup2_Int_Int) : ()
+ = [%#shexsym'13] let _ = sector120_ring_start_step (hex_ring_of p) in if not (p.f0 = 0 /\ p.f1 = 0) then
+    let _ = sector120_enum_complete p in ()
+  else
+    ()
+
+
+axiom sector120_index_window_spec: forall p: tup2_Int_Int. ([%#shexsym'2] in_sector120 p)
+    -> ([%#shexsym'3] sector120_ring_start (hex_ring_of p) <= sector120_index p)
+
+axiom sector120_index_window_spec'0: forall p: tup2_Int_Int. ([%#shexsym'2] in_sector120 p)
+    -> ([%#shexsym'4] sector120_index p < sector120_ring_start (hex_ring_of p + 1))
+
+function sector120_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 135 0 135 48] (a: int) (b: int) : ()
+
+axiom sector120_ring_start_mono_def: forall a: int, b: int [sector120_ring_start_mono a b]. ([%#shexsym'5] 0 <= a
+      /\ a <= b)
+    -> sector120_ring_start_mono a b
+    = ([%#shexsym'17] if a < b then
+      let _ = sector120_ring_start_step a in let _ = sector120_ring_start_mono (a + 1) b in ()
+    else
+      ()
+    )
+
+axiom sector120_ring_start_mono_spec: forall a: int, b: int. ([%#shexsym'5] 0 <= a /\ a <= b)
+    -> ([%#shexsym'6] sector120_ring_start a <= sector120_ring_start b)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant p : tup2_Int_Int
+
+constant s : tup2_Int_Int
+
+function sector120_index_unique [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 178 0 178 59] (p: tup2_Int_Int) (s: tup2_Int_Int) : ()
+
+goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
+  -> ([%#shexsym'0] sector120_index p = sector120_index s)
+  -> ([@stop_split] [@expl:sector120_index_window requires] [%#shexsym'2] in_sector120 p)
+  /\ (([@stop_split] [@expl:sector120_index_window ensures] ([@stop_split] [@expl:sector120_index_window ensures #0] [%#shexsym'3] sector120_ring_start (hex_ring_of p)
+      <= sector120_index p)
+    /\ ([@stop_split] [@expl:sector120_index_window ensures #1] [%#shexsym'4] sector120_index p
+    < sector120_ring_start (hex_ring_of p + 1)))
+  -> (let _ = sector120_index_window p in ([@stop_split] [@expl:sector120_index_window requires] [%#shexsym'2] in_sector120 s)
+  /\ (([@stop_split] [@expl:sector120_index_window ensures] ([@stop_split] [@expl:sector120_index_window ensures #0] [%#shexsym'3] sector120_ring_start (hex_ring_of s)
+      <= sector120_index s)
+    /\ ([@stop_split] [@expl:sector120_index_window ensures #1] [%#shexsym'4] sector120_index s
+    < sector120_ring_start (hex_ring_of s + 1)))
+  -> (let _ = sector120_index_window s in let {f0 = kp; f1 = ks} = { f0 = hex_ring_of p; f1 = hex_ring_of s } in if kp
+  < ks then
+    ([@stop_split] [@expl:sector120_ring_start_mono requires] [%#shexsym'5] 0 <= kp + 1 /\ kp + 1 <= ks)
+    /\ (([@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'6] sector120_ring_start (kp + 1)
+      <= sector120_ring_start ks)
+    -> (let _ = sector120_ring_start_mono (kp + 1) ks in if p.f0 = 0 then
+      if not p.f1 = 0 then
+        ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
+          /\ not (p.f0 = 0 /\ p.f1 = 0))
+        /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of p) 1)
+          /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of p - 1 - p.f0
+            /\ hex_ring_of p - 1 - p.f0 < 2 * hex_ring_of p)
+          /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p
+              - 1
+            - p.f0)
+          = p))
+        -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+          if not s.f1 = 0 then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+        else
+          if not false then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+        ))
+      else
+        if s.f0 = 0 then
+          if not s.f1 = 0 then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+        else
+          if not false then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+      
+    
+    else
+      if not false then
+        ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
+          /\ not (p.f0 = 0 /\ p.f1 = 0))
+        /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of p) 1)
+          /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of p - 1 - p.f0
+            /\ hex_ring_of p - 1 - p.f0 < 2 * hex_ring_of p)
+          /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p
+              - 1
+            - p.f0)
+          = p))
+        -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+          if not s.f1 = 0 then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+        else
+          if not false then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+        ))
+      else
+        if s.f0 = 0 then
+          if not s.f1 = 0 then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+        else
+          if not false then
+            ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+              /\ not (s.f0 = 0 /\ s.f1 = 0))
+            /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+              /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                  - 1
+                - s.f0)
+              = s))
+            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+            = s))
+          else
+            [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+        
+      
+    
+    ))
+  else
+    if ks < kp then
+      ([@stop_split] [@expl:sector120_ring_start_mono requires] [%#shexsym'5] 0 <= ks + 1 /\ ks + 1 <= kp)
+      /\ (([@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'6] sector120_ring_start (ks + 1)
+        <= sector120_ring_start kp)
+      -> (let _ = sector120_ring_start_mono (ks + 1) kp in if p.f0 = 0 then
+        if not p.f1 = 0 then
+          ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
+            /\ not (p.f0 = 0 /\ p.f1 = 0))
+          /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of p) 1)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of p - 1 - p.f0
+              /\ hex_ring_of p - 1 - p.f0 < 2 * hex_ring_of p)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p
+                - 1
+              - p.f0)
+            = p))
+          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          ))
+        else
+          if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+        
+      
+      else
+        if not false then
+          ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
+            /\ not (p.f0 = 0 /\ p.f1 = 0))
+          /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of p) 1)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of p - 1 - p.f0
+              /\ hex_ring_of p - 1 - p.f0 < 2 * hex_ring_of p)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p
+                - 1
+              - p.f0)
+            = p))
+          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          ))
+        else
+          if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+        
+      
+      ))
+    else
+      if p.f0 = 0 then
+        if not p.f1 = 0 then
+          ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
+            /\ not (p.f0 = 0 /\ p.f1 = 0))
+          /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of p) 1)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of p - 1 - p.f0
+              /\ hex_ring_of p - 1 - p.f0 < 2 * hex_ring_of p)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p
+                - 1
+              - p.f0)
+            = p))
+          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          ))
+        else
+          if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+        
+      
+      else
+        if not false then
+          ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
+            /\ not (p.f0 = 0 /\ p.f1 = 0))
+          /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of p) 1)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of p - 1 - p.f0
+              /\ hex_ring_of p - 1 - p.f0 < 2 * hex_ring_of p)
+            /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p
+                - 1
+              - p.f0)
+            = p))
+          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          ))
+        else
+          if s.f0 = 0 then
+            if not s.f1 = 0 then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+          else
+            if not false then
+              ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
+                /\ not (s.f0 = 0 /\ s.f1 = 0))
+              /\ (([@stop_split] [@expl:sector120_enum_complete ensures] ([@stop_split] [@expl:sector120_enum_complete ensures #0] [%#shexsym'8] ge_log_Int (hex_ring_of s) 1)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #1] [%#shexsym'9] 0 <= hex_ring_of s - 1 - s.f0
+                  /\ hex_ring_of s - 1 - s.f0 < 2 * hex_ring_of s)
+                /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
+                    - 1
+                  - s.f0)
+                = s))
+              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
+              = s))
+            else
+              [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
+          
+        
+      
+    
+  
+  ))))

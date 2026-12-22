@@ -1,0 +1,71 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 141 0 141 57 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span satg_dyadic = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 142 15 142 16
+let%span satg_dyadic'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 142 40 142 41
+let%span satg_dyadic'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 142 27 142 37
+let%span satg_dyadic'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 142 27 142 41
+let%span satg_dyadic'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 145 17 145 18
+let%span satg_dyadic'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 145 9 145 19
+let%span satg_dyadic'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 145 22 145 23
+let%span satg_dyadic'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 145 9 145 23
+let%span satg_dyadic'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 131 10 135 1
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+type t_Option_usize = None | Some UInt64.t
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let ozaki_packed_k_words [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_dyadic.rs" 141 0 141 57]
+  (cols: UInt64.t) (return (x: t_Option_usize)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- cols = ([%#satg_dyadic] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_5 = false} (! bb2) | br1 -> {_5} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = UInt64.sub [%#satg_dyadic'2] {[%#satg_dyadic'1] const_MAX} {[%#satg_dyadic'0] (3: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_9 <- _x ] s1)
+    | s1 = [ &_7 <- UInt64.gt cols _9 ] s2
+    | s2 = any [ br0 -> {_7 = false} (! bb5) | br1 -> {_7} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = UInt64.add [%#satg_dyadic'4] {cols} {[%#satg_dyadic'3] (3: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_12 <- _x ] s1)
+    | s1 = [ &_14 <- ([%#satg_dyadic'5] (4: UInt64.t)) = ([%#satg_dyadic'6] (0: UInt64.t)) ] s2
+    | s2 = {[@expl:division by zero] [%#satg_dyadic'6] not _14} s3
+    | s3 = UInt64.div [%#satg_dyadic'6] {_12} {[%#satg_dyadic'5] (4: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_11 <- _x ] s4)
+    | s4 = [ &_ret <- Some _11 ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & cols: UInt64.t = cols
+  | & _5: bool = Any.any_l ()
+  | & _7: bool = Any.any_l ()
+  | & _9: UInt64.t = Any.any_l ()
+  | & _11: UInt64.t = Any.any_l ()
+  | & _12: UInt64.t = Any.any_l ()
+  | & _14: bool = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:ozaki_packed_k_words ensures] [%#satg_dyadic'7] match result with
+      | Some kw -> gt_log_Int (UInt64.t'int cols) 0
+      /\ UInt64.t'int cols <= UInt64.t'int const_MAX - 3
+      /\ ge_log_Int (UInt64.t'int kw) 1
+      /\ ge_log_Int (4 * UInt64.t'int kw) (UInt64.t'int cols) /\ 4 * (UInt64.t'int kw - 1) < UInt64.t'int cols
+      | None -> UInt64.t'int cols = 0 \/ gt_log_Int (UInt64.t'int cols) (UInt64.t'int const_MAX - 3)
+      end}
+    (! return {result}) ]

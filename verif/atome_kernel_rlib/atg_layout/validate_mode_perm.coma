@@ -1,0 +1,148 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 137 0 137 59 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span satg_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 138 7 138 17
+let%span satg_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 139 15 139 20
+let%span satg_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 141 23 141 24
+let%span satg_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 146 14 146 21
+let%span satg_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 144 16 145 28
+let%span satg_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 143 16 143 66
+let%span satg_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 142 16 142 24
+let%span satg_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 148 17 148 24
+let%span satg_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 152 31 152 32
+let%span satg_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 152 27 152 32
+let%span satg_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 155 18 155 25
+let%span satg_layout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 154 20 154 77
+let%span satg_layout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 153 20 153 44
+let%span satg_layout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 157 15 157 22
+let%span satg_layout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 160 17 160 18
+let%span satg_layout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 160 12 160 18
+let%span satg_layout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 162 13 162 14
+let%span satg_layout'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 162 8 162 14
+let%span satg_layout'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 150 19 150 24
+let%span satg_layout'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 158 23 158 28
+let%span satg_layout'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 164 4 164 8
+let%span satg_layout'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 135 10 135 43
+let%span satg_layout'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 71 8 73 87
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_usize (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate is_mode_perm [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 69 0 69 53] (perm: Seq.seq UInt64.t) (d: int) =
+  [%#satg_layout'21] Seq.length perm = d
+  /\ (forall i: int. 0 <= i /\ i < d -> UInt64.t'int (Seq.get perm i) < d)
+  /\ (forall i: int, j: int. 0 <= i /\ i < j /\ j < d -> Seq.get perm i <> Seq.get perm j)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_mode_perm [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 137 0 137 59]
+  (perm: Slice64.slice UInt64.t) (d: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_usize [%#satg_layout] {perm} (fun (_x: UInt64.t) -> [ &_8 <- _x ] s1)
+    | s1 = [ &_7 <- _8 <> d ] s2
+    | s2 = any [ br0 -> {_7 = false} (! bb3) | br1 -> {_7} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- [%#satg_layout'0] false ] s1 | s1 = return {_ret} ]
+  | bb3 = s0 [ s0 = [ &i <- [%#satg_layout'1] (0: UInt64.t) ] s1 | s1 = bb4 ]
+  | bb4 = bb4invariant
+    [ bb4 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb4 ([%#satg_layout'2] UInt64.t'int d
+      - UInt64.t'int i)}
+      bb4invariant
+    | bb4invariant = {[@expl:loop invariant #0] [%#satg_layout'5] UInt64.t'int i <= UInt64.t'int d}
+      {[@expl:loop invariant #1] [%#satg_layout'4] forall a: int. 0 <= a /\ a < UInt64.t'int i
+        -> UInt64.t'int (Seq.get (Slice64.view perm) a) < UInt64.t'int d}
+      {[@expl:loop invariant #2] [%#satg_layout'3] forall a: int, b: int. 0 <= a
+          /\ a < UInt64.t'int i /\ a < b /\ b < UInt64.t'int d
+        -> Seq.get (Slice64.view perm) a <> Seq.get (Slice64.view perm) b}
+      (! [ &variant_old_bb4 <- [%#satg_layout'2] UInt64.t'int d - UInt64.t'int i ] s0)
+      [ s0 = [ &_30 <- UInt64.lt i d ] s1 | s1 = any [ br0 -> {_30 = false} (! bb17) | br1 -> {_30} (! bb6) ] ]
+      [ bb6 = s0
+        [ s0 = [ &_34 <- i ] s1
+        | s1 = [ &_35 <- Slice64.length perm ] s2
+        | s2 = [ &_36 <- UInt64.lt _34 _35 ] s3
+        | s3 = {[@expl:index in bounds] [%#satg_layout'6] _36} s4
+        | s4 = Slice64.get [%#satg_layout'6] <UInt64.t> {perm} {_34} (fun (r: UInt64.t) -> [ &pi <- r ] s5)
+        | s5 = [ &_38 <- UInt64.ge pi d ] s6
+        | s6 = any [ br0 -> {_38 = false} (! bb9) | br1 -> {_38} (! bb8) ] ]
+      | bb9 = s0
+        [ s0 = UInt64.add [%#satg_layout'8] {i} {[%#satg_layout'7] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &j <- _x ] s1)
+        | s1 = bb10 ]
+      | bb10 = bb10invariant
+        [ bb10 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb10 ([%#satg_layout'9] UInt64.t'int d
+          - UInt64.t'int j)}
+          bb10invariant
+        | bb10invariant = {[@expl:loop invariant #0] [%#satg_layout'11] UInt64.t'int i + 1 <= UInt64.t'int j
+          /\ UInt64.t'int j <= UInt64.t'int d}
+          {[@expl:loop invariant #1] [%#satg_layout'10] forall b: int. UInt64.t'int i < b /\ b < UInt64.t'int j
+            -> Seq.get (Slice64.view perm) (UInt64.t'int i) <> Seq.get (Slice64.view perm) b}
+          (! [ &variant_old_bb10 <- [%#satg_layout'9] UInt64.t'int d - UInt64.t'int j ] s0)
+          [ s0 = [ &_57 <- UInt64.lt j d ] s1 | s1 = any [ br0 -> {_57 = false} (! bb16) | br1 -> {_57} (! bb12) ] ]
+          [ bb12 = s0
+            [ s0 = [ &_63 <- j ] s1
+            | s1 = [ &_64 <- Slice64.length perm ] s2
+            | s2 = [ &_65 <- UInt64.lt _63 _64 ] s3
+            | s3 = {[@expl:index in bounds] [%#satg_layout'12] _65} s4
+            | s4 = Slice64.get [%#satg_layout'12] <UInt64.t> {perm} {_63} (fun (r: UInt64.t) -> [ &_62 <- r ] s5)
+            | s5 = [ &_61 <- _62 = pi ] s6
+            | s6 = any [ br0 -> {_61 = false} (! bb15) | br1 -> {_61} (! bb14) ] ]
+          | bb15 = s0
+            [ s0 = UInt64.add [%#satg_layout'14] {j} {[%#satg_layout'13] (1: UInt64.t)}
+                (fun (_x: UInt64.t) -> [ &j <- _x ] s1)
+            | s1 = bb10 ] ] ]
+      | bb16 = s0
+        [ s0 = UInt64.add [%#satg_layout'16] {i} {[%#satg_layout'15] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &i <- _x ] s1)
+        | s1 = bb4 ] ] ]
+  | bb8 = s0 [ s0 = [ &_ret <- [%#satg_layout'17] false ] s1 | s1 = return {_ret} ]
+  | bb14 = s0 [ s0 = [ &_ret <- [%#satg_layout'18] false ] s1 | s1 = return {_ret} ]
+  | bb17 = s0 [ s0 = [ &_ret <- [%#satg_layout'19] true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & perm: Slice64.slice UInt64.t = perm
+  | & d: UInt64.t = d
+  | & _7: bool = Any.any_l ()
+  | & _8: UInt64.t = Any.any_l ()
+  | & i: UInt64.t = Any.any_l ()
+  | & _30: bool = Any.any_l ()
+  | & pi: UInt64.t = Any.any_l ()
+  | & _34: UInt64.t = Any.any_l ()
+  | & _35: UInt64.t = Any.any_l ()
+  | & _36: bool = Any.any_l ()
+  | & _38: bool = Any.any_l ()
+  | & j: UInt64.t = Any.any_l ()
+  | & _57: bool = Any.any_l ()
+  | & _61: bool = Any.any_l ()
+  | & _62: UInt64.t = Any.any_l ()
+  | & _63: UInt64.t = Any.any_l ()
+  | & _64: UInt64.t = Any.any_l ()
+  | & _65: bool = Any.any_l ()
+  | & variant_old_bb4: int = Any.any_l ()
+  | & variant_old_bb10: int = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_mode_perm ensures] [%#satg_layout'20] result
+    = is_mode_perm (Slice64.view perm) (UInt64.t'int d)}
+    (! return {result}) ]

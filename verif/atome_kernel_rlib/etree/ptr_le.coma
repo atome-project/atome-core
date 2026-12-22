@@ -1,0 +1,60 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 66 0 66 56 *)
+
+let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span setree = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 65 10 65 15
+let%span setree'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 62 11 62 38
+let%span setree'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 63 11 63 58
+let%span setree'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 64 10 64 28
+let%span setree'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 57 16 57 75
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+predicate ptr_nondecreasing [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 56 0 56 59] (ptr: Seq.seq UInt64.t) (len: int) =
+  [%#setree'3] forall s: int. 0 <= s /\ s < len -> UInt64.t'int (Seq.get ptr s) <= UInt64.t'int (Seq.get ptr (s + 1))
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant ptr : Seq.seq UInt64.t
+
+constant len : int
+
+constant a : int
+
+constant b : int
+
+function ptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 66 0 66 56] (ptr: Seq.seq UInt64.t) (len: int) (a: int) (b: int) : ()
+
+goal vc_ptr_le: ([%#setree'0] ptr_nondecreasing ptr len)
+  -> ([%#setree'1] 0 <= a /\ a <= b /\ b <= len /\ len < Seq.length ptr)
+  -> (if a < b then
+    (([@stop_split] [@expl:ptr_le requires] ([@stop_split] [@expl:ptr_le requires #0] [%#setree'0] ptr_nondecreasing ptr len)
+        /\ ([@stop_split] [@expl:ptr_le requires #1] [%#setree'1] 0 <= a + 1
+        /\ a + 1 <= b /\ b <= len /\ len < Seq.length ptr))
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#setree] b - a) ([%#setree] b - (a + 1))))
+    /\ (([@stop_split] [@expl:ptr_le ensures] [%#setree'2] UInt64.t'int (Seq.get ptr (a + 1))
+      <= UInt64.t'int (Seq.get ptr b))
+    -> (let _ = ptr_le ptr len (a
+    + 1) b in [@stop_split] [@expl:ptr_le ensures] [%#setree'2] UInt64.t'int (Seq.get ptr a)
+    <= UInt64.t'int (Seq.get ptr b)))
+  else
+    [@stop_split] [@expl:ptr_le ensures] [%#setree'2] UInt64.t'int (Seq.get ptr a) <= UInt64.t'int (Seq.get ptr b)
+  )

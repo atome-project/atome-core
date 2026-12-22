@@ -1,0 +1,17 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 13 9 13 14 *)
+
+(* <units::CmInv as std::clone::Clone> *)
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_CmInv = { f0: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_CmInv [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 13 9 13 14]
+  (self: t_CmInv) (return (x: t_CmInv)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_CmInv = Any.any_l () | & self: t_CmInv = self ]) [ return (result: t_CmInv) -> (! return {result}) ]
