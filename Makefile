@@ -1,24 +1,35 @@
 # SPDX-License-Identifier: MIT
-.PHONY: help build test clippy fmt fmt-check package-check check-all creusot kani deny machete nextest msrv-check semver-check cov careful
+ROCQ_SWITCH ?= atome-rocq
+
+.PHONY: help build test clippy fmt fmt-check package-check check-all creusot kani layer2 rocq rocq-clean check-axioms check-axioms-strict check-assumptions check-rocq-switch check-bridge-map check-trusted deny machete nextest msrv-check semver-check cov careful
 
 help:
 	@echo "atome-core Makefile targets:"
-	@echo "  build          Build the workspace (--locked)"
-	@echo "  test           Run all workspace unit tests and doc-tests (--locked)"
-	@echo "  clippy         Workspace clippy with -D warnings"
-	@echo "  fmt            Format Rust sources (cargo fmt --all)"
-	@echo "  fmt-check      Check Rust formatting and 90-column style rules"
-	@echo "  deny           Check advisories, bans, licenses, and sources (cargo-deny)"
-	@echo "  machete        Check for unused dependencies (cargo-machete)"
-	@echo "  package-check  Package all 4 workspace crates (--no-verify --allow-dirty)"
-	@echo "  check-all      Run fmt-check, clippy, test, deny, machete, package-check"
-	@echo "  nextest        Run tests via cargo-nextest plus doc-tests"
-	@echo "  msrv-check     Verify declared rust-version (cargo-msrv)"
-	@echo "  semver-check   Check public API semver compatibility"
-	@echo "  cov            Generate lcov.info coverage report (cargo-llvm-cov)"
-	@echo "  careful        Run tests with extra nightly stdlib/UB checks"
-	@echo "  creusot        Replay all 229 Creusot proofs in atome-kernel"
-	@echo "  kani           Run all 11 Kani harnesses in atome-kernel"
+	@echo "  build                Build the workspace (--locked)"
+	@echo "  test                 Run all workspace unit tests and doc-tests (--locked)"
+	@echo "  clippy               Workspace clippy with -D warnings"
+	@echo "  fmt                  Format Rust sources (root + layer2_rust)"
+	@echo "  fmt-check            Check Rust formatting, 90-col Rust/TOML, 80-col Rocq, and #[trusted] lock"
+	@echo "  rocq                 Build rocq/theories/*.v out-of-tree via Dune (rocq/_build/)"
+	@echo "  rocq-clean           Remove compiled Rocq/Dune build output under rocq/"
+	@echo "  check-axioms         Fail closed on uncommented Admitted/admit./Abort./Axiom/Parameter/Conjecture"
+	@echo "  check-axioms-strict  Same as check-axioms, plus require Qed. in every rocq/theories/*.v file"
+	@echo "  check-assumptions    Run Print Assumptions on all 50 headline Layer 1 theorems"
+	@echo "  check-rocq-switch    Verify installed opam packages match rocq/atome-rocq.opam.switch"
+	@echo "  check-bridge-map     Verify doc/BRIDGE-MAP.md matches Rocq theorems and local harnesses"
+	@echo "  check-trusted        Verify 0 #[trusted] in crates/ and exact 10 in layer2_rust/simd_lane/"
+	@echo "  layer2               Test, clippy, Creusot-replay, and Kani-check layer2_rust/"
+	@echo "  deny                 Check advisories, bans, licenses, and sources (cargo-deny)"
+	@echo "  machete              Check for unused dependencies (cargo-machete)"
+	@echo "  package-check        Package all 4 workspace crates (--no-verify --allow-dirty)"
+	@echo "  check-all            Run fmt-check, rocq, check-rocq-switch, check-axioms-strict, check-assumptions, check-bridge-map, check-trusted, layer2, clippy, test, deny, machete, package-check"
+	@echo "  nextest              Run tests via cargo-nextest plus doc-tests"
+	@echo "  msrv-check           Verify declared rust-version (cargo-msrv)"
+	@echo "  semver-check         Check public API semver compatibility"
+	@echo "  cov                  Generate lcov.info coverage report (cargo-llvm-cov)"
+	@echo "  careful              Run tests with extra nightly stdlib/UB checks"
+	@echo "  creusot              Replay all 229 Creusot proofs in atome-kernel"
+	@echo "  kani                 Run all 11 Kani harnesses in atome-kernel"
 
 build:
 	cargo build --workspace --locked
@@ -31,10 +42,57 @@ clippy:
 
 fmt:
 	cargo fmt --all
+	cd layer2_rust && cargo fmt --all
 
 fmt-check:
 	cargo fmt --all -- --check
+	cd layer2_rust && cargo fmt --all -- --check
 	./scripts/check_rust_style.sh
+	./scripts/check_rocq_style.sh
+	./scripts/check_trusted_count.sh
+
+rocq:
+	@if command -v dune >/dev/null 2>&1 && command -v rocq >/dev/null 2>&1; then \
+		cd rocq && dune build; \
+	elif command -v opam >/dev/null 2>&1 && opam switch list --color=never --short 2>/dev/null | grep -qx "$(ROCQ_SWITCH)"; then \
+		cd rocq && opam exec --switch="$(ROCQ_SWITCH)" -- dune build; \
+	else \
+		echo "error: neither 'dune'+'rocq' in PATH nor opam switch '$(ROCQ_SWITCH)' found."; \
+		echo "Provision an isolated opam switch (see rocq/README.md) before running 'make rocq'."; \
+		exit 1; \
+	fi
+
+rocq-clean:
+	rm -rf rocq/_build
+	find rocq -type f \( -name '*.vo' -o -name '*.vok' -o -name '*.vos' -o -name '*.glob' -o -name '.*.aux' -o -name '.*.cache' -o -name 'Makefile.coq*' \) -delete
+
+check-axioms:
+	./scripts/check_rocq_axioms.sh
+
+check-axioms-strict:
+	./scripts/check_rocq_axioms.sh --strict
+
+check-assumptions:
+	ROCQ_SWITCH="$(ROCQ_SWITCH)" ./scripts/check_rocq_assumptions.sh
+
+check-rocq-switch:
+	ROCQ_SWITCH="$(ROCQ_SWITCH)" ./scripts/check_rocq_switch.sh
+
+check-bridge-map:
+	./scripts/check_bridge_map.sh
+
+check-trusted:
+	./scripts/check_trusted_count.sh
+
+layer2:
+	cd layer2_rust && cargo test --workspace
+	cd layer2_rust && cargo clippy --workspace --all-targets -- -D warnings
+	cd layer2_rust && cargo creusot --replay
+	@if command -v cargo-kani >/dev/null 2>&1; then \
+		cd layer2_rust && cargo +stable kani --workspace --output-format terse; \
+	else \
+		echo "note: cargo-kani not installed; skipping Kani check"; \
+	fi
 
 creusot:
 	cargo creusot --replay -p atome-kernel
@@ -67,4 +125,4 @@ careful:
 package-check:
 	cargo package --workspace --no-verify --allow-dirty
 
-check-all: fmt-check clippy test deny machete package-check
+check-all: fmt-check rocq check-rocq-switch check-axioms-strict check-assumptions check-bridge-map check-trusted layer2 clippy test deny machete package-check

@@ -158,5 +158,14 @@ done < <(find "$RUST_ROOT/crates" -name target -prune -o -maxdepth 2 -name 'Carg
 while IFS= read -r f; do
     file_list+=("$f")
 done < <(find "$RUST_ROOT/crates" -name target -prune -o \( -path '*/src/*.rs' -o -path '*/tests/*.rs' -o -name 'build.rs' \) -print | sort)
+if [[ -d "$RUST_ROOT/layer2_rust" ]]; then
+    file_list+=("$RUST_ROOT/layer2_rust/Cargo.toml")
+    while IFS= read -r f; do
+        file_list+=("$f")
+    done < <(find "$RUST_ROOT/layer2_rust" -name target -prune -o -name 'Cargo.toml' -print | sort | grep -v "^$RUST_ROOT/layer2_rust/Cargo.toml$" || true)
+    while IFS= read -r f; do
+        file_list+=("$f")
+    done < <(find "$RUST_ROOT/layer2_rust" -name target -prune -o \( -path '*/src/*.rs' -o -path '*/tests/*.rs' \) -print | sort)
+fi
 
 awk "$awk_prog" "${file_list[@]}"

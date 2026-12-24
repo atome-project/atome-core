@@ -15,9 +15,10 @@ All nuclear-specific verified kernels, physics solvers, reactor families (`atome
 
 ## Verified Baseline
 
-- **Creusot deductive proofs:** `229` proved files in `atome-kernel` (`make creusot`).
-- **Kani symbolic `f64` harnesses:** `11` harnesses in `atome-kernel`.
-- **Formatting & lints:** zero warnings under `CARGO_ENCODED_RUSTFLAGS="-Dwarnings"` and `clippy --workspace --all-targets -- -D warnings`, exact 90-column Rust/TOML style checker.
+- **Layer 1 Rocq proofs:** `7` modules (`AtomeCore`, **`50/50`** audited headline theorems, **`191` total `Qed.`** incl. helpers, `0 Admitted`) in `rocq/theories/` (`make rocq && make check-assumptions`).
+- **Creusot deductive proofs:** `229` proved files in `atome-kernel` (`make creusot`) + `34` in isolated `layer2_rust/simd_lane/` (`make layer2`, `10` locked `#[trusted]` FP methods).
+- **Kani symbolic `f64` harnesses:** `11` harnesses in `atome-kernel` + `1` in `layer2_rust/simd_lane/`.
+- **Safety & lints:** `unsafe_code = "forbid"` workspace-wide, zero warnings under `CARGO_ENCODED_RUSTFLAGS="-Dwarnings"` and `clippy --workspace --all-targets -- -D warnings`, exact 90-col Rust/TOML & 80-col Rocq style checkers.
 
 ## Toolchain, MSRV & Error Strategy
 
@@ -45,8 +46,13 @@ make cov            # Generate lcov.info coverage report (cargo-llvm-cov)
 make careful        # Extra nightly stdlib/UB assertions (cargo-careful)
 make package-check  # Verify crates.io package tarballs (cargo package --workspace)
 make check-all      # Run fmt-check, clippy, test, deny, machete, package-check
-make creusot        # Replay all 229 Creusot proof files
-make kani           # Run all 11 Kani bounded model checks (cargo +stable kani)
+make creusot          # Replay all 229 Creusot proof files
+make kani             # Run all 11 Kani bounded model checks (cargo +stable kani)
+make rocq             # Build all 7 Rocq Layer 1 modules (AtomeCore, Dune out-of-tree)
+make check-assumptions # Audit all 50 headline Layer 1 theorems
+make check-bridge-map # Verify 50/50 doc/BRIDGE-MAP.md bijection
+make check-trusted    # Enforce 0 #[trusted] in crates/ and 10 in layer2_rust/simd_lane/
+make layer2           # Test, clippy, Creusot, and Kani check layer2_rust/
 ```
 
 ---
@@ -62,7 +68,9 @@ make kani           # Run all 11 Kani bounded model checks (cargo +stable kani)
 | `verif/` | Replayed Creusot / Why3 `.coma` verification modules (`229` files) |
 | `why3find.proofs/` | Replayed Why3 proof session records (`229` `.json` files) |
 | `deny.toml` | `cargo-deny` v2 policy (licenses, advisories, bans, sources) |
-| `doc/` | Overview, done milestones, roadmap, and documentation license |
+| `rocq/` | Layer 1 `AtomeCore` Rocq `9.3.1` + Flocq + Interval proofs (`7` files, `50/50` headline / `191` `Qed.`) |
+| `layer2_rust/` | Isolated `simd_lane` Layer 2 verification workspace (`34` Creusot proofs, `1` Kani, `10` locked `#[trusted]`) |
+| `doc/` | Overview, problem spec, proof layers, bridge map, TCB boundaries, gates, architecture guide, milestones, roadmap, and doc license |
 | `scripts/` | Rust style checker (`check_rust_style.sh`) and CI script (`ci.sh`) |
 | `.github/workflows/` | GitHub Actions CI (`ci.yml`) and weekly verification (`weekly.yml`) |
 | `Makefile` | Root build, test, lint, and proof commands |

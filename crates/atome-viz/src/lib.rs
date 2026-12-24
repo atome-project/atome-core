@@ -22,6 +22,44 @@
 //! # Ok(())
 //! # }
 //! ```
+//!
+//! Write a vector SVG line chart:
+//!
+//! ```
+//! use atome_viz::charts::write_line_chart_svg;
+//! use atome_viz::VizError;
+//!
+//! # fn main() -> Result<(), VizError> {
+//! let path = std::env::temp_dir().join("atome_viz_doctest_chart.svg");
+//! write_line_chart_svg(&path, "Trend", "t [s]", "y", &[(0.0, 1.0), (1.0, 2.0)])?;
+//! let svg = std::fs::read_to_string(&path)?;
+//! assert!(svg.contains("<svg") && svg.contains("</svg>"));
+//! let _ = std::fs::remove_file(&path);
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! Export a single-triangle unstructured `.vtu` file:
+//!
+//! ```
+//! use atome_viz::vtk::{CellFieldView, UnstructuredMeshView, VtkCellType, write_vtu};
+//! use atome_viz::VizError;
+//!
+//! # fn main() -> Result<(), VizError> {
+//! let pts = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+//! let mesh = UnstructuredMeshView {
+//!     points: &pts,
+//!     connectivity: &[0, 1, 2],
+//!     offsets: &[3],
+//!     cell_types: &[VtkCellType::Triangle],
+//! };
+//! let path = std::env::temp_dir().join("atome_viz_doctest_tri.vtu");
+//! write_vtu(&path, &mesh, &[CellFieldView { name: "flux", values: &[1.0] }])?;
+//! assert!(std::fs::read_to_string(&path)?.contains("UnstructuredGrid"));
+//! let _ = std::fs::remove_file(&path);
+//! # Ok(())
+//! # }
+//! ```
 
 use std::fmt::Write as _;
 use std::fs;

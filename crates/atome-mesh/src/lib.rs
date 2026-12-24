@@ -25,6 +25,48 @@
 //! # Ok(())
 //! # }
 //! ```
+//!
+//! Build a 1-ring hexagonal mesh and verify its topology:
+//!
+//! ```
+//! use atome_mesh::{
+//!     BoundaryCond, GeometryEngine, Hex2dMesh, HexSubdivision, MeshError, hex_ring_coords,
+//! };
+//!
+//! # fn main() -> Result<(), MeshError> {
+//! let coords = hex_ring_coords(1);
+//! let regions = vec![0; coords.len()];
+//! let mesh = Hex2dMesh::new(
+//!     &coords,
+//!     &regions,
+//!     10.0,
+//!     HexSubdivision::Hex1,
+//!     None,
+//!     BoundaryCond::Vacuum,
+//! )?;
+//! assert_eq!(mesh.num_cells(), 7);
+//! mesh.validate_topology()?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! Export VTK unstructured geometry from an `RzMesh`:
+//!
+//! ```
+//! use atome_mesh::{BoundaryCond, GeometryEngine, MeshError, RzMesh};
+//!
+//! # fn main() -> Result<(), MeshError> {
+//! let mesh = RzMesh::new(
+//!     vec![0.0, 1.0],
+//!     vec![0.0, 2.0],
+//!     vec![0],
+//!     BoundaryCond::Vacuum,
+//! )?;
+//! let vtk = mesh.export_vtk_geometry();
+//! assert_eq!(vtk.offsets.len(), 1);
+//! # Ok(())
+//! # }
+//! ```
 
 use std::collections::HashSet;
 use std::sync::Arc;

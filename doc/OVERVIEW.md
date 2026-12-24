@@ -21,11 +21,19 @@
 │   ├── atome-uq/                         # Seeded i.i.d. SRS/LHS sampling, Wilks 95/95, Spearman, covariances
 │   └── atome-viz/                        # Plotters SVG/PNG charts, heatmaps, VTU/PVD export, CSV telemetry
 ├── doc/
+│   ├── ARCHITECTURE-GUIDE.md             # Vertical Mermaid diagram of Layers 1–2
+│   ├── BRIDGE-MAP.md                     # CI-checked 50/50 theorem-to-module bijection
 │   ├── DONE-MILESTONES.md                # Completed milestones (M0–M10, M15)
 │   ├── LICENSE                           # CC-BY 4.0 License (documentation)
 │   ├── OVERVIEW.md                       # This document
-│   └── ROADMAP.md                        # Physics-agnostic foundation roadmap
-├── scripts/                              # check_rust_style.sh and ci.sh
+│   ├── PROBLEM.md                        # Bounded verification problem spec
+│   ├── PROOF-LAYERS.md                   # Layer 1–2 obligations & module summary
+│   ├── ROADMAP.md                        # Physics-agnostic foundation roadmap
+│   ├── TCB-BOUNDARIES.md                 # Trust matrix, non-goals, caveats
+│   └── TESTING-AND-PROMOTION.md          # Six verification gates
+├── layer2_rust/                          # Isolated simd_lane Creusot/Kani workspace (34 proofs, 10 #[trusted])
+├── rocq/                                 # Out-of-tree Dune Rocq 9.3.1 AtomeCore (7 files, 50 theorems)
+├── scripts/                              # Style, axiom, assumption, switch, bridge, trusted & CI checks
 ├── verif/                                # Replayed Creusot 0.16.0/Why3 .coma files (229 files)
 └── why3find.proofs/                      # Replayed Creusot 0.16.0/Why3 proof artifacts (229 *.json files)
 ```

@@ -27,6 +27,41 @@
 //! assert_eq!(bounds.order, 1);
 //! assert_eq!(bounds.upper, Some(59.0));
 //! ```
+//!
+//! Generate deterministic Latin-hypercube multiplier draws:
+//!
+//! ```
+//! use atome_uq::{Design, Parameter, Scheme, UqError};
+//!
+//! # fn main() -> Result<(), UqError> {
+//! let design = Design::new(42, 10, vec![Parameter::new("xs", 0.05)], Scheme::LatinHypercube);
+//! let draws = design.multipliers()?;
+//! assert_eq!(draws.len(), 10);
+//! assert!(draws.iter().all(|row| row[0] > 0.0));
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! Run an ensemble over a custom [`ReplicaSolver`]:
+//!
+//! ```
+//! use atome_uq::{Design, Parameter, ReplicaLoop, ReplicaSolver, Scheme, UqError, run_ensemble};
+//!
+//! struct Scale;
+//! impl ReplicaSolver for Scale {
+//!     fn output_names(&self) -> Vec<String> { vec!["y".to_owned()] }
+//!     fn solve(&self, _r: usize, x: &[f64]) -> Result<Vec<f64>, UqError> { Ok(vec![2.0 * x[0]]) }
+//! }
+//!
+//! # fn main() -> Result<(), UqError> {
+//! let design = Design::new(7, 8, vec![Parameter::new("a", 0.02)], Scheme::Random);
+//! let inputs = design.multipliers()?;
+//! let mut loop_solver = ReplicaLoop { solver: &Scale, parallel: false };
+//! let run = run_ensemble(&design.names(), inputs, &mut loop_solver)?;
+//! assert_eq!(run.outputs.len(), 8);
+//! # Ok(())
+//! # }
+//! ```
 
 pub mod covariance;
 pub mod ensemble;

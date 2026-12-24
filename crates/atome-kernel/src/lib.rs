@@ -18,6 +18,41 @@
 //!
 //! assert_eq!(exclusive_prefix_sum_opt(&[2, 3, 1]), Some(vec![0, 2, 5, 6]));
 //! ```
+//!
+//! Validate a CSR matrix pattern and inspect row slices:
+//!
+//! ```
+//! use atome_kernel::csr::{csr_row_range, validate_csr};
+//!
+//! let indptr = [0_u32, 2, 3, 5];
+//! let indices = [0_u32, 2, 1, 0, 2];
+//! assert!(validate_csr(3, 3, &indptr, &indices));
+//! assert_eq!(csr_row_range(&indptr, 1), (2, 3));
+//! ```
+//!
+//! Invert a permutation and verify round-trip bijection:
+//!
+//! ```
+//! use atome_kernel::perm::{invert_permutation, validate_perm_pair};
+//!
+//! let perm = [2_usize, 0, 1];
+//! let inv = invert_permutation(&perm)?;
+//! assert!(validate_perm_pair(&perm, &inv));
+//! assert_eq!(inv, vec![1, 2, 0]);
+//! # Ok::<(), atome_kernel::SolverErr>(())
+//! ```
+//!
+//! Solve a strictly diagonally dominant tridiagonal system via TDMA:
+//!
+//! ```
+//! use atome_kernel::tdma::solve_tdma_f64;
+//!
+//! let (a, b, c, d) = ([0.0, -1.0, -1.0], [2.0, 2.0, 2.0], [-1.0, -1.0, 0.0], [1.0, 0.0, 1.0]);
+//! let (mut x, mut cp, mut dp) = ([0.0; 3], [0.0; 3], [0.0; 3]);
+//! solve_tdma_f64(&a, &b, &c, &d, &mut x, &mut cp, &mut dp)?;
+//! assert!((x[0] - 1.0).abs() < 1.0e-12 && (x[1] - 1.0).abs() < 1.0e-12);
+//! # Ok::<(), atome_kernel::SolverErr>(())
+//! ```
 
 #![cfg_attr(
     creusot,
