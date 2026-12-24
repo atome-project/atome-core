@@ -1,43 +1,42 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 167 0 171 23 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
 let%span satg_pav = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 172 8 172 52
 let%span satg_pav'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 175 30 175 40
 let%span satg_pav'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 176 23 176 24
 let%span satg_pav'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 183 14 183 28
-let%span satg_pav'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 181 16 182 28
-let%span satg_pav'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 180 16 180 73
+let%span satg_pav'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 181 16 181 16
+let%span satg_pav'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 180 16 180 16
 let%span satg_pav'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 179 16 179 38
 let%span satg_pav'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 178 16 178 55
 let%span satg_pav'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 177 16 177 31
-let%span satg_pav'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 185 28 185 73
-let%span satg_pav'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 186 17 186 24
-let%span satg_pav'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 187 27 187 28
-let%span satg_pav'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 194 18 194 26
-let%span satg_pav'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 192 20 193 32
-let%span satg_pav'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 191 20 191 78
-let%span satg_pav'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 190 20 190 42
-let%span satg_pav'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 189 20 189 64
-let%span satg_pav'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 188 20 188 29
-let%span satg_pav'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 196 12 196 23
-let%span satg_pav'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 197 17 197 18
-let%span satg_pav'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 197 12 197 18
-let%span satg_pav'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 199 13 199 14
-let%span satg_pav'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 199 8 199 14
-let%span satg_pav'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 158 10 165 1
-let%span satg_pav'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 121 10 121 67
-let%span satg_pav'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 33 10 33 13
-let%span satg_pav'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 36 8 40 9
-let%span satg_pav'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 48 10 48 15
-let%span satg_pav'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 46 11 46 46
-let%span satg_pav'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 47 10 47 60
-let%span satg_pav'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 50 4 52 5
-let%span satg_pav'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 59 8 64 56
-let%span svec = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/vec.rs" 104 18 104 36
-let%span svec'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/vec.rs" 18 14 18 41
-let%span svec'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/vec.rs" 118 18 118 48
+let%span satg_pav'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 46 11 46 46
+let%span satg_pav'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 47 10 47 60
+let%span satg_pav'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 186 17 186 24
+let%span satg_pav'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 187 27 187 28
+let%span satg_pav'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 194 18 194 26
+let%span satg_pav'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 192 20 192 20
+let%span satg_pav'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 191 20 191 20
+let%span satg_pav'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 190 20 190 42
+let%span satg_pav'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 189 20 189 64
+let%span satg_pav'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 188 20 188 29
+let%span satg_pav'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 196 12 196 23
+let%span satg_pav'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 197 17 197 18
+let%span satg_pav'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 197 12 197 18
+let%span satg_pav'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 199 13 199 14
+let%span satg_pav'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 199 8 199 14
+let%span satg_pav'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 158 10 165 1
+let%span satg_pav'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 121 10 121 67
+let%span satg_pav'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 33 10 33 13
+let%span satg_pav'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 36 8 40 9
+let%span satg_pav'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 48 10 48 15
+let%span satg_pav'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 50 4 52 5
+let%span satg_pav'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 59 8 64 56
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 105 18 105 36
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 119 18 119 43
 
 use creusot.slice.Slice64
 use creusot.int.UInt64
@@ -57,10 +56,10 @@ meta "rewrite_def" predicate ge_log_Int
 function pav_sum_counts [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 34 0 34 56] (cnts: Seq.seq UInt64.t) (len: int) : int
 
 axiom pav_sum_counts_def: forall cnts: Seq.seq UInt64.t, len: int [pav_sum_counts cnts len]. pav_sum_counts cnts len
-    = ([%#satg_pav'25] if len <= 0 then 0 else pav_sum_counts cnts (len - 1) + UInt64.t'int (Seq.get cnts (len - 1)))
+    = ([%#satg_pav'26] if len <= 0 then 0 else pav_sum_counts cnts (len - 1) + UInt64.t'int (Seq.get cnts (len - 1)))
 
 predicate is_valid_pav_blocks [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 57 0 57 81] (cnts: Seq.seq UInt64.t) (n_blocks: int) (n_total: int) =
-  [%#satg_pav'30] 0 <= n_blocks
+  [%#satg_pav'29] 0 <= n_blocks
   /\ n_blocks <= Seq.length cnts
   /\ (n_total = 0 -> n_blocks = 0)
   /\ (gt_log_Int n_total 0 -> ge_log_Int n_blocks 1)
@@ -68,7 +67,7 @@ predicate is_valid_pav_blocks [#"/Users/ugo/Info_projet_perso/atome-project/atom
   /\ pav_sum_counts cnts n_blocks = n_total
 
 let validate_pav_blocks (cnts: Slice64.slice UInt64.t) (n_blocks: UInt64.t) (n_total: UInt64.t) (return (x: bool)) = any
-  [ return (result: bool) -> {[@stop_split] [@expl:validate_pav_blocks ensures] [%#satg_pav'23] result
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_pav_blocks ensures] [%#satg_pav'24] result
     = is_valid_pav_blocks (Slice64.view cnts) (UInt64.t'int n_blocks) (UInt64.t'int n_total)}
     (! return {result}) ]
 
@@ -95,17 +94,15 @@ meta "rewrite_def" predicate well_founded_relation_Int
 function pav_sum_counts_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 49 0 49 60] (cnts: Seq.seq UInt64.t) (a: int) (b: int) : ()
 
 axiom pav_sum_counts_mono_def:
-  forall cnts: Seq.seq UInt64.t, a: int, b: int [pav_sum_counts_mono cnts a b]. ([%#satg_pav'27] 0 <= a
-      /\ a <= b /\ b <= Seq.length cnts)
-    -> pav_sum_counts_mono cnts a b
-    = ([%#satg_pav'29] if a < b then let _ = pav_sum_counts_mono cnts a (b - 1) in () else ())
+  forall cnts: Seq.seq UInt64.t, a: int, b: int [pav_sum_counts_mono cnts a b]. ([%#satg_pav'8] 0 <= a
+      /\ a <= b /\ b <= Seq.length cnts) -> pav_sum_counts_mono cnts a b = ([%#satg_pav'28] if a < b then () else ())
 
-axiom pav_sum_counts_mono_spec: forall cnts: Seq.seq UInt64.t, a: int, b: int. ([%#satg_pav'27] 0 <= a
-      /\ a <= b /\ b <= Seq.length cnts) -> ([%#satg_pav'28] pav_sum_counts cnts a <= pav_sum_counts cnts b)
+axiom pav_sum_counts_mono_spec: forall cnts: Seq.seq UInt64.t, a: int, b: int. ([%#satg_pav'8] 0 <= a
+      /\ a <= b /\ b <= Seq.length cnts) -> ([%#satg_pav'9] pav_sum_counts cnts a <= pav_sum_counts cnts b)
 
-let push_usize (self_: MutBorrow.t t_Vec_usize_Global) (v: UInt64.t) (return (x: ())) = any
-  [ return (result: ()) -> {[@stop_split] [@expl:push ensures] [%#svec'1] view_Vec_usize_Global self_.final
-    = Seq.snoc (view_Vec_usize_Global self_.current) v}
+let push_usize (self: MutBorrow.t t_Vec_usize_Global) (value: UInt64.t) (return (x: ())) = any
+  [ return (result: ()) -> {[@stop_split] [@expl:push ensures] [%#svec'1] view_Vec_usize_Global self.final
+    = Seq.snoc (view_Vec_usize_Global self.current) value}
     (! return {result}) ]
 
 type t_Option_Vec_usize_Global = None | Some t_Vec_usize_Global
@@ -140,40 +137,48 @@ let pav_expand_block_indices [#"/Users/ugo/Info_projet_perso/atome-project/atome
       (! [ &variant_old_bb5 <- [%#satg_pav'2] UInt64.t'int n_blocks - UInt64.t'int b ] s0)
       [ s0 = [ &_37 <- UInt64.lt b n_blocks ] s1 | s1 = any [ br0 -> {_37 = false} (! bb15) | br1 -> {_37} (! bb7) ] ]
       [ bb7 = s0
-        [ s0 = [ &_40 <- [%#satg_pav'8] pav_sum_counts_mono (Slice64.view cnts) (UInt64.t'int b
-          + 1) (UInt64.t'int n_blocks) ] s1
+        [ s0 = any
+          [ any_ (_dest: ()) ->
+          (! -{([@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'9] pav_sum_counts (Slice64.view cnts) (UInt64.t'int b
+                + 1)
+              <= pav_sum_counts (Slice64.view cnts) (UInt64.t'int n_blocks))
+            /\ _dest = pav_sum_counts_mono (Slice64.view cnts) (UInt64.t'int b + 1) (UInt64.t'int n_blocks)}-
+            [ &_40 <- _dest ] s1) ]
+          [ _ck -> (! {[@stop_split] [@expl:pav_sum_counts_mono requires] [%#satg_pav'8] 0 <= UInt64.t'int b + 1
+            /\ UInt64.t'int b + 1 <= UInt64.t'int n_blocks /\ UInt64.t'int n_blocks <= Seq.length (Slice64.view cnts)}
+            any) ]
         | s1 = [ &_46 <- b ] s2
         | s2 = [ &_47 <- Slice64.length cnts ] s3
         | s3 = [ &_48 <- UInt64.lt _46 _47 ] s4
-        | s4 = {[@expl:index in bounds] [%#satg_pav'9] _48} s5
-        | s5 = Slice64.get [%#satg_pav'9] <UInt64.t> {cnts} {_46} (fun (r: UInt64.t) -> [ &cb <- r ] s6)
-        | s6 = [ &k <- [%#satg_pav'10] (0: UInt64.t) ] s7
+        | s4 = {[@expl:index in bounds] [%#satg_pav'10] _48} s5
+        | s5 = Slice64.get [%#satg_pav'10] <UInt64.t> {cnts} {_46} (fun (r: UInt64.t) -> [ &cb <- r ] s6)
+        | s6 = [ &k <- [%#satg_pav'11] (0: UInt64.t) ] s7
         | s7 = bb10 ]
       | bb10 = bb10invariant
-        [ bb10 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb10 ([%#satg_pav'11] UInt64.t'int cb
+        [ bb10 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb10 ([%#satg_pav'12] UInt64.t'int cb
           - UInt64.t'int k)}
           bb10invariant
-        | bb10invariant = {[@expl:loop invariant #0] [%#satg_pav'16] UInt64.t'int k <= UInt64.t'int cb}
-          {[@expl:loop invariant #1] [%#satg_pav'15] Seq.length (view_Vec_usize_Global out)
+        | bb10invariant = {[@expl:loop invariant #0] [%#satg_pav'17] UInt64.t'int k <= UInt64.t'int cb}
+          {[@expl:loop invariant #1] [%#satg_pav'16] Seq.length (view_Vec_usize_Global out)
           = pav_sum_counts (Slice64.view cnts) (UInt64.t'int b) + UInt64.t'int k}
-          {[@expl:loop invariant #2] [%#satg_pav'14] Seq.length (view_Vec_usize_Global out) <= UInt64.t'int n_total}
-          {[@expl:loop invariant #3] [%#satg_pav'13] forall i: int. 0 <= i /\ i < Seq.length (view_Vec_usize_Global out)
+          {[@expl:loop invariant #2] [%#satg_pav'15] Seq.length (view_Vec_usize_Global out) <= UInt64.t'int n_total}
+          {[@expl:loop invariant #3] [%#satg_pav'14] forall i: int. 0 <= i /\ i < Seq.length (view_Vec_usize_Global out)
             -> UInt64.t'int (Seq.get (view_Vec_usize_Global out) i) <= UInt64.t'int b}
-          {[@expl:loop invariant #4] [%#satg_pav'12] forall i: int, j: int. 0 <= i
+          {[@expl:loop invariant #4] [%#satg_pav'13] forall i: int, j: int. 0 <= i
               /\ i <= j /\ j < Seq.length (view_Vec_usize_Global out)
             -> UInt64.t'int (Seq.get (view_Vec_usize_Global out) i)
             <= UInt64.t'int (Seq.get (view_Vec_usize_Global out) j)}
-          (! [ &variant_old_bb10 <- [%#satg_pav'11] UInt64.t'int cb - UInt64.t'int k ] s0)
+          (! [ &variant_old_bb10 <- [%#satg_pav'12] UInt64.t'int cb - UInt64.t'int k ] s0)
           [ s0 = [ &_71 <- UInt64.lt k cb ] s1 | s1 = any [ br0 -> {_71 = false} (! bb14) | br1 -> {_71} (! bb12) ] ]
           [ bb12 = s0
             [ s0 = MutBorrow.borrow_mut <t_Vec_usize_Global> {out}
                 (fun (_bor: MutBorrow.t t_Vec_usize_Global) -> [ &_75 <- _bor ] [ &out <- _bor.final ] s1)
-            | s1 = push_usize [%#satg_pav'17] {_75} {b} (fun (_x: ()) -> [ &_74 <- _x ] s2)
-            | s2 = UInt64.add [%#satg_pav'19] {k} {[%#satg_pav'18] (1: UInt64.t)}
+            | s1 = push_usize [%#satg_pav'18] {_75} {b} (fun (_x: ()) -> [ &_74 <- _x ] s2)
+            | s2 = UInt64.add [%#satg_pav'20] {k} {[%#satg_pav'19] (1: UInt64.t)}
                 (fun (_x: UInt64.t) -> [ &k <- _x ] s3)
             | s3 = bb10 ] ] ]
       | bb14 = s0
-        [ s0 = UInt64.add [%#satg_pav'21] {b} {[%#satg_pav'20] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &b <- _x ] s1)
+        [ s0 = UInt64.add [%#satg_pav'22] {b} {[%#satg_pav'21] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &b <- _x ] s1)
         | s1 = bb5 ] ] ]
   | bb15 = s0 [ s0 = [ &_ret <- Some out ] s1 | s1 = return {_ret} ]
   | bb3 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ] ]
@@ -197,7 +202,7 @@ let pav_expand_block_indices [#"/Users/ugo/Info_projet_perso/atome-project/atome
   | & variant_old_bb5: int = Any.any_l ()
   | & variant_old_bb10: int = Any.any_l () ])
   [ return (result: t_Option_Vec_usize_Global) ->
-  {[@stop_split] [@expl:pav_expand_block_indices ensures] [%#satg_pav'22] match result with
+  {[@stop_split] [@expl:pav_expand_block_indices ensures] [%#satg_pav'23] match result with
       | Some out -> is_valid_pav_blocks (Slice64.view cnts) (UInt64.t'int n_blocks) (UInt64.t'int n_total)
       /\ Seq.length (view_Vec_usize_Global out) = UInt64.t'int n_total
       /\ (forall i: int. 0 <= i /\ i < Seq.length (view_Vec_usize_Global out)

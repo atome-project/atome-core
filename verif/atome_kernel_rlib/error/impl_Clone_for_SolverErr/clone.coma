@@ -2,7 +2,7 @@
 
 (* <error::SolverErr as std::clone::Clone> *)
 
-let%span sinvariant = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/invariant.rs" 85 8 85 18
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
 let%span serror = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 40 19 40 25
 let%span serror'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 38 20 38 23
 let%span serror'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 36 14 36 20
@@ -10,8 +10,7 @@ let%span serror'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crate
 let%span serror'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 32 17 32 23
 let%span serror'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 30 17 30 23
 let%span serror'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/error.rs" 26 9 26 14
-let%span sclone = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/clone.rs" 13 26 13 30
-let%span sclone'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/clone.rs" 42 29 42 33
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
 let%span sunits = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/units.rs" 19 9 19 14
 
 use creusot.float.Float64
@@ -47,8 +46,8 @@ predicate inv_ref_String [@inline:trivial] (_1: t_String) = invariant_ref_String
 
 meta "rewrite_def" predicate inv_ref_String
 
-let clone_String (self_: t_String) (return (x: t_String)) =
-{[@stop_split] [@expl:clone 'self_' type invariant] [%#sclone] inv_ref_String self_}
+let clone_String (self: t_String) (return (x: t_String)) =
+{[@stop_split] [@expl:clone 'self' type invariant] inv_ref_String self}
   any
   [ return (result: t_String) -> {[@stop_split] [@expl:clone result type invariant] inv_String result}
     (! return {result}) ]
@@ -61,9 +60,8 @@ let elim_MinStepExceeded (_x: t_SolverErr) (return (f0: Float64.t)) = any
       end}
     any) ]
 
-let clone_f64 (self_: Float64.t) (return (x: Float64.t)) = any
-  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone'0] result = self_}
-    (! return {result}) ]
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
 
 let elim_MeltAlarm (_x: t_SolverErr) (return (f0: t_Kelvin)) = any
   [ _k (f0: t_Kelvin) -> {MeltAlarm f0 = _x} (! return {f0})
@@ -115,8 +113,8 @@ let elim_NonConverged (_x: t_SolverErr) (return (f0: t_String)) = any
 
 predicate inv_SolverErr (_1: t_SolverErr)
 
-axiom inv_axiom [@rewrite]: forall x: t_SolverErr [inv_SolverErr x]. inv_SolverErr x
-    = match x with
+axiom inv_axiom [@rewrite]: forall _1: t_SolverErr [inv_SolverErr _1]. inv_SolverErr _1
+    = match _1 with
       | NonConverged f0 -> inv_String f0
       | InvalidInput f0 -> inv_String f0
       | BoilingAlarm f0 -> inv_Kelvin f0

@@ -1,13 +1,13 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 61 0 61 55 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
 let%span satg_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 60 10 60 11
 let%span satg_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 57 11 57 36
 let%span satg_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 58 11 58 34
 let%span satg_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 59 10 59 42
-let%span satg_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 52 16 52 73
+let%span satg_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 52 16 52 16
 let%span satg_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 32 10 32 11
 let%span satg_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_layout.rs" 35 8 39 9
 
@@ -57,8 +57,7 @@ goal vc_tensor_prod_prefix_pos: ([%#satg_layout'0] 0 <= k /\ k <= Seq.length dim
       /\ ([@expl:variant decreases] well_founded_relation_Int ([%#satg_layout] k) ([%#satg_layout] k - 1)))
     /\ (([@stop_split] [@expl:tensor_prod_prefix_pos ensures] [%#satg_layout'2] ge_log_Int (tensor_prod_prefix dims (k
       - 1)) 1)
-    -> (let _ = tensor_prod_prefix_pos dims (k
-    - 1) in [@stop_split] [@expl:tensor_prod_prefix_pos ensures] [%#satg_layout'2] ge_log_Int (tensor_prod_prefix dims k) 1))
+    -> ([@stop_split] [@expl:tensor_prod_prefix_pos ensures] [%#satg_layout'2] ge_log_Int (tensor_prod_prefix dims k) 1))
   else
     [@stop_split] [@expl:tensor_prod_prefix_pos ensures] [%#satg_layout'2] ge_log_Int (tensor_prod_prefix dims k) 1
   )

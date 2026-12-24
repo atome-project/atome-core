@@ -135,61 +135,164 @@ pub fn validate_envelope_layout(first: &[usize], row_ptr: &[usize]) -> bool {
     true
 }
 
-/// Builds the exclusive prefix sum of `counts` with checked arithmetic and validates it with the
-/// Creusot-proved [`validate_exclusive_prefix`].
+/// Mathematical integer prefix sum `counts[0] + ... + counts[k - 1]` (unbounded `Int`).
+#[logic(open)]
+#[variant(k)]
+pub fn prefix_sum_int(counts: Seq<usize>, k: Int) -> Int {
+    pearlite! {
+        if k <= 0 {
+            0
+        } else {
+            prefix_sum_int(counts, k - 1) + counts[k - 1]@
+        }
+    }
+}
+
+/// Proves [`prefix_sum_int`] is non-decreasing across `0 <= a <= b <= counts.len()`.
+#[logic]
+#[requires(0 <= a && a <= b && b <= counts.len())]
+#[ensures(prefix_sum_int(counts, a) <= prefix_sum_int(counts, b))]
+#[variant(b - a)]
+pub fn prefix_sum_mono(counts: Seq<usize>, a: Int, b: Int) {
+    if a < b {
+        prefix_sum_mono(counts, a, b - 1);
+    }
+}
+
+/// Mathematical integer envelope block total `sum_{i=0}^{k-1} (i - first[i])`.
+#[logic(open)]
+#[variant(k)]
+pub fn envelope_total_int(first: Seq<usize>, k: Int) -> Int {
+    pearlite! {
+        if k <= 0 {
+            0
+        } else {
+            envelope_total_int(first, k - 1) + ((k - 1) - first[k - 1]@)
+        }
+    }
+}
+
+/// Proves [`envelope_total_int`] is non-decreasing when `first[i] <= i` for all `i < b`.
+#[logic]
+#[requires(0 <= a && a <= b && b <= first.len())]
+#[requires(forall<i: Int> 0 <= i && i < b ==> first[i]@ <= i)]
+#[ensures(envelope_total_int(first, a) <= envelope_total_int(first, b))]
+#[variant(b - a)]
+pub fn envelope_total_mono(first: Seq<usize>, a: Int, b: Int) {
+    if a < b {
+        envelope_total_mono(first, a, b - 1);
+    }
+}
+
+/// Builds the exclusive prefix sum of `counts` for arbitrary slice length (`C16`).
+///
+/// Returns `Some(ptr)` satisfying `is_exclusive_prefix(counts, ptr)` and matching
+/// [`prefix_sum_int`] at every entry, or `None` exactly when the total exceeds `usize::MAX`.
+#[ensures(match result {
+    Some(ptr) => is_exclusive_prefix(counts@, ptr@)
+        && forall<k: Int> 0 <= k && k <= counts@.len() ==> ptr@[k]@ == prefix_sum_int(counts@, k),
+    None => prefix_sum_int(counts@, counts@.len()) > usize::MAX@,
+})]
+#[must_use]
+pub fn exclusive_prefix_sum_opt(counts: &[usize]) -> Option<Vec<usize>> {
+    let n = counts.len();
+    let mut ptr = Vec::with_capacity(n.saturating_add(1));
+    let mut acc: usize = 0;
+    ptr.push(acc);
+    let mut i: usize = 0;
+    #[invariant(i@ <= n@)]
+    #[invariant(ptr@.len() == i@ + 1)]
+    #[invariant(ptr@[0]@ == 0)]
+    #[invariant(acc@ == ptr@[i@]@)]
+    #[invariant(acc@ == prefix_sum_int(counts@, i@))]
+    #[invariant(forall<k: Int> 0 <= k && k <= i@ ==> ptr@[k]@ == prefix_sum_int(counts@, k))]
+    #[invariant(forall<k: Int> 0 <= k && k < i@ ==> ptr@[k + 1]@ == ptr@[k]@ + counts@[k]@)]
+    #[variant(n@ - i@)]
+    while i < n {
+        let Some(next) = acc.checked_add(counts[i]) else {
+            let _s = snapshot! { prefix_sum_mono(counts@, i@ + 1, n@) };
+            return None;
+        };
+        acc = next;
+        ptr.push(acc);
+        i += 1;
+    }
+    Some(ptr)
+}
+
+/// Builds the exclusive prefix sum of `counts` with checked arithmetic via the Creusot-verified
+/// [`exclusive_prefix_sum_opt`].
 ///
 /// # Errors
 /// Returns `SolverErr::InvalidInput` if the running total overflows `usize`.
 #[cfg(not(creusot))]
 pub fn exclusive_prefix_sum(counts: &[usize]) -> Result<Vec<usize>, SolverErr> {
-    let mut ptr = Vec::with_capacity(counts.len() + 1);
-    let mut acc = 0_usize;
-    ptr.push(acc);
-    for &c in counts {
-        acc = acc.checked_add(c).ok_or_else(|| {
-            SolverErr::InvalidInput(
-                "C16: exclusive prefix sum overflows usize".to_string(),
-            )
-        })?;
-        ptr.push(acc);
+    exclusive_prefix_sum_opt(counts).ok_or_else(|| {
+        SolverErr::InvalidInput("C16: exclusive prefix sum overflows usize".to_string())
+    })
+}
+
+/// Builds the strict-lower envelope row pointers `row_ptr[i + 1] = row_ptr[i] + (i - first[i])`
+/// for arbitrary slice length (`C16`).
+///
+/// Returns `Some(row_ptr)` satisfying `is_envelope_layout(first, row_ptr)`, or `None` when some
+/// row starts right of its diagonal or the total block count exceeds `usize::MAX`.
+#[ensures(match result {
+    Some(row_ptr) => is_envelope_layout(first@, row_ptr@),
+    None => (exists<i: Int> 0 <= i && i < first@.len() && first@[i]@ > i)
+        || envelope_total_int(first@, first@.len()) > usize::MAX@,
+})]
+#[must_use]
+pub fn envelope_row_ptr_opt(first: &[usize]) -> Option<Vec<usize>> {
+    let n = first.len();
+    let mut row_ptr = Vec::with_capacity(n.saturating_add(1));
+    let mut acc: usize = 0;
+    row_ptr.push(acc);
+    let mut i: usize = 0;
+    #[invariant(i@ <= n@)]
+    #[invariant(row_ptr@.len() == i@ + 1)]
+    #[invariant(row_ptr@[0]@ == 0)]
+    #[invariant(acc@ == row_ptr@[i@]@)]
+    #[invariant(acc@ == envelope_total_int(first@, i@))]
+    #[invariant(forall<a: Int> 0 <= a && a < i@ ==>
+        first@[a]@ <= a && row_ptr@[a + 1]@ == row_ptr@[a]@ + (a - first@[a]@))]
+    #[variant(n@ - i@)]
+    while i < n {
+        let width = i.checked_sub(first[i])?;
+        let Some(next) = acc.checked_add(width) else {
+            let mut j: usize = i;
+            #[invariant(i@ <= j@ && j@ <= n@)]
+            #[invariant(forall<a: Int> 0 <= a && a < j@ ==> first@[a]@ <= a)]
+            #[variant(n@ - j@)]
+            while j < n {
+                if first[j] > j {
+                    return None;
+                }
+                j += 1;
+            }
+            let _s = snapshot! { envelope_total_mono(first@, i@ + 1, n@) };
+            return None;
+        };
+        acc = next;
+        row_ptr.push(acc);
+        i += 1;
     }
-    if !validate_exclusive_prefix(counts, &ptr) {
-        return Err(SolverErr::InvalidInput(
-            "C16: prefix sum failed validate_exclusive_prefix".to_string(),
-        ));
-    }
-    Ok(ptr)
+    Some(row_ptr)
 }
 
 /// Builds the envelope row pointers `row_ptr[i + 1] = row_ptr[i] + (i - first[i])` with checked
-/// arithmetic and validates the layout with the Creusot-proved [`validate_envelope_layout`].
+/// arithmetic via the Creusot-verified [`envelope_row_ptr_opt`].
 ///
 /// # Errors
 /// Returns `SolverErr::InvalidInput` if some `first[i] > i` or the total overflows `usize`.
 #[cfg(not(creusot))]
 pub fn envelope_row_ptr(first: &[usize]) -> Result<Vec<usize>, SolverErr> {
-    let mut row_ptr = Vec::with_capacity(first.len() + 1);
-    let mut acc = 0_usize;
-    row_ptr.push(acc);
-    for (i, &fi) in first.iter().enumerate() {
-        let width = i.checked_sub(fi).ok_or_else(|| {
-            SolverErr::InvalidInput(
-                "C16: envelope row starts right of its diagonal".to_string(),
-            )
-        })?;
-        acc = acc.checked_add(width).ok_or_else(|| {
-            SolverErr::InvalidInput(
-                "C16: envelope block count overflows usize".to_string(),
-            )
-        })?;
-        row_ptr.push(acc);
-    }
-    if !validate_envelope_layout(first, &row_ptr) {
-        return Err(SolverErr::InvalidInput(
-            "C16: envelope layout failed validate_envelope_layout".to_string(),
-        ));
-    }
-    Ok(row_ptr)
+    envelope_row_ptr_opt(first).ok_or_else(|| {
+        SolverErr::InvalidInput(
+            "C16: envelope row starts right of its diagonal or block count overflows usize"
+                .to_string(),
+        )
+    })
 }
 
 #[cfg(kani)]

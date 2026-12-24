@@ -1,11 +1,11 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 382 0 388 9 *)
 
-let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
-let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
-let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
 let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 389 18 389 19
 let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 389 42 389 43
 let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 389 32 389 43
@@ -29,7 +29,7 @@ let%span sbatch_layout'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-co
 let%span sbatch_layout'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 402 15 402 20
 let%span sbatch_layout'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 404 23 404 24
 let%span sbatch_layout'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 408 14 408 27
-let%span sbatch_layout'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 406 16 407 61
+let%span sbatch_layout'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 406 16 406 16
 let%span sbatch_layout'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 405 16 405 30
 let%span sbatch_layout'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 11 410 21
 let%span sbatch_layout'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 410 24 410 25
@@ -42,7 +42,7 @@ let%span sbatch_layout'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-co
 let%span sbatch_layout'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 411 19 411 24
 let%span sbatch_layout'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 415 23 415 24
 let%span sbatch_layout'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 419 14 419 26
-let%span sbatch_layout'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 417 16 418 76
+let%span sbatch_layout'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 417 16 417 16
 let%span sbatch_layout'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 416 16 416 29
 let%span sbatch_layout'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 11 421 26
 let%span sbatch_layout'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 421 29 421 30
@@ -55,7 +55,7 @@ let%span sbatch_layout'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-co
 let%span sbatch_layout'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 422 19 422 24
 let%span sbatch_layout'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 426 23 426 24
 let%span sbatch_layout'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 434 14 434 27
-let%span sbatch_layout'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 428 16 433 55
+let%span sbatch_layout'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 428 16 428 16
 let%span sbatch_layout'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 427 16 427 30
 let%span sbatch_layout'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 436 19 436 31
 let%span sbatch_layout'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 437 19 437 21
@@ -86,8 +86,8 @@ use seq.Seq
 use creusot.prelude.Any
 use int.Int
 
-let len_i32 (self_: Slice64.slice Int32.t) (return (x: UInt64.t)) = any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+let len_i32 (self: Slice64.slice Int32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
     = UInt64.t'int result}
     (! return {result}) ]
 
@@ -101,13 +101,13 @@ meta "rewrite_def" predicate gt_log_Int
 
 constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
 
-let checked_sub (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+let checked_sub (self: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
   [ return (result: t_Option_usize) ->
   {[@stop_split] [@expl:checked_sub ensures] ([@stop_split] [@expl:checked_sub ensures #0] [%#snum] (result = None)
-      = (UInt64.t'int self_ - UInt64.t'int rhs < UInt64.t'int const_MIN
-      \/ gt_log_Int (UInt64.t'int self_ - UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+      = (UInt64.t'int self - UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self - UInt64.t'int rhs) (UInt64.t'int const_MAX)))
     /\ ([@stop_split] [@expl:checked_sub ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
-      -> UInt64.t'int r = UInt64.t'int self_ - UInt64.t'int rhs)}
+      -> UInt64.t'int r = UInt64.t'int self - UInt64.t'int rhs)}
     (! return {result}) ]
 
 let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any

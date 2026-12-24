@@ -1,30 +1,28 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 162 0 167 18 *)
 
-let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
-let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
-let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
-let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
-let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 690 18 693 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 168 15 168 24
 let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 171 17 171 42
 let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 171 17 171 43
-let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 172 24 172 72
-let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 173 9 173 22
-let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 173 9 173 29
-let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 155 10 160 1
-let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 162 0 167 18
-let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
-let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
-let%span sbatch_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
-let%span sbatch_layout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 60 32 62
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
+let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
+let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 173 9 173 22
+let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 173 9 173 29
+let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 155 10 160 1
+let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 162 0 167 18
+let%span sbatch_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 60 32 62
 
 use creusot.int.UInt64
 use creusot.prelude.Any
 use int.Int
 
-constant const_MAX_BATCH: UInt64.t = [%#sbatch_layout'6] (64: UInt64.t)
+constant const_MAX_BATCH: UInt64.t = [%#sbatch_layout'8] (64: UInt64.t)
 
 type t_Option_usize = None | Some UInt64.t
 
@@ -36,64 +34,64 @@ meta "rewrite_def" predicate gt_log_Int
 
 constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
 
-let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
+let checked_mul (self: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_usize)) = any
   [ return (result: t_Option_usize) ->
   {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
-      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
-      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+      = (UInt64.t'int self * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
     /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
-      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+      -> UInt64.t'int r = UInt64.t'int self * UInt64.t'int rhs)}
     (! return {result}) ]
 
-type t_Option_Infallible = None'0 | Some'0 ()
+type t_Option_never = None'0 | Some'0 ()
 
-type t_ControlFlow_Option_Infallible_usize = Continue UInt64.t | Break t_Option_Infallible
+type t_ControlFlow_Option_never_usize = Continue UInt64.t | Break t_Option_never
 
-predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+predicate inv_never [@inline:trivial] (_1: ()) = false
 
-meta "rewrite_def" predicate inv_Infallible
+meta "rewrite_def" predicate inv_never
 
-predicate inv_Option_Infallible (_1: t_Option_Infallible)
+predicate inv_Option_never (_1: t_Option_never)
 
-axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
-    = match x with
+axiom inv_axiom [@rewrite]: forall _1: t_Option_never [inv_Option_never _1]. inv_Option_never _1
+    = match _1 with
       | None'0 -> true
-      | Some'0 f0 -> inv_Infallible f0
+      | Some'0 f0 -> inv_never f0
       end
 
-predicate inv_ControlFlow_Option_Infallible_usize (_1: t_ControlFlow_Option_Infallible_usize)
+predicate inv_ControlFlow_Option_never_usize (_1: t_ControlFlow_Option_never_usize)
 
 axiom inv_axiom'0 [@rewrite]:
-  forall x: t_ControlFlow_Option_Infallible_usize [inv_ControlFlow_Option_Infallible_usize x]. inv_ControlFlow_Option_Infallible_usize x
-    = match x with
+  forall _1: t_ControlFlow_Option_never_usize [inv_ControlFlow_Option_never_usize _1]. inv_ControlFlow_Option_never_usize _1
+    = match _1 with
       | Continue f0 -> true
-      | Break f0 -> inv_Option_Infallible f0
+      | Break f0 -> inv_Option_never f0
       end
 
-let branch_Option_usize (self_: t_Option_usize) (return (x: t_ControlFlow_Option_Infallible_usize)) = any
-  [ return (result: t_ControlFlow_Option_Infallible_usize) ->
-  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_usize result)
-    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+let branch_Option_usize (self: t_Option_usize) (return (x: t_ControlFlow_Option_never_usize)) = any
+  [ return (result: t_ControlFlow_Option_never_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
       | Some v -> result = Continue v
       | None -> result = Break (None'0)
       end)}
     (! return {result}) ]
 
-let elim_Break (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: t_Option_Infallible)) = any
-  [ _k (f0: t_Option_Infallible) -> {Break f0 = _x} (! return {f0})
+let elim_Break (_x: t_ControlFlow_Option_never_usize) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Break] match _x with
       | Break _ -> true
       | _ -> false
       end}
     any) ]
 
-let from_residual_Option_usize (residual: t_Option_Infallible) (return (x: t_Option_usize)) =
-{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+let from_residual_Option_usize (residual: t_Option_never) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Option_never residual}
   any
-  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'0] result = None}
     (! return {result}) ]
 
-let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt64.t)) = any
+let elim_Continue (_x: t_ControlFlow_Option_never_usize) (return (f0: UInt64.t)) = any
   [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Continue] match _x with
       | Continue _ -> true
@@ -102,13 +100,13 @@ let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt6
     any) ]
 
 function radix_step_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 0 32 59] (x: int) (x_n: int) (y: int) (y_n: int) : ()
- = [%#sbatch_layout'10] ()
+ = [%#sbatch_layout'9] ()
 
-axiom radix_step_bound_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'7] 0 <= x
-      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'8] x * y_n + y < x_n * y_n)
+axiom radix_step_bound_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'2] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'3] x * y_n + y < x_n * y_n)
 
-axiom radix_step_bound_spec'0: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'7] 0 <= x
-      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'9] 0 <= x * y_n + y)
+axiom radix_step_bound_spec'0: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'2] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'4] 0 <= x * y_n + y)
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
 
@@ -131,21 +129,31 @@ let table_slot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/a
   | bb7 = s0
     [ s0 = checked_mul [%#sbatch_layout'0] {tables} {lanes} (fun (_x: t_Option_usize) -> [ &_22 <- _x ] s1)
     | s1 = branch_Option_usize [%#sbatch_layout'1] {_22}
-        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_21 <- _x ] s2)
+        (fun (_x: t_ControlFlow_Option_never_usize) -> [ &_21 <- _x ] s2)
     | s2 = any
-      [ br0 (x0: UInt64.t) -> {_21 = Continue x0} (! bb12)
-      | br1 (x0: t_Option_Infallible) -> {_21 = Break x0} (! bb13) ] ]
+      [ br0 (x0: UInt64.t) -> {_21 = Continue x0} (! bb12) | br1 (x0: t_Option_never) -> {_21 = Break x0} (! bb13) ] ]
   | bb13 = s0
-    [ s0 = elim_Break {_21} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
+    [ s0 = elim_Break {_21} (fun (r0: t_Option_never) -> [ &residual <- r0 ] s1)
     | s1 = from_residual_Option_usize [%#sbatch_layout'1] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb12 = s0
     [ s0 = elim_Continue {_21} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
-    | s1 =
-      [ &_30 <- [%#sbatch_layout'2] radix_step_bound (UInt64.t'int table) (UInt64.t'int tables) (UInt64.t'int lane) (UInt64.t'int lanes) ]
-      s2
-    | s2 = UInt64.mul [%#sbatch_layout'3] {table} {lanes} (fun (_x: UInt64.t) -> [ &_37 <- _x ] s3)
-    | s3 = UInt64.add [%#sbatch_layout'4] {_37} {lane} (fun (_x: UInt64.t) -> [ &_36 <- _x ] s4)
+    | s1 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'3] UInt64.t'int table
+                * UInt64.t'int lanes
+              + UInt64.t'int lane
+            < UInt64.t'int tables * UInt64.t'int lanes)
+          /\ ([@stop_split] [@expl:radix_step_bound ensures #1] [%#sbatch_layout'4] 0
+          <= UInt64.t'int table * UInt64.t'int lanes + UInt64.t'int lane))
+        /\ _dest
+        = radix_step_bound (UInt64.t'int table) (UInt64.t'int tables) (UInt64.t'int lane) (UInt64.t'int lanes)}-
+        [ &_30 <- _dest ] s2) ]
+      [ _ck -> (! {[@stop_split] [@expl:radix_step_bound requires] [%#sbatch_layout'2] 0 <= UInt64.t'int table
+        /\ UInt64.t'int table < UInt64.t'int tables /\ 0 <= UInt64.t'int lane /\ UInt64.t'int lane < UInt64.t'int lanes}
+        any) ]
+    | s2 = UInt64.mul [%#sbatch_layout'5] {table} {lanes} (fun (_x: UInt64.t) -> [ &_37 <- _x ] s3)
+    | s3 = UInt64.add [%#sbatch_layout'6] {_37} {lane} (fun (_x: UInt64.t) -> [ &_36 <- _x ] s4)
     | s4 = [ &_ret <- Some _36 ] s5
     | s5 = return {_ret} ] ]
   [ & _ret: t_Option_usize = Any.any_l ()
@@ -156,14 +164,14 @@ let table_slot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/a
   | & _11: bool = Any.any_l ()
   | & _13: bool = Any.any_l ()
   | & _16: bool = Any.any_l ()
-  | & _21: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _21: t_ControlFlow_Option_never_usize = Any.any_l ()
   | & _22: t_Option_usize = Any.any_l ()
-  | & residual: t_Option_Infallible = Any.any_l ()
+  | & residual: t_Option_never = Any.any_l ()
   | & val': UInt64.t = Any.any_l ()
   | & _30: () = Any.any_l ()
   | & _36: UInt64.t = Any.any_l ()
   | & _37: UInt64.t = Any.any_l () ])
-  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:table_slot ensures] [%#sbatch_layout'5] match result with
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:table_slot ensures] [%#sbatch_layout'7] match result with
       | Some v -> UInt64.t'int table < UInt64.t'int tables
       /\ UInt64.t'int lane < UInt64.t'int lanes
       /\ UInt64.t'int lanes <= UInt64.t'int const_MAX_BATCH

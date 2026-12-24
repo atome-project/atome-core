@@ -1,13 +1,13 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 102 0 102 88 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
-let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
 let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 103 12 103 23
 let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 107 23 107 24
 let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 110 14 110 27
-let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 109 16 109 83
+let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 109 16 109 16
 let%span satg_screen'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 108 16 108 30
 let%span satg_screen'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 112 11 112 19
 let%span satg_screen'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 112 23 112 39
@@ -16,7 +16,7 @@ let%span satg_screen'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/
 let%span satg_screen'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 117 27 117 28
 let%span satg_screen'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 118 27 118 28
 let%span satg_screen'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 124 14 124 21
-let%span satg_screen'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 122 16 123 83
+let%span satg_screen'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 122 16 122 16
 let%span satg_screen'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 121 16 121 48
 let%span satg_screen'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 120 16 120 42
 let%span satg_screen'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 126 16 126 24
@@ -39,8 +39,8 @@ use seq.Seq
 use creusot.prelude.Any
 use int.Int
 
-let len_u8 (self_: Slice64.slice UInt8.t) (return (x: UInt64.t)) = any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+let len_u8 (self: Slice64.slice UInt8.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
     = UInt64.t'int result}
     (! return {result}) ]
 

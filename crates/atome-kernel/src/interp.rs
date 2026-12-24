@@ -180,12 +180,12 @@ pub fn bondarenko_4d_offset(
 /// polynomial `h00*y0 + h10*h*d0 + h01*y1 + h11*h*d1` lies strictly inside `[y0, y1]`
 /// (proved via Bernstein convex-combination decomposition).
 #[logic]
-#[requires(Real::from_int(0) <= t && t <= Real::from_int(1))]
-#[requires(h > Real::from_int(0) && y0 <= y1)]
-#[requires(Real::from_int(0) <= d0 * h && d0 * h <= Real::from_int(3) * (y1 - y0))]
-#[requires(Real::from_int(0) <= d1 * h && d1 * h <= Real::from_int(3) * (y1 - y0))]
+#[requires(Real::zero() <= t && t <= Real::one())]
+#[requires(h > Real::zero() && y0 <= y1)]
+#[requires(Real::zero() <= d0 * h && d0 * h <= Real::from_int(3) * (y1 - y0))]
+#[requires(Real::zero() <= d1 * h && d1 * h <= Real::from_int(3) * (y1 - y0))]
 #[ensures({
-    let one = Real::from_int(1);
+    let one = Real::one();
     let two = Real::from_int(2);
     let three = Real::from_int(3);
     let t2 = t * t;
@@ -205,7 +205,7 @@ pub fn pchip_hermite_shape_preserving_real(
     d0: Real,
     d1: Real,
 ) {
-    let one = Real::from_int(1);
+    let one = Real::one();
     let two = Real::from_int(2);
     let three = Real::from_int(3);
     let s = one - t;
@@ -222,8 +222,8 @@ pub fn pchip_hermite_shape_preserving_real(
     let h01 = -two * t3 + three * t2;
     let h11 = t3 - t2;
     let p = h00 * y0 + h10 * h * d0 + h01 * y1 + h11 * h * d1;
-    proof_assert! { s >= Real::from_int(0) };
-    proof_assert! { b0 >= Real::from_int(0) && b1 >= Real::from_int(0) && b2 >= Real::from_int(0) && b3 >= Real::from_int(0) };
+    proof_assert! { s >= Real::zero() };
+    proof_assert! { b0 >= Real::zero() && b1 >= Real::zero() && b2 >= Real::zero() && b3 >= Real::zero() };
     proof_assert! { b0 + b1 + b2 + b3 == one };
     proof_assert! { y0 <= c1 && c1 <= y1 && y0 <= c2 && c2 <= y1 };
     proof_assert! { p == b0 * y0 + b1 * c1 + b2 * c2 + b3 * y1 };
@@ -258,12 +258,12 @@ pub fn pchip_hermite_segment_f64(
 /// `3 * (y1 - y0) <= d0 * h <= 0` and `3 * (y1 - y0) <= d1 * h <= 0`, the cubic Hermite
 /// polynomial lies inside `[y1, y0]` (symmetry corollary of `pchip_hermite_shape_preserving_real`).
 #[logic]
-#[requires(Real::from_int(0) <= t && t <= Real::from_int(1))]
-#[requires(h > Real::from_int(0) && y1 <= y0)]
-#[requires(Real::from_int(3) * (y1 - y0) <= d0 * h && d0 * h <= Real::from_int(0))]
-#[requires(Real::from_int(3) * (y1 - y0) <= d1 * h && d1 * h <= Real::from_int(0))]
+#[requires(Real::zero() <= t && t <= Real::one())]
+#[requires(h > Real::zero() && y1 <= y0)]
+#[requires(Real::from_int(3) * (y1 - y0) <= d0 * h && d0 * h <= Real::zero())]
+#[requires(Real::from_int(3) * (y1 - y0) <= d1 * h && d1 * h <= Real::zero())]
 #[ensures({
-    let one = Real::from_int(1);
+    let one = Real::one();
     let two = Real::from_int(2);
     let three = Real::from_int(3);
     let t2 = t * t;

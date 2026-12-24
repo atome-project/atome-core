@@ -1,10 +1,9 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 174 0 174 38 *)
 
-let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 172 11 172 57
-let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 173 10 173 96
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 172 11 172 46
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 173 10 173 73
 
 use real.Real
-use real.FromInt
 
 meta "compute_max_steps" 1000000
 
@@ -14,6 +13,6 @@ constant p : Real.real
 
 function open_unit_prob_reflect [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 174 0 174 38] (p: Real.real) : ()
 
-goal vc_open_unit_prob_reflect: ([%#suq_sampler] Real.(<) (FromInt.from_int 0) p /\ Real.(<) p (FromInt.from_int 1))
-  -> ([@stop_split] [@expl:open_unit_prob_reflect ensures] [%#suq_sampler'0] Real.(<) (FromInt.from_int 0) (Real.(-) (FromInt.from_int 1) p)
-  /\ Real.(<) (Real.(-) (FromInt.from_int 1) p) (FromInt.from_int 1))
+goal vc_open_unit_prob_reflect: ([%#suq_sampler] Real.(<) Real.zero p /\ Real.(<) p Real.one)
+  -> ([@stop_split] [@expl:open_unit_prob_reflect ensures] [%#suq_sampler'0] Real.(<) Real.zero (Real.(-) Real.one p)
+  /\ Real.(<) (Real.(-) Real.one p) Real.one)

@@ -1,12 +1,94 @@
 # SPDX-License-Identifier: MIT
 name: atome-core CI
+
 on:
   push:
     branches: [main]
   pull_request:
+
 jobs:
   rust-and-proofs:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      CARGO_ENCODED_RUSTFLAGS: "-Dwarnings"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: ./scripts/ci.sh
+      - run: make package-check
+
+  hygiene:
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@cargo-deny
+      - uses: taiki-e/install-action@cargo-machete
+      - run: shellcheck -S error scripts/*.sh
+      - run: make deny
+      - run: make machete
+
+  msrv:
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: 1.89.0
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@1.89.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets --locked
+
+  kani-verify:
+    name: Kani 0.68.0 Bounded Model Checking (atome-kernel)
+    runs-on: ubuntu-latest
+    env:
+      KANI_VERSION: 0.68.0
+      RUSTUP_TOOLCHAIN: stable
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache Kani verifier and CBMC bundle
+        id: cache-kani
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/bin/cargo-kani
+            ~/.cargo/bin/kani
+            ~/.kani
+          key: kani-${{ runner.os }}-${{ env.KANI_VERSION }}
+      - name: Install Kani (if cache miss)
+        if: steps.cache-kani.outputs.cache-hit != 'true'
+        run: |
+          cargo install --locked kani-verifier --version "${KANI_VERSION}"
+          cargo kani setup
+      - name: Run all 11 Kani harnesses in atome-kernel
+        run: cargo +stable kani -p atome-kernel -j --output-format terse
+
+  # Single required aggregator check for branch protection. (Creusot Why3 replay runs
+  # locally via `make creusot` until the shared Creusot/Why3 GHCR image is published.)
+  ci-gate:
+    name: Required CI Gate
+    if: always()
+    needs: [rust-and-proofs, hygiene, msrv, kani-verify]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: ./scripts/ci.sh
+      - name: Require all CI jobs to succeed
+        run: |
+          echo "rust-and-proofs=${{ needs.rust-and-proofs.result }}"
+          echo "hygiene=${{ needs.hygiene.result }}"
+          echo "msrv=${{ needs.msrv.result }}"
+          echo "kani-verify=${{ needs.kani-verify.result }}"
+          test "${{ needs.rust-and-proofs.result }}" = "success"
+          test "${{ needs.hygiene.result }}" = "success"
+          test "${{ needs.msrv.result }}" = "success"
+          test "${{ needs.kani-verify.result }}" = "success"

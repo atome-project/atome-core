@@ -1,9 +1,9 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 391 0 399 18 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
-let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
 let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 401 13 401 26
 let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 401 29 401 30
 let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 401 13 401 30
@@ -15,8 +15,8 @@ let%span scutout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
 let%span scutout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 405 23 405 24
 let%span scutout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 406 23 406 24
 let%span scutout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 431 14 431 39
-let%span scutout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 429 16 430 38
-let%span scutout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 421 16 428 51
+let%span scutout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 429 16 429 16
+let%span scutout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 421 16 421 16
 let%span scutout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 420 16 420 71
 let%span scutout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 419 16 419 37
 let%span scutout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 418 16 418 42
@@ -48,28 +48,26 @@ let%span scutout'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/cra
 let%span scutout'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 440 8 440 14
 let%span scutout'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 443 18 443 19
 let%span scutout'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 443 12 443 19
-let%span scutout'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 444 32 444 78
-let%span scutout'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 447 18 447 19
-let%span scutout'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 447 12 447 19
-let%span scutout'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 448 32 448 78
-let%span scutout'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 364 11 364 46
-let%span scutout'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 365 11 365 46
-let%span scutout'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 366 11 366 70
-let%span scutout'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 367 11 367 70
-let%span scutout'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 368 11 368 71
-let%span scutout'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 369 11 369 71
-let%span scutout'53 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 370 10 386 1
-let%span scutout'54 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 315 11 315 43
-let%span scutout'55 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 316 11 316 65
-let%span scutout'56 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 317 11 317 33
-let%span scutout'57 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 318 10 318 16
-let%span scutout'58 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 320 4 324 5
-let%span scutout'59 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 292 8 296 91
-let%span scutout'60 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 305 10 305 15
-let%span scutout'61 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 302 11 302 43
-let%span scutout'62 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 303 11 303 45
-let%span scutout'63 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 304 10 304 31
-let%span scutout'64 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 307 4 309 5
+let%span scutout'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 315 11 315 43
+let%span scutout'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 316 11 316 65
+let%span scutout'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 317 11 317 33
+let%span scutout'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 318 10 318 16
+let%span scutout'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 451 18 451 19
+let%span scutout'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 451 12 451 19
+let%span scutout'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 364 11 364 46
+let%span scutout'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 365 11 365 46
+let%span scutout'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 366 11 366 70
+let%span scutout'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 367 11 367 70
+let%span scutout'53 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 368 11 368 71
+let%span scutout'54 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 369 11 369 71
+let%span scutout'55 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 370 10 386 1
+let%span scutout'56 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 320 4 324 5
+let%span scutout'57 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 292 8 296 91
+let%span scutout'58 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 305 10 305 15
+let%span scutout'59 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 302 11 302 43
+let%span scutout'60 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 303 11 303 45
+let%span scutout'61 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 304 10 304 31
+let%span scutout'62 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 307 4 309 5
 
 use creusot.slice.Slice64
 use creusot.int.UInt64
@@ -79,8 +77,8 @@ use creusot.prelude.Opaque
 use creusot.prelude.Any
 use int.Int
 
-let len_u64 (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+let len_u64 (self: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
     = UInt64.t'int result}
     (! return {result}) ]
 
@@ -98,7 +96,7 @@ predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
 meta "rewrite_def" predicate well_founded_relation_Int
 
 predicate is_valid_ticks [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 290 0 290 62] (ticks: Seq.seq UInt64.t) (total_len: UInt64.t) =
-  [%#scutout'59] gt_log_Int (UInt64.t'int total_len) 0
+  [%#scutout'57] gt_log_Int (UInt64.t'int total_len) 0
   /\ ge_log_Int (Seq.length ticks) 2
   /\ UInt64.t'int (Seq.get ticks 0) = 0
   /\ UInt64.t'int (Seq.get ticks (Seq.length ticks - 1)) = UInt64.t'int total_len
@@ -108,27 +106,22 @@ predicate is_valid_ticks [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
 function ticks_strict_lt [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 306 0 306 71] (ticks: Seq.seq UInt64.t) (total_len: UInt64.t) (a: int) (b: int) : ()
 
 axiom ticks_strict_lt_def:
-  forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int [ticks_strict_lt ticks total_len a b]. ([%#scutout'61] is_valid_ticks ticks total_len)
-    -> ([%#scutout'62] 0 <= a /\ a < b /\ b < Seq.length ticks)
-    -> ticks_strict_lt ticks total_len a b
-    = ([%#scutout'64] if a + 1 < b then let _ = ticks_strict_lt ticks total_len (a + 1) b in () else ())
+  forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int [ticks_strict_lt ticks total_len a b]. ([%#scutout'59] is_valid_ticks ticks total_len)
+    -> ([%#scutout'60] 0 <= a /\ a < b /\ b < Seq.length ticks)
+    -> ticks_strict_lt ticks total_len a b = ([%#scutout'62] if a + 1 < b then () else ())
 
 axiom ticks_strict_lt_spec:
-  forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int. ([%#scutout'61] is_valid_ticks ticks total_len)
-    -> ([%#scutout'62] 0 <= a /\ a < b /\ b < Seq.length ticks)
-    -> ([%#scutout'63] UInt64.t'int (Seq.get ticks a) < UInt64.t'int (Seq.get ticks b))
+  forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int. ([%#scutout'59] is_valid_ticks ticks total_len)
+    -> ([%#scutout'60] 0 <= a /\ a < b /\ b < Seq.length ticks)
+    -> ([%#scutout'61] UInt64.t'int (Seq.get ticks a) < UInt64.t'int (Seq.get ticks b))
 
 function ticks_injective [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 319 0 319 71] (ticks: Seq.seq UInt64.t) (total_len: UInt64.t) (a: int) (b: int) : ()
- = [%#scutout'58] if a < b then
-    let _ = ticks_strict_lt ticks total_len a b in ()
-  else
-    if b < a then let _ = ticks_strict_lt ticks total_len b a in () else ()
-
+ = [%#scutout'56] if a < b then () else if b < a then () else ()
 
 axiom ticks_injective_spec:
-  forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int. ([%#scutout'54] is_valid_ticks ticks total_len)
-    -> ([%#scutout'55] 0 <= a /\ a < Seq.length ticks /\ 0 <= b /\ b < Seq.length ticks)
-    -> ([%#scutout'56] UInt64.t'int (Seq.get ticks a) = UInt64.t'int (Seq.get ticks b)) -> ([%#scutout'57] a = b)
+  forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int. ([%#scutout'43] is_valid_ticks ticks total_len)
+    -> ([%#scutout'44] 0 <= a /\ a < Seq.length ticks /\ 0 <= b /\ b < Seq.length ticks)
+    -> ([%#scutout'45] UInt64.t'int (Seq.get ticks a) = UInt64.t'int (Seq.get ticks b)) -> ([%#scutout'46] a = b)
 
 predicate resolve_refmut_slice_u64 [@inline:trivial] (_1: MutBorrow.t (Slice64.slice UInt64.t)) = _1.final = _1.current
 
@@ -150,18 +143,18 @@ let overlay_flat_intervals [#"/Users/ugo/Info_projet_perso/atome-project/atome-c
   (out_a: MutBorrow.t (Slice64.slice UInt64.t)) (out_b: MutBorrow.t (Slice64.slice UInt64.t))
   (out_lo: MutBorrow.t (Slice64.slice UInt64.t)) (out_hi: MutBorrow.t (Slice64.slice UInt64.t))
   (return (x: t_Option_usize)) =
-{[@stop_split] [@expl:overlay_flat_intervals requires] ([@stop_split] [@expl:overlay_flat_intervals requires #0] [%#scutout'47] is_valid_ticks (Slice64.view ticks_a) total_len)
-  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #1] [%#scutout'48] is_valid_ticks (Slice64.view ticks_b) total_len)
-  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #2] [%#scutout'49] ge_log_Int (Seq.length (Slice64.view out_a.current)) (Seq.length (Slice64.view ticks_a)
+{[@stop_split] [@expl:overlay_flat_intervals requires] ([@stop_split] [@expl:overlay_flat_intervals requires #0] [%#scutout'49] is_valid_ticks (Slice64.view ticks_a) total_len)
+  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #1] [%#scutout'50] is_valid_ticks (Slice64.view ticks_b) total_len)
+  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #2] [%#scutout'51] ge_log_Int (Seq.length (Slice64.view out_a.current)) (Seq.length (Slice64.view ticks_a)
       - 1
     + (Seq.length (Slice64.view ticks_b) - 1)))
-  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #3] [%#scutout'50] ge_log_Int (Seq.length (Slice64.view out_b.current)) (Seq.length (Slice64.view ticks_a)
+  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #3] [%#scutout'52] ge_log_Int (Seq.length (Slice64.view out_b.current)) (Seq.length (Slice64.view ticks_a)
       - 1
     + (Seq.length (Slice64.view ticks_b) - 1)))
-  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #4] [%#scutout'51] ge_log_Int (Seq.length (Slice64.view out_lo.current)) (Seq.length (Slice64.view ticks_a)
+  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #4] [%#scutout'53] ge_log_Int (Seq.length (Slice64.view out_lo.current)) (Seq.length (Slice64.view ticks_a)
       - 1
     + (Seq.length (Slice64.view ticks_b) - 1)))
-  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #5] [%#scutout'52] ge_log_Int (Seq.length (Slice64.view out_hi.current)) (Seq.length (Slice64.view ticks_a)
+  /\ ([@stop_split] [@expl:overlay_flat_intervals requires #5] [%#scutout'54] ge_log_Int (Seq.length (Slice64.view out_hi.current)) (Seq.length (Slice64.view ticks_a)
     - 1
   + (Seq.length (Slice64.view ticks_b) - 1)))}
   (! bb0
@@ -297,18 +290,50 @@ let overlay_flat_intervals [#"/Users/ugo/Info_projet_perso/atome-project/atome-c
         | s27 = any [ br0 -> {_168 = false} (! bb19) | br1 -> {_168} (! bb16) ] ]
       | bb16 = s0
         [ s0 = UInt64.add [%#scutout'42] {ia} {[%#scutout'41] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &ia <- _x ] s1)
-        | s1 =
-          [ &_171 <- [%#scutout'43] ticks_injective (Slice64.view ticks_a) total_len (UInt64.t'int ia) (UInt64.t'int ka) ]
-          s2
+        | s1 = any
+          [ any_ (_dest: ()) -> (! -{if UInt64.t'int cur = UInt64.t'int total_len then
+              ([@stop_split] [@expl:ticks_injective ensures] [%#scutout'46] UInt64.t'int ia = UInt64.t'int ka)
+              /\ _dest = ()
+            else
+              _dest = ()
+            }-
+            [ &_s <- _dest ] s2) ]
+          [ _ck -> (! {if UInt64.t'int cur = UInt64.t'int total_len then
+              [@stop_split] [@expl:ticks_injective requires] ([@stop_split] [@expl:ticks_injective requires #0] [%#scutout'43] is_valid_ticks (Slice64.view ticks_a) total_len)
+              /\ ([@stop_split] [@expl:ticks_injective requires #1] [%#scutout'44] 0 <= UInt64.t'int ia
+                /\ UInt64.t'int ia < Seq.length (Slice64.view ticks_a)
+                /\ 0 <= UInt64.t'int ka /\ UInt64.t'int ka < Seq.length (Slice64.view ticks_a))
+              /\ ([@stop_split] [@expl:ticks_injective requires #2] [%#scutout'45] UInt64.t'int (Seq.get (Slice64.view ticks_a) (UInt64.t'int ia))
+              = UInt64.t'int (Seq.get (Slice64.view ticks_a) (UInt64.t'int ka)))
+            else
+              true
+            }
+            any) ]
         | s2 = bb19 ]
       | bb19 = s0
-        [ s0 = [ &_177 <- UInt64.le next_b next_a ] s1
-        | s1 = any [ br0 -> {_177 = false} (! bb3) | br1 -> {_177} (! bb20) ] ]
+        [ s0 = [ &_178 <- UInt64.le next_b next_a ] s1
+        | s1 = any [ br0 -> {_178 = false} (! bb3) | br1 -> {_178} (! bb20) ] ]
       | bb20 = s0
-        [ s0 = UInt64.add [%#scutout'45] {ib} {[%#scutout'44] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &ib <- _x ] s1)
-        | s1 =
-          [ &_180 <- [%#scutout'46] ticks_injective (Slice64.view ticks_b) total_len (UInt64.t'int ib) (UInt64.t'int kb) ]
-          s2
+        [ s0 = UInt64.add [%#scutout'48] {ib} {[%#scutout'47] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &ib <- _x ] s1)
+        | s1 = any
+          [ any_ (_dest: ()) -> (! -{if UInt64.t'int cur = UInt64.t'int total_len then
+              ([@stop_split] [@expl:ticks_injective ensures] [%#scutout'46] UInt64.t'int ib = UInt64.t'int kb)
+              /\ _dest = ()
+            else
+              _dest = ()
+            }-
+            [ &_s'0 <- _dest ] s2) ]
+          [ _ck -> (! {if UInt64.t'int cur = UInt64.t'int total_len then
+              [@stop_split] [@expl:ticks_injective requires] ([@stop_split] [@expl:ticks_injective requires #0] [%#scutout'43] is_valid_ticks (Slice64.view ticks_b) total_len)
+              /\ ([@stop_split] [@expl:ticks_injective requires #1] [%#scutout'44] 0 <= UInt64.t'int ib
+                /\ UInt64.t'int ib < Seq.length (Slice64.view ticks_b)
+                /\ 0 <= UInt64.t'int kb /\ UInt64.t'int kb < Seq.length (Slice64.view ticks_b))
+              /\ ([@stop_split] [@expl:ticks_injective requires #2] [%#scutout'45] UInt64.t'int (Seq.get (Slice64.view ticks_b) (UInt64.t'int ib))
+              = UInt64.t'int (Seq.get (Slice64.view ticks_b) (UInt64.t'int kb)))
+            else
+              true
+            }
+            any) ]
         | s2 = bb3 ] ] ]
   | bb24 = s0
     [ s0 = -{resolve_refmut_slice_u64 out_hi}- s1
@@ -368,16 +393,16 @@ let overlay_flat_intervals [#"/Users/ugo/Info_projet_perso/atome-project/atome-c
   | & _164: UInt64.t = Any.any_l ()
   | & _165: bool = Any.any_l ()
   | & _168: bool = Any.any_l ()
-  | & _171: () = Any.any_l ()
-  | & _177: bool = Any.any_l ()
-  | & _180: () = Any.any_l ()
+  | & _s: () = Any.any_l ()
+  | & _178: bool = Any.any_l ()
+  | & _s'0: () = Any.any_l ()
   | & _old: Slice64.slice UInt64.t = Any.any_l ()
   | & _old'0: Slice64.slice UInt64.t = Any.any_l ()
   | & _old'1: Slice64.slice UInt64.t = Any.any_l ()
   | & _old'2: Slice64.slice UInt64.t = Any.any_l ()
   | & variant_old_bb3: int = Any.any_l () ])
   [ return (result: t_Option_usize) ->
-  {[@stop_split] [@expl:overlay_flat_intervals ensures] [%#scutout'53] match result with
+  {[@stop_split] [@expl:overlay_flat_intervals ensures] [%#scutout'55] match result with
       | Some m -> ge_log_Int (UInt64.t'int m) 1
       /\ UInt64.t'int m <= Seq.length (Slice64.view ticks_a) - 1 + (Seq.length (Slice64.view ticks_b) - 1)
       /\ UInt64.t'int (Seq.get (Slice64.view out_lo.final) 0) = 0

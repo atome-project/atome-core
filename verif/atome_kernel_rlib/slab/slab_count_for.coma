@@ -16,19 +16,17 @@ let%span sslab'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crate
 let%span sslab'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 69 20 69 76
 let%span sslab'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 70 17 70 22
 let%span sslab'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 70 26 70 27
-let%span sslab'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 71 28 71 58
-let%span sslab'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 74 24 74 31
-let%span sslab'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 75 24 75 43
-let%span sslab'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 76 28 76 58
-let%span sslab'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 77 13 77 14
-let%span sslab'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 77 8 77 14
-let%span sslab'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 43 10 47 1
-let%span sslab'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 25 11 25 35
-let%span sslab'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 26 10 26 16
+let%span sslab'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 25 11 25 35
+let%span sslab'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 26 10 26 16
+let%span sslab'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 74 24 74 31
+let%span sslab'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 75 24 75 43
+let%span sslab'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 31 11 31 34
+let%span sslab'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 32 10 32 15
+let%span sslab'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 77 13 77 14
+let%span sslab'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 77 8 77 14
+let%span sslab'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 43 10 47 1
 let%span sslab'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 27 45 27 47
-let%span sslab'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 31 11 31 34
-let%span sslab'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 32 10 32 15
-let%span sslab'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 45 33 47
+let%span sslab'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 45 33 47
 
 use creusot.int.UInt64
 use int.ComputerDivision
@@ -42,13 +40,13 @@ type t_Option_tup2_usize_usize = None | Some tup2_usize_usize
 function mul_le_cancel [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 27 0 27 44] (a: int) (b: int) (c: int) : ()
  = [%#sslab'24] ()
 
-axiom mul_le_cancel_spec: forall a: int, b: int, c: int. ([%#sslab'22] 1 <= c /\ a * c <= b * c)
-    -> ([%#sslab'23] a <= b)
+axiom mul_le_cancel_spec: forall a: int, b: int, c: int. ([%#sslab'15] 1 <= c /\ a * c <= b * c)
+    -> ([%#sslab'16] a <= b)
 
 function mul_lt_cancel [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 0 33 44] (a: int) (b: int) (c: int) : ()
- = [%#sslab'27] ()
+ = [%#sslab'25] ()
 
-axiom mul_lt_cancel_spec: forall a: int, b: int, c: int. ([%#sslab'25] 1 <= c /\ a * c < b * c) -> ([%#sslab'26] a < b)
+axiom mul_lt_cancel_spec: forall a: int, b: int, c: int. ([%#sslab'19] 1 <= c /\ a * c < b * c) -> ([%#sslab'20] a < b)
 
 meta "compute_max_steps" 1000000
 
@@ -104,14 +102,28 @@ let slab_count_for [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
     | s11 = [ &_53 <- _54 = ([%#sslab'14] (0: UInt64.t)) ] s12
     | s12 = any [ br0 -> {_53 = false} (! bb15) | br1 -> {_53} (! bb13) ] ]
   | bb13 = s0
-    [ s0 = [ &_58 <- [%#sslab'15] mul_le_cancel (UInt64.t'int q2) (UInt64.t'int slabs) (UInt64.t'int c) ] s1
+    [ s0 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:mul_le_cancel ensures] [%#sslab'16] UInt64.t'int q2
+          <= UInt64.t'int slabs)
+        /\ _dest = mul_le_cancel (UInt64.t'int q2) (UInt64.t'int slabs) (UInt64.t'int c)}-
+        [ &_58 <- _dest ] s1) ]
+      [ _ck -> (! {[@stop_split] [@expl:mul_le_cancel requires] [%#sslab'15] 1 <= UInt64.t'int c
+        /\ UInt64.t'int q2 * UInt64.t'int c <= UInt64.t'int slabs * UInt64.t'int c}
+        any) ]
     | s1 = [ &n_s <- q2 ] s2
     | s2 = bb17 ]
   | bb15 = s0
-    [ s0 = {[@expl:assertion] [%#sslab'16] 2 <= UInt64.t'int c} s1
-    | s1 = {[@expl:assertion] [%#sslab'17] UInt64.t'int q2 * 2 <= UInt64.t'int q2 * UInt64.t'int c} s2
-    | s2 = [ &_70 <- [%#sslab'18] mul_lt_cancel (UInt64.t'int q2) (UInt64.t'int slabs) (UInt64.t'int c) ] s3
-    | s3 = UInt64.add [%#sslab'20] {q2} {[%#sslab'19] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &n_s <- _x ] s4)
+    [ s0 = {[@expl:assertion] [%#sslab'17] 2 <= UInt64.t'int c} s1
+    | s1 = {[@expl:assertion] [%#sslab'18] UInt64.t'int q2 * 2 <= UInt64.t'int q2 * UInt64.t'int c} s2
+    | s2 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:mul_lt_cancel ensures] [%#sslab'20] UInt64.t'int q2
+          < UInt64.t'int slabs)
+        /\ _dest = mul_lt_cancel (UInt64.t'int q2) (UInt64.t'int slabs) (UInt64.t'int c)}-
+        [ &_70 <- _dest ] s3) ]
+      [ _ck -> (! {[@stop_split] [@expl:mul_lt_cancel requires] [%#sslab'19] 1 <= UInt64.t'int c
+        /\ UInt64.t'int q2 * UInt64.t'int c < UInt64.t'int slabs * UInt64.t'int c}
+        any) ]
+    | s3 = UInt64.add [%#sslab'22] {q2} {[%#sslab'21] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &n_s <- _x ] s4)
     | s4 = bb17 ]
   | bb17 = s0 [ s0 = [ &_76 <- { f0 = n_s; f1 = c } ] s1 | s1 = [ &_ret <- Some _76 ] s2 | s2 = return {_ret} ] ]
   [ & _ret: t_Option_tup2_usize_usize = Any.any_l ()
@@ -139,7 +151,7 @@ let slab_count_for [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
   | & _70: () = Any.any_l ()
   | & _76: tup2_usize_usize = Any.any_l () ])
   [ return (result: t_Option_tup2_usize_usize) ->
-  {[@stop_split] [@expl:slab_count_for ensures] [%#sslab'21] match result with
+  {[@stop_split] [@expl:slab_count_for ensures] [%#sslab'23] match result with
       | Some {f0 = n_s; f1 = c} -> 1 <= UInt64.t'int n
       /\ 1 <= UInt64.t'int slabs
       /\ 1 <= UInt64.t'int c

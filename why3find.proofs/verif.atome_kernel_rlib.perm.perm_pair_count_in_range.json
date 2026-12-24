@@ -1,0 +1,8 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_perm_pair_count_in_range": { "prover": "z3", "time": 0.012 }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 120 0 120 41 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 115 11 115 34
 let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 116 10 116 87
 let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 117 10 117 55
@@ -50,7 +50,7 @@ goal vc_sector120_partition: ([%#shexsym] not (p.f0 = 0 /\ p.f1 = 0))
   -> ([@stop_split] [@expl:rot120_order3 ensures] ([@stop_split] [@expl:rot120_order3 ensures #0] [%#shexsym'4] rot120 (rot120 p)
       = { f0 = p.f1; f1 = - p.f0 - p.f1 })
     /\ ([@stop_split] [@expl:rot120_order3 ensures #1] [%#shexsym'5] rot120 (rot120 (rot120 p)) = p))
-  -> (let _ = rot120_order3 p in [@stop_split] [@expl:sector120_partition ensures] ([@stop_split] [@expl:sector120_partition ensures #0] [%#shexsym'0] in_sector120 p
+  -> ([@stop_split] [@expl:sector120_partition ensures] ([@stop_split] [@expl:sector120_partition ensures #0] [%#shexsym'0] in_sector120 p
     \/ in_sector120 (rot120 p) \/ in_sector120 (rot120 (rot120 p)))
   /\ ([@stop_split] [@expl:sector120_partition ensures #1] [%#shexsym'1] not (in_sector120 p
     /\ in_sector120 (rot120 p)))

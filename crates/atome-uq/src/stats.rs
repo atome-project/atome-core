@@ -178,7 +178,20 @@ pub fn summarize(
     inputs: &[Vec<f64>],
     outputs: &[Vec<f64>],
 ) -> Vec<OutputSummary> {
-    let n_params = inputs.first().map_or(0, Vec::len);
+    let input_refs: Vec<&[f64]> = inputs.iter().map(Vec::as_slice).collect();
+    let output_refs: Vec<&[f64]> = outputs.iter().map(Vec::as_slice).collect();
+    summarize_rows(names, &input_refs, &output_refs)
+}
+
+/// Slice-borrowed counterpart to [`summarize`] used by [`Ensemble::summarize_finite`] to avoid
+/// cloning surviving replica rows.
+#[must_use]
+pub(crate) fn summarize_rows(
+    names: &[String],
+    inputs: &[&[f64]],
+    outputs: &[&[f64]],
+) -> Vec<OutputSummary> {
+    let n_params = inputs.first().map_or(0, |r| r.len());
     let param_ranks: Vec<Vec<f64>> = (0..n_params)
         .map(|p| {
             let col: Vec<f64> = inputs.iter().map(|r| r[p]).collect();
@@ -189,8 +202,9 @@ pub fn summarize(
         .iter()
         .enumerate()
         .map(|(o, name)| {
-            let y: Vec<f64> = outputs.iter().map(|r| r[o]).collect();
+            let mut y: Vec<f64> = outputs.iter().map(|r| r[o]).collect();
             let y_ranks = ranks(&y);
+            let m = moments(&y);
             let (wilks, wilks_two_sided) = if y.iter().any(|x| !x.is_finite()) {
                 let empty = WilksBounds {
                     order: 0,
@@ -199,13 +213,12 @@ pub fn summarize(
                 };
                 (empty, empty)
             } else {
-                let mut sorted = y.clone();
-                sorted.sort_by(f64::total_cmp);
-                wilks_pair_from_sorted(&sorted)
+                y.sort_by(f64::total_cmp);
+                wilks_pair_from_sorted(&y)
             };
             OutputSummary {
                 name: name.clone(),
-                moments: moments(&y),
+                moments: m,
                 wilks,
                 wilks_two_sided,
                 spearman: param_ranks.iter().map(|xr| pearson(xr, &y_ranks)).collect(),

@@ -8,6 +8,20 @@
 //!
 //! Crate root also owns shared print typography constants, `_{...}`/`^{...}` SVG rich-text
 //! parsing, width estimation, nice-tick snapping, and colorbar tick placement.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_viz::vtk::VtkCellType;
+//! use atome_viz::VizError;
+//!
+//! # fn main() -> Result<(), VizError> {
+//! let cell = VtkCellType::from_vtk_code(16)?;
+//! assert_eq!(cell, VtkCellType::HexagonalPrism);
+//! assert_eq!(cell.vtk_code(), 16);
+//! # Ok(())
+//! # }
+//! ```
 
 use std::fmt::Write as _;
 use std::fs;

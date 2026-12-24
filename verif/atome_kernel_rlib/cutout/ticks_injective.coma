@@ -1,7 +1,7 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 319 0 319 71 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 315 11 315 43
 let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 316 11 316 65
 let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 317 11 317 33
@@ -38,8 +38,7 @@ function ticks_strict_lt [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
 axiom ticks_strict_lt_def:
   forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int [ticks_strict_lt ticks total_len a b]. ([%#scutout'3] is_valid_ticks ticks total_len)
     -> ([%#scutout'4] 0 <= a /\ a < b /\ b < Seq.length ticks)
-    -> ticks_strict_lt ticks total_len a b
-    = ([%#scutout'8] if a + 1 < b then let _ = ticks_strict_lt ticks total_len (a + 1) b in () else ())
+    -> ticks_strict_lt ticks total_len a b = ([%#scutout'8] if a + 1 < b then () else ())
 
 axiom ticks_strict_lt_spec:
   forall ticks: Seq.seq UInt64.t, total_len: UInt64.t, a: int, b: int. ([%#scutout'3] is_valid_ticks ticks total_len)
@@ -67,17 +66,13 @@ goal vc_ticks_injective: ([%#scutout] is_valid_ticks ticks total_len)
     ([@stop_split] [@expl:ticks_strict_lt requires] ([@stop_split] [@expl:ticks_strict_lt requires #0] [%#scutout'3] is_valid_ticks ticks total_len)
       /\ ([@stop_split] [@expl:ticks_strict_lt requires #1] [%#scutout'4] 0 <= a /\ a < b /\ b < Seq.length ticks))
     /\ (([@stop_split] [@expl:ticks_strict_lt ensures] [%#scutout'5] UInt64.t'int (Seq.get ticks a)
-      < UInt64.t'int (Seq.get ticks b))
-    -> (let _ = ticks_strict_lt ticks total_len a b in [@stop_split] [@expl:ticks_injective ensures] [%#scutout'2] a
-    = b))
+      < UInt64.t'int (Seq.get ticks b)) -> ([@stop_split] [@expl:ticks_injective ensures] [%#scutout'2] a = b))
   else
     if b < a then
       ([@stop_split] [@expl:ticks_strict_lt requires] ([@stop_split] [@expl:ticks_strict_lt requires #0] [%#scutout'3] is_valid_ticks ticks total_len)
         /\ ([@stop_split] [@expl:ticks_strict_lt requires #1] [%#scutout'4] 0 <= b /\ b < a /\ a < Seq.length ticks))
       /\ (([@stop_split] [@expl:ticks_strict_lt ensures] [%#scutout'5] UInt64.t'int (Seq.get ticks b)
-        < UInt64.t'int (Seq.get ticks a))
-      -> (let _ = ticks_strict_lt ticks total_len b a in [@stop_split] [@expl:ticks_injective ensures] [%#scutout'2] a
-      = b))
+        < UInt64.t'int (Seq.get ticks a)) -> ([@stop_split] [@expl:ticks_injective ensures] [%#scutout'2] a = b))
     else
       [@stop_split] [@expl:ticks_injective ensures] [%#scutout'2] a = b
   

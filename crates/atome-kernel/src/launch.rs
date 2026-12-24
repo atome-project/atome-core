@@ -149,7 +149,7 @@ pub fn block_size_ok(rule: u8, block: u32) -> bool {
 // - tests section                                                                    - //
 // ------------------------------------------------------------------------------------ //
 
-#[cfg(test)]
+#[cfg(all(test, not(creusot)))]
 mod tests {
     use super::*;
 

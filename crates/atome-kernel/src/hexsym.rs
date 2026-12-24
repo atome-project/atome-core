@@ -311,7 +311,7 @@ pub fn hex_sector120_index(q: i32, r: i32) -> Option<i32> {
 // - tests section                                                                    - //
 // ------------------------------------------------------------------------------------ //
 
-#[cfg(test)]
+#[cfg(all(test, not(creusot)))]
 mod tests {
     use super::*;
 

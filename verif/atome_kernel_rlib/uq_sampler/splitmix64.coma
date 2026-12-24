@@ -1,0 +1,64 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 139 0 139 32 *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 140 31 140 52
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 140 16 140 53
+let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 141 19 141 21
+let%span suq_sampler'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 141 13 141 22
+let%span suq_sampler'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 141 37 141 58
+let%span suq_sampler'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 141 8 141 59
+let%span suq_sampler'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 142 19 142 21
+let%span suq_sampler'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 142 13 142 22
+let%span suq_sampler'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 142 37 142 58
+let%span suq_sampler'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 142 8 142 59
+let%span suq_sampler'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 143 14 143 16
+let%span suq_sampler'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 143 8 143 17
+
+use creusot.int.UInt64
+use creusot.int.Int32
+use creusot.prelude.Any
+
+let wrapping_add (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:wrapping_add ensures] [%#snum] result = UInt64.add self rhs}
+    (! return {result}) ]
+
+let wrapping_mul (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:wrapping_mul ensures] [%#snum'0] result = UInt64.mul self rhs}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let splitmix64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 139 0 139 32]
+  (x: UInt64.t) (return (x'0: UInt64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = wrapping_add [%#suq_sampler'0] {x} {[%#suq_sampler] (11400714819323198485: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &z <- _x ] s1)
+    | s1 = UInt64.shr [%#suq_sampler'2] {z} {Int32.to_int ([%#suq_sampler'1] (30: Int32.t))}
+        (fun (_x: UInt64.t) -> [ &_7 <- _x ] s2)
+    | s2 = [ &_5 <- UInt64.bw_xor z _7 ] s3
+    | s3 = wrapping_mul [%#suq_sampler'4] {_5} {[%#suq_sampler'3] (13787848793156543929: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_4 <- _x ] s4)
+    | s4 = [ &z <- _4 ] s5
+    | s5 = UInt64.shr [%#suq_sampler'6] {z} {Int32.to_int ([%#suq_sampler'5] (27: Int32.t))}
+        (fun (_x: UInt64.t) -> [ &_12 <- _x ] s6)
+    | s6 = [ &_10 <- UInt64.bw_xor z _12 ] s7
+    | s7 = wrapping_mul [%#suq_sampler'8] {_10} {[%#suq_sampler'7] (10723151780598845931: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_9 <- _x ] s8)
+    | s8 = [ &z <- _9 ] s9
+    | s9 = UInt64.shr [%#suq_sampler'10] {z} {Int32.to_int ([%#suq_sampler'9] (31: Int32.t))}
+        (fun (_x: UInt64.t) -> [ &_15 <- _x ] s10)
+    | s10 = [ &_ret <- UInt64.bw_xor z _15 ] s11
+    | s11 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & x: UInt64.t = x
+  | & z: UInt64.t = Any.any_l ()
+  | & _4: UInt64.t = Any.any_l ()
+  | & _5: UInt64.t = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _9: UInt64.t = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & _12: UInt64.t = Any.any_l ()
+  | & _15: UInt64.t = Any.any_l () ]) [ return (result: UInt64.t) -> (! return {result}) ]

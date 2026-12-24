@@ -1,16 +1,16 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 133 0 138 9 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
-let%span sbsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 25 8 28 41
-let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 47 11 47 32
-let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 48 11 48 31
-let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 49 10 49 66
-let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 32 10 32 15
-let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 29 11 29 53
-let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 30 11 30 42
-let%span scsr'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 31 10 31 34
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sbsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 25 8 25 8
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 29 11 29 53
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 30 11 30 42
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 31 10 31 34
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 47 11 47 32
+let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 48 11 48 31
+let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 49 10 49 66
+let%span scsr'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 32 10 32 15
 let%span scsr'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 19 8 23 84
 let%span stranspose = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 139 8 139 53
 let%span stranspose'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 142 23 142 24
@@ -21,28 +21,27 @@ let%span stranspose'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/c
 let%span stranspose'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 148 29 148 30
 let%span stranspose'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 148 25 148 30
 let%span stranspose'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 148 18 148 31
-let%span stranspose'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 149 28 149 95
-let%span stranspose'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 154 22 154 35
-let%span stranspose'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 155 28 155 29
-let%span stranspose'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 155 22 155 29
-let%span stranspose'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 153 24 153 110
-let%span stranspose'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 152 24 152 49
-let%span stranspose'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 19 156 29
-let%span stranspose'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 45 156 46
-let%span stranspose'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 41 156 46
-let%span stranspose'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 33 156 47
-let%span stranspose'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 162 21 162 22
-let%span stranspose'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 162 16 162 22
-let%span stranspose'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 165 13 165 14
-let%span stranspose'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 165 8 165 14
-let%span stranspose'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 158 24 158 111
-let%span stranspose'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 160 27 160 32
-let%span stranspose'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 167 4 167 8
-let%span stranspose'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 140 15 140 20
-let%span stranspose'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 125 11 125 32
-let%span stranspose'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 126 11 126 31
-let%span stranspose'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 127 10 127 73
-let%span stranspose'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 55 8 56 64
+let%span stranspose'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 154 22 154 35
+let%span stranspose'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 155 28 155 29
+let%span stranspose'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 155 22 155 29
+let%span stranspose'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 153 24 153 24
+let%span stranspose'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 152 24 152 49
+let%span stranspose'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 19 156 29
+let%span stranspose'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 45 156 46
+let%span stranspose'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 41 156 46
+let%span stranspose'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 156 33 156 47
+let%span stranspose'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 162 21 162 22
+let%span stranspose'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 162 16 162 22
+let%span stranspose'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 165 13 165 14
+let%span stranspose'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 165 8 165 14
+let%span stranspose'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 158 24 158 111
+let%span stranspose'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 160 27 160 32
+let%span stranspose'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 167 4 167 8
+let%span stranspose'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 140 15 140 20
+let%span stranspose'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 125 11 125 32
+let%span stranspose'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 126 11 126 31
+let%span stranspose'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 127 10 127 73
+let%span stranspose'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 55 8 56 64
 
 use creusot.int.UInt64
 use creusot.slice.Slice64
@@ -64,11 +63,11 @@ predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/cra
 
 let validate_csr (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t)
   (indices: Slice64.slice UInt32.t) (return (x: bool)) =
-{[@stop_split] [@expl:validate_csr requires] ([@stop_split] [@expl:validate_csr requires #0] [%#scsr] UInt64.t'int n_rows
+{[@stop_split] [@expl:validate_csr requires] ([@stop_split] [@expl:validate_csr requires #0] [%#scsr'2] UInt64.t'int n_rows
     < UInt64.t'int const_MAX)
-  /\ ([@stop_split] [@expl:validate_csr requires #1] [%#scsr'0] UInt64.t'int n_cols <= UInt32.t'int const_MAX'0)}
+  /\ ([@stop_split] [@expl:validate_csr requires #1] [%#scsr'3] UInt64.t'int n_cols <= UInt32.t'int const_MAX'0)}
   any
-  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr ensures] [%#scsr'1] result
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr ensures] [%#scsr'4] result
     = csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices)}
     (! return {result}) ]
 
@@ -93,12 +92,12 @@ predicate row_cols_strictly_sorted [#"/Users/ugo/Info_projet_perso/atome-project
 function csr_indptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 33 0 40 1] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (a: int) (b: int) : ()
 
 axiom csr_indptr_le_spec:
-  forall n_rows: int, n_cols: int, indptr: Seq.seq UInt32.t, indices: Seq.seq UInt32.t, a: int, b: int. ([%#scsr'3] csr_valid n_rows n_cols indptr indices)
-    -> ([%#scsr'4] 0 <= a /\ a <= b /\ b <= n_rows)
-    -> ([%#scsr'5] UInt32.t'int (Seq.get indptr a) <= UInt32.t'int (Seq.get indptr b))
+  forall n_rows: int, n_cols: int, indptr: Seq.seq UInt32.t, indices: Seq.seq UInt32.t, a: int, b: int. ([%#scsr] csr_valid n_rows n_cols indptr indices)
+    -> ([%#scsr'0] 0 <= a /\ a <= b /\ b <= n_rows)
+    -> ([%#scsr'1] UInt32.t'int (Seq.get indptr a) <= UInt32.t'int (Seq.get indptr b))
 
 predicate csr_sorted_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 48 0 53 9] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
-  [%#stranspose'29] csr_valid n_rows n_cols indptr indices /\ row_cols_strictly_sorted indptr indices n_rows
+  [%#stranspose'28] csr_valid n_rows n_cols indptr indices /\ row_cols_strictly_sorted indptr indices n_rows
 
 meta "compute_max_steps" 1000000
 
@@ -107,9 +106,9 @@ meta "select_lsinst" "all"
 let validate_csr_sorted [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 133 0 138 9]
   (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t) (indices: Slice64.slice UInt32.t)
   (return (x: bool)) =
-{[@stop_split] [@expl:validate_csr_sorted requires] ([@stop_split] [@expl:validate_csr_sorted requires #0] [%#stranspose'26] UInt64.t'int n_rows
+{[@stop_split] [@expl:validate_csr_sorted requires] ([@stop_split] [@expl:validate_csr_sorted requires #0] [%#stranspose'25] UInt64.t'int n_rows
     < UInt64.t'int const_MAX)
-  /\ ([@stop_split] [@expl:validate_csr_sorted requires #1] [%#stranspose'27] UInt64.t'int n_cols
+  /\ ([@stop_split] [@expl:validate_csr_sorted requires #1] [%#stranspose'26] UInt64.t'int n_cols
   <= UInt32.t'int const_MAX'0)}
   (! bb0
   [ bb0 = s0
@@ -138,24 +137,35 @@ let validate_csr_sorted [#"/Users/ugo/Info_projet_perso/atome-project/atome-core
         | s9 = {[@expl:index in bounds] [%#stranspose'7] _48} s10
         | s10 = Slice64.get [%#stranspose'7] <UInt32.t> {indptr} {_45} (fun (r'0: UInt32.t) -> [ &_44 <- r'0 ] s11)
         | s11 = [ &end' <- UInt64.of_int (UInt32.t'int _44) ] s12
-        | s12 =
-          [ &_49 <- [%#stranspose'8] csr_indptr_le (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices) (UInt64.t'int r
-          + 1) (UInt64.t'int n_rows) ] s13
+        | s12 = any
+          [ any_ (_dest: ()) ->
+          (! -{([@stop_split] [@expl:csr_indptr_le ensures] [%#scsr'1] UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int r
+                + 1))
+              <= UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int n_rows)))
+            /\ _dest
+            = csr_indptr_le (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices) (UInt64.t'int r
+            + 1) (UInt64.t'int n_rows)}-
+            [ &_49 <- _dest ] s13) ]
+          [ _ck ->
+          (! {[@stop_split] [@expl:csr_indptr_le requires] ([@stop_split] [@expl:csr_indptr_le requires #0] [%#scsr] csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices))
+            /\ ([@stop_split] [@expl:csr_indptr_le requires #1] [%#scsr'0] 0 <= UInt64.t'int r + 1
+            /\ UInt64.t'int r + 1 <= UInt64.t'int n_rows /\ UInt64.t'int n_rows <= UInt64.t'int n_rows)}
+            any) ]
         | s13 = [ &_57 <- UInt64.gt end' start ] s14
         | s14 = any [ br0 -> {_57 = false} (! bb20) | br1 -> {_57} (! bb10) ] ]
       | bb10 = s0 [ s0 = [ &k <- start ] s1 | s1 = bb11 ]
       | bb11 = bb11invariant
-        [ bb11 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb11 ([%#stranspose'9] UInt64.t'int end'
+        [ bb11 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb11 ([%#stranspose'8] UInt64.t'int end'
             - 1
           - UInt64.t'int k)}
           bb11invariant
-        | bb11invariant = {[@expl:loop invariant #0] [%#stranspose'13] UInt64.t'int start <= UInt64.t'int k
+        | bb11invariant = {[@expl:loop invariant #0] [%#stranspose'12] UInt64.t'int start <= UInt64.t'int k
           /\ UInt64.t'int k < UInt64.t'int end'}
-          {[@expl:loop invariant #1] [%#stranspose'12] forall a: int, b: int. UInt64.t'int start <= a
+          {[@expl:loop invariant #1] [%#stranspose'11] forall a: int, b: int. UInt64.t'int start <= a
               /\ a < b /\ b <= UInt64.t'int k
             -> UInt32.t'int (Seq.get (Slice64.view indices) a) < UInt32.t'int (Seq.get (Slice64.view indices) b)}
-          (! [ &variant_old_bb11 <- [%#stranspose'9] UInt64.t'int end' - 1 - UInt64.t'int k ] s0)
-          [ s0 = UInt64.sub [%#stranspose'11] {end'} {[%#stranspose'10] (1: UInt64.t)}
+          (! [ &variant_old_bb11 <- [%#stranspose'8] UInt64.t'int end' - 1 - UInt64.t'int k ] s0)
+          [ s0 = UInt64.sub [%#stranspose'10] {end'} {[%#stranspose'9] (1: UInt64.t)}
               (fun (_x: UInt64.t) -> [ &_75 <- _x ] s1)
           | s1 = [ &_73 <- UInt64.lt k _75 ] s2
           | s2 = any [ br0 -> {_73 = false} (! bb20) | br1 -> {_73} (! bb13) ] ]
@@ -163,35 +173,35 @@ let validate_csr_sorted [#"/Users/ugo/Info_projet_perso/atome-project/atome-core
             [ s0 = [ &_80 <- k ] s1
             | s1 = [ &_81 <- Slice64.length indices ] s2
             | s2 = [ &_82 <- UInt64.lt _80 _81 ] s3
-            | s3 = {[@expl:index in bounds] [%#stranspose'14] _82} s4
-            | s4 = Slice64.get [%#stranspose'14] <UInt32.t> {indices} {_80} (fun (r'0: UInt32.t) -> [ &_79 <- r'0 ] s5)
-            | s5 = UInt64.add [%#stranspose'16] {k} {[%#stranspose'15] (1: UInt64.t)}
+            | s3 = {[@expl:index in bounds] [%#stranspose'13] _82} s4
+            | s4 = Slice64.get [%#stranspose'13] <UInt32.t> {indices} {_80} (fun (r'0: UInt32.t) -> [ &_79 <- r'0 ] s5)
+            | s5 = UInt64.add [%#stranspose'15] {k} {[%#stranspose'14] (1: UInt64.t)}
                 (fun (_x: UInt64.t) -> [ &_84 <- _x ] s6)
             | s6 = [ &_86 <- Slice64.length indices ] s7
             | s7 = [ &_87 <- UInt64.lt _84 _86 ] s8
-            | s8 = {[@expl:index in bounds] [%#stranspose'17] _87} s9
-            | s9 = Slice64.get [%#stranspose'17] <UInt32.t> {indices} {_84} (fun (r'0: UInt32.t) -> [ &_83 <- r'0 ] s10)
+            | s8 = {[@expl:index in bounds] [%#stranspose'16] _87} s9
+            | s9 = Slice64.get [%#stranspose'16] <UInt32.t> {indices} {_84} (fun (r'0: UInt32.t) -> [ &_83 <- r'0 ] s10)
             | s10 = [ &_78 <- UInt32.ge _79 _83 ] s11
             | s11 = any [ br0 -> {_78 = false} (! bb17) | br1 -> {_78} (! bb16) ] ]
           | bb17 = s0
-            [ s0 = UInt64.add [%#stranspose'19] {k} {[%#stranspose'18] (1: UInt64.t)}
+            [ s0 = UInt64.add [%#stranspose'18] {k} {[%#stranspose'17] (1: UInt64.t)}
                 (fun (_x: UInt64.t) -> [ &k <- _x ] s1)
             | s1 = bb11 ] ] ]
       | bb20 = s0
-        [ s0 = UInt64.add [%#stranspose'21] {r} {[%#stranspose'20] (1: UInt64.t)}
+        [ s0 = UInt64.add [%#stranspose'20] {r} {[%#stranspose'19] (1: UInt64.t)}
             (fun (_x: UInt64.t) -> [ &r <- _x ] s1)
         | s1 = bb4 ] ] ]
   | bb16 = s0
-    [ s0 = {[@expl:assertion] [%#stranspose'22] UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int r))
+    [ s0 = {[@expl:assertion] [%#stranspose'21] UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int r))
         <= UInt64.t'int k
       /\ UInt64.t'int k + 1 < UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int r + 1))
       /\ not UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int k))
       < UInt32.t'int (Seq.get (Slice64.view indices) (UInt64.t'int k + 1))}
       s1
-    | s1 = [ &_ret <- [%#stranspose'23] false ] s2
+    | s1 = [ &_ret <- [%#stranspose'22] false ] s2
     | s2 = return {_ret} ]
-  | bb21 = s0 [ s0 = [ &_ret <- [%#stranspose'24] true ] s1 | s1 = return {_ret} ]
-  | bb3 = s0 [ s0 = [ &_ret <- [%#stranspose'25] false ] s1 | s1 = return {_ret} ] ]
+  | bb21 = s0 [ s0 = [ &_ret <- [%#stranspose'23] true ] s1 | s1 = return {_ret} ]
+  | bb3 = s0 [ s0 = [ &_ret <- [%#stranspose'24] false ] s1 | s1 = return {_ret} ] ]
   [ & _ret: bool = Any.any_l ()
   | & n_rows: UInt64.t = n_rows
   | & n_cols: UInt64.t = n_cols
@@ -226,6 +236,6 @@ let validate_csr_sorted [#"/Users/ugo/Info_projet_perso/atome-project/atome-core
   | & _87: bool = Any.any_l ()
   | & variant_old_bb4: int = Any.any_l ()
   | & variant_old_bb11: int = Any.any_l () ])
-  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr_sorted ensures] [%#stranspose'28] result
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr_sorted ensures] [%#stranspose'27] result
     = csr_sorted_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices)}
     (! return {result}) ]

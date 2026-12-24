@@ -1,16 +1,16 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 221 0 221 85 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
-let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
 let%span setree = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 222 12 222 24
 let%span setree'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 223 7 223 26
 let%span setree'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 223 36 223 69
 let%span setree'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 226 23 226 24
 let%span setree'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 231 14 231 21
-let%span setree'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 229 16 230 58
-let%span setree'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 228 16 228 75
+let%span setree'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 229 16 229 16
+let%span setree'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 228 16 228 16
 let%span setree'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 227 16 227 24
 let%span setree'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 233 11 233 27
 let%span setree'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 236 16 236 25
@@ -23,11 +23,11 @@ let%span setree'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
 let%span setree'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 238 19 238 24
 let%span setree'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 242 23 242 24
 let%span setree'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 247 14 247 21
-let%span setree'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 244 16 246 58
+let%span setree'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 244 16 244 16
 let%span setree'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 243 16 243 24
 let%span setree'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 249 17 249 33
 let%span setree'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 254 18 254 25
-let%span setree'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 252 20 253 59
+let%span setree'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 252 20 252 20
 let%span setree'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 251 20 251 41
 let%span setree'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 256 21 256 30
 let%span setree'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 257 21 257 30
@@ -42,7 +42,7 @@ let%span setree'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
 let%span setree'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 35 10 35 48
 let%span setree'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 20 29 20 39
 let%span setree'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 202 8 209 65
-let%span setree'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 28 8 29 86
+let%span setree'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/etree.rs" 28 8 28 8
 
 use creusot.slice.Slice64
 use creusot.int.UInt64
@@ -50,8 +50,8 @@ use seq.Seq
 use creusot.prelude.Any
 use int.Int
 
-let len_usize (self_: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+let len_usize (self: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
     = UInt64.t'int result}
     (! return {result}) ]
 

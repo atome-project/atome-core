@@ -1,19 +1,18 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 240 0 240 58 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 241 8 241 33
-let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 244 24 244 45
+let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 109 10 109 50
 let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 245 10 245 16
 let%span shexsym'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 233 10 238 1
 let%span shexsym'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 204 10 204 45
-let%span shexsym'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 109 10 109 50
-let%span shexsym'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 110 34 110 36
-let%span shexsym'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 65 16 65 74
-let%span shexsym'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 59 16 59 33
-let%span shexsym'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 47 16 47 65
+let%span shexsym'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 110 34 110 36
+let%span shexsym'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 47 16 47 65
+let%span shexsym'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 59 16 59 33
+let%span shexsym'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 65 16 65 74
+let%span shexsym'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 41 16 41 42
 let%span shexsym'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 35 16 35 43
 let%span shexsym'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 240 0 240 58
-let%span shexsym'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 41 16 41 42
 
 use creusot.int.Int32
 use creusot.prelude.Any
@@ -31,7 +30,7 @@ function iabs [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/at
 constant const_HEX_COORD_MAX: Int32.t = [%#shexsym'10] (37836: Int32.t)
 
 predicate coord_in_domain [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 64 0 64 45] (p: tup2_Int_Int) =
-  [%#shexsym'6] iabs p.f0 <= Int32.to_int const_HEX_COORD_MAX /\ iabs p.f1 <= Int32.to_int const_HEX_COORD_MAX
+  [%#shexsym'7] iabs p.f0 <= Int32.to_int const_HEX_COORD_MAX /\ iabs p.f1 <= Int32.to_int const_HEX_COORD_MAX
 
 let hex_coord_in_domain (q: Int32.t) (r: Int32.t) (return (x: bool)) = any
   [ return (result: bool) -> {[@stop_split] [@expl:hex_coord_in_domain ensures] [%#shexsym'3] result
@@ -39,18 +38,18 @@ let hex_coord_in_domain (q: Int32.t) (r: Int32.t) (return (x: bool)) = any
     (! return {result}) ]
 
 function imax [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 40 0 40 34] (a: int) (b: int) : int
- = [%#shexsym'11] if ge_log_Int a b then a else b
+ = [%#shexsym'8] if ge_log_Int a b then a else b
 
 function hex_ring_of [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 46 0 46 40] (p: tup2_Int_Int) : int
- = [%#shexsym'8] imax (imax (iabs p.f0) (iabs p.f1)) (iabs (p.f0 + p.f1))
+ = [%#shexsym'5] imax (imax (iabs p.f0) (iabs p.f1)) (iabs (p.f0 + p.f1))
 
 function rot120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 58 0 58 42] (p: tup2_Int_Int) : tup2_Int_Int
- = [%#shexsym'7] { f0 = - p.f0 - p.f1; f1 = p.f0 }
+ = [%#shexsym'6] { f0 = - p.f0 - p.f1; f1 = p.f0 }
 
 function rot120_ring [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 110 0 110 33] (p: tup2_Int_Int) : ()
- = [%#shexsym'5] ()
+ = [%#shexsym'4] ()
 
-axiom rot120_ring_spec: forall p: tup2_Int_Int. [%#shexsym'4] hex_ring_of (rot120 p) = hex_ring_of p
+axiom rot120_ring_spec: forall p: tup2_Int_Int. [%#shexsym'0] hex_ring_of (rot120 p) = hex_ring_of p
 
 type tup2_i32_i32 = { f0'0: Int32.t; f1'0: Int32.t }
 
@@ -66,7 +65,13 @@ let hex_rotate120 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crate
     [ s0 = hex_coord_in_domain [%#shexsym] {q} {r} (fun (_x: bool) -> [ &_7 <- _x ] s1)
     | s1 = any [ br0 -> {_7 = false} (! bb3) | br1 -> {_7} (! bb2) ] ]
   | bb2 = s0
-    [ s0 = [ &_11 <- [%#shexsym'0] rot120_ring { f0 = Int32.to_int q; f1 = Int32.to_int r } ] s1
+    [ s0 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:rot120_ring ensures] [%#shexsym'0] hex_ring_of (rot120 { f0 = Int32.to_int q;
+                                                                                          f1 = Int32.to_int r })
+          = hex_ring_of { f0 = Int32.to_int q; f1 = Int32.to_int r })
+        /\ _dest = rot120_ring { f0 = Int32.to_int q; f1 = Int32.to_int r }}-
+        [ &_11 <- _dest ] s1) ] [ _ck -> (! any) ]
     | s1 = Int32.neg {q} (fun (_x: Int32.t) -> [ &_17 <- _x ] s2)
     | s2 = Int32.sub [%#shexsym'1] {_17} {r} (fun (_x: Int32.t) -> [ &_16 <- _x ] s3)
     | s3 = [ &_15 <- { f0'0 = _16; f1'0 = q } ] s4

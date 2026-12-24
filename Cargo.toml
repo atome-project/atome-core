@@ -4,7 +4,7 @@
 # - workspace section                                                                  - #
 
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
   "crates/atome-kernel",
   "crates/atome-mesh",
@@ -15,10 +15,10 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-authors = ["BuzzY_ <contact@buzzybis.com>"]
+authors = ["atome-project <contact@buzzybis.com>", "BuzzY_ <contact@buzzybis.com>"]
 license = "MIT"
+rust-version = "1.89"
 repository = "https://github.com/atome-project/atome-core"
-readme = "README.md"
 keywords = ["physics", "simulation", "numerical", "mesh", "verification"]
 categories = ["science", "simulation"]
 

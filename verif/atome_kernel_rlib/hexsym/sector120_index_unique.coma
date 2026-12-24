@@ -1,7 +1,7 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 178 0 178 59 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 175 11 175 45
 let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 176 11 176 51
 let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 177 10 177 16
@@ -90,11 +90,7 @@ axiom sector120_enum_complete_spec'1: forall p: tup2_Int_Int. ([%#shexsym'7] in_
       /\ not (p.f0 = 0 /\ p.f1 = 0)) -> ([%#shexsym'10] sector120_coord (hex_ring_of p) (hex_ring_of p - 1 - p.f0) = p)
 
 function sector120_index_window [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 165 0 165 44] (p: tup2_Int_Int) : ()
- = [%#shexsym'13] let _ = sector120_ring_start_step (hex_ring_of p) in if not (p.f0 = 0 /\ p.f1 = 0) then
-    let _ = sector120_enum_complete p in ()
-  else
-    ()
-
+ = [%#shexsym'13] if not (p.f0 = 0 /\ p.f1 = 0) then () else ()
 
 axiom sector120_index_window_spec: forall p: tup2_Int_Int. ([%#shexsym'2] in_sector120 p)
     -> ([%#shexsym'3] sector120_ring_start (hex_ring_of p) <= sector120_index p)
@@ -105,13 +101,7 @@ axiom sector120_index_window_spec'0: forall p: tup2_Int_Int. ([%#shexsym'2] in_s
 function sector120_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 135 0 135 48] (a: int) (b: int) : ()
 
 axiom sector120_ring_start_mono_def: forall a: int, b: int [sector120_ring_start_mono a b]. ([%#shexsym'5] 0 <= a
-      /\ a <= b)
-    -> sector120_ring_start_mono a b
-    = ([%#shexsym'17] if a < b then
-      let _ = sector120_ring_start_step a in let _ = sector120_ring_start_mono (a + 1) b in ()
-    else
-      ()
-    )
+      /\ a <= b) -> sector120_ring_start_mono a b = ([%#shexsym'17] if a < b then () else ())
 
 axiom sector120_ring_start_mono_spec: forall a: int, b: int. ([%#shexsym'5] 0 <= a /\ a <= b)
     -> ([%#shexsym'6] sector120_ring_start a <= sector120_ring_start b)
@@ -133,17 +123,16 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
       <= sector120_index p)
     /\ ([@stop_split] [@expl:sector120_index_window ensures #1] [%#shexsym'4] sector120_index p
     < sector120_ring_start (hex_ring_of p + 1)))
-  -> (let _ = sector120_index_window p in ([@stop_split] [@expl:sector120_index_window requires] [%#shexsym'2] in_sector120 s)
+  -> ([@stop_split] [@expl:sector120_index_window requires] [%#shexsym'2] in_sector120 s)
   /\ (([@stop_split] [@expl:sector120_index_window ensures] ([@stop_split] [@expl:sector120_index_window ensures #0] [%#shexsym'3] sector120_ring_start (hex_ring_of s)
       <= sector120_index s)
     /\ ([@stop_split] [@expl:sector120_index_window ensures #1] [%#shexsym'4] sector120_index s
     < sector120_ring_start (hex_ring_of s + 1)))
-  -> (let _ = sector120_index_window s in let {f0 = kp; f1 = ks} = { f0 = hex_ring_of p; f1 = hex_ring_of s } in if kp
-  < ks then
+  -> (let {f0 = kp; f1 = ks} = { f0 = hex_ring_of p; f1 = hex_ring_of s } in if kp < ks then
     ([@stop_split] [@expl:sector120_ring_start_mono requires] [%#shexsym'5] 0 <= kp + 1 /\ kp + 1 <= ks)
     /\ (([@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'6] sector120_ring_start (kp + 1)
       <= sector120_ring_start ks)
-    -> (let _ = sector120_ring_start_mono (kp + 1) ks in if p.f0 = 0 then
+    -> (if p.f0 = 0 then
       if not p.f1 = 0 then
         ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
           /\ not (p.f0 = 0 /\ p.f1 = 0))
@@ -154,7 +143,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               - 1
             - p.f0)
           = p))
-        -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+        -> (if s.f0 = 0 then
           if not s.f1 = 0 then
             ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
               /\ not (s.f0 = 0 /\ s.f1 = 0))
@@ -164,9 +153,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -180,9 +167,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -198,9 +183,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -214,9 +197,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -233,7 +214,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               - 1
             - p.f0)
           = p))
-        -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+        -> (if s.f0 = 0 then
           if not s.f1 = 0 then
             ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
               /\ not (s.f0 = 0 /\ s.f1 = 0))
@@ -243,9 +224,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -259,9 +238,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -277,9 +254,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -293,9 +268,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
               /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                   - 1
                 - s.f0)
-              = s))
-            -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-            = s))
+              = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
           else
             [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
         
@@ -307,7 +280,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
       ([@stop_split] [@expl:sector120_ring_start_mono requires] [%#shexsym'5] 0 <= ks + 1 /\ ks + 1 <= kp)
       /\ (([@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'6] sector120_ring_start (ks + 1)
         <= sector120_ring_start kp)
-      -> (let _ = sector120_ring_start_mono (ks + 1) kp in if p.f0 = 0 then
+      -> (if p.f0 = 0 then
         if not p.f1 = 0 then
           ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 p
             /\ not (p.f0 = 0 /\ p.f1 = 0))
@@ -318,7 +291,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 - 1
               - p.f0)
             = p))
-          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+          -> (if s.f0 = 0 then
             if not s.f1 = 0 then
               ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
                 /\ not (s.f0 = 0 /\ s.f1 = 0))
@@ -328,9 +301,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -344,9 +315,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -362,9 +331,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -378,9 +345,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -397,7 +362,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 - 1
               - p.f0)
             = p))
-          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+          -> (if s.f0 = 0 then
             if not s.f1 = 0 then
               ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
                 /\ not (s.f0 = 0 /\ s.f1 = 0))
@@ -407,9 +372,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -423,9 +386,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -441,9 +402,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -457,9 +416,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -478,7 +435,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 - 1
               - p.f0)
             = p))
-          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+          -> (if s.f0 = 0 then
             if not s.f1 = 0 then
               ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
                 /\ not (s.f0 = 0 /\ s.f1 = 0))
@@ -488,9 +445,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -504,9 +459,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -522,9 +475,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -538,9 +489,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -557,7 +506,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 - 1
               - p.f0)
             = p))
-          -> (let _ = sector120_enum_complete p in if s.f0 = 0 then
+          -> (if s.f0 = 0 then
             if not s.f1 = 0 then
               ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'7] in_sector120 s
                 /\ not (s.f0 = 0 /\ s.f1 = 0))
@@ -567,9 +516,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -583,9 +530,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -601,9 +546,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -617,9 +560,7 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
                 /\ ([@stop_split] [@expl:sector120_enum_complete ensures #2] [%#shexsym'10] sector120_coord (hex_ring_of s) (hex_ring_of s
                     - 1
                   - s.f0)
-                = s))
-              -> (let _ = sector120_enum_complete s in [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p
-              = s))
+                = s)) -> ([@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s))
             else
               [@stop_split] [@expl:sector120_index_unique ensures] [%#shexsym'1] p = s
           
@@ -627,4 +568,4 @@ goal vc_sector120_index_unique: ([%#shexsym] in_sector120 p /\ in_sector120 s)
       
     
   
-  ))))
+  )))

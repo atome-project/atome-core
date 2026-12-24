@@ -39,10 +39,10 @@ pub fn tdma_p5a_valid(a: Seq<Real>, b: Seq<Real>, c: Seq<Real>) -> bool {
         n >= 2
             && b.len() == n
             && c.len() == n
-            && a[0] == Real::from_int(0)
-            && c[n - 1] == Real::from_int(0)
-            && (forall<k: Int> 1 <= k && k < n ==> a[k] < Real::from_int(0))
-            && (forall<k: Int> 0 <= k && k < n - 1 ==> c[k] < Real::from_int(0))
+            && a[0] == Real::zero()
+            && c[n - 1] == Real::zero()
+            && (forall<k: Int> 1 <= k && k < n ==> a[k] < Real::zero())
+            && (forall<k: Int> 0 <= k && k < n - 1 ==> c[k] < Real::zero())
             && (forall<k: Int> 0 <= k && k < n - 1 ==> b[k] >= -a[k] - c[k])
             && b[n - 1] > -a[n - 1]
     }
@@ -63,7 +63,7 @@ pub fn tdma_pivot(a: Seq<Real>, b: Seq<Real>, c: Seq<Real>, k: Int) -> Real {
 
 /// Elementary inequality helper for `Real`: if `x > 0`, `y > 0`, and `z >= y`, then `(x * y) / z <= x`.
 #[logic]
-#[requires(x > Real::from_int(0) && y > Real::from_int(0) && z >= y)]
+#[requires(x > Real::zero() && y > Real::zero() && z >= y)]
 #[ensures((x * y) / z <= x)]
 pub fn lemma_pos_mul_div_le(x: Real, y: Real, z: Real) {}
 
@@ -73,7 +73,7 @@ pub fn lemma_pos_mul_div_le(x: Real, y: Real, z: Real) {}
 #[variant(k)]
 #[requires(tdma_p5a_valid(a, b, c))]
 #[requires(0 <= k && k < a.len())]
-#[ensures(tdma_pivot(a, b, c, k) > Real::from_int(0))]
+#[ensures(tdma_pivot(a, b, c, k) > Real::zero())]
 #[ensures(k < a.len() - 1 ==> tdma_pivot(a, b, c, k) >= -c[k])]
 #[ensures(k == a.len() - 1 ==> tdma_pivot(a, b, c, k) >= b[k] + a[k])]
 pub fn tdma_p5a_pivot_bound(a: Seq<Real>, b: Seq<Real>, c: Seq<Real>, k: Int) {
@@ -87,7 +87,7 @@ pub fn tdma_p5a_pivot_bound(a: Seq<Real>, b: Seq<Real>, c: Seq<Real>, k: Int) {
 #[logic]
 #[requires(tdma_p5a_valid(a, b, c))]
 #[requires(0 <= k && k < a.len())]
-#[ensures(tdma_pivot(a, b, c, k) > Real::from_int(0))]
+#[ensures(tdma_pivot(a, b, c, k) > Real::zero())]
 pub fn tdma_p5a_all_pivots_positive(a: Seq<Real>, b: Seq<Real>, c: Seq<Real>, k: Int) {
     tdma_p5a_pivot_bound(a, b, c, k);
 }

@@ -1,0 +1,26 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 149 0 149 48 *)
+
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 150 15 150 31
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 150 4 150 42
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+let splitmix64 (x: UInt64.t) (return (x'0: UInt64.t)) = any [ return (result: UInt64.t) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let draw_word [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 149 0 149 48]
+  (seed: UInt64.t) (counter: UInt64.t) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = splitmix64 [%#suq_sampler] {seed} (fun (_x: UInt64.t) -> [ &_4 <- _x ] s1)
+    | s1 = [ &_3 <- UInt64.bw_xor _4 counter ] s2
+    | s2 = splitmix64 [%#suq_sampler'0] {_3} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s3)
+    | s3 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & seed: UInt64.t = seed
+  | & counter: UInt64.t = counter
+  | & _3: UInt64.t = Any.any_l ()
+  | & _4: UInt64.t = Any.any_l () ]) [ return (result: UInt64.t) -> (! return {result}) ]

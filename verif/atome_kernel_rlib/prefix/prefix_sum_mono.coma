@@ -1,0 +1,55 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 156 0 156 58 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 155 10 155 15
+let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 153 11 153 48
+let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 154 10 154 64
+let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 140 10 140 11
+let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 143 8 147 9
+
+use creusot.int.UInt64
+use seq.Seq
+use int.Int
+
+function prefix_sum_int [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 141 0 141 56] (counts: Seq.seq UInt64.t) (k: int) : int
+
+axiom prefix_sum_int_def: forall counts: Seq.seq UInt64.t, k: int [prefix_sum_int counts k]. prefix_sum_int counts k
+    = ([%#sprefix'3] if k <= 0 then 0 else prefix_sum_int counts (k - 1) + UInt64.t'int (Seq.get counts (k - 1)))
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant counts : Seq.seq UInt64.t
+
+constant a : int
+
+constant b : int
+
+function prefix_sum_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 156 0 156 58] (counts: Seq.seq UInt64.t) (a: int) (b: int) : ()
+
+goal vc_prefix_sum_mono: ([%#sprefix'0] 0 <= a /\ a <= b /\ b <= Seq.length counts)
+  -> (if a < b then
+    (([@stop_split] [@expl:prefix_sum_mono requires] [%#sprefix'0] 0 <= a /\ a <= b - 1 /\ b - 1 <= Seq.length counts)
+      /\ ([@expl:variant decreases] well_founded_relation_Int ([%#sprefix] b - a) ([%#sprefix] b - 1 - a)))
+    /\ (([@stop_split] [@expl:prefix_sum_mono ensures] [%#sprefix'1] prefix_sum_int counts a
+      <= prefix_sum_int counts (b - 1))
+    -> ([@stop_split] [@expl:prefix_sum_mono ensures] [%#sprefix'1] prefix_sum_int counts a <= prefix_sum_int counts b))
+  else
+    [@stop_split] [@expl:prefix_sum_mono ensures] [%#sprefix'1] prefix_sum_int counts a <= prefix_sum_int counts b
+  )

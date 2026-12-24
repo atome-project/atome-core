@@ -1,33 +1,26 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 144 0 153 18 *)
 
-let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
-let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
-let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 690 18 693 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sinterp = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 154 17 154 56
 let%span sinterp'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 154 17 154 57
-let%span sinterp'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 158 24 158 62
-let%span sinterp'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 159 24 159 69
-let%span sinterp'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 160 24 160 52
-let%span sinterp'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 161 24 161 68
-let%span sinterp'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 163 20 163 85
-let%span sinterp'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 165 8 170 9
-let%span sinterp'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 172 13 172 21
-let%span sinterp'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 172 13 172 26
-let%span sinterp'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 173 14 173 23
-let%span sinterp'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 173 14 173 28
-let%span sinterp'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 174 9 174 18
-let%span sinterp'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 174 9 174 22
-let%span sinterp'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 132 10 138 1
-let%span sinterp'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 109 10 114 1
-let%span sinterp'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 103 11 103 27
-let%span sinterp'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 104 10 104 20
-let%span sinterp'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 105 41 105 43
-let%span sinterp'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 96 11 96 49
-let%span sinterp'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 97 10 97 33
-let%span sinterp'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 98 10 98 26
-let%span sinterp'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 99 65 99 67
+let%span sinterp'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 103 11 103 27
+let%span sinterp'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 104 10 104 20
+let%span sinterp'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 96 11 96 49
+let%span sinterp'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 97 10 97 33
+let%span sinterp'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 98 10 98 26
+let%span sinterp'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 172 13 172 21
+let%span sinterp'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 172 13 172 26
+let%span sinterp'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 173 14 173 23
+let%span sinterp'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 173 14 173 28
+let%span sinterp'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 174 9 174 18
+let%span sinterp'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 174 9 174 22
+let%span sinterp'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 132 10 138 1
+let%span sinterp'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 109 10 114 1
+let%span sinterp'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 105 41 105 43
+let%span sinterp'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 99 65 99 67
 
 use creusot.int.UInt64
 use creusot.prelude.Any
@@ -43,7 +36,7 @@ constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
 
 let bondarenko_4d_len (n_rx: UInt64.t) (n_t: UInt64.t) (n_s0: UInt64.t) (n_g: UInt64.t) (return (x: t_Option_usize)) =
 any
-  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:bondarenko_4d_len ensures] [%#sinterp'14] match result with
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:bondarenko_4d_len ensures] [%#sinterp'13] match result with
       | Some total -> gt_log_Int (UInt64.t'int n_rx) 0
       /\ gt_log_Int (UInt64.t'int n_t) 0
       /\ gt_log_Int (UInt64.t'int n_s0) 0
@@ -58,55 +51,55 @@ any
       end}
     (! return {result}) ]
 
-type t_Option_Infallible = None'0 | Some'0 ()
+type t_Option_never = None'0 | Some'0 ()
 
-type t_ControlFlow_Option_Infallible_usize = Continue UInt64.t | Break t_Option_Infallible
+type t_ControlFlow_Option_never_usize = Continue UInt64.t | Break t_Option_never
 
-predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+predicate inv_never [@inline:trivial] (_1: ()) = false
 
-meta "rewrite_def" predicate inv_Infallible
+meta "rewrite_def" predicate inv_never
 
-predicate inv_Option_Infallible (_1: t_Option_Infallible)
+predicate inv_Option_never (_1: t_Option_never)
 
-axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
-    = match x with
+axiom inv_axiom [@rewrite]: forall _1: t_Option_never [inv_Option_never _1]. inv_Option_never _1
+    = match _1 with
       | None'0 -> true
-      | Some'0 f0 -> inv_Infallible f0
+      | Some'0 f0 -> inv_never f0
       end
 
-predicate inv_ControlFlow_Option_Infallible_usize (_1: t_ControlFlow_Option_Infallible_usize)
+predicate inv_ControlFlow_Option_never_usize (_1: t_ControlFlow_Option_never_usize)
 
 axiom inv_axiom'0 [@rewrite]:
-  forall x: t_ControlFlow_Option_Infallible_usize [inv_ControlFlow_Option_Infallible_usize x]. inv_ControlFlow_Option_Infallible_usize x
-    = match x with
+  forall _1: t_ControlFlow_Option_never_usize [inv_ControlFlow_Option_never_usize _1]. inv_ControlFlow_Option_never_usize _1
+    = match _1 with
       | Continue f0 -> true
-      | Break f0 -> inv_Option_Infallible f0
+      | Break f0 -> inv_Option_never f0
       end
 
-let branch_Option_usize (self_: t_Option_usize) (return (x: t_ControlFlow_Option_Infallible_usize)) = any
-  [ return (result: t_ControlFlow_Option_Infallible_usize) ->
-  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_usize result)
-    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+let branch_Option_usize (self: t_Option_usize) (return (x: t_ControlFlow_Option_never_usize)) = any
+  [ return (result: t_ControlFlow_Option_never_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
       | Some v -> result = Continue v
       | None -> result = Break (None'0)
       end)}
     (! return {result}) ]
 
-let elim_Break (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: t_Option_Infallible)) = any
-  [ _k (f0: t_Option_Infallible) -> {Break f0 = _x} (! return {f0})
+let elim_Break (_x: t_ControlFlow_Option_never_usize) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Break] match _x with
       | Break _ -> true
       | _ -> false
       end}
     any) ]
 
-let from_residual_Option_usize (residual: t_Option_Infallible) (return (x: t_Option_usize)) =
-{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+let from_residual_Option_usize (residual: t_Option_never) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Option_never residual}
   any
-  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'0] result = None}
     (! return {result}) ]
 
-let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt64.t)) = any
+let elim_Continue (_x: t_ControlFlow_Option_never_usize) (return (f0: UInt64.t)) = any
   [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Continue] match _x with
       | Continue _ -> true
@@ -115,18 +108,18 @@ let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt6
     any) ]
 
 function bondarenko_mul_ge [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 105 0 105 40] (x: int) (y: int) : ()
- = [%#sinterp'17] ()
+ = [%#sinterp'14] ()
 
-axiom bondarenko_mul_ge_spec: forall x: int, y: int. ([%#sinterp'15] 0 <= x /\ 1 <= y) -> ([%#sinterp'16] x <= x * y)
+axiom bondarenko_mul_ge_spec: forall x: int, y: int. ([%#sinterp'1] 0 <= x /\ 1 <= y) -> ([%#sinterp'2] x <= x * y)
 
 function bondarenko_radix_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 99 0 99 64] (x: int) (x_n: int) (y: int) (y_n: int) : ()
- = [%#sinterp'21] ()
+ = [%#sinterp'15] ()
 
-axiom bondarenko_radix_step_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#sinterp'18] 0 <= x
-      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sinterp'19] x * y_n + y < x_n * y_n)
+axiom bondarenko_radix_step_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#sinterp'3] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sinterp'4] x * y_n + y < x_n * y_n)
 
-axiom bondarenko_radix_step_spec'0: forall x: int, x_n: int, y: int, y_n: int. ([%#sinterp'18] 0 <= x
-      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sinterp'20] 0 <= x * y_n + y)
+axiom bondarenko_radix_step_spec'0: forall x: int, x_n: int, y: int, y_n: int. ([%#sinterp'3] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sinterp'5] 0 <= x * y_n + y)
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
 
@@ -141,13 +134,11 @@ let bondarenko_4d_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
   (g: UInt64.t) (return (x: t_Option_usize)) = (! bb0
   [ bb0 = s0
     [ s0 = bondarenko_4d_len [%#sinterp] {n_rx} {n_t} {n_s0} {n_g} (fun (_x: t_Option_usize) -> [ &_20 <- _x ] s1)
-    | s1 = branch_Option_usize [%#sinterp'0] {_20}
-        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_19 <- _x ] s2)
+    | s1 = branch_Option_usize [%#sinterp'0] {_20} (fun (_x: t_ControlFlow_Option_never_usize) -> [ &_19 <- _x ] s2)
     | s2 = any
-      [ br0 (x0: UInt64.t) -> {_19 = Continue x0} (! bb5)
-      | br1 (x0: t_Option_Infallible) -> {_19 = Break x0} (! bb6) ] ]
+      [ br0 (x0: UInt64.t) -> {_19 = Continue x0} (! bb5) | br1 (x0: t_Option_never) -> {_19 = Break x0} (! bb6) ] ]
   | bb6 = s0
-    [ s0 = elim_Break {_19} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
+    [ s0 = elim_Break {_19} (fun (r0: t_Option_never) -> [ &residual <- r0 ] s1)
     | s1 = from_residual_Option_usize [%#sinterp'0] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb5 = s0
@@ -162,25 +153,98 @@ let bondarenko_4d_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
     [ s0 = [ &_40 <- UInt64.ge g n_g ] s1 | s1 = any [ br0 -> {_40 = false} (! bb15) | br1 -> {_40} (! bb16) ] ]
   | bb16 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb15 = s0
-    [ s0 = [ &_44 <- [%#sinterp'1] bondarenko_mul_ge (UInt64.t'int n_rx * UInt64.t'int n_t) (UInt64.t'int n_s0) ] s1
-    | s1 = [ &_49 <- [%#sinterp'2] bondarenko_mul_ge (UInt64.t'int n_rx * UInt64.t'int n_t
-      * UInt64.t'int n_s0) (UInt64.t'int n_g) ] s2
-    | s2 = [ &_55 <- [%#sinterp'3] bondarenko_mul_ge (UInt64.t'int rx) (UInt64.t'int n_t) ] s3
-    | s3 =
-      [ &_59 <- [%#sinterp'4] bondarenko_radix_step (UInt64.t'int rx) (UInt64.t'int n_rx) (UInt64.t'int it) (UInt64.t'int n_t) ]
-      s4
-    | s4 = [ &_65 <- [%#sinterp'5] bondarenko_radix_step (UInt64.t'int rx * UInt64.t'int n_t
-      + UInt64.t'int it) (UInt64.t'int n_rx * UInt64.t'int n_t) (UInt64.t'int is) (UInt64.t'int n_s0) ] s5
-    | s5 = [ &_73 <- [%#sinterp'6] bondarenko_radix_step ((UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it)
-        * UInt64.t'int n_s0
-      + UInt64.t'int is) (UInt64.t'int n_rx * UInt64.t'int n_t
-      * UInt64.t'int n_s0) (UInt64.t'int g) (UInt64.t'int n_g) ] s6
-    | s6 = UInt64.mul [%#sinterp'7] {rx} {n_t} (fun (_x: UInt64.t) -> [ &_84 <- _x ] s7)
-    | s7 = UInt64.add [%#sinterp'8] {_84} {it} (fun (_x: UInt64.t) -> [ &rt <- _x ] s8)
-    | s8 = UInt64.mul [%#sinterp'9] {rt} {n_s0} (fun (_x: UInt64.t) -> [ &_89 <- _x ] s9)
-    | s9 = UInt64.add [%#sinterp'10] {_89} {is} (fun (_x: UInt64.t) -> [ &rts <- _x ] s10)
-    | s10 = UInt64.mul [%#sinterp'11] {rts} {n_g} (fun (_x: UInt64.t) -> [ &_94 <- _x ] s11)
-    | s11 = UInt64.add [%#sinterp'12] {_94} {g} (fun (_x: UInt64.t) -> [ &_93 <- _x ] s12)
+    [ s0 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:bondarenko_mul_ge ensures] [%#sinterp'2] UInt64.t'int n_rx
+            * UInt64.t'int n_t
+          <= UInt64.t'int n_rx * UInt64.t'int n_t * UInt64.t'int n_s0)
+        /\ _dest = bondarenko_mul_ge (UInt64.t'int n_rx * UInt64.t'int n_t) (UInt64.t'int n_s0)}-
+        [ &_44 <- _dest ] s1) ]
+      [ _ck -> (! {[@stop_split] [@expl:bondarenko_mul_ge requires] [%#sinterp'1] 0
+          <= UInt64.t'int n_rx * UInt64.t'int n_t
+        /\ 1 <= UInt64.t'int n_s0}
+        any) ]
+    | s1 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:bondarenko_mul_ge ensures] [%#sinterp'2] UInt64.t'int n_rx
+              * UInt64.t'int n_t
+            * UInt64.t'int n_s0
+          <= UInt64.t'int n_rx * UInt64.t'int n_t * UInt64.t'int n_s0 * UInt64.t'int n_g)
+        /\ _dest = bondarenko_mul_ge (UInt64.t'int n_rx * UInt64.t'int n_t * UInt64.t'int n_s0) (UInt64.t'int n_g)}-
+        [ &_49 <- _dest ] s2) ]
+      [ _ck -> (! {[@stop_split] [@expl:bondarenko_mul_ge requires] [%#sinterp'1] 0
+          <= UInt64.t'int n_rx * UInt64.t'int n_t * UInt64.t'int n_s0
+        /\ 1 <= UInt64.t'int n_g}
+        any) ]
+    | s2 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:bondarenko_mul_ge ensures] [%#sinterp'2] UInt64.t'int rx
+          <= UInt64.t'int rx * UInt64.t'int n_t)
+        /\ _dest = bondarenko_mul_ge (UInt64.t'int rx) (UInt64.t'int n_t)}-
+        [ &_55 <- _dest ] s3) ]
+      [ _ck -> (! {[@stop_split] [@expl:bondarenko_mul_ge requires] [%#sinterp'1] 0 <= UInt64.t'int rx
+        /\ 1 <= UInt64.t'int n_t}
+        any) ]
+    | s3 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:bondarenko_radix_step ensures] ([@stop_split] [@expl:bondarenko_radix_step ensures #0] [%#sinterp'4] UInt64.t'int rx
+                * UInt64.t'int n_t
+              + UInt64.t'int it
+            < UInt64.t'int n_rx * UInt64.t'int n_t)
+          /\ ([@stop_split] [@expl:bondarenko_radix_step ensures #1] [%#sinterp'5] 0
+          <= UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it))
+        /\ _dest = bondarenko_radix_step (UInt64.t'int rx) (UInt64.t'int n_rx) (UInt64.t'int it) (UInt64.t'int n_t)}-
+        [ &_59 <- _dest ] s4) ]
+      [ _ck -> (! {[@stop_split] [@expl:bondarenko_radix_step requires] [%#sinterp'3] 0 <= UInt64.t'int rx
+        /\ UInt64.t'int rx < UInt64.t'int n_rx /\ 0 <= UInt64.t'int it /\ UInt64.t'int it < UInt64.t'int n_t}
+        any) ]
+    | s4 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:bondarenko_radix_step ensures] ([@stop_split] [@expl:bondarenko_radix_step ensures #0] [%#sinterp'4] (UInt64.t'int rx
+                    * UInt64.t'int n_t
+                  + UInt64.t'int it)
+                * UInt64.t'int n_s0
+              + UInt64.t'int is
+            < UInt64.t'int n_rx * UInt64.t'int n_t * UInt64.t'int n_s0)
+          /\ ([@stop_split] [@expl:bondarenko_radix_step ensures #1] [%#sinterp'5] 0
+          <= (UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it) * UInt64.t'int n_s0 + UInt64.t'int is))
+        /\ _dest
+        = bondarenko_radix_step (UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it) (UInt64.t'int n_rx
+        * UInt64.t'int n_t) (UInt64.t'int is) (UInt64.t'int n_s0)}-
+        [ &_65 <- _dest ] s5) ]
+      [ _ck -> (! {[@stop_split] [@expl:bondarenko_radix_step requires] [%#sinterp'3] 0
+          <= UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it
+        /\ UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it < UInt64.t'int n_rx * UInt64.t'int n_t
+        /\ 0 <= UInt64.t'int is /\ UInt64.t'int is < UInt64.t'int n_s0}
+        any) ]
+    | s5 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:bondarenko_radix_step ensures] ([@stop_split] [@expl:bondarenko_radix_step ensures #0] [%#sinterp'4] ((UInt64.t'int rx
+                        * UInt64.t'int n_t
+                      + UInt64.t'int it)
+                    * UInt64.t'int n_s0
+                  + UInt64.t'int is)
+                * UInt64.t'int n_g
+              + UInt64.t'int g
+            < UInt64.t'int n_rx * UInt64.t'int n_t * UInt64.t'int n_s0 * UInt64.t'int n_g)
+          /\ ([@stop_split] [@expl:bondarenko_radix_step ensures #1] [%#sinterp'5] 0
+          <= ((UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it) * UInt64.t'int n_s0 + UInt64.t'int is)
+            * UInt64.t'int n_g
+          + UInt64.t'int g))
+        /\ _dest
+        = bondarenko_radix_step ((UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it) * UInt64.t'int n_s0
+        + UInt64.t'int is) (UInt64.t'int n_rx * UInt64.t'int n_t
+        * UInt64.t'int n_s0) (UInt64.t'int g) (UInt64.t'int n_g)}-
+        [ &_73 <- _dest ] s6) ]
+      [ _ck -> (! {[@stop_split] [@expl:bondarenko_radix_step requires] [%#sinterp'3] 0
+          <= (UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it) * UInt64.t'int n_s0 + UInt64.t'int is
+        /\ (UInt64.t'int rx * UInt64.t'int n_t + UInt64.t'int it) * UInt64.t'int n_s0 + UInt64.t'int is
+          < UInt64.t'int n_rx * UInt64.t'int n_t * UInt64.t'int n_s0
+        /\ 0 <= UInt64.t'int g /\ UInt64.t'int g < UInt64.t'int n_g}
+        any) ]
+    | s6 = UInt64.mul [%#sinterp'6] {rx} {n_t} (fun (_x: UInt64.t) -> [ &_84 <- _x ] s7)
+    | s7 = UInt64.add [%#sinterp'7] {_84} {it} (fun (_x: UInt64.t) -> [ &rt <- _x ] s8)
+    | s8 = UInt64.mul [%#sinterp'8] {rt} {n_s0} (fun (_x: UInt64.t) -> [ &_89 <- _x ] s9)
+    | s9 = UInt64.add [%#sinterp'9] {_89} {is} (fun (_x: UInt64.t) -> [ &rts <- _x ] s10)
+    | s10 = UInt64.mul [%#sinterp'10] {rts} {n_g} (fun (_x: UInt64.t) -> [ &_94 <- _x ] s11)
+    | s11 = UInt64.add [%#sinterp'11] {_94} {g} (fun (_x: UInt64.t) -> [ &_93 <- _x ] s12)
     | s12 = [ &_ret <- Some _93 ] s13
     | s13 = return {_ret} ] ]
   [ & _ret: t_Option_usize = Any.any_l ()
@@ -192,9 +256,9 @@ let bondarenko_4d_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
   | & it: UInt64.t = it
   | & is: UInt64.t = is
   | & g: UInt64.t = g
-  | & _19: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _19: t_ControlFlow_Option_never_usize = Any.any_l ()
   | & _20: t_Option_usize = Any.any_l ()
-  | & residual: t_Option_Infallible = Any.any_l ()
+  | & residual: t_Option_never = Any.any_l ()
   | & val': UInt64.t = Any.any_l ()
   | & _31: bool = Any.any_l ()
   | & _34: bool = Any.any_l ()
@@ -213,7 +277,7 @@ let bondarenko_4d_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
   | & _93: UInt64.t = Any.any_l ()
   | & _94: UInt64.t = Any.any_l () ])
   [ return (result: t_Option_usize) ->
-  {[@stop_split] [@expl:bondarenko_4d_offset ensures] [%#sinterp'13] match result with
+  {[@stop_split] [@expl:bondarenko_4d_offset ensures] [%#sinterp'12] match result with
       | Some off -> UInt64.t'int rx < UInt64.t'int n_rx
       /\ UInt64.t'int it < UInt64.t'int n_t
       /\ UInt64.t'int is < UInt64.t'int n_s0

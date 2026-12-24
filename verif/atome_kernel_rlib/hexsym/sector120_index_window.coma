@@ -1,7 +1,7 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 165 0 165 44 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 162 11 162 26
 let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 163 10 163 68
 let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 164 10 164 71
@@ -93,7 +93,7 @@ goal vc_sector120_index_window: ([%#shexsym] in_sector120 p)
   -> ([@stop_split] [@expl:sector120_ring_start_step requires] [%#shexsym'2] ge_log_Int (hex_ring_of p) 0)
   /\ (([@stop_split] [@expl:sector120_ring_start_step ensures] [%#shexsym'3] sector120_ring_start (hex_ring_of p + 1)
     = sector120_ring_start (hex_ring_of p) + sector120_ring_len (hex_ring_of p))
-  -> (let _ = sector120_ring_start_step (hex_ring_of p) in if p.f0 = 0 then
+  -> (if p.f0 = 0 then
     if not p.f1 = 0 then
       ([@stop_split] [@expl:sector120_enum_complete requires] [%#shexsym'4] in_sector120 p
         /\ not (p.f0 = 0 /\ p.f1 = 0))
@@ -104,7 +104,7 @@ goal vc_sector120_index_window: ([%#shexsym] in_sector120 p)
             - 1
           - p.f0)
         = p))
-      -> (let _ = sector120_enum_complete p in [@stop_split] [@expl:sector120_index_window ensures] ([@stop_split] [@expl:sector120_index_window ensures #0] [%#shexsym'0] sector120_ring_start (hex_ring_of p)
+      -> ([@stop_split] [@expl:sector120_index_window ensures] ([@stop_split] [@expl:sector120_index_window ensures #0] [%#shexsym'0] sector120_ring_start (hex_ring_of p)
         <= sector120_index p)
       /\ ([@stop_split] [@expl:sector120_index_window ensures #1] [%#shexsym'1] sector120_index p
       < sector120_ring_start (hex_ring_of p + 1))))
@@ -125,7 +125,7 @@ goal vc_sector120_index_window: ([%#shexsym] in_sector120 p)
             - 1
           - p.f0)
         = p))
-      -> (let _ = sector120_enum_complete p in [@stop_split] [@expl:sector120_index_window ensures] ([@stop_split] [@expl:sector120_index_window ensures #0] [%#shexsym'0] sector120_ring_start (hex_ring_of p)
+      -> ([@stop_split] [@expl:sector120_index_window ensures] ([@stop_split] [@expl:sector120_index_window ensures #0] [%#shexsym'0] sector120_ring_start (hex_ring_of p)
         <= sector120_index p)
       /\ ([@stop_split] [@expl:sector120_index_window ensures #1] [%#shexsym'1] sector120_index p
       < sector120_ring_start (hex_ring_of p + 1))))

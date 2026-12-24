@@ -258,20 +258,20 @@ pub fn validate_cutout_pin_counts(
 /// `a_sa` into pins of total area `a_pins` and rim of total area `a_rim = a_sa - a_pins`
 /// with `0 < a_pins < a_sa`, both sub-areas are strictly positive and sum to `a_sa`.
 #[logic]
-#[requires(a_sa > Real::from_int(0))]
-#[requires(a_pins > Real::from_int(0) && a_pins < a_sa)]
+#[requires(a_sa > Real::zero())]
+#[requires(a_pins > Real::zero() && a_pins < a_sa)]
 #[requires(a_rim == a_sa - a_pins)]
-#[ensures(a_rim > Real::from_int(0) && a_pins + a_rim == a_sa)]
+#[ensures(a_rim > Real::zero() && a_pins + a_rim == a_sa)]
 pub fn cutout_area_conservation_lemma(a_sa: Real, a_pins: Real, a_rim: Real) {}
 
 /// Ghost `Real` nuclide conservation lemma (`C34`): splitting homogenized density `n_hom` into
 /// pin-fraction `alpha` on area `a_pins` (`n_pin = alpha * n_hom * a_sa / a_pins`) and
 /// `(1 - alpha)` on area `a_rim` preserves total atoms `a_pins * n_pin + a_rim * n_rim == a_sa * n_hom`.
 #[logic]
-#[requires(a_sa > Real::from_int(0) && a_pins > Real::from_int(0) && a_rim > Real::from_int(0))]
+#[requires(a_sa > Real::zero() && a_pins > Real::zero() && a_rim > Real::zero())]
 #[requires(a_pins + a_rim == a_sa)]
 #[requires(n_pin * a_pins == alpha * a_sa * n_hom)]
-#[requires(n_rim * a_rim == (Real::from_int(1) - alpha) * a_sa * n_hom)]
+#[requires(n_rim * a_rim == (Real::one() - alpha) * a_sa * n_hom)]
 #[ensures(a_pins * n_pin + a_rim * n_rim == a_sa * n_hom)]
 pub fn cutout_nuclide_conservation_lemma(
     a_sa: Real,
@@ -441,11 +441,19 @@ pub fn overlay_flat_intervals(
         cur = next;
         if next_a <= next_b {
             ia += 1;
-            let _ = snapshot! { ticks_injective(ticks_a@, total_len, ia@, ka@) };
+            let _s = snapshot! {
+                if cur@ == total_len@ {
+                    ticks_injective(ticks_a@, total_len, ia@, ka@);
+                }
+            };
         }
         if next_b <= next_a {
             ib += 1;
-            let _ = snapshot! { ticks_injective(ticks_b@, total_len, ib@, kb@) };
+            let _s = snapshot! {
+                if cur@ == total_len@ {
+                    ticks_injective(ticks_b@, total_len, ib@, kb@);
+                }
+            };
         }
     }
     Some(m)

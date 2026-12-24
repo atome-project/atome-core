@@ -15,21 +15,38 @@ All nuclear-specific verified kernels, physics solvers, reactor families (`atome
 
 ## Verified Baseline
 
-- **Creusot deductive proofs:** `216` proved files in `atome-kernel` (`make creusot`).
+- **Creusot deductive proofs:** `229` proved files in `atome-kernel` (`make creusot`).
 - **Kani symbolic `f64` harnesses:** `11` harnesses in `atome-kernel`.
-- **Formatting & lints:** zero warnings under `clippy --workspace --all-targets -- -D warnings`, exact 90-column Rust/TOML style checker.
+- **Formatting & lints:** zero warnings under `CARGO_ENCODED_RUSTFLAGS="-Dwarnings"` and `clippy --workspace --all-targets -- -D warnings`, exact 90-column Rust/TOML style checker.
+
+## Toolchain, MSRV & Error Strategy
+
+- **MSRV (`rust-version = "1.89"`):** all 4 crates compile cleanly on **stable Rust `>= 1.89`** (edition `2024`, `resolver = "3"`, zero unstable `#![feature(...)]`). Bumped from `1.87` to `1.89` for `creusot-std-proc 0.16.0` (`let`-chains, stabilized in `1.88`) and locked `uuid 1.29.3` (`1.89`) compatibility, as well as `cargo package --workspace` (`1.89`). The pinned `rust-toolchain.toml` (`nightly-2026-10-26`) is strictly for local `Creusot 0.16` verification; CI jobs pin `RUSTUP_TOOLCHAIN` explicitly.
+- **Verification `cfg` flags:** `#[cfg(creusot)]` and `#[cfg(kani)]` are inactive during ordinary downstream builds; unit tests in `atome-kernel` use `#[cfg(all(test, not(creusot)))]`.
+- **Two-tier error strategy:** Creusot-verified `atome-kernel` uses manual `Display` impls (`#[cfg(not(creusot))]`) because `thiserror` proc-macros are incompatible with Creusot; `atome-mesh`, `atome-uq`, and `atome-viz` use `thiserror::Error`.
+- **Per-crate READMEs:** each crate ships its own `crates/*/README.md` for crates.io (`readme = "README.md"`).
 
 ---
 
 ## Quick Start
 
 ```bash
-make build      # Build the workspace (--locked)
-make test       # Run all workspace tests
-make clippy     # Workspace clippy with -D warnings
-make fmt-check  # Rustfmt + 90-col Rust style checker
-make creusot    # Replay all 216 Creusot proof files
-make kani       # Run all 11 Kani bounded model checks
+make help           # List available targets
+make build          # Build the workspace (--locked)
+make test           # Run all workspace unit tests and doc-tests (--locked)
+make nextest        # Run tests via cargo-nextest + doctests
+make clippy         # Workspace clippy with -D warnings
+make fmt-check      # Rustfmt + 90-col Rust style checker
+make deny           # License, advisory, ban, and source policy (cargo-deny)
+make machete        # Unused dependency check (cargo-machete)
+make msrv-check     # Verify rust-version = 1.89 (cargo-msrv)
+make semver-check   # API compatibility check (informational until post-0.1.0)
+make cov            # Generate lcov.info coverage report (cargo-llvm-cov)
+make careful        # Extra nightly stdlib/UB assertions (cargo-careful)
+make package-check  # Verify crates.io package tarballs (cargo package --workspace)
+make check-all      # Run fmt-check, clippy, test, deny, machete, package-check
+make creusot        # Replay all 229 Creusot proof files
+make kani           # Run all 11 Kani bounded model checks (cargo +stable kani)
 ```
 
 ---
@@ -38,14 +55,16 @@ make kani       # Run all 11 Kani bounded model checks
 
 | Path | Contents |
 | :--- | :--- |
-| `crates/atome-kernel/` | Physics-agnostic verified discrete & algebraic kernels (`216` Creusot proofs, `11` Kani harnesses) |
+| `crates/atome-kernel/` | Physics-agnostic verified discrete & algebraic kernels (`229` Creusot proofs, `11` Kani harnesses) |
 | `crates/atome-mesh/` | Unified `RZ`, `Hex2D`, `HexZ`, and conformal Voronoi cutout meshes + `VtkGeometryData` |
 | `crates/atome-uq/` | Seeded SRS/LHS sampling, covariance factors, Wilks `95/95` statistics |
 | `crates/atome-viz/` | `Plotters` SVG/PNG charts, heatmaps, VTU/PVD 3D export, CSV telemetry |
-| `verif/` | Replayed Creusot / Why3 proof session artifacts (`216` files) |
+| `verif/` | Replayed Creusot / Why3 `.coma` verification modules (`229` files) |
+| `why3find.proofs/` | Replayed Why3 proof session records (`229` `.json` files) |
+| `deny.toml` | `cargo-deny` v2 policy (licenses, advisories, bans, sources) |
 | `doc/` | Overview, done milestones, roadmap, and documentation license |
 | `scripts/` | Rust style checker (`check_rust_style.sh`) and CI script (`ci.sh`) |
-| `.github/workflows/` | GitHub Actions CI (`ci.yml`) |
+| `.github/workflows/` | GitHub Actions CI (`ci.yml`) and weekly verification (`weekly.yml`) |
 | `Makefile` | Root build, test, lint, and proof commands |
 | `CHANGELOG.md` | Version history and release map |
 

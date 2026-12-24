@@ -227,6 +227,7 @@ pub fn partition_node_of(
 
 /// Populates `out[0..n_cells]` with the inverse `cell_to_node` table from `node_indptr`, returning
 /// `true` iff inputs are valid (`C33`).
+#[must_use = "false indicates invalid inputs; out was not populated"]
 #[ensures(result == (is_valid_node_indptr(node_indptr@, n_cells@, n_nodes@) && out@.len() == n_cells@))]
 #[ensures(result ==> is_valid_cell_to_node((^out)@, node_indptr@, n_cells@, n_nodes@))]
 pub fn build_cell_to_node(

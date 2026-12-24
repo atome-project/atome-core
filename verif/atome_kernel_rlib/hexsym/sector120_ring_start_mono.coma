@@ -1,8 +1,8 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 135 0 135 48 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
 let%span shexsym = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 134 10 134 15
 let%span shexsym'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 132 11 132 27
 let%span shexsym'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexsym.rs" 133 10 133 60
@@ -54,15 +54,12 @@ goal vc_sector120_ring_start_mono: ([%#shexsym'0] 0 <= a /\ a <= b)
     ([@stop_split] [@expl:sector120_ring_start_step requires] [%#shexsym'2] ge_log_Int a 0)
     /\ (([@stop_split] [@expl:sector120_ring_start_step ensures] [%#shexsym'3] sector120_ring_start (a + 1)
       = sector120_ring_start a + sector120_ring_len a)
-    -> (let _ = sector120_ring_start_step a in (([@stop_split] [@expl:sector120_ring_start_mono requires] [%#shexsym'0] 0
-          <= a + 1
-        /\ a + 1 <= b)
+    -> (([@stop_split] [@expl:sector120_ring_start_mono requires] [%#shexsym'0] 0 <= a + 1 /\ a + 1 <= b)
       /\ ([@expl:variant decreases] well_founded_relation_Int ([%#shexsym] b - a) ([%#shexsym] b - (a + 1))))
     /\ (([@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'1] sector120_ring_start (a + 1)
       <= sector120_ring_start b)
-    -> (let _ = sector120_ring_start_mono (a
-    + 1) b in [@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'1] sector120_ring_start a
-    <= sector120_ring_start b))))
+    -> ([@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'1] sector120_ring_start a
+    <= sector120_ring_start b)))
   else
     [@stop_split] [@expl:sector120_ring_start_mono ensures] [%#shexsym'1] sector120_ring_start a
     <= sector120_ring_start b

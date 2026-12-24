@@ -5,9 +5,9 @@ let%span saggregate'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/c
 let%span saggregate'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 107 11 107 43
 let%span saggregate'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 108 10 108 34
 let%span saggregate'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 78 8 82 85
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
 
 use creusot.int.UInt64
 use seq.Seq
@@ -57,8 +57,7 @@ goal vc_node_indptr_le: ([%#saggregate'0] is_valid_node_indptr indptr n_cells n_
       /\ ([@expl:variant decreases] well_founded_relation_Int ([%#saggregate] b - a) ([%#saggregate] b - (a + 1))))
     /\ (([@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'2] UInt64.t'int (Seq.get indptr (a + 1))
       <= UInt64.t'int (Seq.get indptr b))
-    -> (let _ = node_indptr_le indptr n_cells n_nodes (a
-    + 1) b in [@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'2] UInt64.t'int (Seq.get indptr a)
+    -> ([@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'2] UInt64.t'int (Seq.get indptr a)
     <= UInt64.t'int (Seq.get indptr b)))
   else
     [@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'2] UInt64.t'int (Seq.get indptr a)

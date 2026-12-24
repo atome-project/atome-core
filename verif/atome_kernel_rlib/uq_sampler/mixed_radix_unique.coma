@@ -1,7 +1,7 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 53 0 53 67 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 50 11 50 56
 let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 51 11 51 35
 let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 52 10 52 28
@@ -46,14 +46,12 @@ goal vc_mixed_radix_unique: ([%#suq_sampler] 0 < n /\ 0 <= y /\ y < n /\ 0 <= y2
   -> (if gt_log_Int x x2 then
     ([@stop_split] [@expl:high_digit_step requires] [%#suq_sampler'2] ge_log_Int x (x2 + 1) /\ gt_log_Int n 0)
     /\ (([@stop_split] [@expl:high_digit_step ensures] [%#suq_sampler'3] ge_log_Int (x * n) (x2 * n + n))
-    -> (let _ = high_digit_step x x2 n in [@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2
-    /\ y = y2))
+    -> ([@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2 /\ y = y2))
   else
     if gt_log_Int x2 x then
       ([@stop_split] [@expl:high_digit_step requires] [%#suq_sampler'2] ge_log_Int x2 (x + 1) /\ gt_log_Int n 0)
       /\ (([@stop_split] [@expl:high_digit_step ensures] [%#suq_sampler'3] ge_log_Int (x2 * n) (x * n + n))
-      -> (let _ = high_digit_step x2 x n in [@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2
-      /\ y = y2))
+      -> ([@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2 /\ y = y2))
     else
       [@stop_split] [@expl:mixed_radix_unique ensures] [%#suq_sampler'1] x = x2 /\ y = y2
   

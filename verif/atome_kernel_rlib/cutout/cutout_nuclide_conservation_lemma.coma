@@ -1,14 +1,13 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 276 0 284 1 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 271 11 271 94
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span scutout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 271 11 271 79
 let%span scutout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 272 11 272 33
 let%span scutout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 273 11 273 49
-let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 274 11 274 70
+let%span scutout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 274 11 274 64
 let%span scutout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 275 10 275 56
 
 use real.Real
-use real.FromInt
 
 predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<) other self
 
@@ -34,10 +33,10 @@ constant n_rim : Real.real
 
 function cutout_nuclide_conservation_lemma [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/cutout.rs" 276 0 284 1] (a_sa: Real.real) (a_pins: Real.real) (a_rim: Real.real) (n_hom: Real.real) (alpha: Real.real) (n_pin: Real.real) (n_rim: Real.real) : ()
 
-goal vc_cutout_nuclide_conservation_lemma: ([%#scutout] gt_log_Real a_sa (FromInt.from_int 0)
-    /\ gt_log_Real a_pins (FromInt.from_int 0) /\ gt_log_Real a_rim (FromInt.from_int 0))
+goal vc_cutout_nuclide_conservation_lemma: ([%#scutout] gt_log_Real a_sa Real.zero
+    /\ gt_log_Real a_pins Real.zero /\ gt_log_Real a_rim Real.zero)
   -> ([%#scutout'0] Real.(+) a_pins a_rim = a_sa)
   -> ([%#scutout'1] Real.(*) n_pin a_pins = Real.(*) (Real.(*) alpha a_sa) n_hom)
-  -> ([%#scutout'2] Real.(*) n_rim a_rim = Real.(*) (Real.(*) (Real.(-) (FromInt.from_int 1) alpha) a_sa) n_hom)
+  -> ([%#scutout'2] Real.(*) n_rim a_rim = Real.(*) (Real.(*) (Real.(-) Real.one alpha) a_sa) n_hom)
   -> ([@stop_split] [@expl:cutout_nuclide_conservation_lemma ensures] [%#scutout'3] Real.(+) (Real.(*) a_pins n_pin) (Real.(*) a_rim n_rim)
   = Real.(*) a_sa n_hom)

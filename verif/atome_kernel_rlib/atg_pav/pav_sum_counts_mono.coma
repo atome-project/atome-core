@@ -1,8 +1,8 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 49 0 49 60 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
 let%span satg_pav = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 48 10 48 15
 let%span satg_pav'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 46 11 46 46
 let%span satg_pav'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_pav.rs" 47 10 47 60
@@ -50,8 +50,7 @@ goal vc_pav_sum_counts_mono: ([%#satg_pav'0] 0 <= a /\ a <= b /\ b <= Seq.length
       /\ ([@expl:variant decreases] well_founded_relation_Int ([%#satg_pav] b - a) ([%#satg_pav] b - 1 - a)))
     /\ (([@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'1] pav_sum_counts cnts a
       <= pav_sum_counts cnts (b - 1))
-    -> (let _ = pav_sum_counts_mono cnts a (b
-    - 1) in [@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'1] pav_sum_counts cnts a
+    -> ([@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'1] pav_sum_counts cnts a
     <= pav_sum_counts cnts b))
   else
     [@stop_split] [@expl:pav_sum_counts_mono ensures] [%#satg_pav'1] pav_sum_counts cnts a <= pav_sum_counts cnts b

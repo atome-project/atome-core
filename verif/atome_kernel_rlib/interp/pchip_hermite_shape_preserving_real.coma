@@ -1,12 +1,12 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 200 0 207 1 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sinterp = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 183 11 183 59
-let%span sinterp'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 184 11 184 44
-let%span sinterp'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 185 11 185 81
-let%span sinterp'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 186 11 186 81
-let%span sinterp'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 188 4 188 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sinterp = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 183 11 183 48
+let%span sinterp'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 184 11 184 39
+let%span sinterp'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 185 11 185 76
+let%span sinterp'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 186 11 186 76
+let%span sinterp'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 188 4 188 26
 
 use real.Real
 use real.FromInt
@@ -37,18 +37,17 @@ constant d1 : Real.real
 
 function pchip_hermite_shape_preserving_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/interp.rs" 200 0 207 1] (t: Real.real) (h: Real.real) (y0: Real.real) (y1: Real.real) (d0: Real.real) (d1: Real.real) : ()
 
-goal vc_pchip_hermite_shape_preserving_real: ([%#sinterp] Real.(<=) (FromInt.from_int 0) t
-    /\ Real.(<=) t (FromInt.from_int 1))
-  -> ([%#sinterp'0] gt_log_Real h (FromInt.from_int 0) /\ Real.(<=) y0 y1)
-  -> ([%#sinterp'1] Real.(<=) (FromInt.from_int 0) (Real.(*) d0 h)
+goal vc_pchip_hermite_shape_preserving_real: ([%#sinterp] Real.(<=) Real.zero t /\ Real.(<=) t Real.one)
+  -> ([%#sinterp'0] gt_log_Real h Real.zero /\ Real.(<=) y0 y1)
+  -> ([%#sinterp'1] Real.(<=) Real.zero (Real.(*) d0 h)
     /\ Real.(<=) (Real.(*) d0 h) (Real.(*) (FromInt.from_int 3) (Real.(-) y1 y0)))
-  -> ([%#sinterp'2] Real.(<=) (FromInt.from_int 0) (Real.(*) d1 h)
+  -> ([%#sinterp'2] Real.(<=) Real.zero (Real.(*) d1 h)
     /\ Real.(<=) (Real.(*) d1 h) (Real.(*) (FromInt.from_int 3) (Real.(-) y1 y0)))
-  -> (let one = FromInt.from_int 1 in let two = FromInt.from_int 2 in let three = FromInt.from_int 3 in let s = Real.(-) one t in let t2 = Real.(*) t t in let t3 = Real.(*) t2 t in let b0 = Real.(*) (Real.(*) s s) s in let b1 = Real.(*) (Real.(*) (Real.(*) three t) s) s in let b2 = Real.(*) (Real.(*) three t2) s in let b3 = t3 in let c1 = Real.(+) y0 (Real.(/) (Real.(*) h d0) three) in let c2 = Real.(-) y1 (Real.(/) (Real.(*) h d1) three) in let h00 = Real.(+) (Real.(-) (Real.(*) two t3) (Real.(*) three t2)) one in let h10 = Real.(+) (Real.(-) t3 (Real.(*) two t2)) t in let h01 = Real.(+) (Real.(*) (Real.(-_) two) t3) (Real.(*) three t2) in let h11 = Real.(-) t3 t2 in let p = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00 y0) (Real.(*) (Real.(*) h10 h) d0)) (Real.(*) h01 y1)) (Real.(*) (Real.(*) h11 h) d1) in ge_log_Real s (FromInt.from_int 0)
-  && (if ge_log_Real b0 (FromInt.from_int 0) then
-    if ge_log_Real b1 (FromInt.from_int 0) then
-      if ge_log_Real b2 (FromInt.from_int 0) then
-        ge_log_Real b3 (FromInt.from_int 0)
+  -> (let one = Real.one in let two = FromInt.from_int 2 in let three = FromInt.from_int 3 in let s = Real.(-) one t in let t2 = Real.(*) t t in let t3 = Real.(*) t2 t in let b0 = Real.(*) (Real.(*) s s) s in let b1 = Real.(*) (Real.(*) (Real.(*) three t) s) s in let b2 = Real.(*) (Real.(*) three t2) s in let b3 = t3 in let c1 = Real.(+) y0 (Real.(/) (Real.(*) h d0) three) in let c2 = Real.(-) y1 (Real.(/) (Real.(*) h d1) three) in let p = Real.(+) (Real.(+) (Real.(+) (Real.(*) (Real.(+) (Real.(-) (Real.(*) two t3) (Real.(*) three t2)) one) y0) (Real.(*) (Real.(*) (Real.(+) (Real.(-) t3 (Real.(*) two t2)) t) h) d0)) (Real.(*) (Real.(+) (Real.(*) (Real.(-_) two) t3) (Real.(*) three t2)) y1)) (Real.(*) (Real.(*) (Real.(-) t3 t2) h) d1) in ge_log_Real s Real.zero
+  && (if ge_log_Real b0 Real.zero then
+    if ge_log_Real b1 Real.zero then
+      if ge_log_Real b2 Real.zero then
+        ge_log_Real b3 Real.zero
         && Real.(+) (Real.(+) (Real.(+) b0 b1) b2) b3 = one
         && (if Real.(<=) y0 c1 then
           if Real.(<=) c1 y1 then
@@ -59,170 +58,23 @@ goal vc_pchip_hermite_shape_preserving_real: ([%#sinterp] Real.(<=) (FromInt.fro
                 = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
               && Real.(-) y1 p
                 = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-              && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
+              && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = Real.one in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00 y0) (Real.(*) (Real.(*) h10 h) d0)) (Real.(*) h01 y1)) (Real.(*) (Real.(*) h11 h) d1) in Real.(<=) y0 p'0
               /\ Real.(<=) p'0 y1)
             else
               false
-              && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-              && Real.(-) p y0
-                = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-              && Real.(-) y1 p
-                = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-              && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-              /\ Real.(<=) p'0 y1)
           
           else
             false
-            && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-            && Real.(-) p y0
-              = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-            && Real.(-) y1 p
-              = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-            && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-            /\ Real.(<=) p'0 y1)
         
         else
           false
-          && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-          && Real.(-) p y0
-            = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-          && Real.(-) y1 p
-            = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-          && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-          /\ Real.(<=) p'0 y1)
         )
       else
         false
-        && Real.(+) (Real.(+) (Real.(+) b0 b1) b2) b3 = one
-        && (if Real.(<=) y0 c1 then
-          if Real.(<=) c1 y1 then
-            if Real.(<=) y0 c2 then
-              Real.(<=) c2 y1
-              && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-              && Real.(-) p y0
-                = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-              && Real.(-) y1 p
-                = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-              && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-              /\ Real.(<=) p'0 y1)
-            else
-              false
-              && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-              && Real.(-) p y0
-                = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-              && Real.(-) y1 p
-                = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-              && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-              /\ Real.(<=) p'0 y1)
-          
-          else
-            false
-            && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-            && Real.(-) p y0
-              = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-            && Real.(-) y1 p
-              = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-            && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-            /\ Real.(<=) p'0 y1)
-        
-        else
-          false
-          && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-          && Real.(-) p y0
-            = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-          && Real.(-) y1 p
-            = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-          && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-          /\ Real.(<=) p'0 y1)
-        )
     
     else
       false
-      && Real.(+) (Real.(+) (Real.(+) b0 b1) b2) b3 = one
-      && (if Real.(<=) y0 c1 then
-        if Real.(<=) c1 y1 then
-          if Real.(<=) y0 c2 then
-            Real.(<=) c2 y1
-            && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-            && Real.(-) p y0
-              = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-            && Real.(-) y1 p
-              = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-            && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-            /\ Real.(<=) p'0 y1)
-          else
-            false
-            && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-            && Real.(-) p y0
-              = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-            && Real.(-) y1 p
-              = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-            && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-            /\ Real.(<=) p'0 y1)
-        
-        else
-          false
-          && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-          && Real.(-) p y0
-            = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-          && Real.(-) y1 p
-            = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-          && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-          /\ Real.(<=) p'0 y1)
-      
-      else
-        false
-        && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-        && Real.(-) p y0
-          = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-        && Real.(-) y1 p
-          = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-        && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-        /\ Real.(<=) p'0 y1)
-      )
   
   else
     false
-    && Real.(+) (Real.(+) (Real.(+) b0 b1) b2) b3 = one
-    && (if Real.(<=) y0 c1 then
-      if Real.(<=) c1 y1 then
-        if Real.(<=) y0 c2 then
-          Real.(<=) c2 y1
-          && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-          && Real.(-) p y0
-            = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-          && Real.(-) y1 p
-            = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-          && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-          /\ Real.(<=) p'0 y1)
-        else
-          false
-          && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-          && Real.(-) p y0
-            = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-          && Real.(-) y1 p
-            = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-          && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-          /\ Real.(<=) p'0 y1)
-      
-      else
-        false
-        && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-        && Real.(-) p y0
-          = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-        && Real.(-) y1 p
-          = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-        && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-        /\ Real.(<=) p'0 y1)
-    
-    else
-      false
-      && p = Real.(+) (Real.(+) (Real.(+) (Real.(*) b0 y0) (Real.(*) b1 c1)) (Real.(*) b2 c2)) (Real.(*) b3 y1)
-      && Real.(-) p y0
-        = Real.(+) (Real.(+) (Real.(*) b1 (Real.(-) c1 y0)) (Real.(*) b2 (Real.(-) c2 y0))) (Real.(*) b3 (Real.(-) y1 y0))
-      && Real.(-) y1 p
-        = Real.(+) (Real.(+) (Real.(*) b0 (Real.(-) y1 y0)) (Real.(*) b1 (Real.(-) y1 c1))) (Real.(*) b2 (Real.(-) y1 c2))
-      && ([@stop_split] [@expl:pchip_hermite_shape_preserving_real ensures] [%#sinterp'3] let one'0 = FromInt.from_int 1 in let two'0 = FromInt.from_int 2 in let three'0 = FromInt.from_int 3 in let t2'0 = Real.(*) t t in let t3'0 = Real.(*) t2'0 t in let h00'0 = Real.(+) (Real.(-) (Real.(*) two'0 t3'0) (Real.(*) three'0 t2'0)) one'0 in let h10'0 = Real.(+) (Real.(-) t3'0 (Real.(*) two'0 t2'0)) t in let h01'0 = Real.(+) (Real.(*) (Real.(-_) two'0) t3'0) (Real.(*) three'0 t2'0) in let h11'0 = Real.(-) t3'0 t2'0 in let p'0 = Real.(+) (Real.(+) (Real.(+) (Real.(*) h00'0 y0) (Real.(*) (Real.(*) h10'0 h) d0)) (Real.(*) h01'0 y1)) (Real.(*) (Real.(*) h11'0 h) d1) in Real.(<=) y0 p'0
-      /\ Real.(<=) p'0 y1)
-    )
   ))

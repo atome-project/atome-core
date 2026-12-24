@@ -9,7 +9,7 @@
 /// - `#[constant(eval)] pub const $num_id: i64` and `$den_id: i64`
 /// - `#[logic(open)] pub fn $real_fn() -> Real` for Creusot specifications
 /// - `pub const fn $f64_fn() -> f64` for runtime IEEE-754 execution
-/// - `#[cfg(test)] pub const $rat_id: (i128, i128)` for exact rational unit checks
+/// - `#[cfg(all(test, not(creusot)))] pub const $rat_id: (i128, i128)` for exact rational unit checks
 #[macro_export]
 macro_rules! define_rat_const {
     ($num_id:ident, $den_id:ident, $rat_id:ident, $real_fn:ident, $f64_fn:ident, $num:expr, $den:expr) => {
@@ -21,7 +21,7 @@ macro_rules! define_rat_const {
         pub const $den_id: i64 = $den;
 
         /// Exact rational pair `(num, den)` for `i128` differential verification.
-        #[cfg(test)]
+        #[cfg(all(test, not(creusot)))]
         pub const $rat_id: (i128, i128) = ($num, $den);
 
         /// Exact Creusot `Real` representation `num / den`.

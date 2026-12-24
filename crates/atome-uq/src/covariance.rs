@@ -32,6 +32,7 @@ const SYMMETRY_TOL: f64 = 1.0e-9;
 
 /// Standard deviations and the Cholesky factor of a PSD-clipped correlation matrix.
 #[derive(Clone, Debug, PartialEq)]
+#[must_use = "CovarianceFactor must be passed to sampling routines, not dropped"]
 pub struct CovarianceFactor {
     names: Vec<String>,
     sigma: Vec<f64>,

@@ -1,0 +1,9 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_draw_word": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_splitmix64": { "prover": "alt-ergo", "time": 0.01 }
+    }
+  }
+}

@@ -8,14 +8,15 @@
 
 ```text
 .
-├── .github/workflows/ci.yml              # CI (fmt, 90-col style checker, clippy, tests, Creusot)
+├── .github/workflows/                    # CI (ci.yml) and weekly verification (weekly.yml)
 ├── CHANGELOG.md                          # Release history and version map (0.1.0 to 1.0.0)
-├── Cargo.toml / Cargo.lock               # Workspace manifest (4 crates)
+├── Cargo.toml / Cargo.lock               # Workspace manifest (4 crates, resolver = "3", MSRV 1.89)
 ├── LICENSE                               # MIT License (source code)
-├── Makefile                              # build, test, clippy, fmt-check, creusot, kani
+├── Makefile                              # build, test, clippy, fmt-check, check-all, creusot, kani
 ├── README.md                             # Landing page and quick start
+├── deny.toml                             # cargo-deny v2 license, advisory, ban, and source policy
 ├── crates/
-│   ├── atome-kernel/                     # Zero-dependency verified math, graph, UQ, GPU-layout, ATG kernels (216 Creusot, 11 Kani)
+│   ├── atome-kernel/                     # Zero-dependency verified math, graph, UQ, GPU-layout, ATG kernels (229 Creusot, 11 Kani)
 │   ├── atome-mesh/                       # RZ, Hex2D, HexZ, conformal Voronoi cutouts, VtkGeometryData
 │   ├── atome-uq/                         # Seeded i.i.d. SRS/LHS sampling, Wilks 95/95, Spearman, covariances
 │   └── atome-viz/                        # Plotters SVG/PNG charts, heatmaps, VTU/PVD export, CSV telemetry
@@ -25,7 +26,8 @@
 │   ├── OVERVIEW.md                       # This document
 │   └── ROADMAP.md                        # Physics-agnostic foundation roadmap
 ├── scripts/                              # check_rust_style.sh and ci.sh
-└── verif/                                # Replayed Creusot/Why3 proof artifacts (216 proof.json files)
+├── verif/                                # Replayed Creusot 0.16.0/Why3 .coma files (229 files)
+└── why3find.proofs/                      # Replayed Creusot 0.16.0/Why3 proof artifacts (229 *.json files)
 ```
 
 ---

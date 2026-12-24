@@ -1,18 +1,18 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 152 0 158 27 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
-let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
 let%span sslab = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 159 23 159 36
 let%span sslab'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 165 14 165 22
-let%span sslab'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 164 16 164 72
+let%span sslab'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 164 16 164 16
 let%span sslab'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 163 16 163 38
 let%span sslab'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 166 21 166 31
 let%span sslab'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 167 13 167 14
 let%span sslab'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 167 8 167 14
 let%span sslab'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 173 14 173 22
-let%span sslab'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 172 16 172 94
+let%span sslab'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 172 16 172 16
 let%span sslab'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 171 16 171 49
 let%span sslab'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 170 16 170 37
 let%span sslab'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 174 21 174 31
@@ -23,7 +23,7 @@ let%span sslab'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crate
 let%span sslab'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 177 28 177 75
 let%span sslab'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 178 28 178 67
 let%span sslab'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 187 14 187 22
-let%span sslab'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 186 16 186 72
+let%span sslab'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 186 16 186 16
 let%span sslab'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 185 16 185 49
 let%span sslab'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 184 16 184 37
 let%span sslab'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 189 12 189 22
@@ -33,7 +33,7 @@ let%span sslab'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crate
 let%span sslab'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 191 28 191 75
 let%span sslab'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 192 28 192 67
 let%span sslab'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 141 10 146 1
-let%span sslab'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 120 16 120 86
+let%span sslab'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 120 16 120 16
 let%span sslab'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 132 8 135 70
 
 use creusot.int.UInt64
@@ -43,8 +43,8 @@ use seq.Seq
 use creusot.prelude.Any
 use int.Int
 
-let len_u32 (self_: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+let len_u32 (self: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
     = UInt64.t'int result}
     (! return {result}) ]
 

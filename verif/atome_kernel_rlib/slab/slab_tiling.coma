@@ -35,9 +35,7 @@ goal vc_slab_tiling: ([%#sslab] 1 <= c /\ 1 <= n_s /\ (n_s - 1) * c < n /\ n <= 
   -> (if s + 1 < n_s then
     ([@stop_split] [@expl:mul_le_mono requires] [%#sslab'4] s + 1 <= n_s - 1 /\ 0 <= c)
     /\ (([@stop_split] [@expl:mul_le_mono ensures] [%#sslab'5] (s + 1) * c <= (n_s - 1) * c)
-    -> (let _ = mul_le_mono (s + 1) (n_s
-    - 1) c in [@stop_split] [@expl:slab_tiling ensures] ([@stop_split] [@expl:slab_tiling ensures #0] [%#sslab'1] s * c
-      < n)
+    -> ([@stop_split] [@expl:slab_tiling ensures] ([@stop_split] [@expl:slab_tiling ensures #0] [%#sslab'1] s * c < n)
     /\ ([@stop_split] [@expl:slab_tiling ensures #1] [%#sslab'2] s + 1 < n_s -> (s + 1) * c < n)
     /\ ([@stop_split] [@expl:slab_tiling ensures #2] [%#sslab'3] s + 1 = n_s -> n <= (s + 1) * c)))
   else

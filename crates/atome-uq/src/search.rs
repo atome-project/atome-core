@@ -38,6 +38,7 @@ enum Phase {
 
 /// Brent's method as a steppable state machine on `f(x) = 0`, `x in [lo, hi]`.
 #[derive(Clone, Debug)]
+#[must_use = "BrentSearch must be stepped until convergence"]
 pub struct BrentSearch {
     phase: Phase,
     a: f64,

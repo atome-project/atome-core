@@ -1,36 +1,34 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 115 0 115 70 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 116 24 116 46
-let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 117 24 117 50
-let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 118 15 118 16
-let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 119 18 119 19
-let%span shexgeom'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 120 24 120 25
-let%span shexgeom'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 124 14 124 15
-let%span shexgeom'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 124 14 124 22
-let%span shexgeom'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 10
-let%span shexgeom'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 17
-let%span shexgeom'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 28 127 29
-let%span shexgeom'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 20 127 30
-let%span shexgeom'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 30
-let%span shexgeom'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 33 127 34
-let%span shexgeom'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 34
-let%span shexgeom'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 40
-let%span shexgeom'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 106 11 106 33
-let%span shexgeom'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 107 10 113 1
-let%span shexgeom'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 60 11 60 32
-let%span shexgeom'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 61 10 61 46
-let%span shexgeom'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 62 10 62 36
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 60 11 60 32
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 61 10 61 46
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 62 10 62 36
+let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 43 11 43 17
+let%span shexgeom'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 44 10 44 70
+let%span shexgeom'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 118 15 118 16
+let%span shexgeom'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 119 18 119 19
+let%span shexgeom'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 120 24 120 25
+let%span shexgeom'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 124 14 124 15
+let%span shexgeom'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 124 14 124 22
+let%span shexgeom'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 10
+let%span shexgeom'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 17
+let%span shexgeom'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 28 127 29
+let%span shexgeom'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 20 127 30
+let%span shexgeom'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 30
+let%span shexgeom'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 33 127 34
+let%span shexgeom'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 34
+let%span shexgeom'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 127 9 127 40
+let%span shexgeom'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 106 11 106 33
+let%span shexgeom'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 107 10 113 1
 let%span shexgeom'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 63 31 63 33
-let%span shexgeom'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 43 11 43 17
-let%span shexgeom'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 44 10 44 70
-let%span shexgeom'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 45 35 45 37
+let%span shexgeom'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 45 35 45 37
+let%span shexgeom'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 32 16 32 60
+let%span shexgeom'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 38 16 38 46
 let%span shexgeom'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 115 0 115 70
-let%span shexgeom'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 38 16 38 46
-let%span shexgeom'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 32 16 32 60
 
-use creusot.int.UInt32
 use creusot.int.UInt64
+use creusot.int.UInt32
 use creusot.prelude.Any
 use int.Int
 
@@ -39,27 +37,27 @@ constant const_MAX: UInt32.t = (4294967295: UInt32.t)
 function hex_patch_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 63 0 63 30] (r: int) : ()
  = [%#shexgeom'19] ()
 
-axiom hex_patch_bound_spec: forall r: int. ([%#shexgeom'16] 0 <= r /\ r <= 37836)
-    -> ([%#shexgeom'17] 3 * r * (r + 1) + 1 <= 4294802197)
+axiom hex_patch_bound_spec: forall r: int. ([%#shexgeom] 0 <= r /\ r <= 37836)
+    -> ([%#shexgeom'0] 3 * r * (r + 1) + 1 <= 4294802197)
 
-axiom hex_patch_bound_spec'0: forall r: int. ([%#shexgeom'16] 0 <= r /\ r <= 37836)
-    -> ([%#shexgeom'18] 4294802197 <= UInt32.t'int const_MAX)
+axiom hex_patch_bound_spec'0: forall r: int. ([%#shexgeom] 0 <= r /\ r <= 37836)
+    -> ([%#shexgeom'1] 4294802197 <= UInt32.t'int const_MAX)
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
 
 meta "rewrite_def" predicate ge_log_Int
 
 function hex_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 31 0 31 36] (r: int) : int
- = [%#shexgeom'25] if r = 0 then 0 else 3 * r * (r - 1) + 1
+ = [%#shexgeom'21] if r = 0 then 0 else 3 * r * (r - 1) + 1
 
 function hex_ring_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 37 0 37 34] (r: int) : int
- = [%#shexgeom'24] if r = 0 then 1 else 6 * r
+ = [%#shexgeom'22] if r = 0 then 1 else 6 * r
 
 function hex_ring_start_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 45 0 45 34] (r: int) : ()
- = [%#shexgeom'22] ()
+ = [%#shexgeom'20] ()
 
-axiom hex_ring_start_step_spec: forall r: int. ([%#shexgeom'20] ge_log_Int r 0)
-    -> ([%#shexgeom'21] hex_ring_start (r + 1) = hex_ring_start r + hex_ring_len r)
+axiom hex_ring_start_step_spec: forall r: int. ([%#shexgeom'2] ge_log_Int r 0)
+    -> ([%#shexgeom'3] hex_ring_start (r + 1) = hex_ring_start r + hex_ring_len r)
 
 type t_Option_usize = None | Some UInt64.t
 
@@ -71,30 +69,49 @@ meta "select_lsinst" "all"
 
 let hex_ring_pos_to_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 115 0 115 70]
   (ring: UInt64.t) (pos: UInt64.t) (return (x: t_Option_usize)) =
-{[@stop_split] [@expl:hex_ring_pos_to_index requires] [%#shexgeom'14] UInt64.t'int ring
+{[@stop_split] [@expl:hex_ring_pos_to_index requires] [%#shexgeom'17] UInt64.t'int ring
   <= UInt64.t'int const_HEX_MAX_RING}
   (! bb0
   [ bb0 = s0
-    [ s0 = [ &_8 <- [%#shexgeom] hex_patch_bound (UInt64.t'int ring) ] s1
-    | s1 = [ &_11 <- [%#shexgeom'0] hex_ring_start_step (UInt64.t'int ring) ] s2
-    | s2 = [ &_15 <- ring = ([%#shexgeom'1] (0: UInt64.t)) ] s3
+    [ s0 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:hex_patch_bound ensures] ([@stop_split] [@expl:hex_patch_bound ensures #0] [%#shexgeom'0] 3
+                  * UInt64.t'int ring
+                * (UInt64.t'int ring + 1)
+              + 1
+            <= 4294802197)
+          /\ ([@stop_split] [@expl:hex_patch_bound ensures #1] [%#shexgeom'1] 4294802197 <= UInt32.t'int const_MAX))
+        /\ _dest = hex_patch_bound (UInt64.t'int ring)}-
+        [ &_8 <- _dest ] s1) ]
+      [ _ck -> (! {[@stop_split] [@expl:hex_patch_bound requires] [%#shexgeom] 0 <= UInt64.t'int ring
+        /\ UInt64.t'int ring <= 37836}
+        any) ]
+    | s1 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:hex_ring_start_step ensures] [%#shexgeom'3] hex_ring_start (UInt64.t'int ring + 1)
+          = hex_ring_start (UInt64.t'int ring) + hex_ring_len (UInt64.t'int ring))
+        /\ _dest = hex_ring_start_step (UInt64.t'int ring)}-
+        [ &_11 <- _dest ] s2) ]
+      [ _ck -> (! {[@stop_split] [@expl:hex_ring_start_step requires] [%#shexgeom'2] ge_log_Int (UInt64.t'int ring) 0}
+        any) ]
+    | s2 = [ &_15 <- ring = ([%#shexgeom'4] (0: UInt64.t)) ] s3
     | s3 = any [ br0 -> {_15 = false} (! bb6) | br1 -> {_15} (! bb3) ] ]
   | bb3 = s0
-    [ s0 = [ &_19 <- pos = ([%#shexgeom'2] (0: UInt64.t)) ] s1
+    [ s0 = [ &_19 <- pos = ([%#shexgeom'5] (0: UInt64.t)) ] s1
     | s1 = any [ br0 -> {_19 = false} (! bb5) | br1 -> {_19} (! bb4) ] ]
-  | bb4 = s0 [ s0 = [ &_ret <- Some ([%#shexgeom'3] (0: UInt64.t)) ] s1 | s1 = return {_ret} ]
+  | bb4 = s0 [ s0 = [ &_ret <- Some ([%#shexgeom'6] (0: UInt64.t)) ] s1 | s1 = return {_ret} ]
   | bb5 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb6 = s0
-    [ s0 = UInt64.mul [%#shexgeom'5] {[%#shexgeom'4] (6: UInt64.t)} {ring} (fun (_x: UInt64.t) -> [ &_25 <- _x ] s1)
+    [ s0 = UInt64.mul [%#shexgeom'8] {[%#shexgeom'7] (6: UInt64.t)} {ring} (fun (_x: UInt64.t) -> [ &_25 <- _x ] s1)
     | s1 = [ &_23 <- UInt64.ge pos _25 ] s2
     | s2 = any [ br0 -> {_23 = false} (! bb8) | br1 -> {_23} (! bb7) ] ]
   | bb7 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb8 = s0
-    [ s0 = UInt64.mul [%#shexgeom'7] {[%#shexgeom'6] (3: UInt64.t)} {ring} (fun (_x: UInt64.t) -> [ &_31 <- _x ] s1)
-    | s1 = UInt64.sub [%#shexgeom'9] {ring} {[%#shexgeom'8] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_33 <- _x ] s2)
-    | s2 = UInt64.mul [%#shexgeom'10] {_31} {_33} (fun (_x: UInt64.t) -> [ &_30 <- _x ] s3)
-    | s3 = UInt64.add [%#shexgeom'12] {_30} {[%#shexgeom'11] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_29 <- _x ] s4)
-    | s4 = UInt64.add [%#shexgeom'13] {_29} {pos} (fun (_x: UInt64.t) -> [ &_28 <- _x ] s5)
+    [ s0 = UInt64.mul [%#shexgeom'10] {[%#shexgeom'9] (3: UInt64.t)} {ring} (fun (_x: UInt64.t) -> [ &_31 <- _x ] s1)
+    | s1 = UInt64.sub [%#shexgeom'12] {ring} {[%#shexgeom'11] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_33 <- _x ] s2)
+    | s2 = UInt64.mul [%#shexgeom'13] {_31} {_33} (fun (_x: UInt64.t) -> [ &_30 <- _x ] s3)
+    | s3 = UInt64.add [%#shexgeom'15] {_30} {[%#shexgeom'14] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_29 <- _x ] s4)
+    | s4 = UInt64.add [%#shexgeom'16] {_29} {pos} (fun (_x: UInt64.t) -> [ &_28 <- _x ] s5)
     | s5 = [ &_ret <- Some _28 ] s6
     | s6 = return {_ret} ] ]
   [ & _ret: t_Option_usize = Any.any_l ()
@@ -112,7 +129,7 @@ let hex_ring_pos_to_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-co
   | & _31: UInt64.t = Any.any_l ()
   | & _33: UInt64.t = Any.any_l () ])
   [ return (result: t_Option_usize) ->
-  {[@stop_split] [@expl:hex_ring_pos_to_index ensures] [%#shexgeom'15] match result with
+  {[@stop_split] [@expl:hex_ring_pos_to_index ensures] [%#shexgeom'18] match result with
       | Some v -> UInt64.t'int pos < hex_ring_len (UInt64.t'int ring)
       /\ UInt64.t'int v = hex_ring_start (UInt64.t'int ring) + UInt64.t'int pos
       /\ UInt64.t'int v < hex_ring_start (UInt64.t'int ring + 1) /\ UInt64.t'int v <= UInt32.t'int const_MAX

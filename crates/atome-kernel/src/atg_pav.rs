@@ -81,7 +81,7 @@ pub fn pav_clamp_real(x: Real, lo: Real, hi: Real) -> Real {
 
 /// Proves a weighted PAV block merge of `v1 >= v2` lies in `[v2, v1]` and `[lo, hi]` (`C44`).
 #[logic]
-#[requires(w1 > Real::from_int(0) && w2 > Real::from_int(0))]
+#[requires(w1 > Real::zero() && w2 > Real::zero())]
 #[requires(lo <= v1 && v1 <= hi && lo <= v2 && v2 <= hi && v2 <= v1)]
 #[ensures({
     let m = (v1 * w1 + v2 * w2) / (w1 + w2);

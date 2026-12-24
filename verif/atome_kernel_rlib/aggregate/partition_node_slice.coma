@@ -1,24 +1,23 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 188 0 193 27 *)
 
-let%span saggregate = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 198 24 198 93
-let%span saggregate'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 10 199 27
-let%span saggregate'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 48 199 49
-let%span saggregate'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 41 199 49
-let%span saggregate'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 29 199 50
-let%span saggregate'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 178 11 178 65
-let%span saggregate'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 179 10 186 1
-let%span saggregate'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 109 10 109 15
-let%span saggregate'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 106 11 106 57
-let%span saggregate'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 107 11 107 43
-let%span saggregate'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 108 10 108 34
-let%span saggregate'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 111 4 113 5
-let%span saggregate'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 78 8 82 85
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span saggregate = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 106 11 106 57
+let%span saggregate'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 107 11 107 43
+let%span saggregate'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 108 10 108 34
+let%span saggregate'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 10 199 27
+let%span saggregate'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 48 199 49
+let%span saggregate'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 41 199 49
+let%span saggregate'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 199 29 199 50
+let%span saggregate'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 178 11 178 65
+let%span saggregate'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 179 10 186 1
+let%span saggregate'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 109 10 109 15
+let%span saggregate'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 111 4 113 5
+let%span saggregate'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 78 8 82 85
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 
 use creusot.int.UInt64
-use seq.Seq
 use creusot.slice.Slice64
+use seq.Seq
 use creusot.prelude.Any
 use int.Int
 
@@ -31,7 +30,7 @@ predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] oth
 meta "rewrite_def" predicate gt_log_Int
 
 predicate is_valid_node_indptr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 76 0 76 83] (indptr: Seq.seq UInt64.t) (n_cells: int) (n_nodes: int) =
-  [%#saggregate'11] gt_log_Int n_nodes 0
+  [%#saggregate'10] gt_log_Int n_nodes 0
   /\ Seq.length indptr = n_nodes + 1
   /\ UInt64.t'int (Seq.get indptr 0) = 0
   /\ UInt64.t'int (Seq.get indptr n_nodes) = n_cells
@@ -40,15 +39,14 @@ predicate is_valid_node_indptr [#"/Users/ugo/Info_projet_perso/atome-project/ato
 function node_indptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 110 0 110 85] (indptr: Seq.seq UInt64.t) (n_cells: int) (n_nodes: int) (a: int) (b: int) : ()
 
 axiom node_indptr_le_def:
-  forall indptr: Seq.seq UInt64.t, n_cells: int, n_nodes: int, a: int, b: int [node_indptr_le indptr n_cells n_nodes a b]. ([%#saggregate'7] is_valid_node_indptr indptr n_cells n_nodes)
-    -> ([%#saggregate'8] 0 <= a /\ a <= b /\ b <= n_nodes)
-    -> node_indptr_le indptr n_cells n_nodes a b
-    = ([%#saggregate'10] if a < b then let _ = node_indptr_le indptr n_cells n_nodes (a + 1) b in () else ())
+  forall indptr: Seq.seq UInt64.t, n_cells: int, n_nodes: int, a: int, b: int [node_indptr_le indptr n_cells n_nodes a b]. ([%#saggregate] is_valid_node_indptr indptr n_cells n_nodes)
+    -> ([%#saggregate'0] 0 <= a /\ a <= b /\ b <= n_nodes)
+    -> node_indptr_le indptr n_cells n_nodes a b = ([%#saggregate'9] if a < b then () else ())
 
 axiom node_indptr_le_spec:
-  forall indptr: Seq.seq UInt64.t, n_cells: int, n_nodes: int, a: int, b: int. ([%#saggregate'7] is_valid_node_indptr indptr n_cells n_nodes)
-    -> ([%#saggregate'8] 0 <= a /\ a <= b /\ b <= n_nodes)
-    -> ([%#saggregate'9] UInt64.t'int (Seq.get indptr a) <= UInt64.t'int (Seq.get indptr b))
+  forall indptr: Seq.seq UInt64.t, n_cells: int, n_nodes: int, a: int, b: int. ([%#saggregate] is_valid_node_indptr indptr n_cells n_nodes)
+    -> ([%#saggregate'0] 0 <= a /\ a <= b /\ b <= n_nodes)
+    -> ([%#saggregate'1] UInt64.t'int (Seq.get indptr a) <= UInt64.t'int (Seq.get indptr b))
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
 
@@ -61,25 +59,36 @@ meta "select_lsinst" "all"
 let partition_node_slice [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/aggregate.rs" 188 0 193 27]
   (node_indptr: Slice64.slice UInt64.t) (n_cells: UInt64.t) (n_nodes: UInt64.t) (node: UInt64.t)
   (return (x: t_Option_tup2_usize_usize)) =
-{[@stop_split] [@expl:partition_node_slice requires] [%#saggregate'4] is_valid_node_indptr (Slice64.view node_indptr) (UInt64.t'int n_cells) (UInt64.t'int n_nodes)}
+{[@stop_split] [@expl:partition_node_slice requires] [%#saggregate'6] is_valid_node_indptr (Slice64.view node_indptr) (UInt64.t'int n_cells) (UInt64.t'int n_nodes)}
   (! bb0
   [ bb0 = s0
     [ s0 = [ &_15 <- UInt64.ge node n_nodes ] s1 | s1 = any [ br0 -> {_15 = false} (! bb2) | br1 -> {_15} (! bb1) ] ]
   | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb2 = s0
-    [ s0 =
-      [ &_19 <- [%#saggregate] node_indptr_le (Slice64.view node_indptr) (UInt64.t'int n_cells) (UInt64.t'int n_nodes) (UInt64.t'int node
-      + 1) (UInt64.t'int n_nodes) ] s1
+    [ s0 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:node_indptr_le ensures] [%#saggregate'1] UInt64.t'int (Seq.get (Slice64.view node_indptr) (UInt64.t'int node
+            + 1))
+          <= UInt64.t'int (Seq.get (Slice64.view node_indptr) (UInt64.t'int n_nodes)))
+        /\ _dest
+        = node_indptr_le (Slice64.view node_indptr) (UInt64.t'int n_cells) (UInt64.t'int n_nodes) (UInt64.t'int node
+        + 1) (UInt64.t'int n_nodes)}-
+        [ &_19 <- _dest ] s1) ]
+      [ _ck ->
+      (! {[@stop_split] [@expl:node_indptr_le requires] ([@stop_split] [@expl:node_indptr_le requires #0] [%#saggregate] is_valid_node_indptr (Slice64.view node_indptr) (UInt64.t'int n_cells) (UInt64.t'int n_nodes))
+        /\ ([@stop_split] [@expl:node_indptr_le requires #1] [%#saggregate'0] 0 <= UInt64.t'int node + 1
+        /\ UInt64.t'int node + 1 <= UInt64.t'int n_nodes /\ UInt64.t'int n_nodes <= UInt64.t'int n_nodes)}
+        any) ]
     | s1 = [ &_27 <- node ] s2
     | s2 = [ &_28 <- Slice64.length node_indptr ] s3
     | s3 = [ &_29 <- UInt64.lt _27 _28 ] s4
-    | s4 = {[@expl:index in bounds] [%#saggregate'0] _29} s5
-    | s5 = Slice64.get [%#saggregate'0] <UInt64.t> {node_indptr} {_27} (fun (r: UInt64.t) -> [ &_26 <- r ] s6)
-    | s6 = UInt64.add [%#saggregate'2] {node} {[%#saggregate'1] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_31 <- _x ] s7)
+    | s4 = {[@expl:index in bounds] [%#saggregate'2] _29} s5
+    | s5 = Slice64.get [%#saggregate'2] <UInt64.t> {node_indptr} {_27} (fun (r: UInt64.t) -> [ &_26 <- r ] s6)
+    | s6 = UInt64.add [%#saggregate'4] {node} {[%#saggregate'3] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_31 <- _x ] s7)
     | s7 = [ &_33 <- Slice64.length node_indptr ] s8
     | s8 = [ &_34 <- UInt64.lt _31 _33 ] s9
-    | s9 = {[@expl:index in bounds] [%#saggregate'3] _34} s10
-    | s10 = Slice64.get [%#saggregate'3] <UInt64.t> {node_indptr} {_31} (fun (r: UInt64.t) -> [ &_30 <- r ] s11)
+    | s9 = {[@expl:index in bounds] [%#saggregate'5] _34} s10
+    | s10 = Slice64.get [%#saggregate'5] <UInt64.t> {node_indptr} {_31} (fun (r: UInt64.t) -> [ &_30 <- r ] s11)
     | s11 = [ &_25 <- { f0 = _26; f1 = _30 } ] s12
     | s12 = [ &_ret <- Some _25 ] s13
     | s13 = return {_ret} ] ]
@@ -100,7 +109,7 @@ let partition_node_slice [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
   | & _33: UInt64.t = Any.any_l ()
   | & _34: bool = Any.any_l () ])
   [ return (result: t_Option_tup2_usize_usize) ->
-  {[@stop_split] [@expl:partition_node_slice ensures] [%#saggregate'5] match result with
+  {[@stop_split] [@expl:partition_node_slice ensures] [%#saggregate'7] match result with
       | Some {f0 = s; f1 = e} -> UInt64.t'int node < UInt64.t'int n_nodes
       /\ UInt64.t'int s = UInt64.t'int (Seq.get (Slice64.view node_indptr) (UInt64.t'int node))
       /\ UInt64.t'int e = UInt64.t'int (Seq.get (Slice64.view node_indptr) (UInt64.t'int node + 1))

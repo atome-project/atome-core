@@ -1,8 +1,8 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 92 0 92 82 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
-let%span swell_founded = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
 let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 91 10 91 15
 let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 88 11 88 45
 let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 89 11 89 47
@@ -56,8 +56,7 @@ goal vc_envelope_row_ptr_le: ([%#sprefix'0] is_envelope_layout first row_ptr)
       /\ ([@expl:variant decreases] well_founded_relation_Int ([%#sprefix] b - a) ([%#sprefix] b - (a + 1))))
     /\ (([@stop_split] [@expl:envelope_row_ptr_le ensures] [%#sprefix'2] UInt64.t'int (Seq.get row_ptr (a + 1))
       <= UInt64.t'int (Seq.get row_ptr b))
-    -> (let _ = envelope_row_ptr_le first row_ptr (a
-    + 1) b in [@stop_split] [@expl:envelope_row_ptr_le ensures] [%#sprefix'2] UInt64.t'int (Seq.get row_ptr a)
+    -> ([@stop_split] [@expl:envelope_row_ptr_le ensures] [%#sprefix'2] UInt64.t'int (Seq.get row_ptr a)
     <= UInt64.t'int (Seq.get row_ptr b)))
   else
     [@stop_split] [@expl:envelope_row_ptr_le ensures] [%#sprefix'2] UInt64.t'int (Seq.get row_ptr a)

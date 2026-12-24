@@ -9,11 +9,19 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
+rust-version.workspace = true
 repository.workspace = true
-readme.workspace = true
+documentation = "https://docs.rs/atome-viz"
+readme = "README.md"
 keywords.workspace = true
 categories.workspace = true
 description = "Hybrid 2D Plotters, VTU/PVD 3D ParaView export, and CSV telemetry for Atome"
+exclude = [
+  "why3find.proofs/",
+  "verif/",
+  "export/",
+  "*.proofs",
+]
 
 
 # - dependencies section                                                               - #

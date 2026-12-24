@@ -1,6 +1,6 @@
 # Done Milestones — `atome-core`
 
-Milestones **`M0` through `M10`** and **`M15`** are implemented and verified inside **`atome-core`**.
+Milestones **`M0` through `M10`** and **`M15`** are implemented and verified as part of the **`0.1.0`** baseline. `M1`–`M10` reflect the pre-split historical baseline prior to extracting physics-agnostic **`atome-core`** (`229` Creusot proofs, `11` Kani harnesses) from `atome-nuclear`.
 
 For upcoming work (`M11`, `M20`–`M35`), see [ROADMAP.md](ROADMAP.md). For release versions, see [CHANGELOG.md](../CHANGELOG.md).
 
@@ -51,11 +51,11 @@ For upcoming work (`M11`, `M20`–`M35`), see [ROADMAP.md](ROADMAP.md). For rele
 - Added conformal 3D explicit pin-cell cutouts (`271`-pin MOX, `31`-pin control rod, `85`-rod diluent) coupled to subchannel TH on CPU and CUDA GPUs (`C33`–`C35`).
 
 ### M10 (`v0.1.0`) — Pinnacle Solver Hardening & `A100`/`G4`/`L4` Verification *(H100 optional)*
-- Completed Creusot proofs **`C42`–`C47`** (**`330` proved files total**), **`39` Kani symbolic `f64` harnesses** (`37` `atome-kernel` + `2` `atome-data`), and `111/111` `CheckedLaunch` coverage.
+- Completed Creusot proofs **`C42`–`C47`** (**`344` combined proved files** across the split: `229` in `atome-core` + `115` in `atome-nuclear`), **`39` Kani symbolic `f64` harnesses** (`11` in `atome-core` + `28` in `atome-nuclear`), and `111/111` `CheckedLaunch` coverage.
 - Wired `SingleBatch` S-curve (`18.57 s` on `A100`), full-core `33G` `deplete-3d-bench-gpu` (`115.64 s` on `A100`, `<= 120 s`), and `transient-3d-bench-gpu`.
 - Verified live 80 GB `A100` Hero Regimes A & B (`72.15 GiB` / `61.34 GiB`, `0/93` failed) alongside `G4 Blackwell` (`0.759 s`, `72.72`/`61.37 GiB`) and `L4` (`2.65 s`). `H100` shakedown runs once an `H100` slot is available.
 
-### M15 (`v0.2.0`) — 7-Repo Split, `atome-sfr` Extraction & Public `atome-sdk`
+### M15 (`v0.1.0`) — 7-Repo Split, `atome-sfr` Extraction & Public `atome-sdk`
 - Extracted Tier 2 **`crates/atome-sfr`** (`AxialSegmentSpec`, `from_segments` for `CFV` multi-zone stacks, `SfrCoreSpec`, `SfrPipeline`, `compute_rod_worth_pcm`, `sweep_rod_scurve`, `evaluate_sfr_safety_margins`).
 - Made **`crates/atome-sdk`** 100% reactor-family-agnostic (`--no-default-features` tested on `RzMesh` + adjoint + `N=93` Wilks), re-exporting `atome_sdk::sfr` under `features = ["sfr"]`.
 - Generalized `atome-th::build_core_channels`, made style checkers portable between monorepo and standalone `atome-core`, and added standalone `Makefile` + `CI` + `doc/specs/`.

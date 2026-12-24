@@ -1,6 +1,6 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 209 0 209 74 *)
 
-let%span sslice = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/slice.rs" 331 18 331 22
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
 let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 210 12 210 33
 let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 211 13 211 33
 let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 212 34 212 35
@@ -44,8 +44,8 @@ use seq.Seq
 use creusot.prelude.Any
 use int.Int
 
-let len_bool (self_: Slice64.slice bool) (return (x: UInt64.t)) = any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self_)
+let len_bool (self: Slice64.slice bool) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
     = UInt64.t'int result}
     (! return {result}) ]
 

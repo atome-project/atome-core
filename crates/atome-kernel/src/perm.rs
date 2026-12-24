@@ -55,6 +55,113 @@ pub fn is_total_index_map(map: Seq<usize>, n_targets: Int) -> bool {
 #[ensures(is_total_index_map(perm, inv.len()) && is_total_index_map(inv, perm.len()))]
 pub fn perm_pair_total(perm: Seq<usize>, inv: Seq<usize>) {}
 
+/// Prefix occurrence-count invariant for a valid permutation pair: across `0..hi`, value `k`
+/// appears `0` times before its unique preimage `inv[k]` and `1` time at or after it.
+#[logic]
+#[requires(is_perm_pair(perm, inv))]
+#[requires(k@ < perm.len())]
+#[requires(0 <= hi && hi <= perm.len())]
+#[ensures(hi <= inv[k@]@ ==> Seq::occ(k, perm, 0, hi) == 0)]
+#[ensures(inv[k@]@ < hi ==> Seq::occ(k, perm, 0, hi) == 1)]
+#[variant(hi)]
+pub fn perm_pair_occ_prefix(perm: Seq<usize>, inv: Seq<usize>, k: usize, hi: Int) {
+    if hi > 0 {
+        perm_pair_occ_prefix(perm, inv, k, hi - 1);
+    }
+}
+
+/// Proves every in-range index `k < perm.len()` occurs exactly once in a valid permutation pair
+/// (exact bijection conservation via Creusot `0.16.0` `Seq::count`).
+#[logic]
+#[requires(is_perm_pair(perm, inv))]
+#[requires(k@ < perm.len())]
+#[ensures(perm.count(k) == 1)]
+pub fn perm_pair_count_in_range(perm: Seq<usize>, inv: Seq<usize>, k: usize) {
+    perm_pair_occ_prefix(perm, inv, k, perm.len());
+}
+
+/// Prefix occurrence-count helper showing out-of-range values never appear in `0..hi`.
+#[logic]
+#[requires(is_perm_pair(perm, inv))]
+#[requires(k@ >= perm.len())]
+#[requires(0 <= hi && hi <= perm.len())]
+#[ensures(Seq::occ(k, perm, 0, hi) == 0)]
+#[variant(hi)]
+pub fn perm_pair_occ_out_of_range_prefix(
+    perm: Seq<usize>,
+    inv: Seq<usize>,
+    k: usize,
+    hi: Int,
+) {
+    if hi > 0 {
+        perm_pair_occ_out_of_range_prefix(perm, inv, k, hi - 1);
+    }
+}
+
+/// Proves every out-of-range index `k >= perm.len()` occurs zero times in a valid permutation pair.
+#[logic]
+#[requires(is_perm_pair(perm, inv))]
+#[requires(k@ >= perm.len())]
+#[ensures(perm.count(k) == 0)]
+pub fn perm_pair_count_out_of_range(perm: Seq<usize>, inv: Seq<usize>, k: usize) {
+    perm_pair_occ_out_of_range_prefix(perm, inv, k, perm.len());
+}
+
+/// Constructs and deductively verifies the inverse `inv[perm[i]] = i` of a permutation (`C15`).
+///
+/// Returns `Some(inv)` satisfying `is_perm_pair(perm, inv)`, or `None` when no valid inverse
+/// exists (an entry is out of range, repeated, or leaves an index uncovered).
+#[ensures(match result {
+    Some(inv) => is_perm_pair(perm@, inv@),
+    None => !exists<inv: Seq<usize>> is_perm_pair(perm@, inv),
+})]
+#[must_use]
+pub fn invert_permutation_opt(perm: &[usize]) -> Option<Vec<usize>> {
+    let n = perm.len();
+    let mut inv = std::vec![usize::MAX; n];
+    let mut i: usize = 0;
+    #[invariant(i@ <= n@)]
+    #[invariant(inv@.len() == n@)]
+    #[invariant(forall<a: Int> 0 <= a && a < i@ ==>
+        perm@[a]@ < n@ && inv@[perm@[a]@]@ == a)]
+    #[invariant(forall<j: Int> 0 <= j && j < n@ ==>
+        inv@[j]@ == usize::MAX@ || (inv@[j]@ < i@ && perm@[inv@[j]@]@ == j))]
+    #[variant(n@ - i@)]
+    while i < n {
+        let p = perm[i];
+        if p >= n || inv[p] != usize::MAX {
+            proof_assert! {
+                p@ >= n@ || (inv@[p@]@ < i@ && perm@[inv@[p@]@]@ == p@)
+            };
+            proof_assert! { !exists<inv2: Seq<usize>> is_perm_pair(perm@, inv2) };
+            return None;
+        }
+        inv[p] = i;
+        i += 1;
+    }
+    let mut j: usize = 0;
+    #[invariant(j@ <= n@)]
+    #[invariant(inv@.len() == n@)]
+    #[invariant(forall<a: Int> 0 <= a && a < n@ ==>
+        perm@[a]@ < n@ && inv@[perm@[a]@]@ == a)]
+    #[invariant(forall<b: Int> 0 <= b && b < j@ ==>
+        inv@[b]@ < n@ && perm@[inv@[b]@]@ == b)]
+    #[variant(n@ - j@)]
+    while j < n {
+        let q = inv[j];
+        if q >= n || perm[q] != j {
+            proof_assert! {
+                q@ == usize::MAX@ ==>
+                    forall<a: Int> 0 <= a && a < n@ ==> perm@[a]@ != j@
+            };
+            proof_assert! { !exists<inv2: Seq<usize>> is_perm_pair(perm@, inv2) };
+            return None;
+        }
+        j += 1;
+    }
+    Some(inv)
+}
+
 /// Validates in `O(n)` that `map` has one entry per source and every entry indexes a target
 /// `< n_targets`, proving the result equals `map.len() == n_sources && is_total_index_map`.
 /// Scattering per-source quantities through such a map loses nothing, so the target sum equals
@@ -113,30 +220,19 @@ pub fn validate_perm_pair(perm: &[usize], inv: &[usize]) -> bool {
     true
 }
 
-/// Builds the inverse `inv[perm[i]] = i` of a candidate permutation and validates the pair with
-/// the Creusot-proved [`validate_perm_pair`] (`O(n)` time, one allocation).
+/// Builds the inverse `inv[perm[i]] = i` of a candidate permutation via the Creusot-verified
+/// constructive inverter [`invert_permutation_opt`] (`O(n)` time, one allocation).
 ///
 /// # Errors
 /// Returns `SolverErr::InvalidInput` if `perm` is not a permutation of `0..perm.len()` (an entry
 /// out of range or repeated).
 #[cfg(not(creusot))]
 pub fn invert_permutation(perm: &[usize]) -> Result<Vec<usize>, SolverErr> {
-    let n = perm.len();
-    let mut inv = std::vec![usize::MAX; n];
-    for (i, &p) in perm.iter().enumerate() {
-        if p >= n || inv[p] != usize::MAX {
-            return Err(SolverErr::InvalidInput(
-                "C15: permutation entry out of range or repeated".to_string(),
-            ));
-        }
-        inv[p] = i;
-    }
-    if !validate_perm_pair(perm, &inv) {
-        return Err(SolverErr::InvalidInput(
-            "C15: permutation inverse failed validate_perm_pair".to_string(),
-        ));
-    }
-    Ok(inv)
+    invert_permutation_opt(perm).ok_or_else(|| {
+        SolverErr::InvalidInput(
+            "C15: permutation entry out of range or repeated".to_string(),
+        )
+    })
 }
 
 // ------------------------------------------------------------------------------------ //

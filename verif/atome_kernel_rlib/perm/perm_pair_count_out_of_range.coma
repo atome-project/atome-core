@@ -1,0 +1,72 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 106 0 106 80 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 103 11 103 34
+let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 104 11 104 27
+let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 105 10 105 28
+let%span sperm'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 85 11 85 34
+let%span sperm'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 86 11 86 27
+let%span sperm'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 87 11 87 38
+let%span sperm'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 88 10 88 39
+let%span sperm'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 23 8 27 60
+let%span sperm'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 89 10 89 12
+let%span sperm'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 96 4 98 5
+let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 383 8 383 44
+
+use creusot.int.UInt64
+use seq.Seq
+use seq.Occ
+use int.Int
+
+predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 21 0 21 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
+  [%#sperm'6] Seq.length perm = Seq.length inv
+  /\ (forall i: int. 0 <= i /\ i < Seq.length perm
+      -> UInt64.t'int (Seq.get perm i) < Seq.length inv
+      /\ UInt64.t'int (Seq.get inv (UInt64.t'int (Seq.get perm i))) = i)
+  /\ (forall j: int. 0 <= j /\ j < Seq.length inv
+    -> UInt64.t'int (Seq.get inv j) < Seq.length perm /\ UInt64.t'int (Seq.get perm (UInt64.t'int (Seq.get inv j))) = j)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function count_usize (self: Seq.seq UInt64.t) (item: UInt64.t) : int = [%#sseq] Occ.occ item self 0 (Seq.length self)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+function perm_pair_occ_out_of_range_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 90 0 95 1] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (k: UInt64.t) (hi: int) : ()
+
+axiom perm_pair_occ_out_of_range_prefix_def:
+  forall perm: Seq.seq UInt64.t, inv: Seq.seq UInt64.t, k: UInt64.t, hi: int [perm_pair_occ_out_of_range_prefix perm inv k hi]. ([%#sperm'2] is_perm_pair perm inv)
+    -> ([%#sperm'3] ge_log_Int (UInt64.t'int k) (Seq.length perm))
+    -> ([%#sperm'4] 0 <= hi /\ hi <= Seq.length perm)
+    -> perm_pair_occ_out_of_range_prefix perm inv k hi = ([%#sperm'8] if gt_log_Int hi 0 then () else ())
+
+axiom perm_pair_occ_out_of_range_prefix_spec:
+  forall perm: Seq.seq UInt64.t, inv: Seq.seq UInt64.t, k: UInt64.t, hi: int. ([%#sperm'2] is_perm_pair perm inv)
+    -> ([%#sperm'3] ge_log_Int (UInt64.t'int k) (Seq.length perm))
+    -> ([%#sperm'4] 0 <= hi /\ hi <= Seq.length perm) -> ([%#sperm'5] Occ.occ k perm 0 hi = 0)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant perm : Seq.seq UInt64.t
+
+constant inv : Seq.seq UInt64.t
+
+constant k : UInt64.t
+
+function perm_pair_count_out_of_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 106 0 106 80] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (k: UInt64.t) : ()
+
+goal vc_perm_pair_count_out_of_range: ([%#sperm] is_perm_pair perm inv)
+  -> ([%#sperm'0] ge_log_Int (UInt64.t'int k) (Seq.length perm))
+  -> ([@stop_split] [@expl:perm_pair_occ_out_of_range_prefix requires] ([@stop_split] [@expl:perm_pair_occ_out_of_range_prefix requires #0] [%#sperm'2] is_perm_pair perm inv)
+    /\ ([@stop_split] [@expl:perm_pair_occ_out_of_range_prefix requires #1] [%#sperm'3] ge_log_Int (UInt64.t'int k) (Seq.length perm))
+    /\ ([@stop_split] [@expl:perm_pair_occ_out_of_range_prefix requires #2] [%#sperm'4] 0 <= Seq.length perm
+    /\ Seq.length perm <= Seq.length perm))
+  /\ (([@stop_split] [@expl:perm_pair_occ_out_of_range_prefix ensures] [%#sperm'5] Occ.occ k perm 0 (Seq.length perm)
+    = 0) -> ([@stop_split] [@expl:perm_pair_count_out_of_range ensures] [%#sperm'1] count_usize perm k = 0))

@@ -428,7 +428,7 @@ mod tests {
             }
             let other = Design {
                 seed: d.seed + 1,
-                ..d.clone()
+                ..d
             };
             assert_ne!(other.uniforms().unwrap()[0][0].to_bits(), u[0][0].to_bits());
         }

@@ -1,34 +1,27 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 81 0 90 18 *)
 
-let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
-let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
-let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
-let%span sord'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 690 18 693 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 91 17 91 62
 let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 91 17 91 63
-let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 95 24 95 68
-let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 96 24 96 77
-let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 97 24 97 51
-let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 98 24 98 69
-let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 99 24 99 95
-let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 101 8 106 9
-let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 108 14 108 25
-let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 108 14 108 29
-let%span sbatch_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 109 19 109 31
-let%span sbatch_layout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 109 19 109 35
-let%span sbatch_layout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 110 9 110 25
-let%span sbatch_layout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 110 9 110 29
-let%span sbatch_layout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 67 10 75 1
-let%span sbatch_layout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 42 10 49 1
-let%span sbatch_layout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 36 11 36 27
-let%span sbatch_layout'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 37 10 37 20
-let%span sbatch_layout'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 38 37 38 39
-let%span sbatch_layout'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
-let%span sbatch_layout'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
-let%span sbatch_layout'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
-let%span sbatch_layout'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 60 32 62
-let%span sbatch_layout'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 81 0 90 18
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 36 11 36 27
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 37 10 37 20
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
+let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
+let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
+let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 108 14 108 25
+let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 108 14 108 29
+let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 109 19 109 31
+let%span sbatch_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 109 19 109 35
+let%span sbatch_layout'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 110 9 110 25
+let%span sbatch_layout'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 110 9 110 29
+let%span sbatch_layout'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 67 10 75 1
+let%span sbatch_layout'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 42 10 49 1
+let%span sbatch_layout'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 38 37 38 39
+let%span sbatch_layout'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 60 32 62
+let%span sbatch_layout'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 81 0 90 18
 
 use creusot.int.UInt64
 use creusot.prelude.Any
@@ -40,13 +33,13 @@ predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] oth
 
 meta "rewrite_def" predicate gt_log_Int
 
-constant const_MAX_BATCH: UInt64.t = [%#sbatch_layout'22] (64: UInt64.t)
+constant const_MAX_BATCH: UInt64.t = [%#sbatch_layout'16] (64: UInt64.t)
 
 constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
 
 let batch_total (n_groups: UInt64.t) (n_cells: UInt64.t) (n_comp: UInt64.t) (batch: UInt64.t)
   (return (x: t_Option_usize)) = any
-  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:batch_total ensures] [%#sbatch_layout'14] match result with
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:batch_total ensures] [%#sbatch_layout'13] match result with
       | Some t -> gt_log_Int (UInt64.t'int n_groups) 0
       /\ gt_log_Int (UInt64.t'int n_cells) 0
       /\ gt_log_Int (UInt64.t'int n_comp) 0
@@ -63,55 +56,55 @@ let batch_total (n_groups: UInt64.t) (n_cells: UInt64.t) (n_comp: UInt64.t) (bat
       end}
     (! return {result}) ]
 
-type t_Option_Infallible = None'0 | Some'0 ()
+type t_Option_never = None'0 | Some'0 ()
 
-type t_ControlFlow_Option_Infallible_usize = Continue UInt64.t | Break t_Option_Infallible
+type t_ControlFlow_Option_never_usize = Continue UInt64.t | Break t_Option_never
 
-predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+predicate inv_never [@inline:trivial] (_1: ()) = false
 
-meta "rewrite_def" predicate inv_Infallible
+meta "rewrite_def" predicate inv_never
 
-predicate inv_Option_Infallible (_1: t_Option_Infallible)
+predicate inv_Option_never (_1: t_Option_never)
 
-axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
-    = match x with
+axiom inv_axiom [@rewrite]: forall _1: t_Option_never [inv_Option_never _1]. inv_Option_never _1
+    = match _1 with
       | None'0 -> true
-      | Some'0 f0 -> inv_Infallible f0
+      | Some'0 f0 -> inv_never f0
       end
 
-predicate inv_ControlFlow_Option_Infallible_usize (_1: t_ControlFlow_Option_Infallible_usize)
+predicate inv_ControlFlow_Option_never_usize (_1: t_ControlFlow_Option_never_usize)
 
 axiom inv_axiom'0 [@rewrite]:
-  forall x: t_ControlFlow_Option_Infallible_usize [inv_ControlFlow_Option_Infallible_usize x]. inv_ControlFlow_Option_Infallible_usize x
-    = match x with
+  forall _1: t_ControlFlow_Option_never_usize [inv_ControlFlow_Option_never_usize _1]. inv_ControlFlow_Option_never_usize _1
+    = match _1 with
       | Continue f0 -> true
-      | Break f0 -> inv_Option_Infallible f0
+      | Break f0 -> inv_Option_never f0
       end
 
-let branch_Option_usize (self_: t_Option_usize) (return (x: t_ControlFlow_Option_Infallible_usize)) = any
-  [ return (result: t_ControlFlow_Option_Infallible_usize) ->
-  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_usize result)
-    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+let branch_Option_usize (self: t_Option_usize) (return (x: t_ControlFlow_Option_never_usize)) = any
+  [ return (result: t_ControlFlow_Option_never_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
       | Some v -> result = Continue v
       | None -> result = Break (None'0)
       end)}
     (! return {result}) ]
 
-let elim_Break (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: t_Option_Infallible)) = any
-  [ _k (f0: t_Option_Infallible) -> {Break f0 = _x} (! return {f0})
+let elim_Break (_x: t_ControlFlow_Option_never_usize) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Break] match _x with
       | Break _ -> true
       | _ -> false
       end}
     any) ]
 
-let from_residual_Option_usize (residual: t_Option_Infallible) (return (x: t_Option_usize)) =
-{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+let from_residual_Option_usize (residual: t_Option_never) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Option_never residual}
   any
-  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'0] result = None}
     (! return {result}) ]
 
-let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt64.t)) = any
+let elim_Continue (_x: t_ControlFlow_Option_never_usize) (return (f0: UInt64.t)) = any
   [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Continue] match _x with
       | Continue _ -> true
@@ -120,19 +113,19 @@ let elim_Continue (_x: t_ControlFlow_Option_Infallible_usize) (return (f0: UInt6
     any) ]
 
 function mul_ge_factor [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 38 0 38 36] (x: int) (y: int) : ()
- = [%#sbatch_layout'17] ()
+ = [%#sbatch_layout'14] ()
 
-axiom mul_ge_factor_spec: forall x: int, y: int. ([%#sbatch_layout'15] 0 <= x /\ 1 <= y)
-    -> ([%#sbatch_layout'16] x <= x * y)
+axiom mul_ge_factor_spec: forall x: int, y: int. ([%#sbatch_layout'1] 0 <= x /\ 1 <= y)
+    -> ([%#sbatch_layout'2] x <= x * y)
 
 function radix_step_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 0 32 59] (x: int) (x_n: int) (y: int) (y_n: int) : ()
- = [%#sbatch_layout'21] ()
+ = [%#sbatch_layout'15] ()
 
-axiom radix_step_bound_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'18] 0 <= x
-      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'19] x * y_n + y < x_n * y_n)
+axiom radix_step_bound_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'3] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'4] x * y_n + y < x_n * y_n)
 
-axiom radix_step_bound_spec'0: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'18] 0 <= x
-      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'20] 0 <= x * y_n + y)
+axiom radix_step_bound_spec'0: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'3] 0 <= x
+      /\ x < x_n /\ 0 <= y /\ y < y_n) -> ([%#sbatch_layout'5] 0 <= x * y_n + y)
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
 
@@ -149,12 +142,11 @@ let batch_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates
     [ s0 = batch_total [%#sbatch_layout] {n_groups} {n_cells} {n_comp} {batch}
         (fun (_x: t_Option_usize) -> [ &_20 <- _x ] s1)
     | s1 = branch_Option_usize [%#sbatch_layout'0] {_20}
-        (fun (_x: t_ControlFlow_Option_Infallible_usize) -> [ &_19 <- _x ] s2)
+        (fun (_x: t_ControlFlow_Option_never_usize) -> [ &_19 <- _x ] s2)
     | s2 = any
-      [ br0 (x0: UInt64.t) -> {_19 = Continue x0} (! bb5)
-      | br1 (x0: t_Option_Infallible) -> {_19 = Break x0} (! bb6) ] ]
+      [ br0 (x0: UInt64.t) -> {_19 = Continue x0} (! bb5) | br1 (x0: t_Option_never) -> {_19 = Break x0} (! bb6) ] ]
   | bb6 = s0
-    [ s0 = elim_Break {_19} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
+    [ s0 = elim_Break {_19} (fun (r0: t_Option_never) -> [ &residual <- r0 ] s1)
     | s1 = from_residual_Option_usize [%#sbatch_layout'0] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb5 = s0
@@ -169,26 +161,99 @@ let batch_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates
     [ s0 = [ &_40 <- UInt64.ge r batch ] s1 | s1 = any [ br0 -> {_40 = false} (! bb15) | br1 -> {_40} (! bb16) ] ]
   | bb16 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb15 = s0
-    [ s0 = [ &_44 <- [%#sbatch_layout'1] mul_ge_factor (UInt64.t'int n_groups
-      * UInt64.t'int n_cells) (UInt64.t'int n_comp) ] s1
-    | s1 = [ &_49 <- [%#sbatch_layout'2] mul_ge_factor (UInt64.t'int n_groups * UInt64.t'int n_cells
-      * UInt64.t'int n_comp) (UInt64.t'int batch) ] s2
-    | s2 = [ &_55 <- [%#sbatch_layout'3] mul_ge_factor (UInt64.t'int g) (UInt64.t'int n_cells) ] s3
-    | s3 =
-      [ &_59 <- [%#sbatch_layout'4] radix_step_bound (UInt64.t'int g) (UInt64.t'int n_groups) (UInt64.t'int c) (UInt64.t'int n_cells) ]
-      s4
-    | s4 = [ &_65 <- [%#sbatch_layout'5] radix_step_bound (UInt64.t'int g * UInt64.t'int n_cells
-      + UInt64.t'int c) (UInt64.t'int n_groups * UInt64.t'int n_cells) (UInt64.t'int k) (UInt64.t'int n_comp) ] s5
-    | s5 = [ &_73 <- [%#sbatch_layout'6] radix_step_bound ((UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c)
-        * UInt64.t'int n_comp
-      + UInt64.t'int k) (UInt64.t'int n_groups * UInt64.t'int n_cells
-      * UInt64.t'int n_comp) (UInt64.t'int r) (UInt64.t'int batch) ] s6
-    | s6 = UInt64.mul [%#sbatch_layout'7] {g} {n_cells} (fun (_x: UInt64.t) -> [ &_84 <- _x ] s7)
-    | s7 = UInt64.add [%#sbatch_layout'8] {_84} {c} (fun (_x: UInt64.t) -> [ &col <- _x ] s8)
-    | s8 = UInt64.mul [%#sbatch_layout'9] {col} {n_comp} (fun (_x: UInt64.t) -> [ &_89 <- _x ] s9)
-    | s9 = UInt64.add [%#sbatch_layout'10] {_89} {k} (fun (_x: UInt64.t) -> [ &lane_row <- _x ] s10)
-    | s10 = UInt64.mul [%#sbatch_layout'11] {lane_row} {batch} (fun (_x: UInt64.t) -> [ &_94 <- _x ] s11)
-    | s11 = UInt64.add [%#sbatch_layout'12] {_94} {r} (fun (_x: UInt64.t) -> [ &_93 <- _x ] s12)
+    [ s0 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:mul_ge_factor ensures] [%#sbatch_layout'2] UInt64.t'int n_groups
+            * UInt64.t'int n_cells
+          <= UInt64.t'int n_groups * UInt64.t'int n_cells * UInt64.t'int n_comp)
+        /\ _dest = mul_ge_factor (UInt64.t'int n_groups * UInt64.t'int n_cells) (UInt64.t'int n_comp)}-
+        [ &_44 <- _dest ] s1) ]
+      [ _ck -> (! {[@stop_split] [@expl:mul_ge_factor requires] [%#sbatch_layout'1] 0
+          <= UInt64.t'int n_groups * UInt64.t'int n_cells
+        /\ 1 <= UInt64.t'int n_comp}
+        any) ]
+    | s1 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:mul_ge_factor ensures] [%#sbatch_layout'2] UInt64.t'int n_groups
+              * UInt64.t'int n_cells
+            * UInt64.t'int n_comp
+          <= UInt64.t'int n_groups * UInt64.t'int n_cells * UInt64.t'int n_comp * UInt64.t'int batch)
+        /\ _dest
+        = mul_ge_factor (UInt64.t'int n_groups * UInt64.t'int n_cells * UInt64.t'int n_comp) (UInt64.t'int batch)}-
+        [ &_49 <- _dest ] s2) ]
+      [ _ck -> (! {[@stop_split] [@expl:mul_ge_factor requires] [%#sbatch_layout'1] 0
+          <= UInt64.t'int n_groups * UInt64.t'int n_cells * UInt64.t'int n_comp
+        /\ 1 <= UInt64.t'int batch}
+        any) ]
+    | s2 = any
+      [ any_ (_dest: ()) -> (! -{([@stop_split] [@expl:mul_ge_factor ensures] [%#sbatch_layout'2] UInt64.t'int g
+          <= UInt64.t'int g * UInt64.t'int n_cells)
+        /\ _dest = mul_ge_factor (UInt64.t'int g) (UInt64.t'int n_cells)}-
+        [ &_55 <- _dest ] s3) ]
+      [ _ck -> (! {[@stop_split] [@expl:mul_ge_factor requires] [%#sbatch_layout'1] 0 <= UInt64.t'int g
+        /\ 1 <= UInt64.t'int n_cells}
+        any) ]
+    | s3 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'4] UInt64.t'int g
+                * UInt64.t'int n_cells
+              + UInt64.t'int c
+            < UInt64.t'int n_groups * UInt64.t'int n_cells)
+          /\ ([@stop_split] [@expl:radix_step_bound ensures #1] [%#sbatch_layout'5] 0
+          <= UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c))
+        /\ _dest = radix_step_bound (UInt64.t'int g) (UInt64.t'int n_groups) (UInt64.t'int c) (UInt64.t'int n_cells)}-
+        [ &_59 <- _dest ] s4) ]
+      [ _ck -> (! {[@stop_split] [@expl:radix_step_bound requires] [%#sbatch_layout'3] 0 <= UInt64.t'int g
+        /\ UInt64.t'int g < UInt64.t'int n_groups /\ 0 <= UInt64.t'int c /\ UInt64.t'int c < UInt64.t'int n_cells}
+        any) ]
+    | s4 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'4] (UInt64.t'int g
+                    * UInt64.t'int n_cells
+                  + UInt64.t'int c)
+                * UInt64.t'int n_comp
+              + UInt64.t'int k
+            < UInt64.t'int n_groups * UInt64.t'int n_cells * UInt64.t'int n_comp)
+          /\ ([@stop_split] [@expl:radix_step_bound ensures #1] [%#sbatch_layout'5] 0
+          <= (UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c) * UInt64.t'int n_comp + UInt64.t'int k))
+        /\ _dest
+        = radix_step_bound (UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c) (UInt64.t'int n_groups
+        * UInt64.t'int n_cells) (UInt64.t'int k) (UInt64.t'int n_comp)}-
+        [ &_65 <- _dest ] s5) ]
+      [ _ck -> (! {[@stop_split] [@expl:radix_step_bound requires] [%#sbatch_layout'3] 0
+          <= UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c
+        /\ UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c < UInt64.t'int n_groups * UInt64.t'int n_cells
+        /\ 0 <= UInt64.t'int k /\ UInt64.t'int k < UInt64.t'int n_comp}
+        any) ]
+    | s5 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'4] ((UInt64.t'int g
+                        * UInt64.t'int n_cells
+                      + UInt64.t'int c)
+                    * UInt64.t'int n_comp
+                  + UInt64.t'int k)
+                * UInt64.t'int batch
+              + UInt64.t'int r
+            < UInt64.t'int n_groups * UInt64.t'int n_cells * UInt64.t'int n_comp * UInt64.t'int batch)
+          /\ ([@stop_split] [@expl:radix_step_bound ensures #1] [%#sbatch_layout'5] 0
+          <= ((UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c) * UInt64.t'int n_comp + UInt64.t'int k)
+            * UInt64.t'int batch
+          + UInt64.t'int r))
+        /\ _dest
+        = radix_step_bound ((UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c) * UInt64.t'int n_comp
+        + UInt64.t'int k) (UInt64.t'int n_groups * UInt64.t'int n_cells
+        * UInt64.t'int n_comp) (UInt64.t'int r) (UInt64.t'int batch)}-
+        [ &_73 <- _dest ] s6) ]
+      [ _ck -> (! {[@stop_split] [@expl:radix_step_bound requires] [%#sbatch_layout'3] 0
+          <= (UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c) * UInt64.t'int n_comp + UInt64.t'int k
+        /\ (UInt64.t'int g * UInt64.t'int n_cells + UInt64.t'int c) * UInt64.t'int n_comp + UInt64.t'int k
+          < UInt64.t'int n_groups * UInt64.t'int n_cells * UInt64.t'int n_comp
+        /\ 0 <= UInt64.t'int r /\ UInt64.t'int r < UInt64.t'int batch}
+        any) ]
+    | s6 = UInt64.mul [%#sbatch_layout'6] {g} {n_cells} (fun (_x: UInt64.t) -> [ &_84 <- _x ] s7)
+    | s7 = UInt64.add [%#sbatch_layout'7] {_84} {c} (fun (_x: UInt64.t) -> [ &col <- _x ] s8)
+    | s8 = UInt64.mul [%#sbatch_layout'8] {col} {n_comp} (fun (_x: UInt64.t) -> [ &_89 <- _x ] s9)
+    | s9 = UInt64.add [%#sbatch_layout'9] {_89} {k} (fun (_x: UInt64.t) -> [ &lane_row <- _x ] s10)
+    | s10 = UInt64.mul [%#sbatch_layout'10] {lane_row} {batch} (fun (_x: UInt64.t) -> [ &_94 <- _x ] s11)
+    | s11 = UInt64.add [%#sbatch_layout'11] {_94} {r} (fun (_x: UInt64.t) -> [ &_93 <- _x ] s12)
     | s12 = [ &_ret <- Some _93 ] s13
     | s13 = return {_ret} ] ]
   [ & _ret: t_Option_usize = Any.any_l ()
@@ -200,9 +265,9 @@ let batch_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates
   | & c: UInt64.t = c
   | & k: UInt64.t = k
   | & r: UInt64.t = r
-  | & _19: t_ControlFlow_Option_Infallible_usize = Any.any_l ()
+  | & _19: t_ControlFlow_Option_never_usize = Any.any_l ()
   | & _20: t_Option_usize = Any.any_l ()
-  | & residual: t_Option_Infallible = Any.any_l ()
+  | & residual: t_Option_never = Any.any_l ()
   | & val': UInt64.t = Any.any_l ()
   | & _31: bool = Any.any_l ()
   | & _34: bool = Any.any_l ()
@@ -221,7 +286,7 @@ let batch_offset [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates
   | & _93: UInt64.t = Any.any_l ()
   | & _94: UInt64.t = Any.any_l () ])
   [ return (result: t_Option_usize) ->
-  {[@stop_split] [@expl:batch_offset ensures] [%#sbatch_layout'13] match result with
+  {[@stop_split] [@expl:batch_offset ensures] [%#sbatch_layout'12] match result with
       | Some v -> UInt64.t'int g < UInt64.t'int n_groups
       /\ UInt64.t'int c < UInt64.t'int n_cells
       /\ UInt64.t'int k < UInt64.t'int n_comp

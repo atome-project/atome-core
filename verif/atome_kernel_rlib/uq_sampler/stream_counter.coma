@@ -1,29 +1,25 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 73 0 80 16 *)
 
-let%span snum = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 328 20 329 89
-let%span snum'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/num.rs" 332 26 332 87
-let%span sops = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 688 18 691 9
-let%span sops'0 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 702 25 702 33
-let%span sops'1 = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/std/ops.rs" 701 18 701 32
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 22 8 22 20
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 690 18 693 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 36 11 36 27
 let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 37 10 37 20
 let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
 let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
 let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
-let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 84 24 84 72
-let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 85 13 85 45
-let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 85 13 85 46
-let%span suq_sampler'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 86 17 86 40
-let%span suq_sampler'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 86 17 86 41
-let%span suq_sampler'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 87 24 87 82
-let%span suq_sampler'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 89 8 89 97
-let%span suq_sampler'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 91 14 91 32
-let%span suq_sampler'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 91 14 91 40
-let%span suq_sampler'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 92 9 92 22
-let%span suq_sampler'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 92 9 92 29
-let%span suq_sampler'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 64 10 69 1
-let%span suq_sampler'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 70 10 71 73
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 85 13 85 45
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 85 13 85 46
+let%span suq_sampler'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 86 17 86 40
+let%span suq_sampler'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 86 17 86 41
+let%span suq_sampler'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 91 14 91 32
+let%span suq_sampler'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 91 14 91 40
+let%span suq_sampler'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 92 9 92 22
+let%span suq_sampler'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 92 9 92 29
+let%span suq_sampler'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 64 10 69 1
+let%span suq_sampler'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 70 10 71 73
 
 use creusot.int.UInt64
 use creusot.prelude.Any
@@ -44,64 +40,64 @@ meta "rewrite_def" predicate gt_log_Int
 
 constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
 
-let checked_mul (self_: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_u64)) = any
+let checked_mul (self: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_u64)) = any
   [ return (result: t_Option_u64) ->
   {[@stop_split] [@expl:checked_mul ensures] ([@stop_split] [@expl:checked_mul ensures #0] [%#snum] (result = None)
-      = (UInt64.t'int self_ * UInt64.t'int rhs < UInt64.t'int const_MIN
-      \/ gt_log_Int (UInt64.t'int self_ * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+      = (UInt64.t'int self * UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self * UInt64.t'int rhs) (UInt64.t'int const_MAX)))
     /\ ([@stop_split] [@expl:checked_mul ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
-      -> UInt64.t'int r = UInt64.t'int self_ * UInt64.t'int rhs)}
+      -> UInt64.t'int r = UInt64.t'int self * UInt64.t'int rhs)}
     (! return {result}) ]
 
-type t_Option_Infallible = None'0 | Some'0 ()
+type t_Option_never = None'0 | Some'0 ()
 
-type t_ControlFlow_Option_Infallible_u64 = Continue UInt64.t | Break t_Option_Infallible
+type t_ControlFlow_Option_never_u64 = Continue UInt64.t | Break t_Option_never
 
-predicate inv_Infallible [@inline:trivial] (_1: ()) = false
+predicate inv_never [@inline:trivial] (_1: ()) = false
 
-meta "rewrite_def" predicate inv_Infallible
+meta "rewrite_def" predicate inv_never
 
-predicate inv_Option_Infallible (_1: t_Option_Infallible)
+predicate inv_Option_never (_1: t_Option_never)
 
-axiom inv_axiom [@rewrite]: forall x: t_Option_Infallible [inv_Option_Infallible x]. inv_Option_Infallible x
-    = match x with
+axiom inv_axiom [@rewrite]: forall _1: t_Option_never [inv_Option_never _1]. inv_Option_never _1
+    = match _1 with
       | None'0 -> true
-      | Some'0 f0 -> inv_Infallible f0
+      | Some'0 f0 -> inv_never f0
       end
 
-predicate inv_ControlFlow_Option_Infallible_u64 (_1: t_ControlFlow_Option_Infallible_u64)
+predicate inv_ControlFlow_Option_never_u64 (_1: t_ControlFlow_Option_never_u64)
 
 axiom inv_axiom'0 [@rewrite]:
-  forall x: t_ControlFlow_Option_Infallible_u64 [inv_ControlFlow_Option_Infallible_u64 x]. inv_ControlFlow_Option_Infallible_u64 x
-    = match x with
+  forall _1: t_ControlFlow_Option_never_u64 [inv_ControlFlow_Option_never_u64 _1]. inv_ControlFlow_Option_never_u64 _1
+    = match _1 with
       | Continue f0 -> true
-      | Break f0 -> inv_Option_Infallible f0
+      | Break f0 -> inv_Option_never f0
       end
 
-let branch_Option_u64 (self_: t_Option_u64) (return (x: t_ControlFlow_Option_Infallible_u64)) = any
-  [ return (result: t_ControlFlow_Option_Infallible_u64) ->
-  {[@stop_split] [@expl:branch_Option_u64 ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_Infallible_u64 result)
-    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self_ with
+let branch_Option_u64 (self: t_Option_u64) (return (x: t_ControlFlow_Option_never_u64)) = any
+  [ return (result: t_ControlFlow_Option_never_u64) ->
+  {[@stop_split] [@expl:branch_Option_u64 ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_u64 result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
       | Some v -> result = Continue v
       | None -> result = Break (None'0)
       end)}
     (! return {result}) ]
 
-let elim_Break (_x: t_ControlFlow_Option_Infallible_u64) (return (f0: t_Option_Infallible)) = any
-  [ _k (f0: t_Option_Infallible) -> {Break f0 = _x} (! return {f0})
+let elim_Break (_x: t_ControlFlow_Option_never_u64) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Break] match _x with
       | Break _ -> true
       | _ -> false
       end}
     any) ]
 
-let from_residual_Option_u64 (residual: t_Option_Infallible) (return (x: t_Option_u64)) =
-{[@stop_split] [@expl:from_residual 'residual' type invariant] [%#sops'0] inv_Option_Infallible residual}
+let from_residual_Option_u64 (residual: t_Option_never) (return (x: t_Option_u64)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Option_never residual}
   any
-  [ return (result: t_Option_u64) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'1] result = None}
+  [ return (result: t_Option_u64) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'0] result = None}
     (! return {result}) ]
 
-let elim_Continue (_x: t_ControlFlow_Option_Infallible_u64) (return (f0: UInt64.t)) = any
+let elim_Continue (_x: t_ControlFlow_Option_never_u64) (return (f0: UInt64.t)) = any
   [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
   | _chk -> (! {[@expl:elim Continue] match _x with
       | Continue _ -> true
@@ -133,43 +129,78 @@ let stream_counter [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
     [ s0 = [ &_28 <- UInt64.ge draw n_draws ] s1 | s1 = any [ br0 -> {_28 = false} (! bb7) | br1 -> {_28} (! bb6) ] ]
   | bb6 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb7 = s0
-    [ s0 = [ &_32 <- [%#suq_sampler] mul_ge_factor (UInt64.t'int n_replicas
-      * UInt64.t'int n_params) (UInt64.t'int n_draws) ] s1
-    | s1 = checked_mul [%#suq_sampler'0] {n_replicas} {n_params} (fun (_x: t_Option_u64) -> [ &_39 <- _x ] s2)
-    | s2 = branch_Option_u64 [%#suq_sampler'1] {_39}
-        (fun (_x: t_ControlFlow_Option_Infallible_u64) -> [ &_38 <- _x ] s3)
+    [ s0 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:mul_ge_factor ensures] [%#sbatch_layout'0] UInt64.t'int n_replicas
+            * UInt64.t'int n_params
+          <= UInt64.t'int n_replicas * UInt64.t'int n_params * UInt64.t'int n_draws)
+        /\ _dest = mul_ge_factor (UInt64.t'int n_replicas * UInt64.t'int n_params) (UInt64.t'int n_draws)}-
+        [ &_32 <- _dest ] s1) ]
+      [ _ck -> (! {[@stop_split] [@expl:mul_ge_factor requires] [%#sbatch_layout] 0
+          <= UInt64.t'int n_replicas * UInt64.t'int n_params
+        /\ 1 <= UInt64.t'int n_draws}
+        any) ]
+    | s1 = checked_mul [%#suq_sampler] {n_replicas} {n_params} (fun (_x: t_Option_u64) -> [ &_39 <- _x ] s2)
+    | s2 = branch_Option_u64 [%#suq_sampler'0] {_39} (fun (_x: t_ControlFlow_Option_never_u64) -> [ &_38 <- _x ] s3)
     | s3 = any
-      [ br0 (x0: UInt64.t) -> {_38 = Continue x0} (! bb13)
-      | br1 (x0: t_Option_Infallible) -> {_38 = Break x0} (! bb14) ] ]
+      [ br0 (x0: UInt64.t) -> {_38 = Continue x0} (! bb13) | br1 (x0: t_Option_never) -> {_38 = Break x0} (! bb14) ] ]
   | bb14 = s0
-    [ s0 = elim_Break {_38} (fun (r0: t_Option_Infallible) -> [ &residual <- r0 ] s1)
-    | s1 = from_residual_Option_u64 [%#suq_sampler'1] {residual} (fun (_x: t_Option_u64) -> [ &_ret <- _x ] s2)
+    [ s0 = elim_Break {_38} (fun (r0: t_Option_never) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_u64 [%#suq_sampler'0] {residual} (fun (_x: t_Option_u64) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb13 = s0
     [ s0 = elim_Continue {_38} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
     | s1 = [ &rp <- val' ] s2
-    | s2 = checked_mul [%#suq_sampler'2] {rp} {n_draws} (fun (_x: t_Option_u64) -> [ &_49 <- _x ] s3)
-    | s3 = branch_Option_u64 [%#suq_sampler'3] {_49}
-        (fun (_x: t_ControlFlow_Option_Infallible_u64) -> [ &_48 <- _x ] s4)
+    | s2 = checked_mul [%#suq_sampler'1] {rp} {n_draws} (fun (_x: t_Option_u64) -> [ &_49 <- _x ] s3)
+    | s3 = branch_Option_u64 [%#suq_sampler'2] {_49} (fun (_x: t_ControlFlow_Option_never_u64) -> [ &_48 <- _x ] s4)
     | s4 = any
-      [ br0 (x0: UInt64.t) -> {_48 = Continue x0} (! bb20)
-      | br1 (x0: t_Option_Infallible) -> {_48 = Break x0} (! bb21) ] ]
+      [ br0 (x0: UInt64.t) -> {_48 = Continue x0} (! bb20) | br1 (x0: t_Option_never) -> {_48 = Break x0} (! bb21) ] ]
   | bb21 = s0
-    [ s0 = elim_Break {_48} (fun (r0: t_Option_Infallible) -> [ &residual'0 <- r0 ] s1)
-    | s1 = from_residual_Option_u64 [%#suq_sampler'3] {residual'0} (fun (_x: t_Option_u64) -> [ &_ret <- _x ] s2)
+    [ s0 = elim_Break {_48} (fun (r0: t_Option_never) -> [ &residual'0 <- r0 ] s1)
+    | s1 = from_residual_Option_u64 [%#suq_sampler'2] {residual'0} (fun (_x: t_Option_u64) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb20 = s0
     [ s0 = elim_Continue {_48} (fun (r0: UInt64.t) -> [ &val''0 <- r0 ] s1)
-    | s1 =
-      [ &_57 <- [%#suq_sampler'4] radix_step_bound (UInt64.t'int replica) (UInt64.t'int n_replicas) (UInt64.t'int param) (UInt64.t'int n_params) ]
-      s2
-    | s2 = [ &_63 <- [%#suq_sampler'5] radix_step_bound (UInt64.t'int replica * UInt64.t'int n_params
-      + UInt64.t'int param) (UInt64.t'int n_replicas
-      * UInt64.t'int n_params) (UInt64.t'int draw) (UInt64.t'int n_draws) ] s3
-    | s3 = UInt64.mul [%#suq_sampler'6] {replica} {n_params} (fun (_x: UInt64.t) -> [ &_72 <- _x ] s4)
-    | s4 = UInt64.add [%#suq_sampler'7] {_72} {param} (fun (_x: UInt64.t) -> [ &row <- _x ] s5)
-    | s5 = UInt64.mul [%#suq_sampler'8] {row} {n_draws} (fun (_x: UInt64.t) -> [ &_77 <- _x ] s6)
-    | s6 = UInt64.add [%#suq_sampler'9] {_77} {draw} (fun (_x: UInt64.t) -> [ &_76 <- _x ] s7)
+    | s1 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'2] UInt64.t'int replica
+                * UInt64.t'int n_params
+              + UInt64.t'int param
+            < UInt64.t'int n_replicas * UInt64.t'int n_params)
+          /\ ([@stop_split] [@expl:radix_step_bound ensures #1] [%#sbatch_layout'3] 0
+          <= UInt64.t'int replica * UInt64.t'int n_params + UInt64.t'int param))
+        /\ _dest
+        = radix_step_bound (UInt64.t'int replica) (UInt64.t'int n_replicas) (UInt64.t'int param) (UInt64.t'int n_params)}-
+        [ &_57 <- _dest ] s2) ]
+      [ _ck -> (! {[@stop_split] [@expl:radix_step_bound requires] [%#sbatch_layout'1] 0 <= UInt64.t'int replica
+        /\ UInt64.t'int replica < UInt64.t'int n_replicas
+        /\ 0 <= UInt64.t'int param /\ UInt64.t'int param < UInt64.t'int n_params}
+        any) ]
+    | s2 = any
+      [ any_ (_dest: ()) ->
+      (! -{([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'2] (UInt64.t'int replica
+                    * UInt64.t'int n_params
+                  + UInt64.t'int param)
+                * UInt64.t'int n_draws
+              + UInt64.t'int draw
+            < UInt64.t'int n_replicas * UInt64.t'int n_params * UInt64.t'int n_draws)
+          /\ ([@stop_split] [@expl:radix_step_bound ensures #1] [%#sbatch_layout'3] 0
+          <= (UInt64.t'int replica * UInt64.t'int n_params + UInt64.t'int param) * UInt64.t'int n_draws
+          + UInt64.t'int draw))
+        /\ _dest
+        = radix_step_bound (UInt64.t'int replica * UInt64.t'int n_params + UInt64.t'int param) (UInt64.t'int n_replicas
+        * UInt64.t'int n_params) (UInt64.t'int draw) (UInt64.t'int n_draws)}-
+        [ &_63 <- _dest ] s3) ]
+      [ _ck -> (! {[@stop_split] [@expl:radix_step_bound requires] [%#sbatch_layout'1] 0
+          <= UInt64.t'int replica * UInt64.t'int n_params + UInt64.t'int param
+        /\ UInt64.t'int replica * UInt64.t'int n_params + UInt64.t'int param
+          < UInt64.t'int n_replicas * UInt64.t'int n_params
+        /\ 0 <= UInt64.t'int draw /\ UInt64.t'int draw < UInt64.t'int n_draws}
+        any) ]
+    | s3 = UInt64.mul [%#suq_sampler'3] {replica} {n_params} (fun (_x: UInt64.t) -> [ &_72 <- _x ] s4)
+    | s4 = UInt64.add [%#suq_sampler'4] {_72} {param} (fun (_x: UInt64.t) -> [ &row <- _x ] s5)
+    | s5 = UInt64.mul [%#suq_sampler'5] {row} {n_draws} (fun (_x: UInt64.t) -> [ &_77 <- _x ] s6)
+    | s6 = UInt64.add [%#suq_sampler'6] {_77} {draw} (fun (_x: UInt64.t) -> [ &_76 <- _x ] s7)
     | s7 = [ &_ret <- Some _76 ] s8
     | s8 = return {_ret} ] ]
   [ & _ret: t_Option_u64 = Any.any_l ()
@@ -184,13 +215,13 @@ let stream_counter [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
   | & _28: bool = Any.any_l ()
   | & _32: () = Any.any_l ()
   | & rp: UInt64.t = Any.any_l ()
-  | & _38: t_ControlFlow_Option_Infallible_u64 = Any.any_l ()
+  | & _38: t_ControlFlow_Option_never_u64 = Any.any_l ()
   | & _39: t_Option_u64 = Any.any_l ()
-  | & residual: t_Option_Infallible = Any.any_l ()
+  | & residual: t_Option_never = Any.any_l ()
   | & val': UInt64.t = Any.any_l ()
-  | & _48: t_ControlFlow_Option_Infallible_u64 = Any.any_l ()
+  | & _48: t_ControlFlow_Option_never_u64 = Any.any_l ()
   | & _49: t_Option_u64 = Any.any_l ()
-  | & residual'0: t_Option_Infallible = Any.any_l ()
+  | & residual'0: t_Option_never = Any.any_l ()
   | & val''0: UInt64.t = Any.any_l ()
   | & _57: () = Any.any_l ()
   | & _63: () = Any.any_l ()
@@ -199,7 +230,7 @@ let stream_counter [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
   | & _76: UInt64.t = Any.any_l ()
   | & _77: UInt64.t = Any.any_l () ])
   [ return (result: t_Option_u64) ->
-  {[@stop_split] [@expl:stream_counter ensures] ([@stop_split] [@expl:stream_counter ensures #0] [%#suq_sampler'10] match result with
+  {[@stop_split] [@expl:stream_counter ensures] ([@stop_split] [@expl:stream_counter ensures #0] [%#suq_sampler'7] match result with
         | Some c -> UInt64.t'int replica < UInt64.t'int n_replicas
         /\ UInt64.t'int param < UInt64.t'int n_params
         /\ UInt64.t'int draw < UInt64.t'int n_draws
@@ -209,8 +240,7 @@ let stream_counter [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crat
         /\ UInt64.t'int c < UInt64.t'int n_replicas * UInt64.t'int n_params * UInt64.t'int n_draws
         | None -> true
         end)
-    /\ ([@stop_split] [@expl:stream_counter ensures #1] [%#suq_sampler'11] UInt64.t'int replica
-        < UInt64.t'int n_replicas
+    /\ ([@stop_split] [@expl:stream_counter ensures #1] [%#suq_sampler'8] UInt64.t'int replica < UInt64.t'int n_replicas
       /\ UInt64.t'int param < UInt64.t'int n_params
       /\ UInt64.t'int draw < UInt64.t'int n_draws
       /\ UInt64.t'int n_replicas * UInt64.t'int n_params * UInt64.t'int n_draws <= UInt64.t'int const_MAX

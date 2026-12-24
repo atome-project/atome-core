@@ -1,6 +1,6 @@
 (* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 73 0 73 52 *)
 
-let%span sord = "/Users/ugo/.cargo/git/checkouts/creusot-1ab658fd39688aa3/c2dea58/creusot-std/src/logic/ord.rs" 34 8 34 21
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 69 11 69 60
 let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 70 11 70 53
 let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 71 11 71 56
@@ -27,7 +27,7 @@ function hex_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core
 function hex_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 52 0 52 42] (a: int) (b: int) : ()
 
 axiom hex_ring_start_mono_def: forall a: int, b: int [hex_ring_start_mono a b]. ([%#shexgeom'3] 0 <= a /\ a <= b)
-    -> hex_ring_start_mono a b = ([%#shexgeom'8] if a < b then let _ = hex_ring_start_mono (a + 1) b in () else ())
+    -> hex_ring_start_mono a b = ([%#shexgeom'8] if a < b then () else ())
 
 axiom hex_ring_start_mono_spec: forall a: int, b: int. ([%#shexgeom'3] 0 <= a /\ a <= b)
     -> ([%#shexgeom'4] hex_ring_start a <= hex_ring_start b)
@@ -50,14 +50,12 @@ goal vc_hex_ring_index_unique: ([%#shexgeom] ge_log_Int r 0 /\ ge_log_Int s 0 /\
   -> (if s < r then
     ([@stop_split] [@expl:hex_ring_start_mono requires] [%#shexgeom'3] 0 <= s + 1 /\ s + 1 <= r)
     /\ (([@stop_split] [@expl:hex_ring_start_mono ensures] [%#shexgeom'4] hex_ring_start (s + 1) <= hex_ring_start r)
-    -> (let _ = hex_ring_start_mono (s + 1) r in [@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s
-    = r))
+    -> ([@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s = r))
   else
     if r < s then
       ([@stop_split] [@expl:hex_ring_start_mono requires] [%#shexgeom'3] 0 <= r + 1 /\ r + 1 <= s)
       /\ (([@stop_split] [@expl:hex_ring_start_mono ensures] [%#shexgeom'4] hex_ring_start (r + 1) <= hex_ring_start s)
-      -> (let _ = hex_ring_start_mono (r + 1) s in [@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s
-      = r))
+      -> ([@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s = r))
     else
       [@stop_split] [@expl:hex_ring_index_unique ensures] [%#shexgeom'2] s = r
   

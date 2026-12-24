@@ -7,6 +7,24 @@
 //! metrics, unique undirected interior face pairs, and Creusot-proved `C4` graph/CSR
 //! invariants (`validate_mesh_graph`, `validate_cell_face_refs`), with idempotent
 //! cold-reference thermal expansion verified by `verify_expansion_topology_preserved`.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_mesh::{BoundaryCond, GeometryEngine, MeshError, RzMesh};
+//!
+//! # fn main() -> Result<(), MeshError> {
+//! let mesh = RzMesh::new(
+//!     vec![0.0, 1.0, 2.0],
+//!     vec![0.0, 1.0],
+//!     vec![0, 1],
+//!     BoundaryCond::Vacuum,
+//! )?;
+//! assert_eq!(mesh.num_cells(), 2);
+//! mesh.validate_topology()?;
+//! # Ok(())
+//! # }
+//! ```
 
 use std::collections::HashSet;
 use std::sync::Arc;
@@ -60,6 +78,7 @@ pub struct VtkGeometryData {
 
 /// Neutronic boundary condition assigned to exterior mesh faces.
 #[derive(Clone, Debug, PartialEq)]
+#[must_use = "BoundaryCond must be assigned to a face, not dropped"]
 pub enum BoundaryCond {
     /// Marshak vacuum boundary condition (`alpha = 0` for every group; zero heap allocation).
     Vacuum,
@@ -77,13 +96,11 @@ impl BoundaryCond {
     // constructors
 
     /// Constructs a shared group-wise Marshak albedo boundary condition (`Arc<[f64]>`).
-    #[must_use]
     pub fn albedo(alphas: impl Into<Arc<[f64]>>) -> Self {
         Self::Albedo(alphas.into())
     }
 
     /// Constructs a shared prescribed outward normal flux boundary condition (`Arc<[f64]>`).
-    #[must_use]
     pub fn mms_flux(vals: impl Into<Arc<[f64]>>) -> Self {
         Self::MmsFlux(vals.into())
     }
@@ -143,6 +160,7 @@ pub enum FaceKind {
 
 /// Oriented mesh face metric and adjacency descriptor.
 #[derive(Clone, Debug, PartialEq)]
+#[must_use = "FaceDescriptor describes mesh connectivity and should be used"]
 pub struct FaceDescriptor {
     /// Owning cell index `< num_cells`.
     pub owner: usize,

@@ -18,7 +18,7 @@ use std::time::Instant;
 use rayon::prelude::*;
 
 use crate::UqError;
-use crate::stats::{OutputSummary, summarize};
+use crate::stats::{OutputSummary, summarize, summarize_rows};
 
 // - traits section                                                                   - //
 
@@ -240,11 +240,11 @@ impl EnsembleRun {
     /// replicas stay in the replica table. Returns how many replicas were left out.
     pub fn summarize_finite(&mut self) -> usize {
         let keep = self.finite_replicas();
-        let inputs: Vec<Vec<f64>> =
-            keep.iter().map(|&r| self.inputs[r].clone()).collect();
-        let outputs: Vec<Vec<f64>> =
-            keep.iter().map(|&r| self.outputs[r].clone()).collect();
-        self.summaries = summarize(&self.output_names, &inputs, &outputs);
+        let inputs: Vec<&[f64]> =
+            keep.iter().map(|&r| self.inputs[r].as_slice()).collect();
+        let outputs: Vec<&[f64]> =
+            keep.iter().map(|&r| self.outputs[r].as_slice()).collect();
+        self.summaries = summarize_rows(&self.output_names, &inputs, &outputs);
         self.summarized = keep.len();
         self.outputs.len() - keep.len()
     }

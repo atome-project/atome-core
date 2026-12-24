@@ -133,8 +133,8 @@ pub fn lhs_swap_index(word: u64, i: u64) -> u64 {
     word % (i + 1)
 }
 
-/// `SplitMix64` finalizer, a bijection of `u64`.
-#[cfg(not(creusot))]
+/// `SplitMix64` finalizer, a bijection of `u64` (panic-free and terminating over all `u64`).
+#[check(terminates)]
 #[must_use]
 pub fn splitmix64(x: u64) -> u64 {
     let mut z = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -143,8 +143,8 @@ pub fn splitmix64(x: u64) -> u64 {
     z ^ (z >> 31)
 }
 
-/// Random 64-bit word of `counter` in the stream of `seed`.
-#[cfg(not(creusot))]
+/// Random 64-bit word of `counter` in the stream of `seed` (panic-free and terminating over all `u64`).
+#[check(terminates)]
 #[must_use]
 pub fn draw_word(seed: u64, counter: u64) -> u64 {
     splitmix64(splitmix64(seed) ^ counter)
@@ -169,8 +169,8 @@ const ONE_BELOW: f64 = 1.0 - f64::EPSILON / 2.0;
 /// Ghost `Real` theorem (`C40`): any probability strictly inside `(0, 1)` stays strictly inside
 /// `(0, 1)` under reflection `1 - p`, preserving antisymmetry of `inverse_normal_cdf`.
 #[logic]
-#[requires(Real::from_int(0) < p && p < Real::from_int(1))]
-#[ensures(Real::from_int(0) < Real::from_int(1) - p && Real::from_int(1) - p < Real::from_int(1))]
+#[requires(Real::zero() < p && p < Real::one())]
+#[ensures(Real::zero() < Real::one() - p && Real::one() - p < Real::one())]
 pub fn open_unit_prob_reflect(p: Real) {}
 
 /// Validates that probability `p` lies strictly inside the open unit interval `(0, 1)` (`C40`)

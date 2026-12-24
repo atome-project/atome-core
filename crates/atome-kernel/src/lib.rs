@@ -10,6 +10,14 @@
 //! Nuclear-specific physics kernels (`closures`, `channel`, `marshak`, `nodal`, `wielandt`,
 //! `bateman`, `cram_ctrl`, `cram_lu`, `pcqm_ctrl`, `subchannel`, `zai`, etc.) reside in the
 //! sibling `atome-nuclear-kernel` crate inside `atome-nuclear`.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_kernel::prefix::exclusive_prefix_sum_opt;
+//!
+//! assert_eq!(exclusive_prefix_sum_opt(&[2, 3, 1]), Some(vec![0, 2, 5, 6]));
+//! ```
 
 #![cfg_attr(
     creusot,
@@ -75,16 +83,16 @@ pub fn smoke_checked_add(a: u32, b: u32) -> u32 {
 
 /// Smoke-test ghost `Real` lemma verifying Why3/SMT real arithmetic.
 #[logic]
-#[requires(x > Real::from_int(0))]
-#[requires(y > Real::from_int(0))]
-#[ensures(x + y > Real::from_int(0))]
+#[requires(x > Real::zero())]
+#[requires(y > Real::zero())]
+#[ensures(x + y > Real::zero())]
 pub fn smoke_positive_real_sum(x: Real, y: Real) {}
 
 // ------------------------------------------------------------------------------------ //
 // - tests section                                                                    - //
 // ------------------------------------------------------------------------------------ //
 
-#[cfg(test)]
+#[cfg(all(test, not(creusot)))]
 mod tests {
     use super::anderson::{
         anderson_col_offset, anderson_depth, anderson_ring_col, anderson_ring_push,
@@ -213,7 +221,7 @@ mod tests {
         ));
 
         // Corrupt permutation and verify C7 validator rejects it
-        let mut bad_perm = perm.clone();
+        let mut bad_perm = perm;
         bad_perm[2] = 1;
         assert!(!validate_csr_transpose(
             2, 3, &indptr, &indices, &t_indptr, &t_indices, &bad_perm
@@ -321,6 +329,7 @@ mod kani_proofs {
     /// with finite solution `x[0..3]`.
     #[kani::proof]
     #[kani::unwind(6)]
+    #[kani::solver(kissat)]
     fn check_solve_tdma_f64_p5a_3node() {
         let a1: f64 = kani::any();
         let a2: f64 = kani::any();

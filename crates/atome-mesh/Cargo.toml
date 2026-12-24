@@ -9,18 +9,26 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
+rust-version.workspace = true
 repository.workspace = true
-readme.workspace = true
+documentation = "https://docs.rs/atome-mesh"
+readme = "README.md"
 keywords.workspace = true
 categories.workspace = true
 description = "Unified RZ, Hex2D, and HexZ mesh topology and thermal expansion for Atome"
+exclude = [
+  "why3find.proofs/",
+  "verif/",
+  "export/",
+  "*.proofs",
+]
 
 
 # - dependencies section                                                               - #
 
 # runtime
 [dependencies]
-atome-kernel = { path = "../atome-kernel" }
+atome-kernel = { path = "../atome-kernel", version = "0.1.0" }
 thiserror.workspace = true
 
 
