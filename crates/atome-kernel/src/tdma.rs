@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified radial pin TDMA elimination (`P5a`) & index safety (Milestone 5, C11).
+//! Creusot-verified radial pin TDMA elimination (`P5a`) & index safety (`C11`).
 //!
 //! Single source of truth for `ATOME-SPEC-02` Sec. 5.1 (`Proof P5a`):
 //! - Proves over ghost `Real` that under weak diagonal dominance (`b_k >= |a_k| + |c_k|`,
@@ -22,6 +22,227 @@ use creusot_std::prelude::*;
 
 #[cfg(not(creusot))]
 use crate::units::SolverErr;
+
+// - types section                                                                    - //
+
+mod witness {
+    use super::validate_tdma_dims;
+    use creusot_std::prelude::*;
+
+    /// Witness token guaranteeing uniform TDMA slice lengths (`n >= 2`).
+    ///
+    /// Fields are private to this submodule so sibling code in `tdma` cannot forge or
+    /// mutate validated slices outside [`ValidatedTdmaSlices::new`].
+    #[derive(core::clone::Clone, Copy, Debug)]
+    pub struct ValidatedTdmaSlices<'a> {
+        a: &'a [f64],
+        b: &'a [f64],
+        c: &'a [f64],
+        d: &'a [f64],
+    }
+
+    #[cfg(creusot)]
+    impl Invariant for ValidatedTdmaSlices<'_> {
+        #[logic(open(self))]
+        fn invariant(self) -> bool {
+            pearlite! {
+                self.b@.len() >= 2
+                    && self.a@.len() == self.b@.len()
+                    && self.c@.len() == self.b@.len()
+                    && self.d@.len() == self.b@.len()
+            }
+        }
+    }
+
+    impl<'a> ValidatedTdmaSlices<'a> {
+        /// Logical system dimension (`b@.len()`) for specification contracts.
+        #[logic(open(self))]
+        #[must_use]
+        pub fn len_spec(self) -> Int {
+            pearlite! { self.b@.len() }
+        }
+
+        /// Logical view of the subdiagonal slice `a`.
+        #[logic(open(self))]
+        #[must_use]
+        pub fn a_spec(self) -> Seq<f64> {
+            pearlite! { self.a@ }
+        }
+
+        /// Logical view of the diagonal slice `b`.
+        #[logic(open(self))]
+        #[must_use]
+        pub fn b_spec(self) -> Seq<f64> {
+            pearlite! { self.b@ }
+        }
+
+        /// Logical view of the superdiagonal slice `c`.
+        #[logic(open(self))]
+        #[must_use]
+        pub fn c_spec(self) -> Seq<f64> {
+            pearlite! { self.c@ }
+        }
+
+        /// Logical view of the RHS slice `d`.
+        #[logic(open(self))]
+        #[must_use]
+        pub fn d_spec(self) -> Seq<f64> {
+            pearlite! { self.d@ }
+        }
+
+        /// Validates uniform TDMA slice lengths (`n >= 2`) and returns a witness token.
+        #[ensures(match result {
+            Some(sys) => b@.len() >= 2
+                && a@.len() == b@.len()
+                && c@.len() == b@.len()
+                && d@.len() == b@.len()
+                && sys.len_spec() == b@.len()
+                && sys.a_spec() == a@
+                && sys.b_spec() == b@
+                && sys.c_spec() == c@
+                && sys.d_spec() == d@,
+            None => !(b@.len() >= 2
+                && a@.len() == b@.len()
+                && c@.len() == b@.len()
+                && d@.len() == b@.len()),
+        })]
+        #[inline]
+        #[must_use]
+        pub fn new(
+            a: &'a [f64],
+            b: &'a [f64],
+            c: &'a [f64],
+            d: &'a [f64],
+        ) -> Option<Self> {
+            let n = b.len();
+            if validate_tdma_dims(n, a.len(), b.len(), c.len(), d.len(), n) {
+                Some(Self { a, b, c, d })
+            } else {
+                None
+            }
+        }
+
+        /// Returns the validated system length `n >= 2`.
+        #[ensures(result@ == self.len_spec())]
+        #[ensures(result@ >= 2)]
+        #[inline]
+        #[must_use]
+        pub fn len(&self) -> usize {
+            self.b.len()
+        }
+
+        /// Returns `false` because every validated TDMA system has `len() >= 2`.
+        #[ensures(!result)]
+        #[inline]
+        #[must_use]
+        pub fn is_empty(&self) -> bool {
+            false
+        }
+
+        /// Returns the validated subdiagonal slice `a` (`len() == self.len()`).
+        #[ensures(result@ == self.a_spec())]
+        #[ensures(result@.len() == self.len_spec())]
+        #[inline]
+        #[must_use]
+        pub fn a(&self) -> &'a [f64] {
+            self.a
+        }
+
+        /// Returns the validated diagonal slice `b` (`len() == self.len()`).
+        #[ensures(result@ == self.b_spec())]
+        #[ensures(result@.len() == self.len_spec())]
+        #[inline]
+        #[must_use]
+        pub fn b(&self) -> &'a [f64] {
+            self.b
+        }
+
+        /// Returns the validated superdiagonal slice `c` (`len() == self.len()`).
+        #[ensures(result@ == self.c_spec())]
+        #[ensures(result@.len() == self.len_spec())]
+        #[inline]
+        #[must_use]
+        pub fn c(&self) -> &'a [f64] {
+            self.c
+        }
+
+        /// Returns the validated RHS slice `d` (`len() == self.len()`).
+        #[ensures(result@ == self.d_spec())]
+        #[ensures(result@.len() == self.len_spec())]
+        #[inline]
+        #[must_use]
+        pub fn d(&self) -> &'a [f64] {
+            self.d
+        }
+    }
+}
+
+pub use witness::ValidatedTdmaSlices;
+
+/// Opaque floating-point predicate contract for Creusot-verified TDMA control flow.
+///
+/// `creusot-std 0.16.0` does not expose `to_bits`, `from_bits`, `F64Logic`, or `is_finite`
+/// for `f64`. Abstracting finiteness and pivot-magnitude checks behind this trait allows
+/// [`solve_tdma_core`] to be verified in Creusot with zero `#[trusted]` attributes and zero
+/// `unsafe` blocks, while runtime callers instantiate it with an `#[inline(always)]` ZST.
+pub trait TdmaFloatOps {
+    /// Returns `true` when `x` is finite (neither NaN nor infinite).
+    fn is_finite(x: f64) -> bool;
+
+    /// Returns `true` when `x` is finite and strictly exceeds the pivot threshold.
+    fn is_valid_pivot(x: f64) -> bool;
+}
+
+/// Fail-closed error returned by the Creusot-verified solver core [`solve_tdma_core`].
+#[derive(core::clone::Clone, Copy, Debug)]
+#[cfg_attr(not(creusot), derive(core::cmp::Eq, core::cmp::PartialEq))]
+pub enum TdmaCoreErr {
+    /// Output slice `x` length does not match `sys.len()`.
+    OutputLenMismatch,
+    /// Workspace slice `c_prime` or `d_prime` is shorter than `sys.len()`.
+    WorkspaceTooSmall,
+    /// At least one input coefficient or RHS entry at row `row` is non-finite.
+    NonFiniteInput {
+        /// Row index where a non-finite coefficient or RHS entry was found.
+        row: usize,
+    },
+    /// Elimination pivot at row `row` is non-finite or below the pivot threshold.
+    BadPivot {
+        /// Row index where the invalid pivot occurred.
+        row: usize,
+    },
+    /// Forward elimination produced a non-finite entry at row `row`.
+    ForwardOverflow {
+        /// Row index where forward elimination overflowed or produced NaN.
+        row: usize,
+    },
+    /// Back-substitution produced a non-finite solution value at row `row`.
+    BackSubOverflow {
+        /// Row index where back-substitution produced a non-finite value.
+        row: usize,
+    },
+}
+
+/// Zero-sized native `f64` implementation of [`TdmaFloatOps`] for runtime execution.
+#[cfg(not(creusot))]
+struct NativeTdmaF64;
+
+#[cfg(not(creusot))]
+#[allow(
+    clippy::inline_always,
+    reason = "zero-cost native f64 predicate specialization for hot TDMA inner loop"
+)]
+impl TdmaFloatOps for NativeTdmaF64 {
+    #[inline(always)]
+    fn is_finite(x: f64) -> bool {
+        x.is_finite()
+    }
+
+    #[inline(always)]
+    fn is_valid_pivot(x: f64) -> bool {
+        x.is_finite() && x.abs() > TDMA_PIVOT_EPS
+    }
+}
 
 // - constants section                                                                - //
 
@@ -65,7 +286,7 @@ pub fn tdma_pivot(a: Seq<Real>, b: Seq<Real>, c: Seq<Real>, k: Int) -> Real {
 #[logic]
 #[requires(x > Real::zero() && y > Real::zero() && z >= y)]
 #[ensures((x * y) / z <= x)]
-pub fn lemma_pos_mul_div_le(x: Real, y: Real, z: Real) {}
+fn lemma_pos_mul_div_le(x: Real, y: Real, z: Real) {}
 
 /// Inductive `Proof P5a`: for every `k in [0, n)`, `b_k' >= -c_k > 0` for `k < n - 1`, and
 /// `b_{n-1}' >= b_{n-1} + a_{n-1} > 0` at the outer convective surface.
@@ -99,6 +320,7 @@ pub fn tdma_p5a_all_pivots_positive(a: Seq<Real>, b: Seq<Real>, c: Seq<Real>, k:
     && c_len@ == n@
     && d_len@ == n@
     && x_len@ == n@))]
+#[inline]
 #[must_use]
 pub fn validate_tdma_dims(
     n: usize,
@@ -111,10 +333,38 @@ pub fn validate_tdma_dims(
     n >= 2 && a_len == n && b_len == n && c_len == n && d_len == n && x_len == n
 }
 
+/// Validates solution/workspace lengths against a [`ValidatedTdmaSlices`] witness.
+#[ensures(match result {
+    Some(n) => n@ == sys.len_spec()
+        && n@ >= 2
+        && x_len@ == n@
+        && cp_len@ >= n@
+        && dp_len@ >= n@,
+    None => !(x_len@ == sys.len_spec()
+        && cp_len@ >= sys.len_spec()
+        && dp_len@ >= sys.len_spec()),
+})]
+#[inline]
+#[must_use]
+pub fn validate_tdma_work_len(
+    sys: ValidatedTdmaSlices<'_>,
+    x_len: usize,
+    cp_len: usize,
+    dp_len: usize,
+) -> Option<usize> {
+    let n = sys.len();
+    if x_len == n && cp_len >= n && dp_len >= n {
+        Some(n)
+    } else {
+        None
+    }
+}
+
 /// Maps back-substitution step `step in [0, n - 1)` to `(i, i + 1)` with `i = n - 2 - step`.
 #[requires(n@ >= 2 && step@ < n@ - 1)]
 #[ensures(result.0@ == n@ - 2 - step@)]
 #[ensures(result.1@ == result.0@ + 1 && result.1@ < n@)]
+#[inline]
 #[must_use]
 pub fn tdma_backsub_index(step: usize, n: usize) -> (usize, usize) {
     let i = n - 2 - step;
@@ -151,12 +401,224 @@ fn tdma_nonconv(msg: impl FnOnce() -> String) -> SolverErr {
     }
 }
 
+/// Creusot-verified Thomas (TDMA) core over a [`ValidatedTdmaSlices`] witness and opaque
+/// floating-point predicates [`TdmaFloatOps`].
+///
+/// Proves termination across all three loops (input finiteness sweep, forward elimination,
+/// and back-substitution), panic-free in-bounds indexing, length preservation of `x`,
+/// `c_prime`, and `d_prime`, and fail-closed `Err` reporting with in-bounds row indices.
+///
+/// # Errors
+/// Returns [`TdmaCoreErr`] on output/workspace mismatch, non-finite input, invalid pivot,
+/// or non-finite intermediate/solution values.
+#[ensures(match result {
+    Ok(()) => x@.len() == sys.len_spec()
+        && c_prime@.len() >= sys.len_spec()
+        && d_prime@.len() >= sys.len_spec(),
+    Err(TdmaCoreErr::OutputLenMismatch) => x@.len() != sys.len_spec(),
+    Err(TdmaCoreErr::WorkspaceTooSmall) => x@.len() == sys.len_spec()
+        && (c_prime@.len() < sys.len_spec() || d_prime@.len() < sys.len_spec()),
+    Err(TdmaCoreErr::NonFiniteInput { row }) => x@.len() == sys.len_spec()
+        && c_prime@.len() >= sys.len_spec()
+        && d_prime@.len() >= sys.len_spec()
+        && row@ < sys.len_spec(),
+    Err(TdmaCoreErr::BadPivot { row }) => x@.len() == sys.len_spec()
+        && c_prime@.len() >= sys.len_spec()
+        && d_prime@.len() >= sys.len_spec()
+        && row@ < sys.len_spec(),
+    Err(TdmaCoreErr::ForwardOverflow { row }) => x@.len() == sys.len_spec()
+        && c_prime@.len() >= sys.len_spec()
+        && d_prime@.len() >= sys.len_spec()
+        && row@ < sys.len_spec(),
+    Err(TdmaCoreErr::BackSubOverflow { row }) => x@.len() == sys.len_spec()
+        && c_prime@.len() >= sys.len_spec()
+        && d_prime@.len() >= sys.len_spec()
+        && row@ < sys.len_spec(),
+})]
+#[ensures((^x)@.len() == x@.len())]
+#[ensures((^c_prime)@.len() == c_prime@.len())]
+#[ensures((^d_prime)@.len() == d_prime@.len())]
+#[inline]
+pub fn solve_tdma_core<F: TdmaFloatOps>(
+    sys: ValidatedTdmaSlices<'_>,
+    x: &mut [f64],
+    c_prime: &mut [f64],
+    d_prime: &mut [f64],
+) -> Result<(), TdmaCoreErr> {
+    let Some(n) = validate_tdma_work_len(sys, x.len(), c_prime.len(), d_prime.len())
+    else {
+        if x.len() != sys.len() {
+            return Err(TdmaCoreErr::OutputLenMismatch);
+        }
+        return Err(TdmaCoreErr::WorkspaceTooSmall);
+    };
+    let a = sys.a();
+    let b = sys.b();
+    let c = sys.c();
+    let d = sys.d();
+    let cp = &mut c_prime[..n];
+    let dp = &mut d_prime[..n];
+
+    // Single fused pass over all four coefficient/RHS slices avoids four separate sweeps.
+    let mut k: usize = 0;
+    #[invariant(k@ <= n@)]
+    #[variant(n@ - k@)]
+    while k < n {
+        if !F::is_finite(a[k])
+            || !F::is_finite(b[k])
+            || !F::is_finite(c[k])
+            || !F::is_finite(d[k])
+        {
+            return Err(TdmaCoreErr::NonFiniteInput { row: k });
+        }
+        k += 1;
+    }
+
+    let b0 = b[0];
+    if !F::is_valid_pivot(b0) {
+        return Err(TdmaCoreErr::BadPivot { row: 0 });
+    }
+    let inv_b0 = 1.0 / b0;
+    let mut prev_cp = c[0] * inv_b0;
+    let mut prev_dp = d[0] * inv_b0;
+    if !F::is_finite(prev_cp) || !F::is_finite(prev_dp) {
+        return Err(TdmaCoreErr::ForwardOverflow { row: 0 });
+    }
+    cp[0] = prev_cp;
+    dp[0] = prev_dp;
+
+    let last = n - 1;
+    let mut k: usize = 1;
+    #[invariant(1 <= k@ && k@ <= last@)]
+    #[invariant(cp@.len() == n@ && dp@.len() == n@)]
+    #[variant(last@ - k@)]
+    while k < last {
+        let ak = a[k];
+        let denom = b[k] - ak * prev_cp;
+        if !F::is_valid_pivot(denom) {
+            return Err(TdmaCoreErr::BadPivot { row: k });
+        }
+        // One reciprocal replaces two floating-point divisions per elimination row.
+        let inv_denom = 1.0 / denom;
+        let cp_k = c[k] * inv_denom;
+        let dp_k = (d[k] - ak * prev_dp) * inv_denom;
+        if !F::is_finite(cp_k) || !F::is_finite(dp_k) {
+            return Err(TdmaCoreErr::ForwardOverflow { row: k });
+        }
+        cp[k] = cp_k;
+        dp[k] = dp_k;
+        prev_cp = cp_k;
+        prev_dp = dp_k;
+        k += 1;
+    }
+
+    let denom_last = b[last] - a[last] * prev_cp;
+    if !F::is_valid_pivot(denom_last) {
+        return Err(TdmaCoreErr::BadPivot { row: last });
+    }
+    cp[last] = 0.0;
+    let mut next_x = (d[last] - a[last] * prev_dp) / denom_last;
+    if !F::is_finite(next_x) {
+        return Err(TdmaCoreErr::ForwardOverflow { row: last });
+    }
+    dp[last] = next_x;
+    x[last] = next_x;
+
+    let mut step: usize = 0;
+    #[invariant(step@ <= last@)]
+    #[invariant(x@.len() == n@)]
+    #[variant(last@ - step@)]
+    while step < last {
+        let (i, _) = tdma_backsub_index(step, n);
+        let xi = dp[i] - cp[i] * next_x;
+        if !F::is_finite(xi) {
+            return Err(TdmaCoreErr::BackSubOverflow { row: i });
+        }
+        x[i] = xi;
+        next_x = xi;
+        step += 1;
+    }
+
+    Ok(())
+}
+
+/// Solves a pre-validated tridiagonal system `a[i]*x[i-1] + b[i]*x[i] + c[i]*x[i+1] = d[i]`
+/// into caller-supplied workspace slices `c_prime` and `d_prime`.
+///
+/// # Errors
+/// Returns `SolverErr::InvalidInput` on output/workspace mismatch or non-finite inputs, or
+/// `SolverErr::NonConverged` if any forward elimination pivot is `<= TDMA_PIVOT_EPS` or overflows.
+#[cfg(not(creusot))]
+pub fn solve_tdma_validated_f64(
+    sys: ValidatedTdmaSlices<'_>,
+    x: &mut [f64],
+    c_prime: &mut [f64],
+    d_prime: &mut [f64],
+) -> Result<(), SolverErr> {
+    match solve_tdma_core::<NativeTdmaF64>(sys, x, c_prime, d_prime) {
+        Ok(()) => Ok(()),
+        Err(TdmaCoreErr::OutputLenMismatch) => {
+            let n = sys.len();
+            Err(tdma_invalid(|| {
+                format!(
+                    "TDMA requires equal lengths >= 2 (n={n}, a={}, b={}, c={}, d={}, x={})",
+                    sys.a().len(),
+                    sys.b().len(),
+                    sys.c().len(),
+                    sys.d().len(),
+                    x.len()
+                )
+            }))
+        }
+        Err(TdmaCoreErr::WorkspaceTooSmall) => {
+            let n = sys.len();
+            Err(tdma_invalid(|| {
+                format!(
+                    "TDMA workspace too small (need {n}, c_prime={}, d_prime={})",
+                    c_prime.len(),
+                    d_prime.len()
+                )
+            }))
+        }
+        Err(TdmaCoreErr::NonFiniteInput { .. }) => Err(tdma_invalid(|| {
+            "TDMA inputs contain non-finite coefficient or RHS".to_string()
+        })),
+        Err(TdmaCoreErr::BadPivot { row: 0 }) => Err(tdma_nonconv(|| {
+            format!("TDMA zero/singular pivot at row 0: b0={}", sys.b()[0])
+        })),
+        Err(TdmaCoreErr::BadPivot { row }) => Err(tdma_nonconv(|| {
+            let denom = sys.b()[row] - sys.a()[row] * c_prime[row - 1];
+            format!("TDMA singular or non-finite pivot at row {row}: denom={denom}")
+        })),
+        Err(TdmaCoreErr::ForwardOverflow { row: 0 }) => Err(tdma_nonconv(|| {
+            "TDMA non-finite eliminated entry at row 0".to_string()
+        })),
+        Err(TdmaCoreErr::ForwardOverflow { row }) => Err(tdma_nonconv(|| {
+            format!("TDMA overflow during forward elimination at row {row}")
+        })),
+        Err(TdmaCoreErr::BackSubOverflow { row }) => Err(tdma_nonconv(|| {
+            format!("TDMA non-finite solution during back-substitution at row {row}")
+        })),
+    }
+}
+
 /// Solves tridiagonal system `a[i]*x[i-1] + b[i]*x[i] + c[i]*x[i+1] = d[i]` using Thomas (TDMA)
 /// into caller-supplied workspace slices `c_prime` and `d_prime`.
 ///
 /// # Errors
 /// Returns `SolverErr::InvalidInput` on dimension/workspace mismatch or non-finite inputs, or
 /// `SolverErr::NonConverged` if any forward elimination pivot is `<= TDMA_PIVOT_EPS` or overflows.
+///
+/// # Examples
+/// ```
+/// use atome_kernel::tdma::solve_tdma_f64;
+///
+/// let (a, b, c, d) = ([0.0, -1.0], [2.0, 2.0], [-1.0, 0.0], [1.0, 1.0]);
+/// let (mut x, mut cp, mut dp) = ([0.0; 2], [0.0; 2], [0.0; 2]);
+/// solve_tdma_f64(&a, &b, &c, &d, &mut x, &mut cp, &mut dp)?;
+/// assert!((x[0] - 1.0).abs() < 1.0e-12 && (x[1] - 1.0).abs() < 1.0e-12);
+/// # Ok::<(), atome_kernel::SolverErr>(())
+/// ```
 #[cfg(not(creusot))]
 pub fn solve_tdma_f64(
     a: &[f64],
@@ -167,8 +629,8 @@ pub fn solve_tdma_f64(
     c_prime: &mut [f64],
     d_prime: &mut [f64],
 ) -> Result<(), SolverErr> {
-    let n = b.len();
-    if !validate_tdma_dims(n, a.len(), b.len(), c.len(), d.len(), x.len()) {
+    let Some(sys) = ValidatedTdmaSlices::new(a, b, c, d) else {
+        let n = b.len();
         return Err(tdma_invalid(|| {
             format!(
                 "TDMA requires equal lengths >= 2 (n={n}, a={}, b={}, c={}, d={}, x={})",
@@ -179,73 +641,43 @@ pub fn solve_tdma_f64(
                 x.len()
             )
         }));
-    }
-    if c_prime.len() < n || d_prime.len() < n {
-        return Err(tdma_invalid(|| {
-            format!(
-                "TDMA workspace too small (need {n}, c_prime={}, d_prime={})",
-                c_prime.len(),
-                d_prime.len()
-            )
-        }));
-    }
-    if a.iter()
-        .chain(b.iter())
-        .chain(c.iter())
-        .chain(d.iter())
-        .any(|v| !v.is_finite())
-    {
-        return Err(tdma_invalid(|| {
-            "TDMA inputs contain non-finite coefficient or RHS".to_string()
-        }));
-    }
+    };
+    solve_tdma_validated_f64(sys, x, c_prime, d_prime)
+}
 
-    let b0 = b[0];
-    if !b0.is_finite() || b0.abs() <= TDMA_PIVOT_EPS {
-        return Err(tdma_nonconv(|| {
-            format!("TDMA zero/singular pivot at row 0: b0={b0}")
-        }));
-    }
-    c_prime[0] = c[0] / b0;
-    d_prime[0] = d[0] / b0;
-    if !c_prime[0].is_finite() || !d_prime[0].is_finite() {
-        return Err(tdma_nonconv(|| {
-            "TDMA non-finite eliminated entry at row 0".to_string()
-        }));
-    }
+// - tests section                                                                    - //
 
-    for k in 1..n {
-        let denom = b[k] - a[k] * c_prime[k - 1];
-        if !denom.is_finite() || denom.abs() <= TDMA_PIVOT_EPS {
-            return Err(tdma_nonconv(|| {
-                format!("TDMA singular or non-finite pivot at row {k}: denom={denom}")
-            }));
-        }
-        c_prime[k] = if k + 1 < n { c[k] / denom } else { 0.0 };
-        d_prime[k] = (d[k] - a[k] * d_prime[k - 1]) / denom;
-        if !c_prime[k].is_finite() || !d_prime[k].is_finite() {
-            return Err(tdma_nonconv(|| {
-                format!("TDMA overflow during forward elimination at row {k}")
-            }));
-        }
-    }
+#[cfg(all(test, not(creusot)))]
+mod tests {
+    use super::*;
 
-    x[n - 1] = d_prime[n - 1];
-    if !x[n - 1].is_finite() {
-        return Err(tdma_nonconv(|| {
-            "TDMA non-finite solution at outer boundary node".to_string()
-        }));
-    }
-    for step in 0..(n - 1) {
-        let (i, i_next) = tdma_backsub_index(step, n);
-        let xi = d_prime[i] - c_prime[i] * x[i_next];
-        if !xi.is_finite() {
-            return Err(tdma_nonconv(|| {
-                format!("TDMA non-finite solution during back-substitution at row {i}")
-            }));
-        }
-        x[i] = xi;
-    }
+    #[test]
+    fn validated_tdma_slices_witness_round_trip() {
+        let a = [0.0, -1.0, -1.0];
+        let b = [2.0, 2.0, 2.0];
+        let c = [-1.0, -1.0, 0.0];
+        let d = [1.0, 0.0, 1.0];
+        let sys = ValidatedTdmaSlices::new(&a, &b, &c, &d).expect("valid slices");
+        assert_eq!(sys.len(), 3);
+        assert!(!sys.is_empty());
+        assert_eq!(sys.a(), &a);
+        assert_eq!(sys.b(), &b);
+        assert_eq!(sys.c(), &c);
+        assert_eq!(sys.d(), &d);
+        assert_eq!(validate_tdma_work_len(sys, 3, 3, 4), Some(3));
+        assert_eq!(validate_tdma_work_len(sys, 2, 3, 3), None);
+        assert_eq!(validate_tdma_work_len(sys, 3, 2, 3), None);
+        assert_eq!(validate_tdma_work_len(sys, 3, 3, 2), None);
 
-    Ok(())
+        let mut x = [0.0; 3];
+        let mut cp = [0.0; 3];
+        let mut dp = [0.0; 3];
+        solve_tdma_validated_f64(sys, &mut x, &mut cp, &mut dp).expect("solve ok");
+        assert!((x[0] - 1.0).abs() < 1.0e-12);
+        assert!((x[1] - 1.0).abs() < 1.0e-12);
+        assert!((x[2] - 1.0).abs() < 1.0e-12);
+
+        assert!(ValidatedTdmaSlices::new(&[0.0], &[2.0], &[0.0], &[1.0]).is_none());
+        assert!(ValidatedTdmaSlices::new(&[0.0, -1.0], &b, &c, &d).is_none());
+    }
 }

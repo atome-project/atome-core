@@ -5,7 +5,7 @@
 //! Cells are ordered row-major as `iz * nr + ir` with exact annular volumes
 //! `pi * (r_hi^2 - r_lo^2) * dz` `[cm^3]` and orthogonal centroid-to-face distances
 //! `0.5 * dr` / `0.5 * dz` `[cm]`. Thermal expansion is computed idempotently from
-//! immutable cold-state edges while preserving per-face boundary conditions and `C4` topology.
+//! immutable cold-state edges while preserving per-face boundary conditions and face-graph topology.
 
 use std::f64::consts::PI;
 
@@ -70,6 +70,15 @@ impl RzMesh {
     ///
     /// # Errors
     /// Returns `MeshError::InvalidGeometry` if `r_edges`/`z_edges` are non-ascending or `regions` mismatches `nr * nz`.
+    ///
+    /// # Examples
+    /// ```
+    /// use atome_mesh::{BoundaryCond, GeometryEngine, RzMesh};
+    ///
+    /// let mesh = RzMesh::new(vec![0.0, 2.0], vec![0.0, 10.0], vec![0], BoundaryCond::Vacuum)?;
+    /// assert_eq!((mesh.nr(), mesh.nz(), mesh.num_cells()), (1, 1, 1));
+    /// # Ok::<(), atome_mesh::MeshError>(())
+    /// ```
     #[allow(
         clippy::needless_pass_by_value,
         reason = "ergonomic public constructor takes owned BoundaryCond matching Hex2dMesh::new"
@@ -160,7 +169,9 @@ impl RzMesh {
             }
         }
 
-        let mut faces = Vec::new();
+        let n_rad = nz * (nr + usize::from(r_edges[0] > 0.0));
+        let n_ax = nr * (nz + 1);
+        let mut faces = Vec::with_capacity(n_rad + n_ax);
         Self::append_radial_faces(r_edges, z_edges, default_bc, &mut faces);
         Self::append_axial_faces(r_edges, z_edges, default_bc, &mut faces);
         (volumes, centroids, faces)

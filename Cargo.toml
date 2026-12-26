@@ -45,7 +45,7 @@ trivial_numeric_casts = "warn"
 unreachable_pub = "warn"
 
 [workspace.lints.clippy]
-# Lint groups (matching phy-trng discipline; promoted to errors via `-D warnings`)
+# Lint groups (strict fail-closed discipline; promoted to errors via `-D warnings`)
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = 0 }
 cargo = { level = "warn", priority = 0 }
@@ -62,7 +62,7 @@ multiple_crate_versions = { level = "allow", priority = 1 }
 similar_names = { level = "allow", priority = 1 }
 many_single_char_names = { level = "allow", priority = 1 }
 
-# Fail-closed safety & complexity invariants (from phy-trng)
+# Fail-closed safety & complexity invariants
 cognitive_complexity = { level = "warn", priority = 1 }
 unwrap_used = { level = "warn", priority = 1 }
 expect_used = { level = "warn", priority = 1 }

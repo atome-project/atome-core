@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified `CSR`/`BSR` transpose invariance and reverse group sweep bounds (Milestone 3, `C7`).
+//! Creusot-verified `CSR`/`BSR` transpose invariance and reverse group sweep bounds (`C7`).
 //!
 //! Proves involution properties for reverse adjoint group indexing and `2x2` block transposes,
 //! and validates that a candidate transpose `CSR` map is sorted, in-bounds, and complete with
@@ -17,7 +17,7 @@ use crate::csr::{csr_indptr_le, csr_valid};
 #[cfg(not(creusot))]
 use crate::units::SolverErr;
 
-// - functions section                                                                - //
+// - verified contracts section                                                       - //
 
 /// Maps forward group sweep step `step in 0..n_groups` to reverse adjoint group index `G - 1 - step`.
 #[requires(n_groups@ > 0 && step@ < n_groups@)]
@@ -329,16 +329,31 @@ pub const fn transpose_block2x2_f64(b: [f64; 4]) -> [f64; 4] {
 #[cfg(not(creusot))]
 pub type CsrTransposeParts = (Vec<u32>, Vec<u32>, Vec<usize>);
 
-// - functions section                                                                - //
+// - runtime functions section                                                        - //
 
-/// Computes the CSR transpose sparsity `(t_indptr, t_indices)` and index map `perm` in
-/// `O(n_rows + n_cols + nnz * log(max_col_nnz))`, verified via Creusot-proved [`validate_csr_transpose`].
-/// Rows in the source CSR need not be sorted, provided no duplicate `(row, col)` entry exists;
-/// `t_indices` is guaranteed strictly sorted per row.
+/// Computes the CSR transpose sparsity `(t_indptr, t_indices)` and source-slot gather map
+/// `perm` in linear `O(n_rows + n_cols + nnz)` time via counting sort (reusing the `u32`
+/// column-count buffer in place as write cursors).
+///
+/// The source pattern is validated at entry by Creusot-proved [`validate_csr`], duplicate
+/// `(row, col)` entries are rejected in `O(1)` during scatter so every transposed row is
+/// strictly ascending, and debug/test builds cross-check the result with Creusot-proved
+/// [`validate_csr_transpose`]. Rows in the source CSR need not be sorted provided no
+/// duplicate `(row, col)` entry exists.
 ///
 /// # Errors
-/// Returns `SolverErr::InvalidInput` if dimensions exceed `u32::MAX - 1`, `nnz` overflows `u32`,
-/// or the source CSR fails C3/C7 validation (including duplicate `(row, col)` entries).
+/// Returns `SolverErr::InvalidInput` if dimensions exceed `u32::MAX - 1`, `nnz` overflows
+/// `u32`, the source CSR fails [`validate_csr`], or any source row contains a duplicate
+/// column index.
+///
+/// # Examples
+/// ```
+/// use atome_kernel::transpose::csr_transpose_u32_map;
+///
+/// let (t_ptr, t_idx, perm) = csr_transpose_u32_map(2, 3, &[0, 1, 2], &[2, 0])?;
+/// assert_eq!((t_ptr, t_idx, perm), (vec![0, 1, 1, 2], vec![1, 0], vec![1, 0]));
+/// # Ok::<(), atome_kernel::SolverErr>(())
+/// ```
 #[cfg(not(creusot))]
 pub fn csr_transpose_u32_map(
     n_rows: usize,
@@ -360,47 +375,51 @@ pub fn csr_transpose_u32_map(
     }
 
     let nnz = indices.len();
-    let mut counts = std::vec![0_usize; n_cols];
+    if u32::try_from(nnz).is_err() {
+        return Err(SolverErr::InvalidInput(
+            "CSR transpose nnz exceeds u32::MAX".to_string(),
+        ));
+    }
+
+    let mut counts = std::vec![0_u32; n_cols];
     for &c in indices {
         counts[crate::cast::u32_to_usize(c)] += 1;
     }
     let mut t_indptr = Vec::with_capacity(n_cols + 1);
     t_indptr.push(0_u32);
-    let mut acc = 0_usize;
-    for &cnt in &counts {
+    let mut acc = 0_u32;
+    for slot in &mut counts {
+        let cnt = *slot;
+        *slot = acc;
         acc += cnt;
-        t_indptr.push(u32::try_from(acc).map_err(|_| {
-            SolverErr::InvalidInput("CSR transpose nnz exceeds u32::MAX".to_string())
-        })?);
+        t_indptr.push(acc);
     }
 
-    let mut next_slot: Vec<usize> = t_indptr[..n_cols]
-        .iter()
-        .map(|&v| crate::cast::u32_to_usize(v))
-        .collect();
+    // Reuse `counts` in place as `u32` write cursors, avoiding a second `n_cols` allocation.
     let mut t_indices = std::vec![0_u32; nnz];
     let mut perm = std::vec![0_usize; nnz];
-    for r in 0..n_rows {
+    for (r, r_u32) in (0..n_rows).zip(0_u32..) {
         let start = crate::cast::u32_to_usize(indptr[r]);
         let end = crate::cast::u32_to_usize(indptr[r + 1]);
-        let r_u32 = crate::cast::usize_to_u32(r)?;
-        for (k, &col_u32) in indices.iter().enumerate().take(end).skip(start) {
+        for (offset, &col_u32) in indices[start..end].iter().enumerate() {
             let c = crate::cast::u32_to_usize(col_u32);
-            let dst = next_slot[c];
-            next_slot[c] += 1;
+            let dst_u32 = counts[c];
+            let dst = crate::cast::u32_to_usize(dst_u32);
+            // Rows scatter in strictly ascending `r_u32` order; a repeat of `r_u32` in column `c`
+            // is necessary and sufficient for a duplicate `(r, c)` entry in the source row.
+            if dst_u32 > t_indptr[c] && t_indices[dst - 1] == r_u32 {
+                return Err(SolverErr::InvalidInput(
+                    "CSR transpose detected duplicate (row, col) entry".to_string(),
+                ));
+            }
+            counts[c] = dst_u32 + 1;
             t_indices[dst] = r_u32;
-            perm[dst] = k;
+            perm[dst] = start + offset;
         }
     }
 
-    // Counting sort emits rows r = 0..n_rows in ascending order; ensure strict sorting per row (no duplicates)
-    if !validate_csr_transpose(
-        n_rows, n_cols, indptr, indices, &t_indptr, &t_indices, &perm,
-    ) {
-        return Err(SolverErr::InvalidInput(
-            "CSR transpose failed C7 validate_csr_transpose check (duplicate column entry or invalid CSR)"
-                .to_string(),
-        ));
-    }
+    debug_assert!(validate_csr_transpose(
+        n_rows, n_cols, indptr, indices, &t_indptr, &t_indices, &perm
+    ));
     Ok((t_indptr, t_indices, perm))
 }

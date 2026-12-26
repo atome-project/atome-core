@@ -1,9 +1,9 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 54 0 54 75 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 275 0 275 75 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
-let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 53 10 53 11
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 274 10 274 11
 
 use real.Real
 use seq.Seq
@@ -34,7 +34,7 @@ constant c : Seq.seq Real.real
 
 constant k : int
 
-function tdma_pivot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 54 0 54 75] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) (k: int) : Real.real
+function tdma_pivot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 275 0 275 75] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) (k: int) : Real.real
 
 goal vc_tdma_pivot: if k <= 0 then
     true

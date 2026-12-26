@@ -15,7 +15,7 @@ documentation = "https://docs.rs/atome-viz"
 readme = "README.md"
 keywords.workspace = true
 categories.workspace = true
-description = "Hybrid 2D Plotters, VTU/PVD 3D ParaView export, and CSV telemetry for Atome"
+description = "Pure-Rust 2D charts, vector SVG heatmaps, VTU/PVD 3D ParaView export, and CSV telemetry for Atome"
 exclude = [
   "why3find.proofs/",
   "verif/",

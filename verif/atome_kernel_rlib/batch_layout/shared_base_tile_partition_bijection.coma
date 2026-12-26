@@ -1,10 +1,10 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 341 0 341 68 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 344 0 344 68 *)
 
-let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 337 11 337 79
-let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 338 10 338 38
-let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 339 10 339 39
-let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 340 10 340 45
-let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 341 0 341 68
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 340 11 340 79
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 341 10 341 38
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 342 10 342 39
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 343 10 343 45
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 344 0 344 68
 
 use creusot.int.UInt64
 use int.ComputerDivision
@@ -20,7 +20,7 @@ constant n_lanes : int
 
 constant lane : int
 
-function shared_base_tile_partition_bijection [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 341 0 341 68] (n_lanes: int) (lane: int) : ()
+function shared_base_tile_partition_bijection [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 344 0 344 68] (n_lanes: int) (lane: int) : ()
 
 goal vc_shared_base_tile_partition_bijection: ([%#sbatch_layout] 1 <= n_lanes
     /\ n_lanes <= UInt64.t'int const_MAX_BATCH /\ 0 <= lane /\ lane < n_lanes)

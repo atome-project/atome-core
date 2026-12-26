@@ -7,18 +7,20 @@
 //! - `Hex1` and `Tri(k)` vertices are interned on an exact integer `(u, v)` triangular lattice
 //!   scaled by `k` to eliminate floating-point cracks across shared assembly interfaces.
 //! - Each `Tri(k)` hexagon emits `6 * k^2` contiguous triangles (`6` sextants of `k^2` children),
-//!   matching the `C27` coarse-mesh spatial aggregation block size.
+//!   matching the coarse-mesh spatial aggregation block size (`atome_kernel::aggregate`).
 //! - Sector `120°` domains apply exact `C_3` quotient stitching, pairing cut faces across
 //!   `R120` orbits and scaling the rotation-fixed center hex `(0, 0)` volume/faces by `1/3`.
-//! - `HexZMesh` extrudes the 2D base across `z_edges` with cell layout `iz * n2d + i2d` (`C17`).
-
-use std::collections::BTreeMap;
+//!   Quotient lookups use flat sorted `Vec` tables + binary search (single allocation,
+//!   deterministic order, zero tree-node overhead).
+//! - `HexZMesh` extrudes the 2D base across `z_edges` with cell layout `iz * n2d + i2d`
+//!   (`atome_kernel::hexgeom`).
 
 use atome_kernel::cast::{i64_to_f64, u32_to_usize, usize_to_f64, usize_to_u32};
 use atome_kernel::hexsym::{
     hex_ring_checked, hex_sector120_canonical, sector120_contains,
 };
 
+use crate::engine::{FastMap, new_fast_map};
 use crate::{
     BoundaryCond, FaceDescriptor, FaceKind, GeometryEngine, MeshError,
     PlanarExpansionBounds, VtkGeometryData, extrude_planar_geometry_3d,
@@ -52,12 +54,24 @@ pub struct AxialCoord {
 // - functions section                                                                - //
 
 /// Generates all hexagonal axial coordinates within `n_rings` (`max(|q|, |r|, |q+r|) <= n_rings`).
+///
+/// # Examples
+/// ```
+/// use atome_mesh::hex_ring_coords;
+///
+/// assert_eq!(hex_ring_coords(0).len(), 1);
+/// assert_eq!(hex_ring_coords(2).len(), 19);
+/// ```
 #[must_use]
 pub fn hex_ring_coords(n_rings: usize) -> Vec<AxialCoord> {
     let Ok(n) = i32::try_from(n_rings) else {
         return Vec::new();
     };
-    let mut coords = Vec::new();
+    let cap = n_rings
+        .saturating_mul(n_rings.saturating_add(1))
+        .saturating_mul(3)
+        .saturating_add(1);
+    let mut coords = Vec::with_capacity(cap);
     for q in -n..=n {
         let r1 = (-n).max(-q - n);
         let r2 = n.min(-q + n);
@@ -70,12 +84,32 @@ pub fn hex_ring_coords(n_rings: usize) -> Vec<AxialCoord> {
 
 /// Generates connected 120° rotational symmetry sector coordinates (`307` for `R = 17`),
 /// matching [`atome_kernel::hexgeom::hex_sector120_count`].
+///
+/// # Examples
+/// ```
+/// use atome_mesh::hex_sector120_coords;
+///
+/// assert_eq!(hex_sector120_coords(17).len(), 307);
+/// ```
 #[must_use]
 pub fn hex_sector120_coords(n_rings: usize) -> Vec<AxialCoord> {
-    hex_ring_coords(n_rings)
-        .into_iter()
-        .filter(|c| in_sector120_fundamental(c.q, c.r))
-        .collect()
+    let Ok(n) = i32::try_from(n_rings) else {
+        return Vec::new();
+    };
+    let cap = n_rings
+        .saturating_mul(n_rings.saturating_add(1))
+        .saturating_add(1);
+    let mut coords = Vec::with_capacity(cap);
+    for q in -n..=n {
+        let r1 = (-n).max(-q - n);
+        let r2 = n.min(-q + n);
+        for r in r1..=r2 {
+            if in_sector120_fundamental(q, r) {
+                coords.push(AxialCoord { q, r });
+            }
+        }
+    }
+    coords
 }
 
 /// Rounds fractional axial coordinates `(xf, yf)` to the nearest integer hex via cube-coordinate
@@ -107,14 +141,14 @@ fn cube_round_axial(xf: f64, yf: f64) -> AxialCoord {
 
 /// Returns `true` if `(q, r)` belongs to the connected 120° fundamental wedge
 /// (`r > 0 && q + r >= 0`, or center `(0, 0)`), whose 3-fold orbits `R120(q, r) = (-q - r, q)`
-/// tile the entire hexagon (Creusot `C23`). Total on `i32`.
+/// tile the entire hexagon (verified in `atome_kernel::hexsym`). Total on `i32`.
 #[must_use]
 pub fn in_sector120_fundamental(q: i32, r: i32) -> bool {
     sector120_contains(q, r)
 }
 
-/// Hexagonal ring index `max(|q|, |r|, |q + r|)` (Creusot `C23`), or `usize::MAX` for coordinates
-/// outside `|q|, |r| <= HEX_COORD_MAX`.
+/// Hexagonal ring index `max(|q|, |r|, |q + r|)` (verified in `atome_kernel::hexsym`),
+/// or `usize::MAX` for coordinates outside `|q|, |r| <= HEX_COORD_MAX`.
 #[must_use]
 pub fn hex_ring_of(q: i32, r: i32) -> usize {
     hex_ring_checked(q, r)
@@ -122,7 +156,8 @@ pub fn hex_ring_of(q: i32, r: i32) -> usize {
 }
 
 /// Canonical 120° fundamental representative `(fq, fr)` of the orbit of `(q, r)` under
-/// `R120(q, r) = (-q - r, q)` (Creusot `C23`), or `None` outside `|q|, |r| <= HEX_COORD_MAX`.
+/// `R120(q, r) = (-q - r, q)` (verified in `atome_kernel::hexsym`), or `None` outside
+/// `|q|, |r| <= HEX_COORD_MAX`.
 #[must_use]
 pub fn canonical_sector120_coord(q: i32, r: i32) -> Option<(i32, i32)> {
     hex_sector120_canonical(q, r)
@@ -132,15 +167,26 @@ pub fn canonical_sector120_coord(q: i32, r: i32) -> Option<(i32, i32)> {
 /// `v` along `60°`).
 const CORNER_DIRS: [(i64, i64); 6] = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)];
 
+/// Overflow-safe fast 2D Euclidean norm (uses `sqrt` in normal range, `hypot` on extremes).
+#[inline]
+fn dist2_fast(dx: f64, dy: f64) -> f64 {
+    let n2 = dx * dx + dy * dy;
+    if (1.0e-150..1.0e150).contains(&n2) {
+        n2.sqrt()
+    } else {
+        dx.hypot(dy)
+    }
+}
+
 /// Deduplicates a vertex at integer lattice key `(iu, iv)` (scaled by `k_i64`) and maps it to
 /// Cartesian `[x, y]` `[cm]`, preventing floating-point seam cracks between neighbors.
+#[inline]
 fn intern_lattice_point(
-    pt_map: &mut BTreeMap<(i64, i64), u32>,
+    pt_map: &mut FastMap<(i64, i64), u32>,
     points_2d: &mut Vec<[f64; 2]>,
     key: (i64, i64),
-    side: f64,
-    pitch_cm: f64,
-    k_i64: i64,
+    side_inv_k: f64,
+    half_pitch_inv_k: f64,
 ) -> Result<u32, MeshError> {
     if let Some(&idx) = pt_map.get(&key) {
         return Ok(idx);
@@ -148,9 +194,10 @@ fn intern_lattice_point(
     let idx = u32::try_from(points_2d.len()).map_err(|_| {
         MeshError::InvalidGeometry("hex lattice vertex count exceeds u32".to_string())
     })?;
-    let kf = i64_to_f64(k_i64);
-    let x = side * (i64_to_f64(key.0) + 0.5 * i64_to_f64(key.1)) / kf;
-    let y = 0.5 * pitch_cm * i64_to_f64(key.1) / kf;
+    let u = i64_to_f64(key.0);
+    let v = i64_to_f64(key.1);
+    let x = side_inv_k * (u + 0.5 * v);
+    let y = half_pitch_inv_k * v;
     points_2d.push([x, y]);
     pt_map.insert(key, idx);
     Ok(idx)
@@ -194,7 +241,7 @@ type HexCellBuild = (
 );
 
 /// Maps sub-triangle centroid keys `(su, sv)` to cell indices plus the central `(0, 0)` hex range.
-type TriQuotientMaps = (BTreeMap<(i64, i64), usize>, Option<(usize, usize)>);
+type TriQuotientMaps = (Vec<((i64, i64), usize)>, Option<(usize, usize)>);
 
 /// Assembled 2D face descriptors paired with immutable cold-reference metrics for expansion.
 struct HexFaceBuild {
@@ -231,7 +278,7 @@ impl Hex2dMesh {
             axial_buckling_sq,
         )?;
 
-        let (points_2d, cell_vertices, regions, volumes, centroids, cell_d_norm) =
+        let (mut points_2d, cell_vertices, regions, volumes, centroids, cell_d_norm) =
             Self::build_hex2d_cells(
                 coords,
                 hex_regions,
@@ -241,6 +288,7 @@ impl Hex2dMesh {
                 cells_per_hex,
                 verts_per_cell,
             )?;
+        points_2d.shrink_to_fit();
 
         let face_build = Self::build_hex2d_faces(
             &points_2d,
@@ -249,6 +297,7 @@ impl Hex2dMesh {
             &cell_d_norm,
             &default_bc,
         )?;
+        drop(cell_d_norm);
 
         let mesh = Self {
             subdivision,
@@ -348,14 +397,18 @@ impl Hex2dMesh {
         k_sub: usize,
     ) -> Result<TriQuotientMaps, MeshError> {
         let cph = self.cells_per_hex;
-        let mut tri_key_to_cell: BTreeMap<(i64, i64), usize> = BTreeMap::new();
+        let mut tri_key_to_cell: Vec<((i64, i64), usize)> =
+            Vec::with_capacity(self.centroids.len());
         for (c, cen) in self.centroids.iter().enumerate() {
             let (_, key) = self.tri_lattice_coords(k_sub, cen[0], cen[1]);
-            if tri_key_to_cell.insert(key, c).is_some() {
-                return Err(MeshError::InvalidGeometry(format!(
-                    "duplicate Tri({k_sub}) centroid key {key:?}"
-                )));
-            }
+            tri_key_to_cell.push((key, c));
+        }
+        tri_key_to_cell.sort_unstable_by_key(|&(key, _)| key);
+        if let Some(dup) = tri_key_to_cell.windows(2).find(|w| w[0].0 == w[1].0) {
+            return Err(MeshError::InvalidGeometry(format!(
+                "duplicate Tri({k_sub}) centroid key {:?}",
+                dup[0].0
+            )));
         }
         let n_hex = self.centroids.len() / cph;
         let inv_cph = 1.0 / usize_to_f64(cph);
@@ -385,7 +438,7 @@ impl Hex2dMesh {
         f_idx: usize,
         target: usize,
         in_center: bool,
-        pair_to_face: &mut BTreeMap<(usize, usize), usize>,
+        pair_to_face: &mut FastMap<(usize, usize), usize>,
         keep: &mut [bool],
         add_areas: &mut Vec<(usize, f64)>,
     ) {
@@ -449,7 +502,8 @@ impl Hex2dMesh {
             }
         }
 
-        let mut pair_to_face: BTreeMap<(usize, usize), usize> = BTreeMap::new();
+        let mut pair_to_face: FastMap<(usize, usize), usize> =
+            new_fast_map(self.faces.len());
         for (idx, f) in self.faces.iter().enumerate() {
             if let FaceKind::Interior { neighbor, .. } = f.kind {
                 pair_to_face.insert((f.owner.min(neighbor), f.owner.max(neighbor)), idx);
@@ -483,16 +537,18 @@ impl Hex2dMesh {
                 let r2 = (nbr_qr.1, -nbr_qr.0 - nbr_qr.1);
                 if !in_sector120_fundamental(r2.0, r2.1) {
                     return Err(MeshError::InvalidGeometry(
-                        "Tri(k) C23 sector canonical rotation failed".to_string(),
+                        "Tri(k) sector120 canonical rotation failed".to_string(),
                     ));
                 }
                 (sv, -su - sv)
             };
-            let Some(&target) = tri_key_to_cell.get(&canon_key) else {
+            let Ok(pos) = tri_key_to_cell.binary_search_by_key(&canon_key, |&(k, _)| k)
+            else {
                 return Err(MeshError::InvalidGeometry(format!(
                     "Tri({k_sub}) sector120 periodic partner {canon_key:?} missing"
                 )));
             };
+            let target = tri_key_to_cell[pos].1;
             let in_center =
                 center_range.is_some_and(|(cs, ce)| (cs..ce).contains(&owner));
             self.link_tri_cut_face(
@@ -549,21 +605,33 @@ impl Hex2dMesh {
             let a = cube_round_axial(qf, rf);
             (a.q, a.r)
         };
-        let mut qr_to_cell: BTreeMap<(i32, i32), usize> = BTreeMap::new();
+        // Flat sorted `(q, r) -> cell` and `(owner, neighbor) -> face` tables avoid per-node
+        // BTreeMap allocations while preserving O(log N) lookup and deterministic ordering.
+        let mut qr_to_cell: Vec<((i32, i32), usize)> =
+            Vec::with_capacity(self.centroids.len());
         for (c, cen) in self.centroids.iter().enumerate() {
-            qr_to_cell.insert(to_axial(cen[0], cen[1]), c);
+            qr_to_cell.push((to_axial(cen[0], cen[1]), c));
         }
-        let center_cell = qr_to_cell.get(&(0, 0)).copied();
+        qr_to_cell.sort_unstable_by_key(|&(qr, _)| qr);
+        let lookup_qr = |key: (i32, i32)| -> Option<usize> {
+            qr_to_cell
+                .binary_search_by_key(&key, |&(qr, _)| qr)
+                .ok()
+                .map(|i| qr_to_cell[i].1)
+        };
+        let center_cell = lookup_qr((0, 0));
         if let Some(cc) = center_cell {
             self.volumes[cc] /= 3.0;
             self.cold_volumes[cc] /= 3.0;
         }
-        let mut pair_to_face: BTreeMap<(usize, usize), usize> = BTreeMap::new();
+        let mut pair_to_face: Vec<((usize, usize), usize)> =
+            Vec::with_capacity(self.faces.len());
         for (idx, f) in self.faces.iter().enumerate() {
             if let FaceKind::Interior { neighbor, .. } = f.kind {
-                pair_to_face.insert((f.owner.min(neighbor), f.owner.max(neighbor)), idx);
+                pair_to_face.push(((f.owner.min(neighbor), f.owner.max(neighbor)), idx));
             }
         }
+        pair_to_face.sort_unstable_by_key(|&(p, _)| p);
         let mut keep = vec![true; self.faces.len()];
         let mut double_area_faces = Vec::new();
         for (f_idx, keep_flag) in keep.iter_mut().enumerate() {
@@ -588,17 +656,19 @@ impl Hex2dMesh {
             }
             let Some(canon) = canonical_sector120_coord(nbr.0, nbr.1) else {
                 return Err(MeshError::InvalidGeometry(
-                    "C23 sector canonical lookup failed".to_string(),
+                    "sector120 canonical coordinate lookup failed".to_string(),
                 ));
             };
-            let Some(&target) = qr_to_cell.get(&canon) else {
+            let Some(target) = lookup_qr(canon) else {
                 return Err(MeshError::InvalidGeometry(format!(
                     "sector120 periodic partner {canon:?} missing"
                 )));
             };
             if owner < target {
-                if let Some(&existing_idx) = pair_to_face.get(&(owner, target)) {
-                    double_area_faces.push(existing_idx);
+                if let Ok(pos) =
+                    pair_to_face.binary_search_by_key(&(owner, target), |&(p, _)| p)
+                {
+                    double_area_faces.push(pair_to_face[pos].1);
                     *keep_flag = false;
                 } else {
                     let d_own = self.faces[f_idx].d_owner_cm;
@@ -653,14 +723,13 @@ impl Hex2dMesh {
                 "axial_buckling_sq must be finite and >= 0.0".to_string(),
             ));
         }
-        let mut seen_coords = BTreeMap::new();
-        for (i, &c) in coords.iter().enumerate() {
-            if seen_coords.insert(c, i).is_some() {
-                return Err(MeshError::InvalidGeometry(format!(
-                    "duplicate AxialCoord ({}, {})",
-                    c.q, c.r
-                )));
-            }
+        let mut seen_coords: Vec<AxialCoord> = coords.to_vec();
+        seen_coords.sort_unstable();
+        if let Some(dup) = seen_coords.windows(2).find(|w| w[0] == w[1]) {
+            return Err(MeshError::InvalidGeometry(format!(
+                "duplicate AxialCoord ({}, {})",
+                dup[0].q, dup[0].r
+            )));
         }
         match subdivision {
             HexSubdivision::Hex1 => Ok((1_usize, 1_usize, 6_usize)),
@@ -707,14 +776,25 @@ impl Hex2dMesh {
             MeshError::InvalidGeometry("hex total cell count overflow".to_string())
         })?;
 
-        let mut pt_map: BTreeMap<(i64, i64), u32> = BTreeMap::new();
-        let mut points_2d: Vec<[f64; 2]> = Vec::new();
+        let inv_k = 1.0 / i64_to_f64(k_i64);
+        let side_inv_k = side * inv_k;
+        let half_pitch_inv_k = 0.5 * pitch_cm * inv_k;
+        let est_pts = total_cells.min(coords.len().saturating_mul(cells_per_hex));
+        let mut pt_map: FastMap<(i64, i64), u32> = new_fast_map(est_pts);
+        let mut points_2d: Vec<[f64; 2]> = Vec::with_capacity(est_pts);
         let mut cell_vertices: Vec<u32> =
             Vec::with_capacity(total_cells * verts_per_cell);
         let mut regions: Vec<usize> = Vec::with_capacity(total_cells);
         let mut volumes: Vec<f64> = Vec::with_capacity(total_cells);
         let mut centroids: Vec<[f64; 3]> = Vec::with_capacity(total_cells);
         let mut cell_d_norm: Vec<f64> = Vec::with_capacity(total_cells);
+        // Reuse one flat `(k_sub + 1)^2` index grid across all assemblies and sextants.
+        let tri_stride = k_sub + 1;
+        let mut tri_grid: Vec<u32> = if matches!(subdivision, HexSubdivision::Tri(_)) {
+            vec![0_u32; tri_stride * tri_stride]
+        } else {
+            Vec::new()
+        };
 
         for (h_idx, &coord) in coords.iter().enumerate() {
             let qi = i64::from(coord.q);
@@ -738,9 +818,8 @@ impl Hex2dMesh {
                             &mut pt_map,
                             &mut points_2d,
                             key,
-                            side,
-                            pitch_cm,
-                            k_i64,
+                            side_inv_k,
+                            half_pitch_inv_k,
                         )?;
                         cell_vertices.push(v_idx);
                     }
@@ -756,15 +835,14 @@ impl Hex2dMesh {
                     for m in 0..6 {
                         let d1 = CORNER_DIRS[m];
                         let d2 = CORNER_DIRS[(m + 1) % 6];
-                        let mut grid = vec![vec![0_u32; k + 1]; k + 1];
-                        for (a, row) in grid.iter_mut().enumerate().take(k + 1) {
+                        for a in 0..=k {
                             let ai = i64::try_from(a).map_err(|_| {
                                 MeshError::InvalidGeometry(
                                     "tri index overflow".to_string(),
                                 )
                             })?;
-                            for (b, slot) in row.iter_mut().enumerate().take((k - a) + 1)
-                            {
+                            let row_off = a * tri_stride;
+                            for b in 0..=(k - a) {
                                 let bi = i64::try_from(b).map_err(|_| {
                                     MeshError::InvalidGeometry(
                                         "tri index overflow".to_string(),
@@ -774,13 +852,12 @@ impl Hex2dMesh {
                                     iu_c + ai * d1.0 + bi * d2.0,
                                     iv_c + ai * d1.1 + bi * d2.1,
                                 );
-                                *slot = intern_lattice_point(
+                                tri_grid[row_off + b] = intern_lattice_point(
                                     &mut pt_map,
                                     &mut points_2d,
                                     key,
-                                    side,
-                                    pitch_cm,
-                                    k_i64,
+                                    side_inv_k,
+                                    half_pitch_inv_k,
                                 )?;
                             }
                         }
@@ -800,16 +877,17 @@ impl Hex2dMesh {
                             cell_d_norm.push(d_tri);
                         };
                         // Each sextant emits k^2 contiguous triangles (upward + downward pairs)
-                        // with consistent CCW winding so `C27` CMFD blocks align with hex layers.
+                        // with consistent CCW winding so coarse-mesh blocks align with hex layers.
                         for a in 0..k {
+                            let row_a = a * tri_stride;
+                            let row_next = (a + 1) * tri_stride;
                             for b in 0..(k - a) {
-                                push_tri(grid[a][b], grid[a + 1][b], grid[a][b + 1]);
+                                let g_ab = tri_grid[row_a + b];
+                                let g_a1b = tri_grid[row_next + b];
+                                let g_ab1 = tri_grid[row_a + b + 1];
+                                push_tri(g_ab, g_a1b, g_ab1);
                                 if a + b + 2 <= k {
-                                    push_tri(
-                                        grid[a + 1][b],
-                                        grid[a + 1][b + 1],
-                                        grid[a][b + 1],
-                                    );
+                                    push_tri(g_a1b, tri_grid[row_next + b + 1], g_ab1);
                                 }
                             }
                         }
@@ -836,47 +914,56 @@ impl Hex2dMesh {
         cell_d_norm: &[f64],
         default_bc: &BoundaryCond,
     ) -> Result<HexFaceBuild, MeshError> {
-        enum EdgeInc {
-            One(usize),
-            Two(usize, usize),
-            Overflow(usize),
-        }
-        let mut edge_map: BTreeMap<(usize, usize), EdgeInc> = BTreeMap::new();
+        let mut edges: Vec<(u64, u32)> = Vec::with_capacity(cell_vertices.len());
         for (cell_id, verts) in cell_vertices.chunks_exact(verts_per_cell).enumerate() {
+            let cid = usize_to_u32(cell_id)?;
             for e in 0..verts_per_cell {
-                let u = u32_to_usize(verts[e]);
-                let v = u32_to_usize(verts[(e + 1) % verts_per_cell]);
-                let key = if u < v { (u, v) } else { (v, u) };
-                edge_map
-                    .entry(key)
-                    .and_modify(|inc| {
-                        *inc = match *inc {
-                            EdgeInc::One(a) => EdgeInc::Two(a, cell_id),
-                            EdgeInc::Two(_, _) => EdgeInc::Overflow(3),
-                            EdgeInc::Overflow(n) => EdgeInc::Overflow(n + 1),
-                        };
-                    })
-                    .or_insert(EdgeInc::One(cell_id));
+                let u = verts[e];
+                let v = verts[(e + 1) % verts_per_cell];
+                let (lo, hi) = if u < v { (u, v) } else { (v, u) };
+                edges.push(((u64::from(lo) << 32) | u64::from(hi), cid));
             }
         }
+        edges.sort_unstable();
 
-        let mut faces = Vec::with_capacity(edge_map.len());
-        let mut cold_face_areas = Vec::with_capacity(edge_map.len());
-        let mut cold_face_d_owner = Vec::with_capacity(edge_map.len());
-        let mut cold_face_d_neighbor = Vec::with_capacity(edge_map.len());
-        let mut cold_face_centers = Vec::with_capacity(edge_map.len());
+        // Count unique undirected edges once so every output Vec allocates exact capacity.
+        let mut n_faces = 0_usize;
+        let mut k = 0_usize;
+        while k < edges.len() {
+            let key = edges[k].0;
+            k += 1;
+            while k < edges.len() && edges[k].0 == key {
+                k += 1;
+            }
+            n_faces += 1;
+        }
+        let mut faces = Vec::with_capacity(n_faces);
+        let mut cold_face_areas = Vec::with_capacity(n_faces);
+        let mut cold_face_d_owner = Vec::with_capacity(n_faces);
+        let mut cold_face_d_neighbor = Vec::with_capacity(n_faces);
+        let mut cold_face_centers = Vec::with_capacity(n_faces);
 
-        for ((u, v), inc) in edge_map {
+        let mut i = 0_usize;
+        while i < edges.len() {
+            let (key, owner_u32) = edges[i];
+            let mut j = i + 1;
+            while j < edges.len() && edges[j].0 == key {
+                j += 1;
+            }
+            let count = j - i;
+            let owner = u32_to_usize(owner_u32);
+            let u = u32_to_usize(u32::try_from(key >> 32).unwrap_or(0));
+            let v = u32_to_usize(u32::try_from(key & 0xffff_ffff).unwrap_or(0));
             let pu = points_2d[u];
             let pv = points_2d[v];
-            let area = (pv[0] - pu[0]).hypot(pv[1] - pu[1]);
+            let area = dist2_fast(pv[0] - pu[0], pv[1] - pu[1]);
             let center = [
                 f64::midpoint(pu[0], pv[0]),
                 f64::midpoint(pu[1], pv[1]),
                 0.0,
             ];
-            match inc {
-                EdgeInc::One(owner) => {
+            match count {
+                1 => {
                     let d_own = cell_d_norm[owner];
                     faces.push(FaceDescriptor {
                         owner,
@@ -890,7 +977,8 @@ impl Hex2dMesh {
                     cold_face_d_neighbor.push(None);
                     cold_face_centers.push(center);
                 }
-                EdgeInc::Two(owner, neighbor) => {
+                2 => {
+                    let neighbor = u32_to_usize(edges[i + 1].1);
                     let d_own = cell_d_norm[owner];
                     let d_nei = cell_d_norm[neighbor];
                     faces.push(FaceDescriptor {
@@ -908,12 +996,13 @@ impl Hex2dMesh {
                     cold_face_d_neighbor.push(Some(d_nei));
                     cold_face_centers.push(center);
                 }
-                EdgeInc::Overflow(count) => {
+                _ => {
                     return Err(MeshError::InvalidGeometry(format!(
                         "non-manifold hex edge ({u}, {v}) shared by {count} cells"
                     )));
                 }
             }
+            i = j;
         }
         Ok(HexFaceBuild {
             faces,

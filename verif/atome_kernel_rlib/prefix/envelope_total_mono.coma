@@ -1,20 +1,20 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 181 0 181 61 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 180 0 180 61 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
-let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 180 10 180 15
-let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 177 11 177 47
-let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 178 11 178 11
-let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 179 10 179 70
-let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 164 10 164 11
-let%span sprefix'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 167 8 171 9
+let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 179 10 179 15
+let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 176 11 176 47
+let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 177 11 177 11
+let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 178 10 178 70
+let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 163 10 163 11
+let%span sprefix'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 166 8 170 9
 
 use creusot.int.UInt64
 use seq.Seq
 use int.Int
 
-function envelope_total_int [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 165 0 165 59] (first: Seq.seq UInt64.t) (k: int) : int
+function envelope_total_int [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 164 0 164 59] (first: Seq.seq UInt64.t) (k: int) : int
 
 axiom envelope_total_int_def:
   forall first: Seq.seq UInt64.t, k: int [envelope_total_int first k]. envelope_total_int first k
@@ -47,7 +47,7 @@ constant a : int
 
 constant b : int
 
-function envelope_total_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 181 0 181 61] (first: Seq.seq UInt64.t) (a: int) (b: int) : ()
+function envelope_total_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 180 0 180 61] (first: Seq.seq UInt64.t) (a: int) (b: int) : ()
 
 goal vc_envelope_total_mono: ([%#sprefix'0] 0 <= a /\ a <= b /\ b <= Seq.length first)
   -> ([%#sprefix'1] forall i: int. 0 <= i /\ i < b -> UInt64.t'int (Seq.get first i) <= i)

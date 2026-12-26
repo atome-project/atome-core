@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified strict lower/upper row splits of diagonal-free sparse patterns (Milestone 7
-//! preparation, C18).
+//! Creusot-verified strict lower/upper row splits of diagonal-free sparse patterns (`C18`).
 //!
 //! Scope: `C18` proves that [`validate_strict_split`] is equivalent to `strict_split_valid`: a
 //! square CSR pattern whose every row `r` is split at `mid[r]` into columns `< r`
 //! (`indptr[r]..mid[r]`) and columns `> r` (`mid[r]..indptr[r + 1]`), with no diagonal entry.
 //! This is the layout the compact `SP3` `SpMV` streams in lower / diagonal / upper order and the
-//! strictly-lower structure of the `IC(0)` factor sweeps (with `mid[r] = indptr[r + 1]`); the
-//! M8b GPU triangular solves are scheduled from the same validated structure.
+//! strictly-lower structure of the `IC(0)` factor sweeps (with `mid[r] = indptr[r + 1]`); GPU
+//! triangular solves are scheduled from the same validated structure.
 
 use creusot_std::prelude::*;
 

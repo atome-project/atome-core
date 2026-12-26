@@ -1,0 +1,651 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 117 0 122 45 *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span sslice'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 155 20 155 37
+let%span sslice'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 160 20 160 37
+let%span sslice'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 165 20 165 20
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 97 22 97 41
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 98 22 98 22
+let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span svec'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 201 19 201 38
+let%span svec'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 202 18 202 46
+let%span svec'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 191 19 191 38
+let%span svec'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 192 18 192 46
+let%span svec'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 193 18 193 49
+let%span svec'7 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 194 18 194 54
+let%span svec'8 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 195 18 195 47
+let%span svec'9 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 208 18 208 34
+let%span svec'10 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 44 20 44 29
+let%span sbsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 25 8 25 8
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 197 11 197 53
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 198 11 198 42
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 199 10 199 34
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 200 10 200 15
+let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 187 8 191 84
+let%span ssparse_adjoint = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 123 14 123 27
+let%span ssparse_adjoint'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 124 18 124 26
+let%span ssparse_adjoint'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 129 43 129 50
+let%span ssparse_adjoint'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 130 23 130 24
+let%span ssparse_adjoint'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 133 14 133 23
+let%span ssparse_adjoint'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 132 16 132 40
+let%span ssparse_adjoint'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 131 16 131 26
+let%span ssparse_adjoint'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 135 16 135 26
+let%span ssparse_adjoint'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 136 17 136 20
+let%span ssparse_adjoint'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 139 14 139 17
+let%span ssparse_adjoint'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 139 21 139 22
+let%span ssparse_adjoint'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 139 8 139 22
+let%span ssparse_adjoint'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 140 13 140 14
+let%span ssparse_adjoint'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 140 8 140 14
+let%span ssparse_adjoint'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 143 59 143 60
+let%span ssparse_adjoint'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 143 50 143 60
+let%span ssparse_adjoint'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 143 43 143 48
+let%span ssparse_adjoint'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 144 46 144 53
+let%span ssparse_adjoint'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 145 25 145 26
+let%span ssparse_adjoint'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 146 23 146 24
+let%span ssparse_adjoint'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 151 14 151 26
+let%span ssparse_adjoint'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 150 16 150 32
+let%span ssparse_adjoint'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 149 16 149 43
+let%span ssparse_adjoint'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 148 16 148 46
+let%span ssparse_adjoint'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 147 16 147 29
+let%span ssparse_adjoint'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 153 17 153 20
+let%span ssparse_adjoint'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 154 24 154 27
+let%span ssparse_adjoint'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 155 17 155 30
+let%span ssparse_adjoint'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 158 8 158 18
+let%span ssparse_adjoint'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 159 21 159 22
+let%span ssparse_adjoint'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 159 17 159 22
+let%span ssparse_adjoint'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 159 16 159 23
+let%span ssparse_adjoint'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 160 13 160 14
+let%span ssparse_adjoint'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 160 8 160 14
+let%span ssparse_adjoint'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 163 44 163 49
+let%span ssparse_adjoint'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 164 41 164 48
+let%span ssparse_adjoint'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 165 23 165 24
+let%span ssparse_adjoint'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 171 14 171 26
+let%span ssparse_adjoint'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 170 16 170 46
+let%span ssparse_adjoint'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 169 16 169 43
+let%span ssparse_adjoint'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 168 16 168 35
+let%span ssparse_adjoint'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 167 16 167 40
+let%span ssparse_adjoint'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 166 16 166 29
+let%span ssparse_adjoint'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 174 20 174 29
+let%span ssparse_adjoint'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 175 29 175 30
+let%span ssparse_adjoint'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 175 25 175 30
+let%span ssparse_adjoint'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 175 18 175 31
+let%span ssparse_adjoint'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 182 18 182 29
+let%span ssparse_adjoint'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 181 20 181 50
+let%span ssparse_adjoint'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 180 20 180 47
+let%span ssparse_adjoint'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 179 20 179 39
+let%span ssparse_adjoint'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 178 20 178 44
+let%span ssparse_adjoint'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 177 20 177 50
+let%span ssparse_adjoint'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 184 22 184 34
+let%span ssparse_adjoint'53 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 185 31 185 36
+let%span ssparse_adjoint'54 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 189 21 189 26
+let%span ssparse_adjoint'55 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 189 35 189 36
+let%span ssparse_adjoint'56 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 189 12 189 36
+let%span ssparse_adjoint'57 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 190 21 190 26
+let%span ssparse_adjoint'58 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 191 16 191 21
+let%span ssparse_adjoint'59 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 192 19 192 20
+let%span ssparse_adjoint'60 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 192 12 192 20
+let%span ssparse_adjoint'61 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 194 13 194 14
+let%span ssparse_adjoint'62 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 194 8 194 14
+let%span ssparse_adjoint'63 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 198 41 198 50
+let%span ssparse_adjoint'64 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 198 52 198 62
+let%span ssparse_adjoint'65 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 198 64 198 69
+let%span ssparse_adjoint'66 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 197 8 199 5
+let%span ssparse_adjoint'67 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 104 11 104 53
+let%span ssparse_adjoint'68 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 105 11 105 57
+let%span ssparse_adjoint'69 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 106 10 110 1
+let%span ssparse_adjoint'70 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 83 11 83 30
+let%span ssparse_adjoint'71 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 84 11 84 30
+let%span ssparse_adjoint'72 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 85 10 85 106
+let%span stranspose = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 115 8 120 89
+let%span stranspose'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 55 8 56 64
+let%span stranspose'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 72 8 72 8
+let%span stranspose'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 92 8 92 8
+
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use int.Int
+
+let len_u32 (self: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+type t_Vec_u32_Global
+
+type t_Vec_usize_Global
+
+type tup3_Vec_u32_Global_Vec_u32_Global_Vec_usize_Global = {
+  f0: t_Vec_u32_Global;
+  f1: t_Vec_u32_Global;
+  f2: t_Vec_usize_Global }
+
+type t_Option_tup3_Vec_u32_Global_Vec_u32_Global_Vec_usize_Global =
+  | None
+  | Some tup3_Vec_u32_Global_Vec_u32_Global_Vec_usize_Global
+
+constant const_MAX'0: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_usize_Global (self: t_Vec_usize_Global) : Seq.seq UInt64.t
+
+axiom view_Vec_usize_Global_spec:
+  forall self: t_Vec_usize_Global [view_Vec_usize_Global self]. [%#svec'1] Seq.length (view_Vec_usize_Global self)
+    <= UInt64.t'int const_MAX'0
+
+function index_Vec_usize_Global [@inline:trivial] (self: t_Vec_usize_Global) (ix: int) : UInt64.t =
+  [%#svec'10] Seq.get (view_Vec_usize_Global self) ix
+
+meta "rewrite_def" function index_Vec_usize_Global
+
+predicate postcondition_clone (self: ()) (args: UInt64.t) (result: UInt64.t) =
+  let self'0 = args in [%#snum] result = self'0
+
+meta "rewrite_def" predicate postcondition_clone
+
+let clone_usize (self: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+let from_elem_usize (elem: UInt64.t) (n: UInt64.t) (return (x: t_Vec_usize_Global)) = any
+  [ return (result: t_Vec_usize_Global) ->
+  {[@stop_split] [@expl:from_elem_usize ensures] ([@stop_split] [@expl:from_elem ensures #0] [%#svec] Seq.length (view_Vec_usize_Global result)
+      = UInt64.t'int n)
+    /\ ([@stop_split] [@expl:from_elem ensures #1] [%#svec'0] forall i: int. 0 <= i /\ i < UInt64.t'int n
+      -> index_Vec_usize_Global result i = elem \/ postcondition_clone () elem (index_Vec_usize_Global result i))}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate in_bounds_usize [@inline:trivial] (self: UInt64.t) (seq: Seq.seq UInt64.t) =
+  [%#sslice'0] UInt64.t'int self < Seq.length seq
+
+meta "rewrite_def" predicate in_bounds_usize
+
+predicate has_value_usize [@inline:trivial] (self: UInt64.t) (seq: Seq.seq UInt64.t) (out: UInt64.t) =
+  [%#sslice'1] Seq.get seq (UInt64.t'int self) = out
+
+meta "rewrite_def" predicate has_value_usize
+
+let index_Vec_usize_Global'0 (self: t_Vec_usize_Global) (index: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:index requires] [%#svec'2] in_bounds_usize index (view_Vec_usize_Global self)}
+  any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:index ensures] [%#svec'3] has_value_usize index (view_Vec_usize_Global self) result}
+    (! return {result}) ]
+
+predicate resolve_elswhere_usize [@inline:trivial] (self: UInt64.t) (old': Seq.seq UInt64.t) (fin: Seq.seq UInt64.t) =
+  [%#sslice'2] forall i: int. 0 <= i /\ i <> UInt64.t'int self /\ i < Seq.length old' -> Seq.get old' i = Seq.get fin i
+
+meta "rewrite_def" predicate resolve_elswhere_usize
+
+let index_mut_Vec_usize_Global (self: MutBorrow.t t_Vec_usize_Global) (index: UInt64.t)
+  (return (x: MutBorrow.t UInt64.t)) =
+{[@stop_split] [@expl:index_mut requires] [%#svec'4] in_bounds_usize index (view_Vec_usize_Global self.current)}
+  any
+  [ return (result: MutBorrow.t UInt64.t) ->
+  {[@stop_split] [@expl:index_mut_Vec_usize_Global ensures] ([@stop_split] [@expl:index_mut ensures #0] [%#svec'5] has_value_usize index (view_Vec_usize_Global self.current) result.current)
+    /\ ([@stop_split] [@expl:index_mut ensures #1] [%#svec'6] has_value_usize index (view_Vec_usize_Global self.final) result.final)
+    /\ ([@stop_split] [@expl:index_mut ensures #2] [%#svec'7] resolve_elswhere_usize index (view_Vec_usize_Global self.current) (view_Vec_usize_Global self.final))
+    /\ ([@stop_split] [@expl:index_mut ensures #3] [%#svec'8] Seq.length (view_Vec_usize_Global self.final)
+    = Seq.length (view_Vec_usize_Global self.current))}
+    (! return {result}) ]
+
+predicate resolve_refmut_usize [@inline:trivial] (_1: MutBorrow.t UInt64.t) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_usize
+
+function view_Vec_u32_Global (self: t_Vec_u32_Global) : Seq.seq UInt32.t
+
+axiom view_Vec_u32_Global_spec:
+  forall self: t_Vec_u32_Global [view_Vec_u32_Global self]. [%#svec'1] Seq.length (view_Vec_u32_Global self)
+    <= UInt64.t'int const_MAX'0
+
+function index_Vec_u32_Global [@inline:trivial] (self: t_Vec_u32_Global) (ix: int) : UInt32.t =
+  [%#svec'10] Seq.get (view_Vec_u32_Global self) ix
+
+meta "rewrite_def" function index_Vec_u32_Global
+
+predicate postcondition_clone'0 (self: ()) (args: UInt32.t) (result: UInt32.t) =
+  let self'0 = args in [%#snum'0] result = self'0
+
+meta "rewrite_def" predicate postcondition_clone'0
+
+let clone_u32 (self: UInt32.t) (return (x: UInt32.t)) = any
+  [ return (result: UInt32.t) -> {[@stop_split] [@expl:clone ensures] [%#snum'0] result = self} (! return {result}) ]
+
+let from_elem_u32 (elem: UInt32.t) (n: UInt64.t) (return (x: t_Vec_u32_Global)) = any
+  [ return (result: t_Vec_u32_Global) ->
+  {[@stop_split] [@expl:from_elem_u32 ensures] ([@stop_split] [@expl:from_elem ensures #0] [%#svec] Seq.length (view_Vec_u32_Global result)
+      = UInt64.t'int n)
+    /\ ([@stop_split] [@expl:from_elem ensures #1] [%#svec'0] forall i: int. 0 <= i /\ i < UInt64.t'int n
+      -> index_Vec_u32_Global result i = elem \/ postcondition_clone'0 () elem (index_Vec_u32_Global result i))}
+    (! return {result}) ]
+
+predicate in_bounds_usize'0 [@inline:trivial] (self: UInt64.t) (seq: Seq.seq UInt32.t) =
+  [%#sslice'0] UInt64.t'int self < Seq.length seq
+
+meta "rewrite_def" predicate in_bounds_usize'0
+
+predicate has_value_usize'0 [@inline:trivial] (self: UInt64.t) (seq: Seq.seq UInt32.t) (out: UInt32.t) =
+  [%#sslice'1] Seq.get seq (UInt64.t'int self) = out
+
+meta "rewrite_def" predicate has_value_usize'0
+
+predicate resolve_elswhere_usize'0 [@inline:trivial] (self: UInt64.t) (old': Seq.seq UInt32.t) (fin: Seq.seq UInt32.t) =
+  [%#sslice'2] forall i: int. 0 <= i /\ i <> UInt64.t'int self /\ i < Seq.length old' -> Seq.get old' i = Seq.get fin i
+
+meta "rewrite_def" predicate resolve_elswhere_usize'0
+
+let index_mut_Vec_u32_Global (self: MutBorrow.t t_Vec_u32_Global) (index: UInt64.t) (return (x: MutBorrow.t UInt32.t)) =
+{[@stop_split] [@expl:index_mut requires] [%#svec'4] in_bounds_usize'0 index (view_Vec_u32_Global self.current)}
+  any
+  [ return (result: MutBorrow.t UInt32.t) ->
+  {[@stop_split] [@expl:index_mut_Vec_u32_Global ensures] ([@stop_split] [@expl:index_mut ensures #0] [%#svec'5] has_value_usize'0 index (view_Vec_u32_Global self.current) result.current)
+    /\ ([@stop_split] [@expl:index_mut ensures #1] [%#svec'6] has_value_usize'0 index (view_Vec_u32_Global self.final) result.final)
+    /\ ([@stop_split] [@expl:index_mut ensures #2] [%#svec'7] resolve_elswhere_usize'0 index (view_Vec_u32_Global self.current) (view_Vec_u32_Global self.final))
+    /\ ([@stop_split] [@expl:index_mut ensures #3] [%#svec'8] Seq.length (view_Vec_u32_Global self.final)
+    = Seq.length (view_Vec_u32_Global self.current))}
+    (! return {result}) ]
+
+predicate resolve_refmut_u32 [@inline:trivial] (_1: MutBorrow.t UInt32.t) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_u32
+
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 185 0 185 87] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
+  [%#scsr'3] Seq.length indptr = n_rows + 1
+  /\ UInt32.t'int (Seq.get indptr 0) = 0
+  /\ UInt32.t'int (Seq.get indptr n_rows) = Seq.length indices
+  /\ (forall r: int. 0 <= r /\ r < n_rows -> UInt32.t'int (Seq.get indptr r) <= UInt32.t'int (Seq.get indptr (r + 1)))
+  /\ (forall k: int. 0 <= k /\ k < Seq.length indices -> UInt32.t'int (Seq.get indices k) < n_cols)
+
+function csr_indptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 201 0 208 1] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (a: int) (b: int) : ()
+
+axiom csr_indptr_le_spec:
+  forall n_rows: int, n_cols: int, indptr: Seq.seq UInt32.t, indices: Seq.seq UInt32.t, a: int, b: int. ([%#scsr] csr_valid n_rows n_cols indptr indices)
+    -> ([%#scsr'0] 0 <= a /\ a <= b /\ b <= n_rows)
+    -> ([%#scsr'1] UInt32.t'int (Seq.get indptr a) <= UInt32.t'int (Seq.get indptr b))
+
+let deref_Vec_u32_Global (self: t_Vec_u32_Global) (return (x: Slice64.slice UInt32.t)) = any
+  [ return (result: Slice64.slice UInt32.t) -> {[@stop_split] [@expl:deref ensures] [%#svec'9] Slice64.view result
+    = view_Vec_u32_Global self}
+    (! return {result}) ]
+
+let deref_Vec_usize_Global (self: t_Vec_usize_Global) (return (x: Slice64.slice UInt64.t)) = any
+  [ return (result: Slice64.slice UInt64.t) -> {[@stop_split] [@expl:deref ensures] [%#svec'9] Slice64.view result
+    = view_Vec_usize_Global self}
+    (! return {result}) ]
+
+predicate row_cols_strictly_sorted [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 19 0 23 9] (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (n_rows: int) =
+  [%#sbsr] forall r: int, a: int, b: int. 0 <= r
+      /\ r < n_rows /\ UInt32.t'int (Seq.get indptr r) <= a /\ a < b /\ b < UInt32.t'int (Seq.get indptr (r + 1))
+    -> UInt32.t'int (Seq.get indices a) < UInt32.t'int (Seq.get indices b)
+
+predicate csr_sorted_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 48 0 53 9] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
+  [%#stranspose'0] csr_valid n_rows n_cols indptr indices /\ row_cols_strictly_sorted indptr indices n_rows
+
+predicate csr_transpose_map_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 63 0 70 9] (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (t_indptr: Seq.seq UInt32.t) (t_indices: Seq.seq UInt32.t) (perm: Seq.seq UInt64.t) =
+  [%#stranspose'1] forall c: int, kt: int. 0 <= c
+      /\ c < n_cols /\ UInt32.t'int (Seq.get t_indptr c) <= kt /\ kt < UInt32.t'int (Seq.get t_indptr (c + 1))
+    -> UInt32.t'int (Seq.get indptr (UInt32.t'int (Seq.get t_indices kt))) <= UInt64.t'int (Seq.get perm kt)
+    /\ UInt64.t'int (Seq.get perm kt) < UInt32.t'int (Seq.get indptr (UInt32.t'int (Seq.get t_indices kt) + 1))
+    /\ UInt32.t'int (Seq.get indices (UInt64.t'int (Seq.get perm kt))) = c
+
+predicate csr_transpose_complete [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 83 0 90 9] (n_rows: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (t_indptr: Seq.seq UInt32.t) (t_indices: Seq.seq UInt32.t) (perm: Seq.seq UInt64.t) =
+  [%#stranspose'2] forall r: int, k: int. 0 <= r
+      /\ r < n_rows /\ UInt32.t'int (Seq.get indptr r) <= k /\ k < UInt32.t'int (Seq.get indptr (r + 1))
+    -> (exists kt: int. UInt32.t'int (Seq.get t_indptr (UInt32.t'int (Seq.get indices k))) <= kt
+      /\ kt < UInt32.t'int (Seq.get t_indptr (UInt32.t'int (Seq.get indices k) + 1))
+      /\ UInt32.t'int (Seq.get t_indices kt) = r /\ UInt64.t'int (Seq.get perm kt) = k)
+
+predicate csr_transpose_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/transpose.rs" 105 0 113 9] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (t_indptr: Seq.seq UInt32.t) (t_indices: Seq.seq UInt32.t) (perm: Seq.seq UInt64.t) =
+  [%#stranspose] csr_valid n_rows n_cols indptr indices
+  /\ csr_sorted_valid n_cols n_rows t_indptr t_indices
+  /\ Seq.length t_indices = Seq.length indices
+  /\ Seq.length perm = Seq.length indices
+  /\ csr_transpose_map_valid n_cols indptr indices t_indptr t_indices perm
+  /\ csr_transpose_complete n_rows indptr indices t_indptr t_indices perm
+
+let validate_csr_transpose_perm (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t)
+  (indices: Slice64.slice UInt32.t) (t_indptr: Slice64.slice UInt32.t) (t_indices: Slice64.slice UInt32.t)
+  (perm: Slice64.slice UInt64.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr_transpose_perm requires] ([@stop_split] [@expl:validate_csr_transpose_perm requires #0] [%#ssparse_adjoint'70] UInt64.t'int n_rows
+    < UInt32.t'int const_MAX)
+  /\ ([@stop_split] [@expl:validate_csr_transpose_perm requires #1] [%#ssparse_adjoint'71] UInt64.t'int n_cols
+  < UInt32.t'int const_MAX)}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr_transpose_perm ensures] [%#ssparse_adjoint'72] result
+    = csr_transpose_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices) (Slice64.view t_indptr) (Slice64.view t_indices) (Slice64.view perm)}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let build_csr_transpose_pattern [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 117 0 122 45]
+  (n_rows: UInt64.t) (n_cols: UInt64.t) (indptr: Slice64.slice UInt32.t) (indices: Slice64.slice UInt32.t)
+  (return (x: t_Option_tup3_Vec_u32_Global_Vec_u32_Global_Vec_usize_Global)) =
+{[@stop_split] [@expl:build_csr_transpose_pattern requires] ([@stop_split] [@expl:build_csr_transpose_pattern requires #0] [%#ssparse_adjoint'67] UInt64.t'int n_rows
+      < UInt32.t'int const_MAX
+    /\ UInt64.t'int n_cols < UInt32.t'int const_MAX)
+  /\ ([@stop_split] [@expl:build_csr_transpose_pattern requires #1] [%#ssparse_adjoint'68] csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices))}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = len_u32 [%#ssparse_adjoint] {indices} (fun (_x: UInt64.t) -> [ &nnz <- _x ] s1)
+    | s1 = [ &max_u32 <- UInt64.of_int (UInt32.t'int ([%#ssparse_adjoint'0] const_MAX)) ] s2
+    | s2 = [ &_22 <- UInt64.gt nnz max_u32 ] s3
+    | s3 = any [ br0 -> {_22 = false} (! bb3) | br1 -> {_22} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb3 = s0
+    [ s0 = from_elem_usize {[%#ssparse_adjoint'1] (0: UInt64.t)} {n_cols}
+        (fun (_x: t_Vec_usize_Global) -> [ &counts <- _x ] s1)
+    | s1 = [ &k <- [%#ssparse_adjoint'2] (0: UInt64.t) ] s2
+    | s2 = bb5 ]
+  | bb5 = bb5invariant
+    [ bb5 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb5 ([%#ssparse_adjoint'3] UInt64.t'int nnz
+      - UInt64.t'int k)}
+      bb5invariant
+    | bb5invariant = {[@expl:loop invariant #0] [%#ssparse_adjoint'5] UInt64.t'int k <= UInt64.t'int nnz}
+      {[@expl:loop invariant #1] [%#ssparse_adjoint'4] Seq.length (view_Vec_usize_Global counts) = UInt64.t'int n_cols}
+      (! [ &variant_old_bb5 <- [%#ssparse_adjoint'3] UInt64.t'int nnz - UInt64.t'int k ] s0)
+      [ s0 = [ &_41 <- UInt64.lt k nnz ] s1 | s1 = any [ br0 -> {_41 = false} (! bb13) | br1 -> {_41} (! bb7) ] ]
+      [ bb7 = s0
+        [ s0 = [ &_46 <- k ] s1
+        | s1 = [ &_47 <- Slice64.length indices ] s2
+        | s2 = [ &_48 <- UInt64.lt _46 _47 ] s3
+        | s3 = {[@expl:index in bounds] [%#ssparse_adjoint'6] _48} s4
+        | s4 = Slice64.get [%#ssparse_adjoint'6] <UInt32.t> {indices} {_46} (fun (r'0: UInt32.t) -> [ &_45 <- r'0 ] s5)
+        | s5 = [ &c <- UInt64.of_int (UInt32.t'int _45) ] s6
+        | s6 = index_Vec_usize_Global'0 [%#ssparse_adjoint'7] {counts} {c} (fun (_x: UInt64.t) -> [ &_52 <- _x ] s7)
+        | s7 = [ &_50 <- UInt64.ge _52 max_u32 ] s8
+        | s8 = any [ br0 -> {_50 = false} (! bb11) | br1 -> {_50} (! bb10) ] ]
+      | bb11 = s0
+        [ s0 = MutBorrow.borrow_mut <t_Vec_usize_Global> {counts}
+            (fun (_bor: MutBorrow.t t_Vec_usize_Global) -> [ &_58 <- _bor ] [ &counts <- _bor.final ] s1)
+        | s1 = index_mut_Vec_usize_Global [%#ssparse_adjoint'8] {_58} {c}
+            (fun (_x: MutBorrow.t UInt64.t) -> [ &_57 <- _x ] s2)
+        | s2 = UInt64.add [%#ssparse_adjoint'10] {_57.current} {[%#ssparse_adjoint'9] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_57 <- { _57 with current = _x } ] s3)
+        | s3 = -{resolve_refmut_usize _57}- s4
+        | s4 = UInt64.add [%#ssparse_adjoint'12] {k} {[%#ssparse_adjoint'11] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &k <- _x ] s5)
+        | s5 = bb5 ] ] ]
+  | bb10 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb13 = s0
+    [ s0 = UInt64.add [%#ssparse_adjoint'14] {n_cols} {[%#ssparse_adjoint'13] (1: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_62 <- _x ] s1)
+    | s1 = from_elem_u32 {[%#ssparse_adjoint'15] (0: UInt32.t)} {_62}
+        (fun (_x: t_Vec_u32_Global) -> [ &t_indptr <- _x ] s2)
+    | s2 = from_elem_usize {[%#ssparse_adjoint'16] (0: UInt64.t)} {n_cols}
+        (fun (_x: t_Vec_usize_Global) -> [ &next_slot <- _x ] s3)
+    | s3 = [ &acc <- [%#ssparse_adjoint'17] (0: UInt64.t) ] s4
+    | s4 = [ &c'0 <- [%#ssparse_adjoint'18] (0: UInt64.t) ] s5
+    | s5 = bb16 ]
+  | bb16 = bb16invariant
+    [ bb16 =
+      {[@expl:loop variant] well_founded_relation_Int variant_old_bb16 ([%#ssparse_adjoint'19] UInt64.t'int n_cols
+      - UInt64.t'int c'0)}
+      bb16invariant
+    | bb16invariant = {[@expl:loop invariant #0] [%#ssparse_adjoint'23] UInt64.t'int c'0 <= UInt64.t'int n_cols}
+      {[@expl:loop invariant #1] [%#ssparse_adjoint'22] Seq.length (view_Vec_u32_Global t_indptr)
+      = UInt64.t'int n_cols + 1}
+      {[@expl:loop invariant #2] [%#ssparse_adjoint'21] Seq.length (view_Vec_usize_Global next_slot)
+      = UInt64.t'int n_cols}
+      {[@expl:loop invariant #3] [%#ssparse_adjoint'20] UInt64.t'int acc <= UInt64.t'int max_u32}
+      (! [ &variant_old_bb16 <- [%#ssparse_adjoint'19] UInt64.t'int n_cols - UInt64.t'int c'0 ] s0)
+      [ s0 = [ &_85 <- UInt64.lt c'0 n_cols ] s1 | s1 = any [ br0 -> {_85 = false} (! bb24) | br1 -> {_85} (! bb18) ] ]
+      [ bb18 = s0
+        [ s0 = MutBorrow.borrow_mut <t_Vec_usize_Global> {next_slot}
+            (fun (_bor: MutBorrow.t t_Vec_usize_Global) -> [ &_90 <- _bor ] [ &next_slot <- _bor.final ] s1)
+        | s1 = index_mut_Vec_usize_Global [%#ssparse_adjoint'24] {_90} {c'0}
+            (fun (_x: MutBorrow.t UInt64.t) -> [ &_89 <- _x ] s2)
+        | s2 = [ &_89 <- { _89 with current = acc } ] s3
+        | s3 = -{resolve_refmut_usize _89}- s4
+        | s4 = index_Vec_usize_Global'0 [%#ssparse_adjoint'25] {counts} {c'0} (fun (_x: UInt64.t) -> [ &_93 <- _x ] s5)
+        | s5 = [ &cnt <- _93 ] s6
+        | s6 = UInt64.sub [%#ssparse_adjoint'26] {max_u32} {acc} (fun (_x: UInt64.t) -> [ &_99 <- _x ] s7)
+        | s7 = [ &_97 <- UInt64.gt cnt _99 ] s8
+        | s8 = any [ br0 -> {_97 = false} (! bb22) | br1 -> {_97} (! bb21) ] ]
+      | bb22 = s0
+        [ s0 = UInt64.add [%#ssparse_adjoint'27] {acc} {cnt} (fun (_x: UInt64.t) -> [ &acc <- _x ] s1)
+        | s1 = MutBorrow.borrow_mut <t_Vec_u32_Global> {t_indptr}
+            (fun (_bor: MutBorrow.t t_Vec_u32_Global) -> [ &_106 <- _bor ] [ &t_indptr <- _bor.final ] s2)
+        | s2 = UInt64.add [%#ssparse_adjoint'29] {c'0} {[%#ssparse_adjoint'28] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_107 <- _x ] s3)
+        | s3 = index_mut_Vec_u32_Global [%#ssparse_adjoint'30] {_106} {_107}
+            (fun (_x: MutBorrow.t UInt32.t) -> [ &_105 <- _x ] s4)
+        | s4 = [ &_105 <- { _105 with current = UInt32.of_int (UInt64.t'int acc) } ] s5
+        | s5 = -{resolve_refmut_u32 _105}- s6
+        | s6 = UInt64.add [%#ssparse_adjoint'32] {c'0} {[%#ssparse_adjoint'31] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &c'0 <- _x ] s7)
+        | s7 = bb16 ] ] ]
+  | bb21 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb24 = s0
+    [ s0 = from_elem_u32 {[%#ssparse_adjoint'33] (0: UInt32.t)} {nnz}
+        (fun (_x: t_Vec_u32_Global) -> [ &t_indices <- _x ] s1)
+    | s1 = from_elem_usize {[%#ssparse_adjoint'34] (0: UInt64.t)} {nnz}
+        (fun (_x: t_Vec_usize_Global) -> [ &perm <- _x ] s2)
+    | s2 = [ &r <- [%#ssparse_adjoint'35] (0: UInt64.t) ] s3
+    | s3 = bb27 ]
+  | bb27 = bb27invariant
+    [ bb27 =
+      {[@expl:loop variant] well_founded_relation_Int variant_old_bb27 ([%#ssparse_adjoint'36] UInt64.t'int n_rows
+      - UInt64.t'int r)}
+      bb27invariant
+    | bb27invariant = {[@expl:loop invariant #0] [%#ssparse_adjoint'41] UInt64.t'int r <= UInt64.t'int n_rows}
+      {[@expl:loop invariant #1] [%#ssparse_adjoint'40] Seq.length (view_Vec_u32_Global t_indices) = UInt64.t'int nnz}
+      {[@expl:loop invariant #2] [%#ssparse_adjoint'39] Seq.length (view_Vec_usize_Global perm) = UInt64.t'int nnz}
+      {[@expl:loop invariant #3] [%#ssparse_adjoint'38] Seq.length (view_Vec_usize_Global next_slot)
+      = UInt64.t'int n_cols}
+      {[@expl:loop invariant #4] [%#ssparse_adjoint'37] Seq.length (view_Vec_u32_Global t_indptr)
+      = UInt64.t'int n_cols + 1}
+      (! [ &variant_old_bb27 <- [%#ssparse_adjoint'36] UInt64.t'int n_rows - UInt64.t'int r ] s0)
+      [ s0 = [ &_135 <- UInt64.lt r n_rows ] s1 | s1 = any [ br0 -> {_135 = false} (! bb44) | br1 -> {_135} (! bb29) ] ]
+      [ bb29 = s0
+        [ s0 = any
+          [ any_ (_dest: ()) ->
+          (! -{([@stop_split] [@expl:csr_indptr_le ensures] [%#scsr'1] UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int r
+                + 1))
+              <= UInt32.t'int (Seq.get (Slice64.view indptr) (UInt64.t'int n_rows)))
+            /\ _dest
+            = csr_indptr_le (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices) (UInt64.t'int r
+            + 1) (UInt64.t'int n_rows)}-
+            [ &_138 <- _dest ] s1) ]
+          [ _ck ->
+          (! {[@stop_split] [@expl:csr_indptr_le requires] ([@stop_split] [@expl:csr_indptr_le requires #0] [%#scsr] csr_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices))
+            /\ ([@stop_split] [@expl:csr_indptr_le requires #1] [%#scsr'0] 0 <= UInt64.t'int r + 1
+            /\ UInt64.t'int r + 1 <= UInt64.t'int n_rows /\ UInt64.t'int n_rows <= UInt64.t'int n_rows)}
+            any) ]
+        | s1 = [ &_147 <- r ] s2
+        | s2 = [ &_148 <- Slice64.length indptr ] s3
+        | s3 = [ &_149 <- UInt64.lt _147 _148 ] s4
+        | s4 = {[@expl:index in bounds] [%#ssparse_adjoint'42] _149} s5
+        | s5 = Slice64.get [%#ssparse_adjoint'42] <UInt32.t> {indptr} {_147}
+            (fun (r'0: UInt32.t) -> [ &_146 <- r'0 ] s6)
+        | s6 = [ &start <- UInt64.of_int (UInt32.t'int _146) ] s7
+        | s7 = UInt64.add [%#ssparse_adjoint'44] {r} {[%#ssparse_adjoint'43] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_152 <- _x ] s8)
+        | s8 = [ &_154 <- Slice64.length indptr ] s9
+        | s9 = [ &_155 <- UInt64.lt _152 _154 ] s10
+        | s10 = {[@expl:index in bounds] [%#ssparse_adjoint'45] _155} s11
+        | s11 = Slice64.get [%#ssparse_adjoint'45] <UInt32.t> {indptr} {_152}
+            (fun (r'0: UInt32.t) -> [ &_151 <- r'0 ] s12)
+        | s12 = [ &end' <- UInt64.of_int (UInt32.t'int _151) ] s13
+        | s13 = [ &idx <- start ] s14
+        | s14 = bb33 ]
+      | bb33 = bb33invariant
+        [ bb33 =
+          {[@expl:loop variant] well_founded_relation_Int variant_old_bb33 ([%#ssparse_adjoint'46] UInt64.t'int end'
+          - UInt64.t'int idx)}
+          bb33invariant
+        | bb33invariant = {[@expl:loop invariant #0] [%#ssparse_adjoint'51] UInt64.t'int start <= UInt64.t'int idx
+          /\ UInt64.t'int idx <= UInt64.t'int end'}
+          {[@expl:loop invariant #1] [%#ssparse_adjoint'50] Seq.length (view_Vec_u32_Global t_indices)
+          = UInt64.t'int nnz}
+          {[@expl:loop invariant #2] [%#ssparse_adjoint'49] Seq.length (view_Vec_usize_Global perm) = UInt64.t'int nnz}
+          {[@expl:loop invariant #3] [%#ssparse_adjoint'48] Seq.length (view_Vec_usize_Global next_slot)
+          = UInt64.t'int n_cols}
+          {[@expl:loop invariant #4] [%#ssparse_adjoint'47] Seq.length (view_Vec_u32_Global t_indptr)
+          = UInt64.t'int n_cols + 1}
+          (! [ &variant_old_bb33 <- [%#ssparse_adjoint'46] UInt64.t'int end' - UInt64.t'int idx ] s0)
+          [ s0 = [ &_178 <- UInt64.lt idx end' ] s1
+          | s1 = any [ br0 -> {_178 = false} (! bb43) | br1 -> {_178} (! bb35) ] ]
+          [ bb35 = s0
+            [ s0 = [ &_183 <- idx ] s1
+            | s1 = [ &_184 <- Slice64.length indices ] s2
+            | s2 = [ &_185 <- UInt64.lt _183 _184 ] s3
+            | s3 = {[@expl:index in bounds] [%#ssparse_adjoint'52] _185} s4
+            | s4 = Slice64.get [%#ssparse_adjoint'52] <UInt32.t> {indices} {_183}
+                (fun (r'0: UInt32.t) -> [ &_182 <- r'0 ] s5)
+            | s5 = [ &col <- UInt64.of_int (UInt32.t'int _182) ] s6
+            | s6 = index_Vec_usize_Global'0 [%#ssparse_adjoint'53] {next_slot} {col}
+                (fun (_x: UInt64.t) -> [ &_187 <- _x ] s7)
+            | s7 = [ &dst <- _187 ] s8
+            | s8 = [ &_191 <- UInt64.ge dst nnz ] s9
+            | s9 = any [ br0 -> {_191 = false} (! bb39) | br1 -> {_191} (! bb38) ] ]
+          | bb39 = s0
+            [ s0 = MutBorrow.borrow_mut <t_Vec_usize_Global> {next_slot}
+                (fun (_bor: MutBorrow.t t_Vec_usize_Global) -> [ &_197 <- _bor ] [ &next_slot <- _bor.final ] s1)
+            | s1 = index_mut_Vec_usize_Global [%#ssparse_adjoint'54] {_197} {col}
+                (fun (_x: MutBorrow.t UInt64.t) -> [ &_196 <- _x ] s2)
+            | s2 = UInt64.add [%#ssparse_adjoint'56] {dst} {[%#ssparse_adjoint'55] (1: UInt64.t)}
+                (fun (_x: UInt64.t) -> [ &_196 <- { _196 with current = _x } ] s3)
+            | s3 = -{resolve_refmut_usize _196}- s4
+            | s4 = MutBorrow.borrow_mut <t_Vec_u32_Global> {t_indices}
+                (fun (_bor: MutBorrow.t t_Vec_u32_Global) -> [ &_201 <- _bor ] [ &t_indices <- _bor.final ] s5)
+            | s5 = index_mut_Vec_u32_Global [%#ssparse_adjoint'57] {_201} {dst}
+                (fun (_x: MutBorrow.t UInt32.t) -> [ &_200 <- _x ] s6)
+            | s6 = [ &_200 <- { _200 with current = UInt32.of_int (UInt64.t'int r) } ] s7
+            | s7 = -{resolve_refmut_u32 _200}- s8
+            | s8 = MutBorrow.borrow_mut <t_Vec_usize_Global> {perm}
+                (fun (_bor: MutBorrow.t t_Vec_usize_Global) -> [ &_205 <- _bor ] [ &perm <- _bor.final ] s9)
+            | s9 = index_mut_Vec_usize_Global [%#ssparse_adjoint'58] {_205} {dst}
+                (fun (_x: MutBorrow.t UInt64.t) -> [ &_204 <- _x ] s10)
+            | s10 = [ &_204 <- { _204 with current = idx } ] s11
+            | s11 = -{resolve_refmut_usize _204}- s12
+            | s12 = UInt64.add [%#ssparse_adjoint'60] {idx} {[%#ssparse_adjoint'59] (1: UInt64.t)}
+                (fun (_x: UInt64.t) -> [ &idx <- _x ] s13)
+            | s13 = bb33 ] ] ]
+      | bb43 = s0
+        [ s0 = UInt64.add [%#ssparse_adjoint'62] {r} {[%#ssparse_adjoint'61] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &r <- _x ] s1)
+        | s1 = bb27 ] ] ]
+  | bb38 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb44 = s0
+    [ s0 = [ &_218 <- t_indptr ] s1
+    | s1 = deref_Vec_u32_Global [%#ssparse_adjoint'63] {_218} (fun (_x: Slice64.slice UInt32.t) -> [ &_216 <- _x ] s2)
+    | s2 = [ &_222 <- t_indices ] s3
+    | s3 = deref_Vec_u32_Global [%#ssparse_adjoint'64] {_222} (fun (_x: Slice64.slice UInt32.t) -> [ &_220 <- _x ] s4)
+    | s4 = [ &_226 <- perm ] s5
+    | s5 = deref_Vec_usize_Global [%#ssparse_adjoint'65] {_226} (fun (_x: Slice64.slice UInt64.t) -> [ &_224 <- _x ] s6)
+    | s6 = validate_csr_transpose_perm [%#ssparse_adjoint'66] {n_rows} {n_cols} {indptr} {indices} {_216} {_220} {_224}
+        (fun (_x: bool) -> [ &_210 <- _x ] s7)
+    | s7 = any [ br0 -> {_210 = false} (! bb50) | br1 -> {_210} (! bb49) ] ]
+  | bb49 = s0
+    [ s0 = [ &_228 <- { f0 = t_indptr; f1 = t_indices; f2 = perm } ] s1
+    | s1 = [ &_ret <- Some _228 ] s2
+    | s2 = return {_ret} ]
+  | bb50 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_tup3_Vec_u32_Global_Vec_u32_Global_Vec_usize_Global = Any.any_l ()
+  | & n_rows: UInt64.t = n_rows
+  | & n_cols: UInt64.t = n_cols
+  | & indptr: Slice64.slice UInt32.t = indptr
+  | & indices: Slice64.slice UInt32.t = indices
+  | & nnz: UInt64.t = Any.any_l ()
+  | & max_u32: UInt64.t = Any.any_l ()
+  | & _22: bool = Any.any_l ()
+  | & counts: t_Vec_usize_Global = Any.any_l ()
+  | & k: UInt64.t = Any.any_l ()
+  | & _41: bool = Any.any_l ()
+  | & c: UInt64.t = Any.any_l ()
+  | & _45: UInt32.t = Any.any_l ()
+  | & _46: UInt64.t = Any.any_l ()
+  | & _47: UInt64.t = Any.any_l ()
+  | & _48: bool = Any.any_l ()
+  | & _50: bool = Any.any_l ()
+  | & _52: UInt64.t = Any.any_l ()
+  | & _57: MutBorrow.t UInt64.t = Any.any_l ()
+  | & _58: MutBorrow.t t_Vec_usize_Global = Any.any_l ()
+  | & t_indptr: t_Vec_u32_Global = Any.any_l ()
+  | & _62: UInt64.t = Any.any_l ()
+  | & next_slot: t_Vec_usize_Global = Any.any_l ()
+  | & acc: UInt64.t = Any.any_l ()
+  | & c'0: UInt64.t = Any.any_l ()
+  | & _85: bool = Any.any_l ()
+  | & _89: MutBorrow.t UInt64.t = Any.any_l ()
+  | & _90: MutBorrow.t t_Vec_usize_Global = Any.any_l ()
+  | & cnt: UInt64.t = Any.any_l ()
+  | & _93: UInt64.t = Any.any_l ()
+  | & _97: bool = Any.any_l ()
+  | & _99: UInt64.t = Any.any_l ()
+  | & _105: MutBorrow.t UInt32.t = Any.any_l ()
+  | & _106: MutBorrow.t t_Vec_u32_Global = Any.any_l ()
+  | & _107: UInt64.t = Any.any_l ()
+  | & t_indices: t_Vec_u32_Global = Any.any_l ()
+  | & perm: t_Vec_usize_Global = Any.any_l ()
+  | & r: UInt64.t = Any.any_l ()
+  | & _135: bool = Any.any_l ()
+  | & _138: () = Any.any_l ()
+  | & start: UInt64.t = Any.any_l ()
+  | & _146: UInt32.t = Any.any_l ()
+  | & _147: UInt64.t = Any.any_l ()
+  | & _148: UInt64.t = Any.any_l ()
+  | & _149: bool = Any.any_l ()
+  | & end': UInt64.t = Any.any_l ()
+  | & _151: UInt32.t = Any.any_l ()
+  | & _152: UInt64.t = Any.any_l ()
+  | & _154: UInt64.t = Any.any_l ()
+  | & _155: bool = Any.any_l ()
+  | & idx: UInt64.t = Any.any_l ()
+  | & _178: bool = Any.any_l ()
+  | & col: UInt64.t = Any.any_l ()
+  | & _182: UInt32.t = Any.any_l ()
+  | & _183: UInt64.t = Any.any_l ()
+  | & _184: UInt64.t = Any.any_l ()
+  | & _185: bool = Any.any_l ()
+  | & dst: UInt64.t = Any.any_l ()
+  | & _187: UInt64.t = Any.any_l ()
+  | & _191: bool = Any.any_l ()
+  | & _196: MutBorrow.t UInt64.t = Any.any_l ()
+  | & _197: MutBorrow.t t_Vec_usize_Global = Any.any_l ()
+  | & _200: MutBorrow.t UInt32.t = Any.any_l ()
+  | & _201: MutBorrow.t t_Vec_u32_Global = Any.any_l ()
+  | & _204: MutBorrow.t UInt64.t = Any.any_l ()
+  | & _205: MutBorrow.t t_Vec_usize_Global = Any.any_l ()
+  | & _210: bool = Any.any_l ()
+  | & _216: Slice64.slice UInt32.t = Any.any_l ()
+  | & _218: t_Vec_u32_Global = Any.any_l ()
+  | & _220: Slice64.slice UInt32.t = Any.any_l ()
+  | & _222: t_Vec_u32_Global = Any.any_l ()
+  | & _224: Slice64.slice UInt64.t = Any.any_l ()
+  | & _226: t_Vec_usize_Global = Any.any_l ()
+  | & _228: tup3_Vec_u32_Global_Vec_u32_Global_Vec_usize_Global = Any.any_l ()
+  | & variant_old_bb5: int = Any.any_l ()
+  | & variant_old_bb16: int = Any.any_l ()
+  | & variant_old_bb27: int = Any.any_l ()
+  | & variant_old_bb33: int = Any.any_l () ])
+  [ return (result: t_Option_tup3_Vec_u32_Global_Vec_u32_Global_Vec_usize_Global) ->
+  {[@stop_split] [@expl:build_csr_transpose_pattern ensures] [%#ssparse_adjoint'69] match result with
+      | Some {f0 = t_indptr; f1 = t_indices; f2 = perm} -> csr_transpose_valid (UInt64.t'int n_rows) (UInt64.t'int n_cols) (Slice64.view indptr) (Slice64.view indices) (view_Vec_u32_Global t_indptr) (view_Vec_u32_Global t_indices) (view_Vec_usize_Global perm)
+      | None -> true
+      end}
+    (! return {result}) ]

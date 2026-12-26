@@ -1,19 +1,19 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 39 0 39 79 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 38 0 38 79 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
-let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 38 10 38 15
-let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 35 11 35 43
-let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 36 11 36 48
-let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 37 10 37 28
-let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 27 8 29 96
+let%span sprefix = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 37 10 37 15
+let%span sprefix'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 34 11 34 43
+let%span sprefix'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 35 11 35 48
+let%span sprefix'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 36 10 36 28
+let%span sprefix'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 26 8 28 96
 
 use creusot.int.UInt64
 use seq.Seq
 use int.Int
 
-predicate is_exclusive_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 25 0 25 71] (counts: Seq.seq UInt64.t) (ptr: Seq.seq UInt64.t) =
+predicate is_exclusive_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 24 0 24 71] (counts: Seq.seq UInt64.t) (ptr: Seq.seq UInt64.t) =
   [%#sprefix'3] Seq.length ptr = Seq.length counts + 1
   /\ UInt64.t'int (Seq.get ptr 0) = 0
   /\ (forall i: int. 0 <= i /\ i < Seq.length counts
@@ -44,7 +44,7 @@ constant a : int
 
 constant b : int
 
-function exclusive_prefix_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 39 0 39 79] (counts: Seq.seq UInt64.t) (ptr: Seq.seq UInt64.t) (a: int) (b: int) : ()
+function exclusive_prefix_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/prefix.rs" 38 0 38 79] (counts: Seq.seq UInt64.t) (ptr: Seq.seq UInt64.t) (a: int) (b: int) : ()
 
 goal vc_exclusive_prefix_le: ([%#sprefix'0] is_exclusive_prefix counts ptr)
   -> ([%#sprefix'1] 0 <= a /\ a <= b /\ b <= Seq.length counts)

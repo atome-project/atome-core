@@ -70,13 +70,16 @@ pub mod atg_layout;
 pub mod atg_pav;
 pub mod atg_screen;
 pub mod batch_layout;
+pub mod brent;
 pub mod bsr;
 #[cfg(not(creusot))]
 pub mod cast;
+pub mod continuum;
 pub mod csr;
 pub mod cutout;
 pub mod error;
 pub mod etree;
+pub mod face_graph;
 pub mod graph;
 pub mod hdf5_schema;
 pub mod hexgeom;
@@ -87,13 +90,17 @@ pub mod perm;
 pub mod prefix;
 pub mod rat;
 pub mod slab;
+pub mod sparse_adjoint;
 pub mod split;
 pub mod tdma;
 pub mod transpose;
 pub mod units;
 pub mod uq_sampler;
 pub mod wilks;
+pub mod xyz;
 
+#[cfg(not(creusot))]
+pub use brent::{BrentConfig, BrentError, BrentSearch, BrentSolution};
 pub use error::{KernelError, KernelResult, SolverErr};
 
 #[cfg_attr(

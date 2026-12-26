@@ -1,0 +1,133 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 36 39 36 44 *)
+
+(* <tdma::witness::ValidatedTdmaSlices<'a> as std::fmt::Debug> *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 36 39 36 44
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 38 8 38 20
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 39 8 39 20
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 40 8 40 20
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 41 8 41 20
+let%span stdma'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 49 16 52 53
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use seq.Seq
+use int.Int
+
+type t_ValidatedTdmaSlices = {
+  a: Slice64.slice Float64.t;
+  b: Slice64.slice Float64.t;
+  c: Slice64.slice Float64.t;
+  d: Slice64.slice Float64.t }
+
+type dyn_Debug
+
+function dyn_Debug_of_ref_slice_f64 (x: Slice64.slice Float64.t) : dyn_Debug
+
+function dyn_Debug_of_ref_ref_slice_f64 (x: Slice64.slice Float64.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field4_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (name2: string) (value2: dyn_Debug) (name3: string) (value3: dyn_Debug) (name4: string) (value4: dyn_Debug)
+  (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field4_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate invariant_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 47 8 47 34] (self: t_ValidatedTdmaSlices) =
+  [%#stdma'4] ge_log_Int (Seq.length (Slice64.view self.b)) 2
+  /\ Seq.length (Slice64.view self.a) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.c) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.d) = Seq.length (Slice64.view self.b)
+
+predicate inv_ValidatedTdmaSlices (_1: t_ValidatedTdmaSlices)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedTdmaSlices [inv_ValidatedTdmaSlices _1]. inv_ValidatedTdmaSlices _1
+    = invariant_ValidatedTdmaSlices _1
+
+predicate invariant_ref_ValidatedTdmaSlices [@inline:trivial] (self: t_ValidatedTdmaSlices) =
+  [%#sinvariant'0] inv_ValidatedTdmaSlices self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedTdmaSlices
+
+predicate inv_ref_ValidatedTdmaSlices [@inline:trivial] (_1: t_ValidatedTdmaSlices) =
+  invariant_ref_ValidatedTdmaSlices _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedTdmaSlices
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 36 39 36 44]
+  (self: t_ValidatedTdmaSlices) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt_ValidatedTdmaSlices requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#stdma] inv_ref_ValidatedTdmaSlices self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#stdma] inv_refmut_Formatter f)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- [%#stdma] "ValidatedTdmaSlices" ] s1
+    | s1 = [ &_7 <- [%#stdma'0] "a" ] s2
+    | s2 = [ &_10 <- self.a ] s3
+    | s3 = [ &_8 <- dyn_Debug_of_ref_slice_f64 _10 ] s4
+    | s4 = [ &_12 <- [%#stdma'1] "b" ] s5
+    | s5 = [ &_15 <- self.b ] s6
+    | s6 = [ &_13 <- dyn_Debug_of_ref_slice_f64 _15 ] s7
+    | s7 = [ &_17 <- [%#stdma'2] "c" ] s8
+    | s8 = [ &_20 <- self.c ] s9
+    | s9 = [ &_18 <- dyn_Debug_of_ref_slice_f64 _20 ] s10
+    | s10 = [ &_22 <- [%#stdma'3] "d" ] s11
+    | s11 = [ &_25 <- self.d ] s12
+    | s12 = [ &_23 <- dyn_Debug_of_ref_ref_slice_f64 _25 ] s13
+    | s13 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_3 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s14)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s14 = debug_struct_field4_finish [%#stdma] {_3} {_5} {_7} {_8} {_12} {_13} {_17} {_18} {_22} {_23}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s15)
+    | s15 = s16 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s16 = -{resolve_refmut_Formatter f}- s17
+    | s17 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_ValidatedTdmaSlices = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _3: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _5: string = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: dyn_Debug = Any.any_l ()
+  | & _10: Slice64.slice Float64.t = Any.any_l ()
+  | & _12: string = Any.any_l ()
+  | & _13: dyn_Debug = Any.any_l ()
+  | & _15: Slice64.slice Float64.t = Any.any_l ()
+  | & _17: string = Any.any_l ()
+  | & _18: dyn_Debug = Any.any_l ()
+  | & _20: Slice64.slice Float64.t = Any.any_l ()
+  | & _22: string = Any.any_l ()
+  | & _23: dyn_Debug = Any.any_l ()
+  | & _25: Slice64.slice Float64.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

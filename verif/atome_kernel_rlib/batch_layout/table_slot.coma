@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 162 0 167 18 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 165 0 170 18 *)
 
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
 let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
@@ -6,17 +6,17 @@ let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f
 let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
-let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 168 15 168 24
-let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 171 17 171 42
-let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 171 17 171 43
-let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
-let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
-let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
-let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 173 9 173 22
-let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 173 9 173 29
-let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 155 10 160 1
-let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 162 0 167 18
-let%span sbatch_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 60 32 62
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 171 15 171 24
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 174 17 174 42
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 174 17 174 43
+let%span sbatch_layout'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 11 32 49
+let%span sbatch_layout'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 33 10 33 33
+let%span sbatch_layout'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 34 10 34 26
+let%span sbatch_layout'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 176 9 176 22
+let%span sbatch_layout'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 176 9 176 29
+let%span sbatch_layout'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 158 10 163 1
+let%span sbatch_layout'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 165 0 170 18
+let%span sbatch_layout'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 35 60 35 62
 
 use creusot.int.UInt64
 use creusot.prelude.Any
@@ -99,7 +99,7 @@ let elim_Continue (_x: t_ControlFlow_Option_never_usize) (return (f0: UInt64.t))
       end}
     any) ]
 
-function radix_step_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 0 32 59] (x: int) (x_n: int) (y: int) (y_n: int) : ()
+function radix_step_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 35 0 35 59] (x: int) (x_n: int) (y: int) (y_n: int) : ()
  = [%#sbatch_layout'9] ()
 
 axiom radix_step_bound_spec: forall x: int, x_n: int, y: int, y_n: int. ([%#sbatch_layout'2] 0 <= x
@@ -116,7 +116,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let table_slot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 162 0 167 18]
+let table_slot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 165 0 170 18]
   (tables: UInt64.t) (lanes: UInt64.t) (table: UInt64.t) (lane: UInt64.t) (return (x: t_Option_usize)) = (! bb0
   [ bb0 = s0
     [ s0 = [ &_11 <- UInt64.gt lanes ([%#sbatch_layout] const_MAX_BATCH) ] s1

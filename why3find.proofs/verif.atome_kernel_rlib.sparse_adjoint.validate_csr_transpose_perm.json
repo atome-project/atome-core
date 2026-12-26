@@ -1,0 +1,12 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_validate_csr_transpose": { "prover": "alt-ergo", "time": 0.016 },
+      "vc_validate_csr_transpose_perm": {
+        "prover": "alt-ergo",
+        "time": 0.017
+      }
+    }
+  }
+}

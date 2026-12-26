@@ -1,0 +1,77 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 134 8 134 34 *)
+
+(* csr::witness::ValidatedCsr<'a> *)
+
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 135 12 135 30
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 134 20 134 24
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 131 18 131 54
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 71 24 71 37
+let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 38 16 40 89
+let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 187 8 191 84
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+type t_ValidatedCsr = {
+  n_rows: UInt64.t;
+  n_cols: UInt64.t;
+  indptr: Slice64.slice UInt32.t;
+  indices: Slice64.slice UInt32.t }
+
+let len_u32 (self: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+constant const_MAX'0: UInt32.t = (4294967295: UInt32.t)
+
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 185 0 185 87] (n_rows'0: int) (n_cols'0: int) (indptr'0: Seq.seq UInt32.t) (indices'0: Seq.seq UInt32.t) =
+  [%#scsr'4] Seq.length indptr'0 = n_rows'0 + 1
+  /\ UInt32.t'int (Seq.get indptr'0 0) = 0
+  /\ UInt32.t'int (Seq.get indptr'0 n_rows'0) = Seq.length indices'0
+  /\ (forall r: int. 0 <= r /\ r < n_rows'0
+      -> UInt32.t'int (Seq.get indptr'0 r) <= UInt32.t'int (Seq.get indptr'0 (r + 1)))
+  /\ (forall k: int. 0 <= k /\ k < Seq.length indices'0 -> UInt32.t'int (Seq.get indices'0 k) < n_cols'0)
+
+predicate invariant_ValidatedCsr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 36 8 36 34] (self: t_ValidatedCsr) =
+  [%#scsr'3] UInt64.t'int self.n_rows < UInt64.t'int const_MAX
+  /\ UInt64.t'int self.n_cols <= UInt32.t'int const_MAX'0
+  /\ csr_valid (UInt64.t'int self.n_rows) (UInt64.t'int self.n_cols) (Slice64.view self.indptr) (Slice64.view self.indices)
+
+predicate inv_ValidatedCsr (_1: t_ValidatedCsr)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedCsr [inv_ValidatedCsr _1]. inv_ValidatedCsr _1
+    = invariant_ValidatedCsr _1
+
+predicate invariant_ref_ValidatedCsr [@inline:trivial] (self: t_ValidatedCsr) = [%#sinvariant] inv_ValidatedCsr self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedCsr
+
+predicate inv_ref_ValidatedCsr [@inline:trivial] (_1: t_ValidatedCsr) = invariant_ref_ValidatedCsr _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedCsr
+
+function indices_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 70 8 70 45] (self: t_ValidatedCsr) : Seq.seq UInt32.t
+ = [%#scsr'2] Slice64.view self.indices
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let nnz [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 134 8 134 34]
+  (self: t_ValidatedCsr) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:nnz 'self' type invariant] [%#scsr'0] inv_ref_ValidatedCsr self}
+  (! bb0
+  [ bb0 = s0 [ s0 = len_u32 [%#scsr] {self.indices} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s1) | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l () | & self: t_ValidatedCsr = self ])
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:nnz ensures] [%#scsr'1] UInt64.t'int result
+    = Seq.length (indices_spec self)}
+    (! return {result}) ]

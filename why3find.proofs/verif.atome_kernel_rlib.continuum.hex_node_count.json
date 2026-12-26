@@ -1,0 +1,14 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_branch_Option_usize": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_checked_add": { "prover": "alt-ergo", "time": 0.009 },
+      "vc_checked_mul": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_elim_Break": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_elim_Continue": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_from_residual_Option_usize": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_hex_node_count": { "prover": "z3", "time": 0.091 }
+    }
+  }
+}

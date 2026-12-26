@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified Latin-hypercube sampling indices (`C19`, Milestone 8c).
+//! Creusot-verified Latin-hypercube sampling indices (`C19`).
 //!
 //! Every random number of an ensemble is a pure function of `(seed, replica, parameter, draw)`:
 //! [`uniform_draw`] applies `SplitMix64` to the seed mixed with the counter
@@ -36,13 +36,13 @@ use crate::batch_layout::{mul_ge_factor, radix_step_bound};
 #[cfg(not(creusot))]
 use crate::units::SolverErr;
 
-// - functions section                                                                - //
+// - stream counter functions section                                                 - //
 
 /// A larger high digit outweighs any low digit: `a >= b + 1` and `n > 0` give `a n >= b n + n`.
 #[logic]
 #[requires(a >= b + 1 && n > 0)]
 #[ensures(a * n >= b * n + n)]
-pub fn high_digit_step(a: Int, b: Int, n: Int) {}
+fn high_digit_step(a: Int, b: Int, n: Int) {}
 
 /// Mixed-radix digits are unique: `x * n + y == x2 * n + y2` with `0 <= y, y2 < n` forces
 /// `x == x2` and `y == y2`.
@@ -135,6 +135,7 @@ pub fn lhs_swap_index(word: u64, i: u64) -> u64 {
 
 /// `SplitMix64` finalizer, a bijection of `u64` (panic-free and terminating over all `u64`).
 #[check(terminates)]
+#[inline]
 #[must_use]
 pub fn splitmix64(x: u64) -> u64 {
     let mut z = x.wrapping_add(0x9E37_79B9_7F4A_7C15);
@@ -145,6 +146,7 @@ pub fn splitmix64(x: u64) -> u64 {
 
 /// Random 64-bit word of `counter` in the stream of `seed` (panic-free and terminating over all `u64`).
 #[check(terminates)]
+#[inline]
 #[must_use]
 pub fn draw_word(seed: u64, counter: u64) -> u64 {
     splitmix64(splitmix64(seed) ^ counter)
@@ -152,6 +154,7 @@ pub fn draw_word(seed: u64, counter: u64) -> u64 {
 
 /// Uniform `[0, 1)` variate of `counter` in the stream of `seed` (53 random bits).
 #[cfg(not(creusot))]
+#[inline]
 #[must_use]
 pub fn uniform_draw(seed: u64, counter: u64) -> f64 {
     crate::cast::u64_to_f64(draw_word(seed, counter) >> 11)
@@ -164,7 +167,7 @@ pub fn uniform_draw(seed: u64, counter: u64) -> f64 {
 #[cfg(not(creusot))]
 const ONE_BELOW: f64 = 1.0 - f64::EPSILON / 2.0;
 
-// - functions section                                                                - //
+// - runtime sampling functions section                                               - //
 
 /// Ghost `Real` theorem (`C40`): any probability strictly inside `(0, 1)` stays strictly inside
 /// `(0, 1)` under reflection `1 - p`, preserving antisymmetry of `inverse_normal_cdf`.
@@ -194,6 +197,7 @@ pub fn validate_open_unit_prob_f64(p: f64) -> Result<f64, SolverErr> {
 ///
 /// Guards against `n == 0` and non-finite `v` so the result always lies strictly in `(0, 1)`.
 #[cfg(not(creusot))]
+#[inline]
 #[must_use]
 pub fn lhs_uniform(stratum: u32, n: u32, v: f64) -> f64 {
     if n == 0 || !v.is_finite() {
@@ -225,6 +229,7 @@ pub fn lhs_uniform_checked(stratum: u32, n: u32, v: f64) -> Result<f64, SolverEr
 /// and invalid bounds (`!lo.is_finite() || !hi.is_finite() || lo <= 0.0 || lo > hi`) fall back
 /// safely to `1.0` so the multiplier stays finite and strictly positive.
 #[cfg(not(creusot))]
+#[inline]
 #[must_use]
 pub fn clamp_multiplier(m: f64, lo: f64, hi: f64) -> f64 {
     if !lo.is_finite() || !hi.is_finite() || lo <= 0.0 || lo > hi {

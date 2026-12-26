@@ -1,0 +1,141 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 25 39 25 44 *)
+
+(* <csr::witness::ValidatedCsr<'a> as std::fmt::Debug> *)
+
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 25 39 25 44
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 27 8 27 21
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 28 8 28 21
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 29 8 29 25
+let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 30 8 30 26
+let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 38 16 40 89
+let%span scsr'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 187 8 191 84
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use seq.Seq
+use int.Int
+
+type t_ValidatedCsr = {
+  n_rows: UInt64.t;
+  n_cols: UInt64.t;
+  indptr: Slice64.slice UInt32.t;
+  indices: Slice64.slice UInt32.t }
+
+type dyn_Debug
+
+function dyn_Debug_of_usize (x: UInt64.t) : dyn_Debug
+
+function dyn_Debug_of_ref_slice_u32 (x: Slice64.slice UInt32.t) : dyn_Debug
+
+function dyn_Debug_of_ref_ref_slice_u32 (x: Slice64.slice UInt32.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field4_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (name2: string) (value2: dyn_Debug) (name3: string) (value3: dyn_Debug) (name4: string) (value4: dyn_Debug)
+  (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field4_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+constant const_MAX'0: UInt32.t = (4294967295: UInt32.t)
+
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 185 0 185 87] (n_rows'0: int) (n_cols'0: int) (indptr'0: Seq.seq UInt32.t) (indices'0: Seq.seq UInt32.t) =
+  [%#scsr'5] Seq.length indptr'0 = n_rows'0 + 1
+  /\ UInt32.t'int (Seq.get indptr'0 0) = 0
+  /\ UInt32.t'int (Seq.get indptr'0 n_rows'0) = Seq.length indices'0
+  /\ (forall r: int. 0 <= r /\ r < n_rows'0
+      -> UInt32.t'int (Seq.get indptr'0 r) <= UInt32.t'int (Seq.get indptr'0 (r + 1)))
+  /\ (forall k: int. 0 <= k /\ k < Seq.length indices'0 -> UInt32.t'int (Seq.get indices'0 k) < n_cols'0)
+
+predicate invariant_ValidatedCsr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 36 8 36 34] (self: t_ValidatedCsr) =
+  [%#scsr'4] UInt64.t'int self.n_rows < UInt64.t'int const_MAX
+  /\ UInt64.t'int self.n_cols <= UInt32.t'int const_MAX'0
+  /\ csr_valid (UInt64.t'int self.n_rows) (UInt64.t'int self.n_cols) (Slice64.view self.indptr) (Slice64.view self.indices)
+
+predicate inv_ValidatedCsr (_1: t_ValidatedCsr)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedCsr [inv_ValidatedCsr _1]. inv_ValidatedCsr _1
+    = invariant_ValidatedCsr _1
+
+predicate invariant_ref_ValidatedCsr [@inline:trivial] (self: t_ValidatedCsr) = [%#sinvariant'0] inv_ValidatedCsr self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedCsr
+
+predicate inv_ref_ValidatedCsr [@inline:trivial] (_1: t_ValidatedCsr) = invariant_ref_ValidatedCsr _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedCsr
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_ValidatedCsr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 25 39 25 44]
+  (self: t_ValidatedCsr) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt_ValidatedCsr requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#scsr] inv_ref_ValidatedCsr self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#scsr] inv_refmut_Formatter f)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- [%#scsr] "ValidatedCsr" ] s1
+    | s1 = [ &_7 <- [%#scsr'0] "n_rows" ] s2
+    | s2 = [ &_10 <- self.n_rows ] s3
+    | s3 = [ &_8 <- dyn_Debug_of_usize _10 ] s4
+    | s4 = [ &_12 <- [%#scsr'1] "n_cols" ] s5
+    | s5 = [ &_15 <- self.n_cols ] s6
+    | s6 = [ &_13 <- dyn_Debug_of_usize _15 ] s7
+    | s7 = [ &_17 <- [%#scsr'2] "indptr" ] s8
+    | s8 = [ &_20 <- self.indptr ] s9
+    | s9 = [ &_18 <- dyn_Debug_of_ref_slice_u32 _20 ] s10
+    | s10 = [ &_22 <- [%#scsr'3] "indices" ] s11
+    | s11 = [ &_25 <- self.indices ] s12
+    | s12 = [ &_23 <- dyn_Debug_of_ref_ref_slice_u32 _25 ] s13
+    | s13 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_3 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s14)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s14 = debug_struct_field4_finish [%#scsr] {_3} {_5} {_7} {_8} {_12} {_13} {_17} {_18} {_22} {_23}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s15)
+    | s15 = s16 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s16 = -{resolve_refmut_Formatter f}- s17
+    | s17 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_ValidatedCsr = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _3: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _5: string = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: dyn_Debug = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & _12: string = Any.any_l ()
+  | & _13: dyn_Debug = Any.any_l ()
+  | & _15: UInt64.t = Any.any_l ()
+  | & _17: string = Any.any_l ()
+  | & _18: dyn_Debug = Any.any_l ()
+  | & _20: Slice64.slice UInt32.t = Any.any_l ()
+  | & _22: string = Any.any_l ()
+  | & _23: dyn_Debug = Any.any_l ()
+  | & _25: Slice64.slice UInt32.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

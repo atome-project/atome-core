@@ -1,0 +1,11 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_brent_sign_change_symmetric": {
+        "prover": "alt-ergo",
+        "time": 0.014
+      }
+    }
+  }
+}

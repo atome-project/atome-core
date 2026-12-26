@@ -7,15 +7,15 @@
 //! truncated-corner rod bundles) inside a larger hexagonal finite-volume mesh. Each cutout
 //! partitions its exact regular hexagonal footprint into Voronoi pin hexagons plus
 //! `6 * (R + 1)` boundary rim polygons, stitched conformally to surrounding `Hex1` or
-//! `Tri(1)` cells via Creusot-proved `C35` [`overlay_flat_intervals`] and indexed via
-//! Creusot `C33` / `C34`.
+//! `Tri(1)` cells via Creusot-verified [`overlay_flat_intervals`] and indexed via
+//! `atome_kernel::{aggregate, cutout}`.
 //!
 //! Coordinates are deduplicated via integer quantization (`VERT_QUANT_SCALE = 1e8`, `1e-8 cm`
 //! resolution) and flat interface partitions are discretized on `[0, TICK_SCALE_U64]` (`1e12`
-//! ticks per hex flat). Thermal expansion scales cold-reference geometry idempotently while
-//! preserving `C4` topology and boundary conditions.
-
-use std::collections::BTreeMap;
+//! ticks per hex flat). Pin-lattice lookups use a dense `(2 * R + 1)^2` array
+//! (`PinLatticeGrid`) and rim/flat builders reuse caller scratch buffers to eliminate
+//! per-slot heap allocations. Thermal expansion scales cold-reference geometry idempotently
+//! while preserving face-graph topology and boundary conditions.
 
 use atome_kernel::aggregate::{build_cell_to_node, validate_node_indptr};
 use atome_kernel::cast::{u32_to_usize, usize_to_f64, usize_to_u32};
@@ -24,6 +24,7 @@ use atome_kernel::cutout::{
     cutout_sa_cell_count, overlay_flat_intervals, validate_flat_ticks,
 };
 
+use crate::engine::{FastMap, new_fast_map};
 use crate::{
     AxialCoord, BoundaryCond, FaceDescriptor, FaceKind, GeometryEngine, HexSubdivision,
     MeshError, PlanarExpansionBounds, VtkGeometryData, extrude_planar_geometry_3d,
@@ -34,7 +35,7 @@ use crate::{
 
 // - constants section                                                                - //
 
-/// Fixed-point tick count spanning one full hexagonal assembly flat for Creusot `C35`.
+/// Fixed-point tick count spanning one full hexagonal assembly flat for conformal overlay.
 const TICK_SCALE_U64: u64 = 1_000_000_000_000;
 /// Floating-point counterpart of [`TICK_SCALE_U64`] (`1.0e12`).
 const TICK_SCALE_F64: f64 = 1.0e12;
@@ -48,6 +49,7 @@ const CORNER_DIRS: [(i32, i32); 6] = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1),
 // - functions section                                                                - //
 
 /// Unit vertices of a pointy-topped pin hexagon (identical to outward unit normals of flats `0..6`).
+#[inline]
 fn pin_corner_unit(k: usize) -> [f64; 2] {
     let s3h = 0.5 * 3.0_f64.sqrt();
     match k % 6 {
@@ -61,6 +63,7 @@ fn pin_corner_unit(k: usize) -> [f64; 2] {
 }
 
 /// Unit vertices of a flat-topped assembly hexagon, CCW starting at `+x`.
+#[inline]
 fn hex_corner_unit(k: usize) -> [f64; 2] {
     let s3h = 0.5 * 3.0_f64.sqrt();
     match k % 6 {
@@ -73,26 +76,32 @@ fn hex_corner_unit(k: usize) -> [f64; 2] {
     }
 }
 
+#[inline]
 fn dot2(a: [f64; 2], b: [f64; 2]) -> f64 {
     a[0] * b[0] + a[1] * b[1]
 }
 
+#[inline]
 fn sub2(a: [f64; 2], b: [f64; 2]) -> [f64; 2] {
     [a[0] - b[0], a[1] - b[1]]
 }
 
+#[inline]
 fn add2(a: [f64; 2], b: [f64; 2]) -> [f64; 2] {
     [a[0] + b[0], a[1] + b[1]]
 }
 
+#[inline]
 fn scale2(s: f64, a: [f64; 2]) -> [f64; 2] {
     [s * a[0], s * a[1]]
 }
 
+#[inline]
 fn mid2(a: [f64; 2], b: [f64; 2]) -> [f64; 2] {
     [f64::midpoint(a[0], b[0]), f64::midpoint(a[1], b[1])]
 }
 
+#[inline]
 fn dist2(a: [f64; 2], b: [f64; 2]) -> f64 {
     (b[0] - a[0]).hypot(b[1] - a[1])
 }
@@ -125,7 +134,17 @@ fn polygon_area_centroid(poly: &[[f64; 2]]) -> Result<(f64, [f64; 2]), MeshError
     Ok((area, [cx6 * inv3, cy6 * inv3]))
 }
 
-/// Physical pin-lattice cutout family for one hexagonal assembly (`C34`).
+/// Physical pin-lattice cutout family for one hexagonal assembly.
+///
+/// # Examples
+/// ```
+/// use atome_mesh::CutoutKind;
+///
+/// assert_eq!(CutoutKind::Mox271.n_pins(), 271);
+/// assert_eq!(CutoutKind::Mox271.n_rim(), 60);
+/// assert_eq!(CutoutKind::Mox271.n_cells(), 331);
+/// assert_eq!(CutoutKind::Scp31.n_pins(), 31);
+/// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CutoutKind {
     /// 271-pin fissile MOX bundle (`R = 9`, pitch `0.980 cm`) + `60` rim cells = `331` cells/plane.
@@ -242,17 +261,96 @@ pub struct CutoutSaInfo {
 
 /// Boundary cell indices grouped by assembly outer flat `0..6`.
 type FlatEdges = [Vec<usize>; 6];
-/// Ascending `C35` dimensionless tick partitions (`0..=TICK_SCALE_U64`) per outer flat `0..6`.
+/// Ascending dimensionless tick partitions (`0..=TICK_SCALE_U64`) per outer flat `0..6`.
 type FlatTicks = [Vec<u64>; 6];
 /// Orthogonal centroid-to-flat distances `[cm]` parallel to [`FlatEdges`].
 type FlatDist = [Vec<f64>; 6];
-/// Maps pointy-topped pin axial coordinate `(pq, pr)` to `(cell_id, center_xy)` `[cm]`.
-type PinLatticeMap = BTreeMap<(i32, i32), (usize, [f64; 2])>;
+/// Dense axial grid `(2 * R + 1)^2` mapping pointy-topped pin coords `(pq, pr)` to
+/// `(cell_id, center_xy)` `[cm]` with O(1) lookup and zero tree-node allocations.
+struct PinLatticeGrid {
+    half: i32,
+    stride: usize,
+    cells: Vec<Option<(usize, [f64; 2])>>,
+}
+
+impl PinLatticeGrid {
+    fn new(outer_ring: usize) -> Result<Self, MeshError> {
+        let half = i32::try_from(outer_ring).map_err(|_| {
+            MeshError::InvalidGeometry("cutout outer_ring exceeds i32".to_string())
+        })?;
+        let stride = outer_ring
+            .checked_mul(2)
+            .and_then(|v| v.checked_add(1))
+            .ok_or_else(|| {
+                MeshError::InvalidGeometry("cutout pin grid stride overflow".to_string())
+            })?;
+        let cap = stride.checked_mul(stride).ok_or_else(|| {
+            MeshError::InvalidGeometry("cutout pin grid size overflow".to_string())
+        })?;
+        Ok(Self {
+            half,
+            stride,
+            cells: vec![None; cap],
+        })
+    }
+
+    fn slot(&self, q: i32, r: i32) -> Option<usize> {
+        let iq = q.checked_add(self.half)?;
+        let ir = r.checked_add(self.half)?;
+        let sq = usize::try_from(iq).ok()?;
+        let sr = usize::try_from(ir).ok()?;
+        if sq >= self.stride || sr >= self.stride {
+            return None;
+        }
+        sq.checked_mul(self.stride)?.checked_add(sr)
+    }
+
+    fn insert(
+        &mut self,
+        q: i32,
+        r: i32,
+        val: (usize, [f64; 2]),
+    ) -> Result<(), MeshError> {
+        let idx = self.slot(q, r).ok_or_else(|| {
+            MeshError::InvalidGeometry(format!(
+                "pin coord ({q}, {r}) outside dense grid half-width {}",
+                self.half
+            ))
+        })?;
+        self.cells[idx] = Some(val);
+        Ok(())
+    }
+
+    fn get(&self, q: i32, r: i32) -> Option<(usize, [f64; 2])> {
+        let idx = self.slot(q, r)?;
+        *self.cells.get(idx)?
+    }
+
+    fn require(&self, coord: (i32, i32)) -> Result<(usize, [f64; 2]), MeshError> {
+        self.get(coord.0, coord.1).ok_or_else(|| {
+            MeshError::InvalidGeometry(format!(
+                "missing pin coord ({}, {}) in cutout lattice",
+                coord.0, coord.1
+            ))
+        })
+    }
+
+    fn iter(&self) -> impl Iterator<Item = ((i32, i32), (usize, [f64; 2]))> + '_ {
+        let stride = self.stride;
+        let half = self.half;
+        self.cells.iter().enumerate().filter_map(move |(idx, &v)| {
+            let entry = v?;
+            let q = i32::try_from(idx / stride).ok()? - half;
+            let r = i32::try_from(idx % stride).ok()? - half;
+            Some(((q, r), entry))
+        })
+    }
+}
 
 /// Extracted 2D mixed-polygon subset `(points_2d, cell_vert_offsets, cell_vertices, orig_cells)`.
 pub type PolygonSubset2d = (Vec<[f64; 2]>, Vec<u32>, Vec<u32>, Vec<usize>);
 
-/// Per-flat boundary descriptors emitted by each assembly builder for conformal `C35` stitching.
+/// Per-flat boundary descriptors emitted by each assembly builder for conformal flat stitching.
 struct AssemblyGeomAcc {
     cells: FlatEdges,
     ticks: FlatTicks,
@@ -261,7 +359,7 @@ struct AssemblyGeomAcc {
 
 /// Shared mutable mesh arena populated across background and explicit-pin cutout assemblies.
 struct CutoutBuildCtx<'a> {
-    pt_map: &'a mut BTreeMap<(i64, i64), u32>,
+    pt_map: &'a mut FastMap<(i64, i64), u32>,
     points_2d: &'a mut Vec<[f64; 2]>,
     cell_vert_offsets: &'a mut Vec<u32>,
     cell_vertices: &'a mut Vec<u32>,
@@ -274,8 +372,9 @@ struct CutoutBuildCtx<'a> {
 
 /// Interns a 2D coordinate `[cm]` into `points_2d` using `i64` keys quantized at
 /// `VERT_QUANT_SCALE` (`1e-8 cm`), returning its unique `u32` vertex index.
+#[inline]
 fn intern_vertex(
-    pt_map: &mut BTreeMap<(i64, i64), u32>,
+    pt_map: &mut FastMap<(i64, i64), u32>,
     points_2d: &mut Vec<[f64; 2]>,
     xy: [f64; 2],
 ) -> Result<u32, MeshError> {
@@ -343,7 +442,7 @@ fn pin_poly_vertex(pin_c: [f64; 2], s_pin: f64, k: usize) -> [f64; 2] {
 }
 
 /// Projects point `p` onto flat edge starting at `v0` with unit tangent `t` and length `side`,
-/// quantizing to a strictly interior `C35` tick in `(0, TICK_SCALE_U64)`.
+/// quantizing to a strictly interior tick in `(0, TICK_SCALE_U64)`.
 fn tick_from_proj(
     p: [f64; 2],
     v0: [f64; 2],
@@ -464,7 +563,7 @@ fn build_pin_lattice_for_sa(
     kind: CutoutKind,
     reg: usize,
     ctx: &mut CutoutBuildCtx<'_>,
-) -> Result<(PinLatticeMap, f64), MeshError> {
+) -> Result<(PinLatticeGrid, f64), MeshError> {
     let r_outer = kind.outer_ring();
     let r_i32 = i32::try_from(r_outer).map_err(|_| {
         MeshError::InvalidGeometry("cutout outer_ring exceeds i32".to_string())
@@ -474,7 +573,7 @@ fn build_pin_lattice_for_sa(
     let pin_area = 0.5 * 3.0_f64.sqrt() * p_pin * p_pin;
     let half_pitch = 0.5 * pitch_cm;
 
-    let mut pin_map: BTreeMap<(i32, i32), (usize, [f64; 2])> = BTreeMap::new();
+    let mut pin_map = PinLatticeGrid::new(r_outer)?;
     let all_coords = hex_ring_coords(r_outer);
     let mut pin_idx = 0_usize;
 
@@ -512,7 +611,7 @@ fn build_pin_lattice_for_sa(
                 kind,
             },
         )?;
-        pin_map.insert((pc.q, pc.r), (cell_id, c_xy));
+        pin_map.insert(pc.q, pc.r, (cell_id, c_xy))?;
         pin_idx += 1;
     }
 
@@ -525,9 +624,9 @@ fn build_pin_lattice_for_sa(
 
     // Internal pin-to-pin interior faces.
     let half_p = 0.5 * p_pin;
-    for (&(pq, pr), &(c_a, xy_a)) in &pin_map {
+    for ((pq, pr), (c_a, xy_a)) in pin_map.iter() {
         for (dq, dr) in CORNER_DIRS {
-            if let Some(&(c_b, xy_b)) = pin_map.get(&(pq + dq, pr + dr))
+            if let Some((c_b, xy_b)) = pin_map.get(pq + dq, pr + dr)
                 && c_a < c_b
             {
                 let xm = mid2(xy_a, xy_b);
@@ -555,7 +654,7 @@ struct RimFlatCtx<'a> {
     kind: CutoutKind,
     reg: usize,
     corners: &'a [[f64; 2]; 6],
-    pin_map: &'a PinLatticeMap,
+    pin_map: &'a PinLatticeGrid,
 }
 
 /// Returns the ring-`R` pin axial coordinate at slot index `j` (`0..=R`) along flat `m`.
@@ -585,79 +684,75 @@ fn cutout_corner_pin_coord(kind: CutoutKind, m: usize) -> (i32, i32) {
 /// Midpoint of the corner-facing pin edge where adjacent rim corner polygons meet along ray `m`.
 fn cutout_corner_ray_mid(
     kind: CutoutKind,
-    pin_map: &PinLatticeMap,
+    pin_map: &PinLatticeGrid,
     m: usize,
-) -> [f64; 2] {
+) -> Result<[f64; 2], MeshError> {
     let s_pin = kind.pin_pitch_cm() / 3.0_f64.sqrt();
-    let (_, cp_xy) = pin_map[&cutout_corner_pin_coord(kind, m)];
-    mid2(
+    let (_, cp_xy) = pin_map.require(cutout_corner_pin_coord(kind, m))?;
+    Ok(mid2(
         pin_poly_vertex(cp_xy, s_pin, (m + 5) % 6),
         pin_poly_vertex(cp_xy, s_pin, m),
-    )
+    ))
 }
 
-/// Builds one CCW rim polygon along flat `m`, returning
-/// `(polygon_verts, coupled_pin_id, pin_edge_chain)` for both full-ring
-/// (`Mox271`/`Blanket91`) and corner-truncated families.
-fn build_rim_slot_polygon(
+/// Fills `poly` and `chain` with one CCW rim polygon along flat `m` and returns the
+/// coupled pin cell index (supports both full-ring and corner-truncated families).
+fn fill_rim_slot_polygon(
     kind: CutoutKind,
-    pin_map: &PinLatticeMap,
+    pin_map: &PinLatticeGrid,
     m: usize,
     slot: usize,
     (v0, v1, m_start, m_end): ([f64; 2], [f64; 2], [f64; 2], [f64; 2]),
     (w_pts, u_pts): (&[[f64; 2]], &[[f64; 2]]),
-) -> (Vec<[f64; 2]>, usize, Vec<[f64; 2]>) {
+    (poly, chain): (&mut Vec<[f64; 2]>, &mut Vec<[f64; 2]>),
+) -> Result<usize, MeshError> {
+    poly.clear();
+    chain.clear();
     let r_outer = kind.outer_ring();
     let s_pin = kind.pin_pitch_cm() / 3.0_f64.sqrt();
     if !kind.truncate_corners() {
-        let (pid, pxy) = pin_map[&cutout_g_coord(kind, m, slot)];
+        let (pid, pxy) = pin_map.require(cutout_g_coord(kind, m, slot))?;
         let peak = pin_poly_vertex(pxy, s_pin, m);
         if slot == 0 {
-            return (
-                vec![m_start, v0, u_pts[0], w_pts[0], peak],
-                pid,
-                vec![m_start, peak, w_pts[0]],
-            );
-        }
-        if slot == r_outer {
-            return (
-                vec![w_pts[r_outer - 1], u_pts[r_outer - 1], v1, m_end, peak],
-                pid,
-                vec![w_pts[r_outer - 1], peak, m_end],
-            );
-        }
-        return (
-            vec![
+            poly.extend_from_slice(&[m_start, v0, u_pts[0], w_pts[0], peak]);
+            chain.extend_from_slice(&[m_start, peak, w_pts[0]]);
+        } else if slot == r_outer {
+            poly.extend_from_slice(&[
+                w_pts[r_outer - 1],
+                u_pts[r_outer - 1],
+                v1,
+                m_end,
+                peak,
+            ]);
+            chain.extend_from_slice(&[w_pts[r_outer - 1], peak, m_end]);
+        } else {
+            poly.extend_from_slice(&[
                 w_pts[slot - 1],
                 u_pts[slot - 1],
                 u_pts[slot],
                 w_pts[slot],
                 peak,
-            ],
-            pid,
-            vec![w_pts[slot - 1], peak, w_pts[slot]],
-        );
+            ]);
+            chain.extend_from_slice(&[w_pts[slot - 1], peak, w_pts[slot]]);
+        }
+        return Ok(pid);
     }
     if slot == 0 {
-        let (pid, _) = pin_map[&cutout_corner_pin_coord(kind, m)];
-        return (
-            vec![m_start, v0, u_pts[0], w_pts[0]],
-            pid,
-            vec![m_start, w_pts[0]],
-        );
+        let (pid, _) = pin_map.require(cutout_corner_pin_coord(kind, m))?;
+        poly.extend_from_slice(&[m_start, v0, u_pts[0], w_pts[0]]);
+        chain.extend_from_slice(&[m_start, w_pts[0]]);
+        return Ok(pid);
     }
     if slot == r_outer {
-        let (pid, _) = pin_map[&cutout_corner_pin_coord(kind, (m + 1) % 6)];
-        return (
-            vec![w_pts[r_outer - 1], u_pts[r_outer - 1], v1, m_end],
-            pid,
-            vec![w_pts[r_outer - 1], m_end],
-        );
+        let (pid, _) = pin_map.require(cutout_corner_pin_coord(kind, (m + 1) % 6))?;
+        poly.extend_from_slice(&[w_pts[r_outer - 1], u_pts[r_outer - 1], v1, m_end]);
+        chain.extend_from_slice(&[w_pts[r_outer - 1], m_end]);
+        return Ok(pid);
     }
-    let (pid, pxy) = pin_map[&cutout_g_coord(kind, m, slot)];
+    let (pid, pxy) = pin_map.require(cutout_g_coord(kind, m, slot))?;
     let peak = pin_poly_vertex(pxy, s_pin, m);
-    let mut poly = vec![w_pts[slot - 1], u_pts[slot - 1], u_pts[slot], w_pts[slot]];
-    let mut chain = vec![w_pts[slot - 1]];
+    poly.extend_from_slice(&[w_pts[slot - 1], u_pts[slot - 1], u_pts[slot], w_pts[slot]]);
+    chain.push(w_pts[slot - 1]);
     // Extra corner-pin vertices `ab`/`ba` close the notch left by the truncated ring-R corner pin.
     if slot == r_outer - 1 {
         let ab = pin_poly_vertex(pxy, s_pin, (m + 1) % 6);
@@ -675,7 +770,7 @@ fn build_rim_slot_polygon(
         chain.push(ab);
     }
     chain.push(w_pts[slot]);
-    (poly, pid, chain)
+    Ok(pid)
 }
 
 /// Creates an interior face between a pin cell and its adjacent rim cell using the length-weighted
@@ -721,7 +816,7 @@ fn push_pin_rim_face(
     Ok(())
 }
 
-/// Projects inner pin-corner dividers onto outer flat `m`, validates `C35` ticks, emits `R + 1`
+/// Projects inner pin-corner dividers onto outer flat `m`, validates flat ticks, emits `R + 1`
 /// rim polygons, and adds pin-to-rim plus `R` rim-to-rim divider faces.
 #[allow(
     clippy::too_many_arguments,
@@ -745,19 +840,21 @@ fn build_flat_rim_cells(
     let nm = pin_corner_unit(m);
     // CCW unit tangent running along flat `m` from `v0` to `v1`.
     let tm = [-nm[1], nm[0]];
-    let m_start = cutout_corner_ray_mid(fc.kind, fc.pin_map, m);
-    let m_end = cutout_corner_ray_mid(fc.kind, fc.pin_map, (m + 1) % 6);
+    let m_start = cutout_corner_ray_mid(fc.kind, fc.pin_map, m)?;
+    let m_end = cutout_corner_ray_mid(fc.kind, fc.pin_map, (m + 1) % 6)?;
 
     let mut w_pts = Vec::with_capacity(r_outer);
     for j in 0..r_outer {
         let w = if fc.kind.truncate_corners() && j == 0 {
-            let (_, cp_xy) = fc.pin_map[&cutout_corner_pin_coord(fc.kind, m)];
+            let (_, cp_xy) = fc.pin_map.require(cutout_corner_pin_coord(fc.kind, m))?;
             pin_poly_vertex(cp_xy, s_pin, m)
         } else if fc.kind.truncate_corners() && j == r_outer - 1 {
-            let (_, cp_xy) = fc.pin_map[&cutout_corner_pin_coord(fc.kind, (m + 1) % 6)];
+            let (_, cp_xy) = fc
+                .pin_map
+                .require(cutout_corner_pin_coord(fc.kind, (m + 1) % 6))?;
             pin_poly_vertex(cp_xy, s_pin, m)
         } else {
-            let (_, pj_xy) = fc.pin_map[&cutout_g_coord(fc.kind, m, j)];
+            let (_, pj_xy) = fc.pin_map.require(cutout_g_coord(fc.kind, m, j))?;
             pin_poly_vertex(pj_xy, s_pin, (m + 1) % 6)
         };
         w_pts.push(w);
@@ -774,20 +871,23 @@ fn build_flat_rim_cells(
     ticks.push(TICK_SCALE_U64);
     if !validate_flat_ticks(&ticks, TICK_SCALE_U64) {
         return Err(MeshError::InvalidGeometry(format!(
-            "cutout SA {} flat {m} ticks failed Creusot C35 validation",
+            "cutout SA {} flat {m} ticks failed validate_flat_ticks check",
             fc.sa_idx
         )));
     }
 
+    let mut poly = Vec::with_capacity(8);
+    let mut pin_chain = Vec::with_capacity(6);
     for slot in 0..=r_outer {
-        let (poly, coupled_pin, pin_chain) = build_rim_slot_polygon(
+        let coupled_pin = fill_rim_slot_polygon(
             fc.kind,
             fc.pin_map,
             m,
             slot,
             (v0, v1, m_start, m_end),
             (&w_pts, &u_pts),
-        );
+            (&mut poly, &mut pin_chain),
+        )?;
         let (area, cen) = polygon_area_centroid(&poly)?;
         *rim_total_area += area;
         let rim_id = push_cell_polygon(
@@ -900,7 +1000,7 @@ fn build_cutout_sa(
         let c_b = rim_cells_by_flat[m][0];
         let cen_a = rim_cen_by_flat[prev][r_outer];
         let cen_b = rim_cen_by_flat[m][0];
-        let m_pt = cutout_corner_ray_mid(kind, &pin_map, m);
+        let m_pt = cutout_corner_ray_mid(kind, &pin_map, m)?;
         let ray = sub2(v_pt, m_pt);
         let area = ray[0].hypot(ray[1]);
         let perp = [-ray[1] / area, ray[0] / area];
@@ -981,17 +1081,25 @@ pub struct PinCutoutHex2dMesh {
     cold_face_centers: Vec<[f64; 3]>,
 }
 
-/// Conformally stitches adjacent assembly flats using Creusot `C35` `overlay_flat_intervals`
+/// Conformally stitches adjacent assembly flats using Creusot-verified `overlay_flat_intervals`
 /// and emits exterior boundary faces for unmatched outer flats.
 fn stitch_assembly_flats(
     coords: &[AxialCoord],
-    coord_to_sa: &BTreeMap<(i32, i32), usize>,
+    coord_to_sa: &[((i32, i32), usize)],
     sa_accs: &[AssemblyGeomAcc],
     pitch_cm: f64,
     default_bc: &BoundaryCond,
     faces: &mut Vec<FaceDescriptor>,
 ) -> Result<(), MeshError> {
     let side = pitch_cm / 3.0_f64.sqrt();
+    // Reuse scratch buffers across every shared flat instead of allocating per interface.
+    let mut ticks_b_rev = Vec::new();
+    let mut cells_b_rev = Vec::new();
+    let mut d_b_rev = Vec::new();
+    let mut oa = Vec::new();
+    let mut ob = Vec::new();
+    let mut olo = Vec::new();
+    let mut ohi = Vec::new();
     for (sa_a, &coord_a) in coords.iter().enumerate() {
         let center_a = assembly_center_xy(coord_a, pitch_cm);
         let corners_a: [[f64; 2]; 6] =
@@ -1005,26 +1113,27 @@ fn stitch_assembly_flats(
             let d_a = &sa_accs[sa_a].d_own[m];
             let ka = cells_a.len();
 
-            if let Some(&sa_b) = coord_to_sa.get(&nbr_coord) {
+            if let Ok(pos) = coord_to_sa.binary_search_by_key(&nbr_coord, |&(c, _)| c) {
+                let sa_b = coord_to_sa[pos].1;
                 if sa_a < sa_b {
                     let mb = (m + 3) % 6;
                     let ticks_b_fwd = &sa_accs[sa_b].ticks[mb];
                     let kb = ticks_b_fwd.len() - 1;
                     // Adjacent assemblies traverse their shared flat in opposite CCW directions,
                     // so reverse `sa_b`'s ticks (`TICK_SCALE_U64 - t`), cells, and distances.
-                    let ticks_b_rev: Vec<u64> = ticks_b_fwd
-                        .iter()
-                        .rev()
-                        .map(|&t| TICK_SCALE_U64 - t)
-                        .collect();
-                    let cells_b_rev: Vec<usize> =
-                        sa_accs[sa_b].cells[mb].iter().copied().rev().collect();
-                    let d_b_rev: Vec<f64> =
-                        sa_accs[sa_b].d_own[mb].iter().copied().rev().collect();
+                    ticks_b_rev.clear();
+                    ticks_b_rev
+                        .extend(ticks_b_fwd.iter().rev().map(|&t| TICK_SCALE_U64 - t));
+                    cells_b_rev.clear();
+                    cells_b_rev.extend(sa_accs[sa_b].cells[mb].iter().copied().rev());
+                    d_b_rev.clear();
+                    d_b_rev.extend(sa_accs[sa_b].d_own[mb].iter().copied().rev());
 
                     let cap = ka + kb;
-                    let (mut oa, mut ob, mut olo, mut ohi) =
-                        (vec![0; cap], vec![0; cap], vec![0; cap], vec![0; cap]);
+                    oa.resize(cap, 0);
+                    ob.resize(cap, 0);
+                    olo.resize(cap, 0);
+                    ohi.resize(cap, 0);
                     let count = overlay_flat_intervals(
                         ticks_a,
                         &ticks_b_rev,
@@ -1036,7 +1145,8 @@ fn stitch_assembly_flats(
                     )
                     .ok_or_else(|| {
                         MeshError::InvalidGeometry(
-                            "C35 overlay_flat_intervals failed".to_string(),
+                            "overlay_flat_intervals failed on shared assembly flat"
+                                .to_string(),
                         )
                     })?;
                     for k in 0..count {
@@ -1091,8 +1201,8 @@ fn stitch_assembly_flats(
     Ok(())
 }
 
-/// Parsed `(coord_to_sa_idx, per_sa_cutout_kind)` returned by [`validate_cutout_2d_inputs`].
-type CutoutInputsParsed = (BTreeMap<(i32, i32), usize>, Vec<Option<CutoutKind>>);
+/// Parsed `(sorted coord_to_sa_idx, per_sa_cutout_kind)` returned by [`validate_cutout_2d_inputs`].
+type CutoutInputsParsed = (Vec<((i32, i32), usize)>, Vec<Option<CutoutKind>>);
 
 /// Validates `PinCutoutHex2dMesh` inputs, rejects duplicate coords/cutouts, and builds lookup maps.
 fn validate_cutout_2d_inputs(
@@ -1121,14 +1231,16 @@ fn validate_cutout_2d_inputs(
         )));
     }
     let n_sa = coords.len();
-    let mut coord_to_sa = BTreeMap::new();
+    let mut coord_to_sa: Vec<((i32, i32), usize)> = Vec::with_capacity(n_sa);
     for (idx, &c) in coords.iter().enumerate() {
-        if coord_to_sa.insert((c.q, c.r), idx).is_some() {
-            return Err(MeshError::InvalidGeometry(format!(
-                "duplicate assembly coord ({}, {})",
-                c.q, c.r
-            )));
-        }
+        coord_to_sa.push(((c.q, c.r), idx));
+    }
+    coord_to_sa.sort_unstable_by_key(|&(c, _)| c);
+    if let Some(dup) = coord_to_sa.windows(2).find(|w| w[0].0 == w[1].0) {
+        return Err(MeshError::InvalidGeometry(format!(
+            "duplicate assembly coord ({}, {})",
+            dup[0].0.0, dup[0].0.1
+        )));
     }
     let mut cutout_map = vec![None; n_sa];
     for &(sa_idx, kind) in cutouts {
@@ -1144,6 +1256,30 @@ fn validate_cutout_2d_inputs(
         }
     }
     Ok((coord_to_sa, cutout_map))
+}
+
+/// Captures cold-state face geometry snapshots in one linear pass for idempotent thermal scaling.
+#[allow(
+    clippy::type_complexity,
+    reason = "internal 4-tuple mirrors cold_face_* fields of PinCutoutHex2dMesh"
+)]
+fn snapshot_cold_faces(
+    faces: &[FaceDescriptor],
+) -> (Vec<f64>, Vec<f64>, Vec<Option<f64>>, Vec<[f64; 3]>) {
+    let mut areas = Vec::with_capacity(faces.len());
+    let mut d_owner = Vec::with_capacity(faces.len());
+    let mut d_neighbor = Vec::with_capacity(faces.len());
+    let mut centers = Vec::with_capacity(faces.len());
+    for f in faces {
+        areas.push(f.area_cm2);
+        d_owner.push(f.d_owner_cm);
+        d_neighbor.push(match f.kind {
+            FaceKind::Interior { d_neighbor_cm, .. } => Some(d_neighbor_cm),
+            FaceKind::Boundary(_) => None,
+        });
+        centers.push(f.center_cm);
+    }
+    (areas, d_owner, d_neighbor, centers)
 }
 
 impl PinCutoutHex2dMesh {
@@ -1173,10 +1309,24 @@ impl PinCutoutHex2dMesh {
             axial_buckling_sq,
         )?;
         let n_sa = coords.len();
-        let (mut pt_map, mut points_2d, mut cell_vert_offsets, mut cell_vertices) =
-            (BTreeMap::new(), Vec::new(), vec![0_u32], Vec::new());
-        let (mut regions, mut volumes, mut centroids, mut cell_roles, mut faces) =
-            (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        let bg_cells_per_sa = match bg_subdivision {
+            HexSubdivision::Tri(1) => 6_usize,
+            HexSubdivision::Hex1 | HexSubdivision::Tri(_) => 1_usize,
+        };
+        let est_cells: usize = cutout_map
+            .iter()
+            .map(|opt| opt.map_or(bg_cells_per_sa, CutoutKind::n_cells))
+            .sum();
+        let mut pt_map: FastMap<(i64, i64), u32> = new_fast_map(est_cells * 3);
+        let mut points_2d = Vec::with_capacity(est_cells * 3);
+        let mut cell_vert_offsets = Vec::with_capacity(est_cells + 1);
+        cell_vert_offsets.push(0_u32);
+        let mut cell_vertices = Vec::with_capacity(est_cells * 6);
+        let mut regions = Vec::with_capacity(est_cells);
+        let mut volumes = Vec::with_capacity(est_cells);
+        let mut centroids = Vec::with_capacity(est_cells);
+        let mut cell_roles = Vec::with_capacity(est_cells);
+        let mut faces = Vec::with_capacity(est_cells * 3);
         let mut ctx = CutoutBuildCtx {
             pt_map: &mut pt_map,
             points_2d: &mut points_2d,
@@ -1226,26 +1376,25 @@ impl PinCutoutHex2dMesh {
             &default_bc,
             &mut faces,
         )?;
+        // Drop construction-only maps before cloning immutable cold geometry.
+        drop(pt_map);
+        drop(sa_accs);
+        drop(coord_to_sa);
+        drop(cutout_map);
+        points_2d.shrink_to_fit();
+        cell_vertices.shrink_to_fit();
+        faces.shrink_to_fit();
 
         let n2d = volumes.len();
         if !validate_node_indptr(n2d, n_sa, &sa_2d_indptr) {
             return Err(MeshError::InvalidGeometry(
-                "PinCutoutHex2dMesh assembly partition failed Creusot C33 validation"
+                "PinCutoutHex2dMesh assembly partition failed validate_node_indptr"
                     .to_string(),
             ));
         }
 
-        let cold_face_areas: Vec<f64> = faces.iter().map(|f| f.area_cm2).collect();
-        let cold_face_d_owner: Vec<f64> = faces.iter().map(|f| f.d_owner_cm).collect();
-        let cold_face_d_neighbor: Vec<Option<f64>> = faces
-            .iter()
-            .map(|f| match f.kind {
-                FaceKind::Interior { d_neighbor_cm, .. } => Some(d_neighbor_cm),
-                FaceKind::Boundary(_) => None,
-            })
-            .collect();
-        let cold_face_centers: Vec<[f64; 3]> =
-            faces.iter().map(|f| f.center_cm).collect();
+        let (cold_face_areas, cold_face_d_owner, cold_face_d_neighbor, cold_face_centers) =
+            snapshot_cold_faces(&faces);
 
         let mesh = Self {
             coords: coords.to_vec(),
@@ -1353,7 +1502,7 @@ impl PinCutoutHex2dMesh {
         &self,
         mut predicate: impl FnMut(usize) -> bool,
     ) -> Result<PolygonSubset2d, MeshError> {
-        let mut pt_remap: BTreeMap<u32, u32> = BTreeMap::new();
+        let mut pt_remap = vec![u32::MAX; self.points_2d.len()];
         let mut out_pts = Vec::new();
         let mut offsets = vec![0_u32];
         let mut verts = Vec::new();
@@ -1366,17 +1515,18 @@ impl PinCutoutHex2dMesh {
             let s = u32_to_usize(self.cell_vert_offsets[c]);
             let e = u32_to_usize(self.cell_vert_offsets[c + 1]);
             for &old_v in &self.cell_vertices[s..e] {
-                let new_v = if let Some(&v) = pt_remap.get(&old_v) {
-                    v
-                } else {
+                let old_idx = u32_to_usize(old_v);
+                let new_v = if pt_remap[old_idx] == u32::MAX {
                     let nv = u32::try_from(out_pts.len()).map_err(|_| {
                         MeshError::InvalidGeometry(
                             "subset polygon vertex overflow".to_string(),
                         )
                     })?;
-                    out_pts.push(self.points_2d[u32_to_usize(old_v)]);
-                    pt_remap.insert(old_v, nv);
+                    out_pts.push(self.points_2d[old_idx]);
+                    pt_remap[old_idx] = nv;
                     nv
+                } else {
+                    pt_remap[old_idx]
                 };
                 verts.push(new_v);
             }
@@ -1428,12 +1578,13 @@ impl PinCutoutHex2dMesh {
     }
 }
 
-/// Converts a dimensionless `C35` tick span back to a fraction in `[0.0, 1.0]`.
+/// Converts a dimensionless flat tick span back to a fraction in `[0.0, 1.0]`.
 #[allow(
     clippy::as_conversions,
     clippy::cast_precision_loss,
     reason = "dimensionless tick deltas <= 1e12 convert cleanly to f64 with full IEEE-754 precision"
 )]
+#[inline]
 fn u64_to_f64_ratio(ticks: u64) -> f64 {
     (ticks as f64) / TICK_SCALE_F64
 }
@@ -1513,7 +1664,7 @@ impl PinCutoutHexZMesh {
     ///
     /// # Errors
     /// Returns `MeshError::InvalidGeometry` if `z_edges` is invalid, `cell_regions_3d` has wrong
-    /// length, or `C4` topology validation fails.
+    /// length, or face-graph topology validation fails.
     #[allow(
         clippy::needless_pass_by_value,
         reason = "ergonomic constructor matches HexZMesh::new"
@@ -1569,10 +1720,10 @@ impl PinCutoutHexZMesh {
     }
 
     /// Builds the assembly-level variable-partition CSR offsets `node_indptr` (`len = n_sa * nz + 1`)
-    /// validated by Creusot `C33` for `1G-odCMFD` over `PinCutoutHexZMesh`.
+    /// validated by `atome_kernel::aggregate` for coarse-mesh acceleration over `PinCutoutHexZMesh`.
     ///
     /// # Errors
-    /// Returns `MeshError::InvalidGeometry` if any `C33` partition invariant fails.
+    /// Returns `MeshError::InvalidGeometry` if any partition invariant fails.
     pub fn sa_assembly_partition_3d(&self) -> Result<(usize, Vec<usize>), MeshError> {
         let nz = self.nz();
         let n_sa = self.base_2d.n_assemblies();
@@ -1590,19 +1741,19 @@ impl PinCutoutHexZMesh {
         let total = self.num_cells();
         if !validate_node_indptr(total, n_nodes, &indptr) {
             return Err(MeshError::InvalidGeometry(
-                "3D assembly partition failed Creusot C33 validation".to_string(),
+                "3D assembly partition failed validate_node_indptr".to_string(),
             ));
         }
         let mut c2n = vec![0_usize; total];
         if !build_cell_to_node(total, n_nodes, &indptr, &mut c2n) {
             return Err(MeshError::InvalidGeometry(
-                "3D build_cell_to_node failed Creusot C33 validation".to_string(),
+                "3D build_cell_to_node partition check failed".to_string(),
             ));
         }
         Ok((n_nodes, indptr))
     }
 
-    /// Checked 3D cell range `(start, end)` for assembly `sa_idx` in axial `layer` (`C34`).
+    /// Checked 3D cell range `(start, end)` for assembly `sa_idx` in axial `layer`.
     ///
     /// # Errors
     /// Returns `MeshError::InvalidGeometry` on out-of-range layer/SA index or overflow.
@@ -1620,12 +1771,12 @@ impl PinCutoutHexZMesh {
         )
         .ok_or_else(|| {
             MeshError::InvalidGeometry(format!(
-                "C34 cutout_sa_3d_range out of bounds (layer={layer}, sa={sa_idx})"
+                "cutout_sa_3d_range out of bounds (layer={layer}, sa={sa_idx})"
             ))
         })
     }
 
-    /// Exact 3D cell index for explicit pin `pin_idx` of cutout assembly `sa_idx` in `layer` (`C34`).
+    /// Exact 3D cell index for explicit pin `pin_idx` of cutout assembly `sa_idx` in `layer`.
     ///
     /// # Errors
     /// Returns `MeshError::InvalidGeometry` if `sa_idx` is not a cutout or `pin_idx >= info.n_pins`.
@@ -1655,7 +1806,7 @@ impl PinCutoutHexZMesh {
             self.base_2d.num_cells(),
             info.cell_2d_start + pin_idx,
         )
-        .ok_or_else(|| MeshError::Cutout("C34 cutout_3d_cell_index overflow".to_string()))
+        .ok_or_else(|| MeshError::Cutout("cutout_3d_cell_index overflow".to_string()))
     }
 }
 

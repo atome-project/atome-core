@@ -1,9 +1,9 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 0 68 54 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 289 0 289 50 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
-let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 66 11 66 57
-let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 67 10 67 26
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 287 11 287 57
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 288 10 288 26
 
 use real.Real
 
@@ -25,7 +25,7 @@ constant y : Real.real
 
 constant z : Real.real
 
-function lemma_pos_mul_div_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 0 68 54] (x: Real.real) (y: Real.real) (z: Real.real) : ()
+function lemma_pos_mul_div_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 289 0 289 50] (x: Real.real) (y: Real.real) (z: Real.real) : ()
 
 goal vc_lemma_pos_mul_div_le: ([%#stdma] gt_log_Real x Real.zero /\ gt_log_Real y Real.zero /\ ge_log_Real z y)
   -> ([@stop_split] [@expl:lemma_pos_mul_div_le ensures] [%#stdma'0] Real.(<=) (Real.(/) (Real.(*) x y) z) x)

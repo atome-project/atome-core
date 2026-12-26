@@ -1,0 +1,75 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 130 8 130 34 *)
+
+(* tdma::witness::ValidatedTdmaSlices<'a> *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 750 4 750 36
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 131 12 131 24
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 130 20 130 24
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 126 18 126 44
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 127 18 127 30
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 49 16 52 53
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+type t_ValidatedTdmaSlices = {
+  a: Slice64.slice Float64.t;
+  b: Slice64.slice Float64.t;
+  c: Slice64.slice Float64.t;
+  d: Slice64.slice Float64.t }
+
+let len_f64 (self: Slice64.slice Float64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate invariant_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 47 8 47 34] (self: t_ValidatedTdmaSlices) =
+  [%#stdma'3] ge_log_Int (Seq.length (Slice64.view self.b)) 2
+  /\ Seq.length (Slice64.view self.a) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.c) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.d) = Seq.length (Slice64.view self.b)
+
+predicate inv_ValidatedTdmaSlices (_1: t_ValidatedTdmaSlices)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedTdmaSlices [inv_ValidatedTdmaSlices _1]. inv_ValidatedTdmaSlices _1
+    = invariant_ValidatedTdmaSlices _1
+
+predicate invariant_ref_ValidatedTdmaSlices [@inline:trivial] (self: t_ValidatedTdmaSlices) =
+  [%#sinvariant] inv_ValidatedTdmaSlices self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedTdmaSlices
+
+predicate inv_ref_ValidatedTdmaSlices [@inline:trivial] (_1: t_ValidatedTdmaSlices) =
+  invariant_ref_ValidatedTdmaSlices _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedTdmaSlices
+
+function len_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 61 8 61 36] (self: t_ValidatedTdmaSlices) : int
+ = [%#sseq] Seq.length (Slice64.view self.b)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 130 8 130 34]
+  (self: t_ValidatedTdmaSlices) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:len 'self' type invariant] [%#stdma'0] inv_ref_ValidatedTdmaSlices self}
+  (! bb0
+  [ bb0 = s0 [ s0 = len_f64 [%#stdma] {self.b} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s1) | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l () | & self: t_ValidatedTdmaSlices = self ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:len ensures] ([@stop_split] [@expl:len ensures #0] [%#stdma'1] UInt64.t'int result
+      = len_spec self)
+    /\ ([@stop_split] [@expl:len ensures #1] [%#stdma'2] ge_log_Int (UInt64.t'int result) 2)}
+    (! return {result}) ]

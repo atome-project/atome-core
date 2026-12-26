@@ -1,10 +1,10 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 68 0 73 1 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 69 0 74 1 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
-let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 61 11 61 72
-let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 62 11 62 11
-let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 64 11 64 11
-let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 66 10 66 10
+let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 62 11 62 72
+let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 63 11 63 11
+let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 65 11 65 11
+let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 67 10 67 10
 
 use real.Real
 use seq.Seq
@@ -26,7 +26,7 @@ constant is_exact : Seq.seq bool
 
 constant bound : Real.real
 
-function conditional_wilks_upper_tail_equiv_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 68 0 73 1] (merged: Seq.seq Real.real) (truth: Seq.seq Real.real) (is_exact: Seq.seq bool) (bound: Real.real) : ()
+function conditional_wilks_upper_tail_equiv_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 69 0 74 1] (merged: Seq.seq Real.real) (truth: Seq.seq Real.real) (is_exact: Seq.seq bool) (bound: Real.real) : ()
 
 goal vc_conditional_wilks_upper_tail_equiv_real: ([%#satg_screen] Seq.length merged = Seq.length truth
     /\ Seq.length merged = Seq.length is_exact)

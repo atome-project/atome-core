@@ -1,0 +1,34 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 226 0 226 81 *)
+
+let%span scontinuum = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 227 4 227 58
+let%span scontinuum'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 224 10 224 70
+let%span scontinuum'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 67 8 69 30
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate contact_pair_valid_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 65 0 65 77] (master: int) (slave: int) (n_faces: int) =
+  [%#scontinuum'1] 0 <= master /\ master < n_faces /\ 0 <= slave /\ slave < n_faces /\ master <> slave
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_contact_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 226 0 226 81]
+  (master: UInt64.t) (slave: UInt64.t) (n_faces: UInt64.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_8 <- UInt64.lt master n_faces ] s1 | s1 = any [ br0 -> {_8 = false} (! bb5) | br1 -> {_8} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = [ &_11 <- UInt64.lt slave n_faces ] s1 | s1 = any [ br0 -> {_11 = false} (! bb5) | br1 -> {_11} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- master <> slave ] s1 | s1 = return {_ret} ]
+  | bb5 = s0 [ s0 = [ &_ret <- [%#scontinuum] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & master: UInt64.t = master
+  | & slave: UInt64.t = slave
+  | & n_faces: UInt64.t = n_faces
+  | & _8: bool = Any.any_l ()
+  | & _11: bool = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_contact_pair ensures] [%#scontinuum'0] result
+    = contact_pair_valid_spec (UInt64.t'int master) (UInt64.t'int slave) (UInt64.t'int n_faces)}
+    (! return {result}) ]

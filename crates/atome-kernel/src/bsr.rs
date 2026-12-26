@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified `2x2` `BSR` / `CSR` sparsity pattern, binary lookup, and symmetry contracts (Milestone 2, `C5`).
+//! Creusot-verified `2x2` `BSR` / `CSR` sparsity pattern, binary lookup, and symmetry contracts (`C5`).
 //!
 //! Layers strict per-row column ascending order, diagonal presence, and structural symmetry
 //! predicates on top of `crate::csr::csr_valid`, and verifies binary entry lookup returns

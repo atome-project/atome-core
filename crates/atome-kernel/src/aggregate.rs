@@ -5,7 +5,7 @@
 //!
 //! - `C27` (uniform `spatial_block = b`): [`block_aggregate_count`], [`block_aggregate_of`], and
 //!   [`block_member`] group `b` consecutive fine cells per coarse node.
-//! - `C33` (variable-partition CSR, Milestone 9): [`validate_node_indptr`],
+//! - `C33` (variable-partition CSR): [`validate_node_indptr`],
 //!   [`validate_cell_to_node`], [`partition_node_slice`], [`partition_node_of`], and
 //!   [`build_cell_to_node`] support mixed-resolution meshes (e.g. `PinCutoutHexZMesh` with `1`/`6`
 //!   homogenized cells in background assemblies and `55`–`331` pin+rim cells in cutout assemblies),

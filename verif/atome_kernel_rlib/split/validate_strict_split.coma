@@ -1,58 +1,58 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 57 0 62 9 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 56 0 61 9 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
 let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
-let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 29 11 29 53
-let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 30 11 30 42
-let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 31 10 31 34
-let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 47 11 47 32
-let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 48 11 48 31
-let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 49 10 49 66
-let%span scsr'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 32 10 32 15
-let%span scsr'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 19 8 23 84
-let%span ssplit = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 63 8 63 43
-let%span ssplit'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 66 7 66 16
-let%span ssplit'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 67 15 67 20
-let%span ssplit'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 69 23 69 24
-let%span ssplit'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 72 14 72 21
-let%span ssplit'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 71 16 71 16
-let%span ssplit'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 70 16 70 24
-let%span ssplit'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 74 16 74 25
-let%span ssplit'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 75 16 75 22
-let%span ssplit'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 76 27 76 28
-let%span ssplit'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 76 23 76 28
-let%span ssplit'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 76 16 76 29
-let%span ssplit'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 85 18 85 25
-let%span ssplit'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 84 20 84 20
-let%span ssplit'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 83 20 83 40
-let%span ssplit'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 87 16 87 26
-let%span ssplit'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 92 17 92 18
-let%span ssplit'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 92 12 92 18
-let%span ssplit'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 97 18 97 26
-let%span ssplit'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 96 20 96 20
-let%span ssplit'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 95 20 95 42
-let%span ssplit'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 99 16 99 27
-let%span ssplit'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 104 18 104 19
-let%span ssplit'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 104 12 104 19
-let%span ssplit'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 106 13 106 14
-let%span ssplit'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 106 8 106 14
-let%span ssplit'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 79 28 79 70
-let%span ssplit'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 80 19 80 24
-let%span ssplit'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 88 32 88 93
-let%span ssplit'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 89 32 89 74
-let%span ssplit'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 90 23 90 28
-let%span ssplit'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 100 32 100 100
-let%span ssplit'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 101 32 101 74
-let%span ssplit'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 102 23 102 28
-let%span ssplit'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 108 4 108 8
-let%span ssplit'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 64 15 64 20
-let%span ssplit'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 49 11 49 27
-let%span ssplit'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 50 11 50 26
-let%span ssplit'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 51 10 51 67
-let%span ssplit'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 25 8 28 86
-let%span ssplit'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 41 8 43 87
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 197 11 197 53
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 198 11 198 42
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 199 10 199 34
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 215 11 215 32
+let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 216 11 216 31
+let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 217 10 217 66
+let%span scsr'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 200 10 200 15
+let%span scsr'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 187 8 191 84
+let%span ssplit = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 62 8 62 43
+let%span ssplit'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 65 7 65 16
+let%span ssplit'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 66 15 66 20
+let%span ssplit'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 68 23 68 24
+let%span ssplit'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 71 14 71 21
+let%span ssplit'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 70 16 70 16
+let%span ssplit'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 69 16 69 24
+let%span ssplit'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 73 16 73 25
+let%span ssplit'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 74 16 74 22
+let%span ssplit'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 75 27 75 28
+let%span ssplit'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 75 23 75 28
+let%span ssplit'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 75 16 75 29
+let%span ssplit'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 84 18 84 25
+let%span ssplit'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 83 20 83 20
+let%span ssplit'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 82 20 82 40
+let%span ssplit'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 86 16 86 26
+let%span ssplit'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 91 17 91 18
+let%span ssplit'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 91 12 91 18
+let%span ssplit'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 96 18 96 26
+let%span ssplit'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 95 20 95 20
+let%span ssplit'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 94 20 94 42
+let%span ssplit'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 98 16 98 27
+let%span ssplit'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 103 18 103 19
+let%span ssplit'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 103 12 103 19
+let%span ssplit'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 105 13 105 14
+let%span ssplit'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 105 8 105 14
+let%span ssplit'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 78 28 78 70
+let%span ssplit'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 79 19 79 24
+let%span ssplit'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 87 32 87 93
+let%span ssplit'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 88 32 88 74
+let%span ssplit'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 89 23 89 28
+let%span ssplit'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 99 32 99 100
+let%span ssplit'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 100 32 100 74
+let%span ssplit'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 101 23 101 28
+let%span ssplit'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 107 4 107 8
+let%span ssplit'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 63 15 63 20
+let%span ssplit'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 48 11 48 27
+let%span ssplit'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 49 11 49 26
+let%span ssplit'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 50 10 50 67
+let%span ssplit'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 24 8 27 86
+let%span ssplit'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 40 8 42 87
 
 use creusot.int.UInt64
 use creusot.slice.Slice64
@@ -65,7 +65,7 @@ constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
 
 constant const_MAX'0: UInt32.t = (4294967295: UInt32.t)
 
-predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 17 0 17 87] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 185 0 185 87] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
   [%#scsr'6] Seq.length indptr = n_rows + 1
   /\ UInt32.t'int (Seq.get indptr 0) = 0
   /\ UInt32.t'int (Seq.get indptr n_rows) = Seq.length indices
@@ -100,7 +100,7 @@ predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
 
 meta "rewrite_def" predicate well_founded_relation_Int
 
-predicate row_split_ok [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 23 0 23 87] (r: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (mid: Seq.seq UInt32.t) =
+predicate row_split_ok [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 22 0 22 87] (r: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (mid: Seq.seq UInt32.t) =
   [%#ssplit'38] UInt32.t'int (Seq.get indptr r) <= UInt32.t'int (Seq.get mid r)
   /\ UInt32.t'int (Seq.get mid r) <= UInt32.t'int (Seq.get indptr (r + 1))
   /\ (forall k: int. UInt32.t'int (Seq.get indptr r) <= k /\ k < UInt32.t'int (Seq.get mid r)
@@ -108,14 +108,14 @@ predicate row_split_ok [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/
   /\ (forall k: int. UInt32.t'int (Seq.get mid r) <= k /\ k < UInt32.t'int (Seq.get indptr (r + 1))
     -> gt_log_Int (UInt32.t'int (Seq.get indices k)) r)
 
-function csr_indptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 33 0 40 1] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (a: int) (b: int) : ()
+function csr_indptr_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 201 0 208 1] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (a: int) (b: int) : ()
 
 axiom csr_indptr_le_spec:
   forall n_rows: int, n_cols: int, indptr: Seq.seq UInt32.t, indices: Seq.seq UInt32.t, a: int, b: int. ([%#scsr] csr_valid n_rows n_cols indptr indices)
     -> ([%#scsr'0] 0 <= a /\ a <= b /\ b <= n_rows)
     -> ([%#scsr'1] UInt32.t'int (Seq.get indptr a) <= UInt32.t'int (Seq.get indptr b))
 
-predicate strict_split_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 34 0 39 9] (n: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (mid: Seq.seq UInt32.t) =
+predicate strict_split_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 33 0 38 9] (n: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) (mid: Seq.seq UInt32.t) =
   [%#ssplit'39] csr_valid n n indptr indices
   /\ Seq.length mid = n /\ (forall r: int. 0 <= r /\ r < n -> row_split_ok r indptr indices mid)
 
@@ -123,7 +123,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let validate_strict_split [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 57 0 62 9]
+let validate_strict_split [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/split.rs" 56 0 61 9]
   (n: UInt64.t) (indptr: Slice64.slice UInt32.t) (indices: Slice64.slice UInt32.t) (mid: Slice64.slice UInt32.t)
   (return (x: bool)) =
 {[@stop_split] [@expl:validate_strict_split requires] ([@stop_split] [@expl:validate_strict_split requires #0] [%#ssplit'35] UInt64.t'int n

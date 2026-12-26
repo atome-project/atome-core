@@ -1,0 +1,11 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_brent_bracket_has_sign_change": {
+        "prover": "alt-ergo",
+        "time": 0.015
+      }
+    }
+  }
+}

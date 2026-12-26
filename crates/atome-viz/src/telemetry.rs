@@ -6,6 +6,29 @@
 //! All numeric fields are validated for finiteness (and non-negativity where physically required)
 //! before creating or writing files. Missing optional cells serialize as empty fields in
 //! `timeseries.csv` and as `"N/A"` in `run_meta.csv`.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_viz::telemetry::{TelemetryRow, TelemetryWriter};
+//!
+//! let path = std::env::temp_dir().join("atome_viz_doctest_telemetry.csv");
+//! let mut w = TelemetryWriter::create(&path)?;
+//! w.write_row(&TelemetryRow {
+//!     t_s: 0.0,
+//!     k_eff: 1.0,
+//!     rho_pcm: 0.0,
+//!     power_rel: 1.0,
+//!     t_fuel_max_k: Some(1200.0),
+//!     t_clad_max_k: None,
+//!     t_na_max_k: None,
+//!     min_boil_margin_k: None,
+//!     z_cr_cm: None,
+//! })?;
+//! drop(w);
+//! let _ = std::fs::remove_file(&path);
+//! # Ok::<(), atome_viz::VizError>(())
+//! ```
 
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
@@ -18,7 +41,7 @@ use crate::VizError;
 /// One global core telemetry sample per steady, burnup, or transient step.
 ///
 /// Thermal-hydraulics and control-rod columns use `Option<f64>` so uncoupled neutronics/burnup
-/// workflows before Milestone 5 write empty CSV fields instead of placeholder constants.
+/// workflows write empty CSV fields instead of placeholder constants.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct TelemetryRow {
     /// Simulation timestamp `[s]`.
@@ -214,13 +237,60 @@ pub struct RunMetadataRow {
     pub pcie_bw_gbps: Option<f64>,
 }
 
-/// Quotes and doubles internal quotes per RFC 4180 when `field` contains `,`, `"`, `\n`, or `\r`.
-fn csv_escape(field: &str) -> String {
+/// Streams `field` to `w`, quoting and doubling internal quotes per RFC 4180 when needed.
+fn write_csv_escaped<W: Write>(w: &mut W, field: &str) -> std::io::Result<()> {
     if field.contains([',', '"', '\n', '\r']) {
-        let escaped = field.replace('"', "\"\"");
-        format!("\"{escaped}\"")
+        w.write_all(b"\"")?;
+        for (i, part) in field.split('"').enumerate() {
+            if i > 0 {
+                w.write_all(b"\"\"")?;
+            }
+            w.write_all(part.as_bytes())?;
+        }
+        w.write_all(b"\"")
     } else {
-        field.to_string()
+        w.write_all(field.as_bytes())
+    }
+}
+
+/// Writes an optional string with RFC 4180 escaping, or `"N/A"` when absent.
+fn write_opt_str<W: Write>(w: &mut W, val: Option<&str>) -> std::io::Result<()> {
+    match val {
+        Some(s) => write_csv_escaped(w, s),
+        None => w.write_all(b"N/A"),
+    }
+}
+
+/// Writes an optional boolean as `"true"`, `"false"`, or `"N/A"`.
+fn fmt_opt_bool(val: Option<bool>) -> &'static str {
+    match val {
+        Some(true) => "true",
+        Some(false) => "false",
+        None => "N/A",
+    }
+}
+
+/// Writes an optional `f64` formatted with fixed decimals, or `"N/A"` when absent.
+fn write_opt_fixed<W: Write>(
+    w: &mut W,
+    val: Option<f64>,
+    prec: usize,
+) -> std::io::Result<()> {
+    match val {
+        Some(v) => write!(w, "{v:.prec$}"),
+        None => w.write_all(b"N/A"),
+    }
+}
+
+/// Writes an optional `f64` in scientific notation with `prec` decimals, or `"N/A"`.
+fn write_opt_sci<W: Write>(
+    w: &mut W,
+    val: Option<f64>,
+    prec: usize,
+) -> std::io::Result<()> {
+    match val {
+        Some(v) => write!(w, "{v:.prec$e}"),
+        None => w.write_all(b"N/A"),
     }
 }
 
@@ -239,25 +309,6 @@ fn validate_opt_f64(
         )));
     }
     Ok(())
-}
-
-/// Formats an optional string with RFC 4180 escaping, or `"N/A"` when absent.
-fn fmt_opt_str(val: Option<&str>) -> String {
-    val.map_or_else(|| "N/A".to_owned(), csv_escape)
-}
-
-/// Formats an optional boolean as `"true"`, `"false"`, or `"N/A"`.
-fn fmt_opt_bool(val: Option<bool>) -> &'static str {
-    match val {
-        Some(true) => "true",
-        Some(false) => "false",
-        None => "N/A",
-    }
-}
-
-/// Formats an optional `f64` in scientific notation with `prec` decimals, or `"N/A"`.
-fn fmt_opt_sci(val: Option<f64>, prec: usize) -> String {
-    val.map_or_else(|| "N/A".to_owned(), |v| format!("{v:.prec$e}"))
 }
 
 /// Write a single validated `run_meta.csv` hardware and runtime provenance file.
@@ -291,35 +342,38 @@ pub fn write_run_metadata_csv(path: &Path, row: &RunMetadataRow) -> Result<(), V
         writer,
         "sim_name,platform,cpu_model,cpu_cores,ram_gib,gpu_model,compute_backend,build_profile,wall_time_ms,gpu_arch,driver_version,cuda_version,ecc_enabled,peak_vram_mib,kernel_mem_bw_gbps,energy_joules,oracle_dk_eff_pcm,oracle_pin_rel_err,pcie_xfer_mib,pcie_bw_gbps"
     )?;
-    writeln!(
-        writer,
-        "{},{},{},{},{:.2},{},{},{},{:.3},{},{},{},{},{},{},{},{},{},{},{}",
-        csv_escape(&row.sim_name),
-        csv_escape(&row.platform),
-        csv_escape(&row.cpu_model),
-        row.cpu_cores,
-        row.ram_gib,
-        csv_escape(&row.gpu_model),
-        csv_escape(&row.compute_backend),
-        csv_escape(&row.build_profile),
-        row.wall_time_ms,
-        fmt_opt_str(row.gpu_arch.as_deref()),
-        fmt_opt_str(row.driver_version.as_deref()),
-        fmt_opt_str(row.cuda_version.as_deref()),
-        fmt_opt_bool(row.ecc_enabled),
-        row.peak_vram_mib
-            .map_or_else(|| "N/A".to_owned(), |v| format!("{v:.2}")),
-        row.kernel_mem_bw_gbps
-            .map_or_else(|| "N/A".to_owned(), |v| format!("{v:.2}")),
-        row.energy_joules
-            .map_or_else(|| "N/A".to_owned(), |v| format!("{v:.2}")),
-        fmt_opt_sci(row.oracle_dk_eff_pcm, 4),
-        fmt_opt_sci(row.oracle_pin_rel_err, 4),
-        row.pcie_xfer_mib
-            .map_or_else(|| "N/A".to_owned(), |v| format!("{v:.2}")),
-        row.pcie_bw_gbps
-            .map_or_else(|| "N/A".to_owned(), |v| format!("{v:.3}")),
-    )?;
+    write_csv_escaped(&mut writer, &row.sim_name)?;
+    writer.write_all(b",")?;
+    write_csv_escaped(&mut writer, &row.platform)?;
+    writer.write_all(b",")?;
+    write_csv_escaped(&mut writer, &row.cpu_model)?;
+    write!(writer, ",{},{:.2},", row.cpu_cores, row.ram_gib)?;
+    write_csv_escaped(&mut writer, &row.gpu_model)?;
+    writer.write_all(b",")?;
+    write_csv_escaped(&mut writer, &row.compute_backend)?;
+    writer.write_all(b",")?;
+    write_csv_escaped(&mut writer, &row.build_profile)?;
+    write!(writer, ",{:.3},", row.wall_time_ms)?;
+    write_opt_str(&mut writer, row.gpu_arch.as_deref())?;
+    writer.write_all(b",")?;
+    write_opt_str(&mut writer, row.driver_version.as_deref())?;
+    writer.write_all(b",")?;
+    write_opt_str(&mut writer, row.cuda_version.as_deref())?;
+    write!(writer, ",{},", fmt_opt_bool(row.ecc_enabled))?;
+    write_opt_fixed(&mut writer, row.peak_vram_mib, 2)?;
+    writer.write_all(b",")?;
+    write_opt_fixed(&mut writer, row.kernel_mem_bw_gbps, 2)?;
+    writer.write_all(b",")?;
+    write_opt_fixed(&mut writer, row.energy_joules, 2)?;
+    writer.write_all(b",")?;
+    write_opt_sci(&mut writer, row.oracle_dk_eff_pcm, 4)?;
+    writer.write_all(b",")?;
+    write_opt_sci(&mut writer, row.oracle_pin_rel_err, 4)?;
+    writer.write_all(b",")?;
+    write_opt_fixed(&mut writer, row.pcie_xfer_mib, 2)?;
+    writer.write_all(b",")?;
+    write_opt_fixed(&mut writer, row.pcie_bw_gbps, 3)?;
+    writer.write_all(b"\n")?;
     writer.flush()?;
     Ok(())
 }

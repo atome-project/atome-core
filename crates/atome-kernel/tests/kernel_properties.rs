@@ -17,6 +17,11 @@ use atome_kernel::bsr::{
     find_bsr_entry, validate_bsr_has_all_diagonals, validate_bsr_pattern,
 };
 use atome_kernel::csr::{csr_row_range, validate_csr};
+use atome_kernel::face_graph::{
+    validate_cells_have_faces, validate_polyhedral_face_graph,
+    validate_unique_interior_faces,
+};
+use atome_kernel::graph::BOUNDARY_NEIGHBOR;
 use atome_kernel::perm::{invert_permutation, validate_perm_pair};
 use atome_kernel::prefix::{exclusive_prefix_sum_opt, validate_exclusive_prefix};
 use atome_kernel::tdma::{solve_tdma_f64, validate_tdma_dims};
@@ -24,6 +29,7 @@ use atome_kernel::wilks::{
     wilks_lower_index, wilks_order_95_95, wilks_two_sided_95_95,
     wilks_two_sided_order_95_95, wilks_upper_index,
 };
+use atome_kernel::xyz::{xyz_cell_count, xyz_coords, xyz_face_count, xyz_index};
 
 // - helpers section                                                                  - //
 
@@ -273,5 +279,92 @@ fn prop_wilks_order_statistic_selection_2000_trials() {
             wilks_two_sided_95_95(&sorted).expect("n >= 93 has two-sided Wilks bounds");
         assert!(ord >= 1, "trial {trial}: expected order >= 1");
         assert!(lo <= hi, "trial {trial}: inverted Wilks bounds");
+    }
+}
+
+#[test]
+fn prop_xyz_index_bijection_and_face_count_2000_trials() {
+    let mut rng = Rng::new(0xA70E_C0DE_0001_0006);
+    for trial in 0..2_000_usize {
+        let nx = 1 + rng.next_usize(32);
+        let ny = 1 + rng.next_usize(32);
+        let nz = 1 + rng.next_usize(16);
+        let n = xyz_cell_count(nx, ny, nz).expect("small dims never overflow");
+        let i = rng.next_usize(nx);
+        let j = rng.next_usize(ny);
+        let k = rng.next_usize(nz);
+        let idx = xyz_index(i, j, k, nx, ny, nz).expect("in-bounds index");
+        assert!(idx < n, "trial {trial}: idx out of bounds");
+        assert_eq!(
+            xyz_coords(idx, nx, ny, nz),
+            Some((i, j, k)),
+            "trial {trial}: roundtrip mismatch"
+        );
+        let f_expect = 3 * nx * ny * nz + ny * nz + nx * nz + nx * ny;
+        assert_eq!(
+            xyz_face_count(nx, ny, nz),
+            Some(f_expect),
+            "trial {trial}: face count mismatch"
+        );
+    }
+}
+
+#[test]
+fn prop_polyhedral_face_graph_validation_2000_trials() {
+    let mut rng = Rng::new(0xA70E_C0DE_0001_0007);
+    for trial in 0..2_000_usize {
+        let n_cells = 2 + rng.next_usize(12);
+        let mut owners = Vec::new();
+        let mut neighbors = Vec::new();
+        // Connected chain guarantees every cell has >= 1 face and unique pairs.
+        for c in 0..(n_cells - 1) {
+            let cu = u32::try_from(c).unwrap();
+            let nu = u32::try_from(c + 1).unwrap();
+            if rng.next_u64() & 1 == 0 {
+                owners.push(cu);
+                neighbors.push(nu);
+            } else {
+                owners.push(nu);
+                neighbors.push(cu);
+            }
+        }
+        // Add random exterior boundary faces.
+        for _ in 0..rng.next_usize(4) {
+            owners.push(u32::try_from(rng.next_usize(n_cells)).unwrap());
+            neighbors.push(BOUNDARY_NEIGHBOR);
+        }
+        let areas: Vec<f64> = (0..owners.len())
+            .map(|_| rng.next_range_f64(0.1, 10.0))
+            .collect();
+        let vols: Vec<f64> = (0..n_cells)
+            .map(|_| rng.next_range_f64(0.1, 10.0))
+            .collect();
+        assert!(
+            validate_unique_interior_faces(n_cells, &owners, &neighbors),
+            "trial {trial}: valid chain rejected by C49 unique check"
+        );
+        assert!(
+            validate_cells_have_faces(n_cells, &owners, &neighbors),
+            "trial {trial}: valid chain rejected by C49 incidence check"
+        );
+        assert!(
+            validate_polyhedral_face_graph(n_cells, &owners, &neighbors, &areas, &vols),
+            "trial {trial}: valid chain rejected by C49 runtime validator"
+        );
+        // Inject reversed duplicate of face 0 -> must reject.
+        owners.push(neighbors[0]);
+        neighbors.push(owners[0]);
+        let mut areas_dup = areas;
+        areas_dup.push(1.0);
+        assert!(
+            !validate_unique_interior_faces(n_cells, &owners, &neighbors),
+            "trial {trial}: reversed duplicate face slipped through"
+        );
+        assert!(
+            !validate_polyhedral_face_graph(
+                n_cells, &owners, &neighbors, &areas_dup, &vols
+            ),
+            "trial {trial}: reversed duplicate slipped through runtime validator"
+        );
     }
 }

@@ -1,16 +1,16 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 52 0 52 42 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 51 0 51 42 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
-let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 51 10 51 15
-let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 49 11 49 27
-let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 50 10 50 48
-let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 32 16 32 60
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 50 10 50 15
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 48 11 48 27
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 49 10 49 48
+let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 31 16 31 60
 
 use int.Int
 
-function hex_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 31 0 31 36] (r: int) : int
+function hex_ring_start [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 30 0 30 36] (r: int) : int
  = [%#shexgeom'2] if r = 0 then 0 else 3 * r * (r - 1) + 1
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
@@ -34,7 +34,7 @@ constant a : int
 
 constant b : int
 
-function hex_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 52 0 52 42] (a: int) (b: int) : ()
+function hex_ring_start_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 51 0 51 42] (a: int) (b: int) : ()
 
 goal vc_hex_ring_start_mono: ([%#shexgeom'0] 0 <= a /\ a <= b)
   -> (if a < b then

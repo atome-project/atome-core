@@ -10,9 +10,10 @@
 //!    band counts safely inside `n_tot - n_pilot`;
 //! 3. [`certify_wilks_bound_slots`] checks panic-free whether the sorted one-sided upper and
 //!    two-sided Wilks slots carry exact full-rank solves;
-//! 4. [`conditional_wilks_upper_tail_equiv_real`] and
-//!    [`conditional_wilks_lower_tail_equiv_real`] formalize the **conditional** exactness
-//!    theorem (exact whenever no unverified interior replica crosses the provisional bound).
+//! 4. `conditional_wilks_upper_tail_equiv_real` and
+//!    `conditional_wilks_lower_tail_equiv_real` (Creusot `#[logic]` lemmas) formalize the
+//!    **conditional** exactness theorem (exact whenever no unverified interior replica crosses
+//!    the provisional bound).
 
 #[cfg_attr(
     not(creusot),

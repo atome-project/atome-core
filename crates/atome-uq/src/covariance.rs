@@ -2,18 +2,21 @@
 
 //! Correlated parameters: PSD clipping and Cholesky factors of relative covariance matrices.
 //!
-//! This is the Service B side of the `/uq/covariances/` pipeline (M8c). A relative covariance
-//! matrix `C` (as evaluated nuclear-data covariances come, sometimes slightly indefinite after
-//! processing) is:
-//! 1. symmetrized and checked;
-//! 2. clipped to the nearest positive semi-definite matrix in the Frobenius norm: a cyclic Jacobi
-//!    eigendecomposition `C = V Λ Vᵀ`, negative eigenvalues set to zero. The Frobenius change
-//!    `‖C − C⁺‖_F = sqrt(Σ λ⁻²)` is reported, as Service A logs it;
+//! Turns an arbitrary symmetric relative covariance matrix `C` (which may be slightly
+//! indefinite after upstream data processing or experimental evaluation) into a sampling factor:
+//! 1. symmetrize and check relative asymmetry against `‖C‖_F`;
+//! 2. clip to the nearest positive semi-definite matrix in the Frobenius norm via cyclic Jacobi
+//!    eigendecomposition `C = V Λ Vᵀ` with negative eigenvalues zeroed. The Frobenius change
+//!    `‖C − C⁺‖_F = sqrt(Σ λ⁻²)` is retained for diagnostics (`CovarianceFactor::clip_relative`);
 //! 3. split into standard deviations `σ_p = sqrt(C⁺_pp)` and the correlation matrix
-//!    `R = C⁺ / (σ σᵀ)`;
-//! 4. factored as `R = L Lᵀ` (a semi-definite Cholesky: columns with a vanishing pivot are zero).
+//!    `R = C⁺ / (σ σᵀ)` normalized in place inside the PSD buffer;
+//! 4. factor `R = L Lᵀ` via semi-definite Cholesky (columns with vanishing pivot stay zero).
 //!
-//! A replica's correlated normals are then `L z` and its multipliers `1 + σ_p (L z)_p`.
+//! Workspace lifecycle: `from_relative_covariance` eagerly drops intermediate `n × n` buffers
+//! (`sym`, `vecs`, `psd`) between stages and exploits symmetry when reconstructing `C⁺`, keeping
+//! post-Jacobi peak memory to `2 n²` `f64`s (`vecs + psd`, then `psd + l`). A replica's
+//! correlated normals are `L z` (zero-allocation via `correlate_into`) and its multipliers
+//! `1 + σ_p (L z)_p`.
 
 use std::fmt::Write as _;
 
@@ -84,7 +87,24 @@ impl CovarianceFactor {
                 sym[j * n + i] = m;
             }
         }
-        let (eig, vecs) = jacobi_eigen(&sym, n)?;
+        // Fast path: if all variances are strictly positive and the normalized correlation matrix
+        // admits a strict Cholesky factor (every pivot > PIVOT_TOL), then `C` is strictly positive
+        // definite by Sylvester's criterion (`C^+ = C`, zero PSD clip), skipping O(n^3) Jacobi.
+        if (0..n).all(|i| sym[i * n + i] > 0.0) {
+            let sigma: Vec<f64> = (0..n).map(|i| sym[i * n + i].sqrt()).collect();
+            if let Some(l) = cholesky_strict_from_cov(&sym, &sigma, n) {
+                return Ok(Self {
+                    names: names.to_vec(),
+                    sigma,
+                    l,
+                    clip_frobenius: 0.0,
+                    norm_frobenius,
+                });
+            }
+        }
+        let (eig, vecs_t) = jacobi_eigen(&sym, n)?;
+        // Free `sym` before allocating `psd`, keeping post-Jacobi workspace bounded at `2 n^2`.
+        drop(sym);
         let clip_frobenius = eig
             .iter()
             .filter(|&&l| l < 0.0)
@@ -93,32 +113,48 @@ impl CovarianceFactor {
             .sqrt();
         let mut psd = vec![0.0_f64; n * n];
         for (k, &lam) in eig.iter().enumerate() {
-            let lam = lam.max(0.0);
             if lam <= 0.0 {
                 continue;
             }
+            let vk = &vecs_t[k * n..(k + 1) * n];
             for i in 0..n {
-                let vi = vecs[i * n + k] * lam;
-                for j in 0..n {
-                    psd[i * n + j] += vi * vecs[j * n + k];
+                let vi = vk[i] * lam;
+                // Exploit symmetry: accumulate contiguous upper-triangle row slices, then mirror.
+                let dst_row = &mut psd[i * n + i..i * n + n];
+                for (dst, &vj) in dst_row.iter_mut().zip(&vk[i..]) {
+                    *dst += vi * vj;
                 }
             }
         }
-        let sigma: Vec<f64> = (0..n).map(|i| psd[i * n + i].max(0.0).sqrt()).collect();
-        let mut corr = vec![0.0_f64; n * n];
+        // Release eigensystem before mirroring and normalizing `psd -> R` in place (`1 n^2`).
+        drop(eig);
+        drop(vecs_t);
         for i in 0..n {
-            for j in 0..n {
-                corr[i * n + j] = if i == j {
+            for j in (i + 1)..n {
+                psd[j * n + i] = psd[i * n + j];
+            }
+        }
+        let sigma: Vec<f64> = (0..n).map(|i| psd[i * n + i].max(0.0).sqrt()).collect();
+        let inv_sigma: Vec<f64> = sigma
+            .iter()
+            .map(|&s| if s > 0.0 { 1.0 / s } else { 0.0 })
+            .collect();
+        // Normalize `psd` in place into the correlation matrix `R`.
+        for (i, &inv_si) in inv_sigma.iter().enumerate() {
+            let row = &mut psd[i * n..(i + 1) * n];
+            for (j, (dst, &inv_sj)) in row.iter_mut().zip(&inv_sigma).enumerate() {
+                *dst = if i == j {
                     1.0
-                } else if sigma[i] > 0.0 && sigma[j] > 0.0 {
+                } else if inv_si > 0.0 && inv_sj > 0.0 {
                     // Guard against rounding slightly past ±1 after PSD clipping.
-                    (psd[i * n + j] / (sigma[i] * sigma[j])).clamp(-1.0, 1.0)
+                    (*dst * inv_si * inv_sj).clamp(-1.0, 1.0)
                 } else {
                     0.0
                 };
             }
         }
-        let l = cholesky_semidefinite(&corr, n);
+        let l = cholesky_semidefinite(&psd, n);
+        drop(psd);
         Ok(Self {
             names: names.to_vec(),
             sigma,
@@ -199,16 +235,35 @@ impl CovarianceFactor {
     }
 
     /// Correlated standard normals `L z` from independent ones `z`.
+    ///
+    /// # Examples
+    /// ```
+    /// use atome_uq::CovarianceFactor;
+    ///
+    /// let names = vec!["a".to_owned(), "b".to_owned()];
+    /// let f = CovarianceFactor::diagonal(&names, &[0.02, 0.05])?;
+    /// assert_eq!(f.correlate(&[1.0, -2.0]), vec![1.0, -2.0]);
+    /// # Ok::<(), atome_uq::UqError>(())
+    /// ```
     #[must_use]
     pub fn correlate(&self, z: &[f64]) -> Vec<f64> {
+        let mut out = vec![0.0_f64; self.sigma.len()];
+        self.correlate_into(z, &mut out);
+        out
+    }
+
+    /// Writes correlated standard normals `L z` into caller-supplied `out` (zero allocation).
+    pub(crate) fn correlate_into(&self, z: &[f64], out: &mut [f64]) {
         let n = self.sigma.len();
-        (0..n)
-            .map(|i| {
-                (0..=i)
-                    .map(|j| self.l[i * n + j] * z.get(j).copied().unwrap_or(0.0))
-                    .sum()
-            })
-            .collect()
+        for (i, dst) in out.iter_mut().take(n).enumerate() {
+            let row = i * n;
+            let k_end = (i + 1).min(z.len());
+            *dst = self.l[row..row + k_end]
+                .iter()
+                .zip(&z[..k_end])
+                .map(|(&lij, &zj)| lij * zj)
+                .sum();
+        }
     }
 
     /// The clipped relative covariance `σ_i σ_j (L Lᵀ)_ij`.
@@ -217,11 +272,18 @@ impl CovarianceFactor {
         let n = self.sigma.len();
         let mut c = vec![0.0_f64; n * n];
         for i in 0..n {
-            for j in 0..n {
-                let r: f64 = (0..=i.min(j))
-                    .map(|k| self.l[i * n + k] * self.l[j * n + k])
+            let row_i = i * n;
+            let si = self.sigma[i];
+            for j in i..n {
+                let row_j = j * n;
+                let r: f64 = self.l[row_i..=(row_i + i)]
+                    .iter()
+                    .zip(&self.l[row_j..=(row_j + i)])
+                    .map(|(&lik, &ljk)| lik * ljk)
                     .sum();
-                c[i * n + j] = self.sigma[i] * self.sigma[j] * r;
+                let val = si * self.sigma[j] * r;
+                c[row_i + j] = val;
+                c[row_j + i] = val;
             }
         }
         c
@@ -274,7 +336,8 @@ impl CovarianceFactor {
     #[must_use]
     pub fn to_csv(&self) -> String {
         let n = self.sigma.len();
-        let mut out = String::from("name,sigma");
+        let mut out = String::with_capacity((n + 2) * (n + 1) * 16);
+        out.push_str("name,sigma");
         for j in 0..n {
             let _ = write!(out, ",l{j}");
         }
@@ -292,51 +355,77 @@ impl CovarianceFactor {
 
 // - functions section                                                                - //
 
-/// Cyclic Jacobi eigendecomposition of the symmetric `n x n` matrix `a`: eigenvalues and the
-/// eigenvectors as the columns of a row-major matrix.
+/// Cyclic Jacobi eigendecomposition of the symmetric `n x n` matrix `a`.
+///
+/// Exploits symmetry via upper-triangular Givens updates and stores eigenvectors transposed
+/// (`v_t[k * n + i]` = component `i` of eigenvector `k`) so both rotation and PSD reconstruction
+/// stream over contiguous rows.
 fn jacobi_eigen(a: &[f64], n: usize) -> Result<(Vec<f64>, Vec<f64>), UqError> {
     let mut m = a.to_vec();
-    let mut v = vec![0.0_f64; n * n];
+    let mut v_t = vec![0.0_f64; n * n];
     for i in 0..n {
-        v[i * n + i] = 1.0;
+        v_t[i * n + i] = 1.0;
     }
     let total: f64 = m.iter().map(|x| x * x).sum();
+    let stop_tol = 1.0e-30 * total.max(f64::MIN_POSITIVE);
+    let pair_tol = (1.0e-32 * total) / usize_to_f64((n * n).max(1));
     for _sweep in 0..100 {
-        let off: f64 = (0..n)
-            .flat_map(|i| (0..n).filter(move |&j| j != i).map(move |j| (i, j)))
-            .map(|(i, j)| m[i * n + j] * m[i * n + j])
-            .sum();
-        if off <= 1.0e-30 * total.max(f64::MIN_POSITIVE) {
+        // Symmetric off-diagonal Frobenius norm squared: sum_{i < j} 2 * m_ij^2.
+        let mut off = 0.0_f64;
+        for i in 0..n {
+            let row = &m[i * n + i + 1..(i + 1) * n];
+            for &mij in row {
+                off += mij * mij;
+            }
+        }
+        if 2.0 * off <= stop_tol {
             let eig = (0..n).map(|i| m[i * n + i]).collect();
-            return Ok((eig, v));
+            return Ok((eig, v_t));
         }
         for p in 0..n {
             for q in (p + 1)..n {
                 let apq = m[p * n + q];
-                if apq.abs() <= f64::MIN_POSITIVE {
+                if apq.abs() <= f64::MIN_POSITIVE || apq * apq <= pair_tol {
                     continue;
                 }
-                let theta = (m[q * n + q] - m[p * n + p]) / (2.0 * apq);
+                let app = m[p * n + p];
+                let aqq = m[q * n + q];
+                let theta = (aqq - app) / (2.0 * apq);
                 // Smaller-magnitude root of t^2 + 2*theta*t - 1 = 0 avoids cancellation.
                 let t = theta.signum() / (theta.abs() + theta.hypot(1.0));
                 let c = 1.0 / t.hypot(1.0);
                 let s = t * c;
-                // Similarity update M <- G^T M G: rotate columns (right), then rows (left).
-                for k in 0..n {
-                    let (mkp, mkq) = (m[k * n + p], m[k * n + q]);
-                    m[k * n + p] = c * mkp - s * mkq;
-                    m[k * n + q] = s * mkp + c * mkq;
+                // Symmetric upper-triangle update of M <- G^T M G.
+                m[p * n + p] = app - t * apq;
+                m[q * n + q] = aqq + t * apq;
+                m[p * n + q] = 0.0;
+                for k in 0..p {
+                    let row = k * n;
+                    let (mkp, mkq) = (m[row + p], m[row + q]);
+                    m[row + p] = c * mkp - s * mkq;
+                    m[row + q] = s * mkp + c * mkq;
                 }
-                for k in 0..n {
-                    let (mpk, mqk) = (m[p * n + k], m[q * n + k]);
-                    m[p * n + k] = c * mpk - s * mqk;
-                    m[q * n + k] = s * mpk + c * mqk;
+                for k in (p + 1)..q {
+                    let (mpk, mkq) = (m[p * n + k], m[k * n + q]);
+                    m[p * n + k] = c * mpk - s * mkq;
+                    m[k * n + q] = s * mpk + c * mkq;
                 }
-                // Accumulate eigenvectors as V <- V G so columns stay orthonormal.
-                for k in 0..n {
-                    let (vkp, vkq) = (v[k * n + p], v[k * n + q]);
-                    v[k * n + p] = c * vkp - s * vkq;
-                    v[k * n + q] = s * vkp + c * vkq;
+                let (m_head, m_tail) = m.split_at_mut(q * n);
+                let mp = &mut m_head[p * n + q + 1..(p + 1) * n];
+                let mq = &mut m_tail[q + 1..n];
+                for (x, y) in mp.iter_mut().zip(mq.iter_mut()) {
+                    let (a_val, b_val) = (*x, *y);
+                    *x = c * a_val - s * b_val;
+                    *y = s * a_val + c * b_val;
+                }
+                // Accumulate V <- V G as contiguous row rotations on V^T.
+                let (v_head, v_tail) = v_t.split_at_mut(q * n);
+                let vp = &mut v_head[p * n..(p + 1) * n];
+                let vq = &mut v_tail[..n];
+                for (xp, xq) in vp.iter_mut().zip(vq.iter_mut()) {
+                    let (a_val, b_val) = (*xp, *xq);
+                    *xp = c * a_val - s * b_val;
+                    *xq = s * a_val + c * b_val;
                 }
             }
         }
@@ -346,22 +435,62 @@ fn jacobi_eigen(a: &[f64], n: usize) -> Result<(Vec<f64>, Vec<f64>), UqError> {
     )))
 }
 
+/// Attempts a strict Cholesky factorization directly on the normalized correlation matrix of a
+/// symmetric covariance `sym` with strictly positive `sigma`. Returns `None` if any pivot drops
+/// at or below [`PIVOT_TOL`] (semi-definite or indefinite), prompting the Jacobi PSD-clip path.
+fn cholesky_strict_from_cov(sym: &[f64], sigma: &[f64], n: usize) -> Option<Vec<f64>> {
+    let inv_sigma: Vec<f64> = sigma.iter().map(|&s| 1.0 / s).collect();
+    let mut l = vec![0.0_f64; n * n];
+    for j in 0..n {
+        let row_j = j * n;
+        let d = 1.0 - l[row_j..row_j + j].iter().map(|&v| v * v).sum::<f64>();
+        if d <= PIVOT_TOL {
+            return None;
+        }
+        let ljj = d.sqrt();
+        let inv_ljj = 1.0 / ljj;
+        l[row_j + j] = ljj;
+        let inv_sj = inv_sigma[j];
+        let (upper, lower) = l.split_at_mut((j + 1) * n);
+        let lj = &upper[row_j..row_j + j];
+        for (offset, li_row) in lower.chunks_exact_mut(n).enumerate() {
+            let i = j + 1 + offset;
+            let dot: f64 = li_row[..j]
+                .iter()
+                .zip(lj)
+                .map(|(&lik, &ljk)| lik * ljk)
+                .sum();
+            let rij = (sym[i * n + j] * inv_sigma[i] * inv_sj).clamp(-1.0, 1.0);
+            li_row[j] = (rij - dot) * inv_ljj;
+        }
+    }
+    Some(l)
+}
+
 /// Lower Cholesky factor of the PSD correlation matrix `r`; a pivot below [`PIVOT_TOL`] marks a
 /// linearly dependent column, which is left zero.
 fn cholesky_semidefinite(r: &[f64], n: usize) -> Vec<f64> {
     let mut l = vec![0.0_f64; n * n];
     for j in 0..n {
-        let d = r[j * n + j] - (0..j).map(|k| l[j * n + k] * l[j * n + k]).sum::<f64>();
+        let row_j = j * n;
+        let d = r[row_j + j] - l[row_j..row_j + j].iter().map(|&v| v * v).sum::<f64>();
         // Zero-pivot skip yields a rank-deficient lower factor without pivoting.
         if d <= PIVOT_TOL {
             continue;
         }
         let ljj = d.sqrt();
-        l[j * n + j] = ljj;
-        for i in (j + 1)..n {
-            let s =
-                r[i * n + j] - (0..j).map(|k| l[i * n + k] * l[j * n + k]).sum::<f64>();
-            l[i * n + j] = s / ljj;
+        let inv_ljj = 1.0 / ljj;
+        l[row_j + j] = ljj;
+        let (upper, lower) = l.split_at_mut((j + 1) * n);
+        let lj = &upper[row_j..row_j + j];
+        for (offset, li_row) in lower.chunks_exact_mut(n).enumerate() {
+            let i = j + 1 + offset;
+            let dot: f64 = li_row[..j]
+                .iter()
+                .zip(lj)
+                .map(|(&lik, &ljk)| lik * ljk)
+                .sum();
+            li_row[j] = (r[i * n + j] - dot) * inv_ljj;
         }
     }
     l
@@ -381,13 +510,23 @@ pub fn sample_covariance(rows: &[Vec<f64>]) -> Vec<f64> {
     let mut c = vec![0.0_f64; n * n];
     for r in rows {
         for i in 0..n {
-            for j in 0..n {
-                c[i * n + j] += (r[i] - mean[i]) * (r[j] - mean[j]);
+            let di = r[i] - mean[i];
+            let row_i = i * n;
+            // Exploit symmetry: accumulate upper triangle only.
+            for j in i..n {
+                c[row_i + j] += di * (r[j] - mean[j]);
             }
         }
     }
-    for x in &mut c {
-        *x /= m - 1.0;
+    let inv = 1.0 / (m - 1.0);
+    for i in 0..n {
+        let row_i = i * n;
+        c[row_i + i] *= inv;
+        for j in (i + 1)..n {
+            let val = c[row_i + j] * inv;
+            c[row_i + j] = val;
+            c[j * n + i] = val;
+        }
     }
     c
 }

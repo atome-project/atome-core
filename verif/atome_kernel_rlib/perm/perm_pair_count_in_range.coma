@@ -1,17 +1,17 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 79 0 79 76 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 78 0 78 76 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 76 11 76 34
-let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 77 11 77 26
-let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 78 10 78 28
-let%span sperm'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 61 11 61 34
-let%span sperm'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 62 11 62 26
-let%span sperm'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 63 11 63 38
-let%span sperm'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 64 10 64 58
-let%span sperm'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 65 10 65 57
-let%span sperm'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 23 8 27 60
-let%span sperm'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 66 10 66 12
-let%span sperm'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 68 4 70 5
+let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 75 11 75 34
+let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 76 11 76 26
+let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 77 10 77 28
+let%span sperm'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 60 11 60 34
+let%span sperm'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 61 11 61 26
+let%span sperm'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 62 11 62 38
+let%span sperm'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 63 10 63 58
+let%span sperm'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 64 10 64 57
+let%span sperm'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 22 8 26 60
+let%span sperm'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 65 10 65 12
+let%span sperm'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 67 4 69 5
 let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 383 8 383 44
 
 use creusot.int.UInt64
@@ -19,7 +19,7 @@ use seq.Seq
 use seq.Occ
 use int.Int
 
-predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 21 0 21 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
+predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 20 0 20 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
   [%#sperm'7] Seq.length perm = Seq.length inv
   /\ (forall i: int. 0 <= i /\ i < Seq.length perm
       -> UInt64.t'int (Seq.get perm i) < Seq.length inv
@@ -33,7 +33,7 @@ predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other
 
 meta "rewrite_def" predicate gt_log_Int
 
-function perm_pair_occ_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 67 0 67 81] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (k: UInt64.t) (hi: int) : ()
+function perm_pair_occ_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 66 0 66 81] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (k: UInt64.t) (hi: int) : ()
 
 axiom perm_pair_occ_prefix_def:
   forall perm: Seq.seq UInt64.t, inv: Seq.seq UInt64.t, k: UInt64.t, hi: int [perm_pair_occ_prefix perm inv k hi]. ([%#sperm'2] is_perm_pair perm inv)
@@ -63,7 +63,7 @@ constant inv : Seq.seq UInt64.t
 
 constant k : UInt64.t
 
-function perm_pair_count_in_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 79 0 79 76] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (k: UInt64.t) : ()
+function perm_pair_count_in_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 78 0 78 76] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (k: UInt64.t) : ()
 
 goal vc_perm_pair_count_in_range: ([%#sperm] is_perm_pair perm inv)
   -> ([%#sperm'0] UInt64.t'int k < Seq.length perm)

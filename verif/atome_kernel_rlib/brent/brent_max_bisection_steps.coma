@@ -1,0 +1,90 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 124 0 124 63 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sbrent = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 126 27 126 28
+let%span sbrent'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 132 14 132 16
+let%span sbrent'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 131 16 131 59
+let%span sbrent'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 130 16 130 46
+let%span sbrent'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 129 16 129 58
+let%span sbrent'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 128 16 128 44
+let%span sbrent'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 127 16 127 52
+let%span sbrent'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 133 29 133 54
+let%span sbrent'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 134 13 134 14
+let%span sbrent'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 134 8 134 14
+let%span sbrent'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 135 17 135 18
+let%span sbrent'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 135 8 135 18
+let%span sbrent'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 119 11 119 20
+let%span sbrent'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 120 10 120 47
+let%span sbrent'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 121 10 121 41
+let%span sbrent'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 122 10 122 40
+let%span sbrent'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 124 0 124 63
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+constant const_BRENT_MAX_BISECTION_STEPS: UInt64.t = [%#sbrent'15] (64: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let brent_max_bisection_steps [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 124 0 124 63]
+  (width: UInt64.t) (tol: UInt64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:brent_max_bisection_steps requires] [%#sbrent'11] ge_log_Int (UInt64.t'int tol) 1}
+  (! bb0
+  [ bb0 = s0 [ s0 = [ &w <- width ] s1 | s1 = [ &steps <- [%#sbrent] (0: UInt64.t) ] s2 | s2 = bb1 ]
+  | bb1 = bb1invariant
+    [ bb1 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb1 ([%#sbrent'0] UInt64.t'int w)} bb1invariant
+    | bb1invariant = {[@expl:loop invariant #0] [%#sbrent'5] UInt64.t'int steps
+      <= UInt64.t'int const_BRENT_MAX_BISECTION_STEPS}
+      {[@expl:loop invariant #1] [%#sbrent'4] UInt64.t'int steps = 0 -> UInt64.t'int w = UInt64.t'int width}
+      {[@expl:loop invariant #2] [%#sbrent'3] gt_log_Int (UInt64.t'int width) (UInt64.t'int tol)
+        /\ UInt64.t'int steps = 0 -> gt_log_Int (UInt64.t'int w) (UInt64.t'int tol)}
+      {[@expl:loop invariant #3] [%#sbrent'2] UInt64.t'int width <= UInt64.t'int tol -> UInt64.t'int steps = 0}
+      {[@expl:loop invariant #4] [%#sbrent'1] gt_log_Int (UInt64.t'int width) (UInt64.t'int tol)
+        /\ UInt64.t'int w <= UInt64.t'int tol -> ge_log_Int (UInt64.t'int steps) 1}
+      (! [ &variant_old_bb1 <- [%#sbrent'0] UInt64.t'int w ] s0)
+      [ s0 = [ &_39 <- UInt64.gt w tol ] s1 | s1 = any [ br0 -> {_39 = false} (! bb8) | br1 -> {_39} (! bb3) ] ]
+      [ bb3 = s0
+        [ s0 = [ &_42 <- UInt64.lt steps ([%#sbrent'6] const_BRENT_MAX_BISECTION_STEPS) ] s1
+        | s1 = any [ br0 -> {_42 = false} (! bb8) | br1 -> {_42} (! bb4) ] ]
+      | bb4 = s0
+        [ s0 = [ &_44 <- ([%#sbrent'7] (2: UInt64.t)) = ([%#sbrent'8] (0: UInt64.t)) ] s1
+        | s1 = {[@expl:division by zero] [%#sbrent'8] not _44} s2
+        | s2 = UInt64.div [%#sbrent'8] {w} {[%#sbrent'7] (2: UInt64.t)} (fun (_x: UInt64.t) -> [ &w <- _x ] s3)
+        | s3 = UInt64.add [%#sbrent'10] {steps} {[%#sbrent'9] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &steps <- _x ] s4)
+        | s4 = bb1 ] ] ]
+  | bb8 = s0 [ s0 = [ &_ret <- steps ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & width: UInt64.t = width
+  | & tol: UInt64.t = tol
+  | & w: UInt64.t = Any.any_l ()
+  | & steps: UInt64.t = Any.any_l ()
+  | & _39: bool = Any.any_l ()
+  | & _42: bool = Any.any_l ()
+  | & _44: bool = Any.any_l ()
+  | & variant_old_bb1: int = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:brent_max_bisection_steps ensures] ([@stop_split] [@expl:brent_max_bisection_steps ensures #0] [%#sbrent'12] UInt64.t'int result
+      <= UInt64.t'int const_BRENT_MAX_BISECTION_STEPS)
+    /\ ([@stop_split] [@expl:brent_max_bisection_steps ensures #1] [%#sbrent'13] UInt64.t'int width <= UInt64.t'int tol
+      -> UInt64.t'int result = 0)
+    /\ ([@stop_split] [@expl:brent_max_bisection_steps ensures #2] [%#sbrent'14] gt_log_Int (UInt64.t'int width) (UInt64.t'int tol)
+    -> ge_log_Int (UInt64.t'int result) 1)}
+    (! return {result}) ]

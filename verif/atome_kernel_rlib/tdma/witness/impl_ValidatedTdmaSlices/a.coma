@@ -1,0 +1,70 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 147 8 147 36 *)
+
+(* tdma::witness::ValidatedTdmaSlices<'a> *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 750 4 750 36
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 147 18 147 22
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 143 18 143 42
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 144 18 144 50
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 69 24 69 31
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 49 16 52 53
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.prelude.Any
+use seq.Seq
+use int.Int
+
+type t_ValidatedTdmaSlices = {
+  a: Slice64.slice Float64.t;
+  b: Slice64.slice Float64.t;
+  c: Slice64.slice Float64.t;
+  d: Slice64.slice Float64.t }
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate invariant_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 47 8 47 34] (self: t_ValidatedTdmaSlices) =
+  [%#stdma'3] ge_log_Int (Seq.length (Slice64.view self.b)) 2
+  /\ Seq.length (Slice64.view self.a) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.c) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.d) = Seq.length (Slice64.view self.b)
+
+predicate inv_ValidatedTdmaSlices (_1: t_ValidatedTdmaSlices)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedTdmaSlices [inv_ValidatedTdmaSlices _1]. inv_ValidatedTdmaSlices _1
+    = invariant_ValidatedTdmaSlices _1
+
+predicate invariant_ref_ValidatedTdmaSlices [@inline:trivial] (self: t_ValidatedTdmaSlices) =
+  [%#sinvariant] inv_ValidatedTdmaSlices self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedTdmaSlices
+
+predicate inv_ref_ValidatedTdmaSlices [@inline:trivial] (_1: t_ValidatedTdmaSlices) =
+  invariant_ref_ValidatedTdmaSlices _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedTdmaSlices
+
+function a_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 8 68 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+ = [%#stdma'2] Slice64.view self.a
+
+function len_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 61 8 61 36] (self: t_ValidatedTdmaSlices) : int
+ = [%#sseq] Seq.length (Slice64.view self.b)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let a'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 147 8 147 36]
+  (self: t_ValidatedTdmaSlices) (return (x: Slice64.slice Float64.t)) =
+{[@stop_split] [@expl:a 'self' type invariant] [%#stdma] inv_ref_ValidatedTdmaSlices self}
+  (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self.a ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: Slice64.slice Float64.t = Any.any_l () | & self: t_ValidatedTdmaSlices = self ])
+  [ return (result: Slice64.slice Float64.t) ->
+  {[@stop_split] [@expl:a ensures] ([@stop_split] [@expl:a ensures #0] [%#stdma'0] Slice64.view result = a_spec self)
+    /\ ([@stop_split] [@expl:a ensures #1] [%#stdma'1] Seq.length (Slice64.view result) = len_spec self)}
+    (! return {result}) ]

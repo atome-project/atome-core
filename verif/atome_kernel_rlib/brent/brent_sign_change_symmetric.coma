@@ -1,0 +1,28 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 87 0 87 62 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sbrent = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 85 10 86 47
+let%span sbrent'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 63 16 63 76
+
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate brent_sign_change_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 62 0 62 65] (fa_sign: int) (fb_sign: int) =
+  [%#sbrent'0] fa_sign < 0 /\ gt_log_Int fb_sign 0 \/ gt_log_Int fa_sign 0 /\ fb_sign < 0
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant fa_sign : int
+
+constant fb_sign : int
+
+function brent_sign_change_symmetric [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 87 0 87 62] (fa_sign: int) (fb_sign: int) : ()
+
+goal vc_brent_sign_change_symmetric:
+  [@stop_split] [@expl:brent_sign_change_symmetric ensures] [%#sbrent] brent_sign_change_spec fa_sign fb_sign
+  = brent_sign_change_spec fb_sign fa_sign

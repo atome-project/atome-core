@@ -7,11 +7,11 @@ let%span sslab'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates
 let%span sslab'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 110 10 110 43
 let%span sslab'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 37 11 37 27
 let%span sslab'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 38 10 38 24
-let%span sslab'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 43 39 45
+let%span sslab'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 39 39 41
 
 use int.Int
 
-function mul_le_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 0 39 42] (a: int) (b: int) (c: int) : ()
+function mul_le_mono [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 39 0 39 38] (a: int) (b: int) (c: int) : ()
  = [%#sslab'6] ()
 
 axiom mul_le_mono_spec: forall a: int, b: int, c: int. ([%#sslab'4] a <= b /\ 0 <= c) -> ([%#sslab'5] a * c <= b * c)

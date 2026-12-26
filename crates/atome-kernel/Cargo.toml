@@ -15,7 +15,7 @@ documentation = "https://docs.rs/atome-kernel"
 readme = "README.md"
 keywords.workspace = true
 categories.workspace = true
-description = "Creusot-verified pure discrete and algebraic kernels for Atome (C1-C47)"
+description = "Formally verified physics-agnostic discrete indexing, sparse linear algebra, continuum, UQ, and tensor kernels for Atome"
 exclude = [
   "why3find.proofs/",
   "verif/",
@@ -29,6 +29,17 @@ exclude = [
 # runtime
 [dependencies]
 creusot-std = "0.16"
+
+# benchmarks
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false }
+
+
+# - benches section                                                                    - #
+
+[[bench]]
+name = "kernel_bench"
+harness = false
 
 
 # - lints section                                                                      - #

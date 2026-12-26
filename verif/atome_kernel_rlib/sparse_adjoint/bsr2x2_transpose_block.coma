@@ -1,0 +1,34 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 70 0 70 65 *)
+
+let%span ssparse_adjoint = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 70 33 70 34
+let%span ssparse_adjoint'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 70 53 70 65
+let%span ssparse_adjoint'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 68 10 68 40
+
+use creusot.prelude.Any
+
+type t_T
+
+type tup4_T_T_T_T = { f0: t_T; f1: t_T; f2: t_T; f3: t_T }
+
+predicate inv_T (_1: t_T)
+
+predicate inv_tup4_T_T_T_T [@inline:trivial] (_1: tup4_T_T_T_T) =
+  inv_T _1.f0 /\ inv_T _1.f1 /\ inv_T _1.f2 /\ inv_T _1.f3
+
+meta "rewrite_def" predicate inv_tup4_T_T_T_T
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let bsr2x2_transpose_block_T [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/sparse_adjoint.rs" 70 0 70 65]
+  (b: tup4_T_T_T_T) (return (x: tup4_T_T_T_T)) =
+{[@stop_split] [@expl:bsr2x2_transpose_block 'b' type invariant] [%#ssparse_adjoint] inv_tup4_T_T_T_T b}
+  (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- { f0 = b.f0; f1 = b.f2; f2 = b.f1; f3 = b.f3 } ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: tup4_T_T_T_T = Any.any_l () | & b: tup4_T_T_T_T = b ])
+  [ return (result: tup4_T_T_T_T) ->
+  {[@stop_split] [@expl:bsr2x2_transpose_block_T ensures] ([@stop_split] [@expl:bsr2x2_transpose_block result type invariant] [%#ssparse_adjoint'0] inv_tup4_T_T_T_T result)
+    /\ ([@stop_split] [@expl:bsr2x2_transpose_block ensures] [%#ssparse_adjoint'1] result
+    = { f0 = b.f0; f1 = b.f2; f2 = b.f1; f3 = b.f3 })}
+    (! return {result}) ]

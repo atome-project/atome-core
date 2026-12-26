@@ -5,6 +5,16 @@
 //! Validates mesh topology, cell vertex arities, `Int32` VTK index limits, coordinate/field
 //! finiteness, and XML 1.0 character legality before writing. Large ASCII arrays are formatted
 //! in parallel line-aligned `rayon` chunks and emitted in order for byte-identical determinism.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_viz::vtk::VtkCellType;
+//!
+//! assert_eq!(VtkCellType::Hexahedron.vtk_code(), 12);
+//! assert_eq!(VtkCellType::from_vtk_code(12)?, VtkCellType::Hexahedron);
+//! # Ok::<(), atome_viz::VizError>(())
+//! ```
 
 use std::collections::HashSet;
 use std::fmt::Write as _;
@@ -37,6 +47,13 @@ fn write_lines_par<T: Sync, W: Write>(
 ) -> std::io::Result<()> {
     let per_line = per_line.max(1);
     let task_items = per_line * VTU_LINES_PER_TASK;
+    if items.len() <= task_items {
+        let mut buf = String::with_capacity(items.len().saturating_mul(bytes_per_item));
+        for line in items.chunks(per_line) {
+            fmt_line(&mut buf, line);
+        }
+        return w.write_all(buf.as_bytes());
+    }
     let wave_items = task_items * VTU_TASKS_PER_WAVE;
     for wave in items.chunks(wave_items) {
         // Align chunk boundaries to whole lines and flush each bounded wave in index order so
@@ -84,6 +101,7 @@ pub enum VtkCellType {
 impl VtkCellType {
     // functions
     /// Returns the VTK integer type code for this cell variant.
+    #[inline]
     #[must_use]
     pub const fn vtk_code(self) -> u8 {
         match self {
@@ -94,6 +112,20 @@ impl VtkCellType {
             Self::Wedge => 13,
             Self::PentagonalPrism => 15,
             Self::HexagonalPrism => 16,
+        }
+    }
+
+    /// Returns the leading-space ASCII token for this cell variant, bypassing `core::fmt`.
+    #[inline]
+    const fn vtk_code_ascii(self) -> &'static str {
+        match self {
+            Self::Triangle => " 5",
+            Self::Polygon => " 7",
+            Self::Quad => " 9",
+            Self::Hexahedron => " 12",
+            Self::Wedge => " 13",
+            Self::PentagonalPrism => " 15",
+            Self::HexagonalPrism => " 16",
         }
     }
 
@@ -237,7 +269,12 @@ fn validate_vtu_inputs(
             )));
         }
     }
-    let mut seen_names = HashSet::with_capacity(fields.len());
+    // Avoid HashSet allocation in the common 0- or 1-field export path.
+    let mut seen_names = if fields.len() > 1 {
+        HashSet::with_capacity(fields.len())
+    } else {
+        HashSet::new()
+    };
     for field in fields {
         if field.name.trim().is_empty() {
             return Err(VizError::InvalidData(
@@ -250,7 +287,7 @@ fn validate_vtu_inputs(
                 field.name
             )));
         }
-        if !seen_names.insert(field.name) {
+        if fields.len() > 1 && !seen_names.insert(field.name) {
             return Err(VizError::InvalidData(format!(
                 "duplicate VTU cell field name '{}'",
                 field.name
@@ -347,14 +384,16 @@ pub fn write_vtu(
         w,
         "        <DataArray type=\"UInt8\" Name=\"types\" format=\"ascii\">"
     )?;
-    // Cell type codes are compact UInt8 integers, so sequential formatting avoids rayon overhead.
+    // Cell type codes use static ASCII tokens into a single line-buffered string.
+    let mut types_buf = String::with_capacity(mesh.cell_types.len() * 4 + 16);
     for chunk in mesh.cell_types.chunks(16) {
-        write!(w, "         ")?;
-        for ty in chunk {
-            write!(w, " {}", ty.vtk_code())?;
+        types_buf.push_str("         ");
+        for &ty in chunk {
+            types_buf.push_str(ty.vtk_code_ascii());
         }
-        writeln!(w)?;
+        types_buf.push('\n');
     }
+    w.write_all(types_buf.as_bytes())?;
     writeln!(w, "        </DataArray>")?;
     writeln!(w, "      </Cells>")?;
 
@@ -395,7 +434,8 @@ fn write_appended_block<W: Write>(
 }
 
 /// Streams raw binary appended payload blocks (points, connectivity, offsets, types, fields)
-/// into an already-opened `<AppendedData encoding="raw">` element.
+/// into an already-opened `<AppendedData encoding="raw">` element using a 4 KiB stack staging
+/// buffer to amortize per-scalar `Write::write_all` calls.
 fn write_vtu_binary_payload<W: Write>(
     w: &mut W,
     mesh: &UnstructuredMeshView<'_>,
@@ -403,36 +443,60 @@ fn write_vtu_binary_payload<W: Write>(
     sizes: (u64, u64, u64, u64, u64),
 ) -> std::io::Result<()> {
     let (pts_bytes, conn_bytes, off_bytes, types_bytes, field_bytes) = sizes;
+    let mut stage = [0_u8; 4096];
     write_appended_block(w, pts_bytes, |out| {
-        for p in mesh.points {
-            out.write_all(&p[0].to_le_bytes())?;
-            out.write_all(&p[1].to_le_bytes())?;
-            out.write_all(&p[2].to_le_bytes())?;
+        for chunk in mesh.points.chunks(4096 / 24) {
+            let mut pos = 0;
+            for p in chunk {
+                stage[pos..pos + 8].copy_from_slice(&p[0].to_le_bytes());
+                stage[pos + 8..pos + 16].copy_from_slice(&p[1].to_le_bytes());
+                stage[pos + 16..pos + 24].copy_from_slice(&p[2].to_le_bytes());
+                pos += 24;
+            }
+            out.write_all(&stage[..pos])?;
         }
         Ok(())
     })?;
     write_appended_block(w, conn_bytes, |out| {
-        for &idx in mesh.connectivity {
-            out.write_all(&idx.to_le_bytes())?;
+        for chunk in mesh.connectivity.chunks(4096 / 4) {
+            let mut pos = 0;
+            for &idx in chunk {
+                stage[pos..pos + 4].copy_from_slice(&idx.to_le_bytes());
+                pos += 4;
+            }
+            out.write_all(&stage[..pos])?;
         }
         Ok(())
     })?;
     write_appended_block(w, off_bytes, |out| {
-        for &off in mesh.offsets {
-            out.write_all(&off.to_le_bytes())?;
+        for chunk in mesh.offsets.chunks(4096 / 4) {
+            let mut pos = 0;
+            for &off in chunk {
+                stage[pos..pos + 4].copy_from_slice(&off.to_le_bytes());
+                pos += 4;
+            }
+            out.write_all(&stage[..pos])?;
         }
         Ok(())
     })?;
     write_appended_block(w, types_bytes, |out| {
-        for &ty in mesh.cell_types {
-            out.write_all(&[ty.vtk_code()])?;
+        for chunk in mesh.cell_types.chunks(4096) {
+            for (dst, &ty) in stage.iter_mut().zip(chunk) {
+                *dst = ty.vtk_code();
+            }
+            out.write_all(&stage[..chunk.len()])?;
         }
         Ok(())
     })?;
     for field in fields {
         write_appended_block(w, field_bytes, |out| {
-            for &v in field.values {
-                out.write_all(&v.to_le_bytes())?;
+            for chunk in field.values.chunks(4096 / 8) {
+                let mut pos = 0;
+                for &v in chunk {
+                    stage[pos..pos + 8].copy_from_slice(&v.to_le_bytes());
+                    pos += 8;
+                }
+                out.write_all(&stage[..pos])?;
             }
             Ok(())
         })?;
@@ -447,6 +511,25 @@ fn write_vtu_binary_payload<W: Write>(
 /// # Errors
 /// Returns `VizError::InvalidData` if mesh connectivity, offsets, or cell field lengths are
 /// invalid, or `VizError::Io` on file write failure.
+///
+/// # Examples
+/// ```
+/// use atome_viz::vtk::{CellFieldView, UnstructuredMeshView, VtkCellType, write_vtu_binary};
+///
+/// let points = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+/// let mesh = UnstructuredMeshView {
+///     points: &points,
+///     connectivity: &[0, 1, 2],
+///     offsets: &[3],
+///     cell_types: &[VtkCellType::Triangle],
+/// };
+/// let vals = [42.0];
+/// let path = std::env::temp_dir().join("atome_viz_doctest_vtu_bin.vtu");
+/// write_vtu_binary(&path, &mesh, &[CellFieldView { name: "phi", values: &vals }])?;
+/// assert!(std::fs::read(&path)?.starts_with(b"<?xml version=\"1.0\"?>"));
+/// let _ = std::fs::remove_file(&path);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
 pub fn write_vtu_binary(
     path: &Path,
     mesh: &UnstructuredMeshView<'_>,

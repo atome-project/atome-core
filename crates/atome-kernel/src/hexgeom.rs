@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified hexagonal-lattice counts and index bijections (Milestone 7a/8a preparation,
-//! C17).
+//! Creusot-verified hexagonal-lattice counts and index bijections (`C17`).
 //!
 //! ATOME's full-core and pin-bundle models are concentric hexagonal lattices, indexed here by
 //! *outermost ring index* `R` (centre = ring 0, as in `atome-mesh::hex_ring_coords`):

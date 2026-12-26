@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified exclusive prefix sums and envelope (skyline) layouts (Milestone 7 preparation,
-//! C16).
+//! Creusot-verified exclusive prefix sums and envelope (skyline) layouts (`C16`).
 //!
 //! Scope: `C16` proves that [`validate_exclusive_prefix`] is equivalent to `is_exclusive_prefix`
 //! (`ptr[0] == 0`, `ptr[i + 1] == ptr[i] + counts[i]`) and that [`validate_envelope_layout`] is
@@ -11,7 +10,7 @@
 //! segments `blocks[row_ptr[i]..row_ptr[i + 1]]` are ordered, non-overlapping and exactly as long
 //! as the dependency window `y[first[i]..i]` they are zipped with. The runtime builders use
 //! checked arithmetic and are translation-validated by the proven checks; pin, subchannel and
-//! CSR offset tables of later milestones reuse [`exclusive_prefix_sum`].
+//! CSR offset tables reuse [`exclusive_prefix_sum`].
 
 use creusot_std::prelude::*;
 
@@ -187,7 +186,8 @@ pub fn envelope_total_mono(first: Seq<usize>, a: Int, b: Int) {
 /// Builds the exclusive prefix sum of `counts` for arbitrary slice length (`C16`).
 ///
 /// Returns `Some(ptr)` satisfying `is_exclusive_prefix(counts, ptr)` and matching
-/// [`prefix_sum_int`] at every entry, or `None` exactly when the total exceeds `usize::MAX`.
+/// `prefix_sum_int` (Creusot `#[logic]`) at every entry, or `None` exactly when the total
+/// exceeds `usize::MAX`.
 #[ensures(match result {
     Some(ptr) => is_exclusive_prefix(counts@, ptr@)
         && forall<k: Int> 0 <= k && k <= counts@.len() ==> ptr@[k]@ == prefix_sum_int(counts@, k),

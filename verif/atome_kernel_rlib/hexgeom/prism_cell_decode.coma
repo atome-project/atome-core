@@ -1,13 +1,13 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 198 0 202 26 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 197 0 201 26 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 203 14 203 34
-let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 204 14 204 34
-let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 205 16 205 27
-let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 206 14 206 25
-let%span shexgeom'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 194 11 194 43
-let%span shexgeom'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 195 10 195 58
-let%span shexgeom'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 196 10 196 80
+let%span shexgeom = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 202 14 202 34
+let%span shexgeom'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 203 14 203 34
+let%span shexgeom'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 204 16 204 27
+let%span shexgeom'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 205 14 205 25
+let%span shexgeom'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 193 11 193 43
+let%span shexgeom'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 194 10 194 58
+let%span shexgeom'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 195 10 195 80
 
 use creusot.int.UInt64
 use creusot.prelude.Any
@@ -23,7 +23,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let prism_cell_decode [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 198 0 202 26]
+let prism_cell_decode [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/hexgeom.rs" 197 0 201 26]
   (cell: UInt64.t) (n_hex: UInt64.t) (cells_per_hex: UInt64.t) (return (x: tup3_usize_usize_usize)) =
 {[@stop_split] [@expl:prism_cell_decode requires] [%#shexgeom'3] gt_log_Int (UInt64.t'int n_hex) 0
   /\ gt_log_Int (UInt64.t'int cells_per_hex) 0}

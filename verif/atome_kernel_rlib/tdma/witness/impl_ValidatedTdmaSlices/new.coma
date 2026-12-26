@@ -1,0 +1,137 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 111 8 116 25 *)
+
+(* tdma::witness::ValidatedTdmaSlices<'a> *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 750 4 750 36
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 117 20 117 27
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 118 37 118 44
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 118 46 118 53
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 118 55 118 62
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 118 64 118 71
+let%span stdma'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 118 15 118 75
+let%span stdma'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 116 13 116 25
+let%span stdma'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 94 18 108 9
+let%span stdma'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 317 10 322 20
+let%span stdma'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 69 24 69 31
+let%span stdma'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 76 24 76 31
+let%span stdma'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 83 24 83 31
+let%span stdma'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 90 24 90 31
+let%span stdma'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 49 16 52 53
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_f64 (self: Slice64.slice Float64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+let validate_tdma_dims (n: UInt64.t) (a_len: UInt64.t) (b_len: UInt64.t) (c_len: UInt64.t) (d_len: UInt64.t)
+  (x_len: UInt64.t) (return (x: bool)) = any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_tdma_dims ensures] [%#stdma'7] result
+    = (ge_log_Int (UInt64.t'int n) 2
+    /\ UInt64.t'int a_len = UInt64.t'int n
+    /\ UInt64.t'int b_len = UInt64.t'int n
+    /\ UInt64.t'int c_len = UInt64.t'int n
+    /\ UInt64.t'int d_len = UInt64.t'int n /\ UInt64.t'int x_len = UInt64.t'int n)}
+    (! return {result}) ]
+
+type t_ValidatedTdmaSlices = {
+  a: Slice64.slice Float64.t;
+  b: Slice64.slice Float64.t;
+  c: Slice64.slice Float64.t;
+  d: Slice64.slice Float64.t }
+
+type t_Option_ValidatedTdmaSlices = None | Some t_ValidatedTdmaSlices
+
+predicate invariant_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 47 8 47 34] (self: t_ValidatedTdmaSlices) =
+  [%#stdma'12] ge_log_Int (Seq.length (Slice64.view self.b)) 2
+  /\ Seq.length (Slice64.view self.a) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.c) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.d) = Seq.length (Slice64.view self.b)
+
+predicate inv_ValidatedTdmaSlices (_1: t_ValidatedTdmaSlices)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedTdmaSlices [inv_ValidatedTdmaSlices _1]. inv_ValidatedTdmaSlices _1
+    = invariant_ValidatedTdmaSlices _1
+
+predicate inv_Option_ValidatedTdmaSlices (_1: t_Option_ValidatedTdmaSlices)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Option_ValidatedTdmaSlices [inv_Option_ValidatedTdmaSlices _1]. inv_Option_ValidatedTdmaSlices _1
+    = match _1 with
+      | None -> true
+      | Some f0 -> inv_ValidatedTdmaSlices f0
+      end
+
+function len_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 61 8 61 36] (self: t_ValidatedTdmaSlices) : int
+ = [%#sseq] Seq.length (Slice64.view self.b)
+
+function a_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 8 68 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+ = [%#stdma'8] Slice64.view self.a
+
+function b_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 75 8 75 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+ = [%#stdma'9] Slice64.view self.b
+
+function c_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 82 8 82 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+ = [%#stdma'10] Slice64.view self.c
+
+function d_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 89 8 89 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+ = [%#stdma'11] Slice64.view self.d
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 111 8 116 25]
+  (a'0: Slice64.slice Float64.t) (b'0: Slice64.slice Float64.t) (c'0: Slice64.slice Float64.t)
+  (d'0: Slice64.slice Float64.t) (return (x: t_Option_ValidatedTdmaSlices)) = (! bb0
+  [ bb0 = s0
+    [ s0 = len_f64 [%#stdma] {b'0} (fun (_x: UInt64.t) -> [ &n <- _x ] s1)
+    | s1 = len_f64 [%#stdma'0] {a'0} (fun (_x: UInt64.t) -> [ &_14 <- _x ] s2)
+    | s2 = len_f64 [%#stdma'1] {b'0} (fun (_x: UInt64.t) -> [ &_16 <- _x ] s3)
+    | s3 = len_f64 [%#stdma'2] {c'0} (fun (_x: UInt64.t) -> [ &_18 <- _x ] s4)
+    | s4 = len_f64 [%#stdma'3] {d'0} (fun (_x: UInt64.t) -> [ &_20 <- _x ] s5)
+    | s5 = validate_tdma_dims [%#stdma'4] {n} {_14} {_16} {_18} {_20} {n} (fun (_x: bool) -> [ &_12 <- _x ] s6)
+    | s6 = any [ br0 -> {_12 = false} (! bb8) | br1 -> {_12} (! bb7) ] ]
+  | bb7 = s0
+    [ s0 = [ &_23 <- { a = a'0; b = b'0; c = c'0; d = d'0 } ] s1 | s1 = [ &_ret <- Some _23 ] s2 | s2 = return {_ret} ]
+  | bb8 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_ValidatedTdmaSlices = Any.any_l ()
+  | & a'0: Slice64.slice Float64.t = a'0
+  | & b'0: Slice64.slice Float64.t = b'0
+  | & c'0: Slice64.slice Float64.t = c'0
+  | & d'0: Slice64.slice Float64.t = d'0
+  | & n: UInt64.t = Any.any_l ()
+  | & _12: bool = Any.any_l ()
+  | & _14: UInt64.t = Any.any_l ()
+  | & _16: UInt64.t = Any.any_l ()
+  | & _18: UInt64.t = Any.any_l ()
+  | & _20: UInt64.t = Any.any_l ()
+  | & _23: t_ValidatedTdmaSlices = Any.any_l () ])
+  [ return (result: t_Option_ValidatedTdmaSlices) ->
+  {[@stop_split] [@expl:new ensures] ([@stop_split] [@expl:new result type invariant] [%#stdma'5] inv_Option_ValidatedTdmaSlices result)
+    /\ ([@stop_split] [@expl:new ensures] [%#stdma'6] match result with
+      | Some sys -> ge_log_Int (Seq.length (Slice64.view b'0)) 2
+      /\ Seq.length (Slice64.view a'0) = Seq.length (Slice64.view b'0)
+      /\ Seq.length (Slice64.view c'0) = Seq.length (Slice64.view b'0)
+      /\ Seq.length (Slice64.view d'0) = Seq.length (Slice64.view b'0)
+      /\ len_spec sys = Seq.length (Slice64.view b'0)
+      /\ a_spec sys = Slice64.view a'0
+      /\ b_spec sys = Slice64.view b'0 /\ c_spec sys = Slice64.view c'0 /\ d_spec sys = Slice64.view d'0
+      | None -> not (ge_log_Int (Seq.length (Slice64.view b'0)) 2
+      /\ Seq.length (Slice64.view a'0) = Seq.length (Slice64.view b'0)
+      /\ Seq.length (Slice64.view c'0) = Seq.length (Slice64.view b'0)
+      /\ Seq.length (Slice64.view d'0) = Seq.length (Slice64.view b'0))
+      end)}
+    (! return {result}) ]

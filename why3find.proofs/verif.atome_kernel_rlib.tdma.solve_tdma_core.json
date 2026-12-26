@@ -1,0 +1,23 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_a": { "prover": "alt-ergo", "time": 0.031 },
+      "vc_b": { "prover": "alt-ergo", "time": 0.033 },
+      "vc_c": { "prover": "alt-ergo", "time": 0.036 },
+      "vc_d": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_elim_Some": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_index_mut_slice_f64": { "prover": "alt-ergo", "time": 0.035 },
+      "vc_is_finite_F": { "prover": "alt-ergo", "time": 0.031 },
+      "vc_is_valid_pivot_F": { "prover": "alt-ergo", "time": 0.032 },
+      "vc_len": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_len_f64": { "prover": "alt-ergo", "time": 0.041 },
+      "vc_solve_tdma_core_F": {
+        "tactic": "compute_specified",
+        "children": [ { "prover": "z3", "time": 4.7 } ]
+      },
+      "vc_tdma_backsub_index": { "prover": "alt-ergo", "time": 0.031 },
+      "vc_validate_tdma_work_len": { "prover": "alt-ergo", "time": 0.027 }
+    }
+  }
+}

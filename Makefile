@@ -1,35 +1,37 @@
 # SPDX-License-Identifier: MIT
 ROCQ_SWITCH ?= atome-rocq
 
-.PHONY: help build test clippy fmt fmt-check package-check check-all creusot kani layer2 rocq rocq-clean check-axioms check-axioms-strict check-assumptions check-rocq-switch check-bridge-map check-trusted deny machete nextest msrv-check semver-check cov careful
+.PHONY: help build test clippy doc-check fmt fmt-check package-check check-all creusot kani layer2 rocq rocq-clean check-axioms check-axioms-strict check-assumptions check-rocq-switch check-bridge-map check-rocq-all check-trusted deny machete nextest msrv-check semver-check cov careful
 
 help:
 	@echo "atome-core Makefile targets:"
 	@echo "  build                Build the workspace (--locked)"
 	@echo "  test                 Run all workspace unit tests and doc-tests (--locked)"
 	@echo "  clippy               Workspace clippy with -D warnings"
+	@echo "  doc-check            Build workspace rustdoc with -D warnings"
 	@echo "  fmt                  Format Rust sources (root + layer2_rust)"
 	@echo "  fmt-check            Check Rust formatting, 90-col Rust/TOML, 80-col Rocq, and #[trusted] lock"
 	@echo "  rocq                 Build rocq/theories/*.v out-of-tree via Dune (rocq/_build/)"
 	@echo "  rocq-clean           Remove compiled Rocq/Dune build output under rocq/"
 	@echo "  check-axioms         Fail closed on uncommented Admitted/admit./Abort./Axiom/Parameter/Conjecture"
 	@echo "  check-axioms-strict  Same as check-axioms, plus require Qed. in every rocq/theories/*.v file"
-	@echo "  check-assumptions    Run Print Assumptions on all 50 headline Layer 1 theorems"
+	@echo "  check-assumptions    Run Print Assumptions on all 60 headline Layer 1 theorems"
 	@echo "  check-rocq-switch    Verify installed opam packages match rocq/atome-rocq.opam.switch"
 	@echo "  check-bridge-map     Verify doc/BRIDGE-MAP.md matches Rocq theorems and local harnesses"
+	@echo "  check-rocq-all       Run rocq, check-rocq-switch, check-axioms-strict, check-assumptions, check-bridge-map"
 	@echo "  check-trusted        Verify 0 #[trusted] in crates/ and exact 10 in layer2_rust/simd_lane/"
-	@echo "  layer2               Test, clippy, Creusot-replay, and Kani-check layer2_rust/"
+	@echo "  layer2               Test, clippy, Creusot-replay (34), and Kani-check (1) layer2_rust/"
 	@echo "  deny                 Check advisories, bans, licenses, and sources (cargo-deny)"
 	@echo "  machete              Check for unused dependencies (cargo-machete)"
 	@echo "  package-check        Package all 4 workspace crates (--no-verify --allow-dirty)"
-	@echo "  check-all            Run fmt-check, rocq, check-rocq-switch, check-axioms-strict, check-assumptions, check-bridge-map, check-trusted, layer2, clippy, test, deny, machete, package-check"
+	@echo "  check-all            Run fmt-check, doc-check, check-rocq-all, check-trusted, layer2, clippy, test, deny, machete, package-check"
 	@echo "  nextest              Run tests via cargo-nextest plus doc-tests"
 	@echo "  msrv-check           Verify declared rust-version (cargo-msrv)"
 	@echo "  semver-check         Check public API semver compatibility"
 	@echo "  cov                  Generate lcov.info coverage report (cargo-llvm-cov)"
 	@echo "  careful              Run tests with extra nightly stdlib/UB checks"
-	@echo "  creusot              Replay all 229 Creusot proofs in atome-kernel"
-	@echo "  kani                 Run all 11 Kani harnesses in atome-kernel"
+	@echo "  creusot              Replay all 250 Creusot proofs in atome-kernel"
+	@echo "  kani                 Run all 18 Kani harnesses in atome-kernel"
 
 build:
 	cargo build --workspace --locked
@@ -39,6 +41,9 @@ test:
 
 clippy:
 	cargo clippy --workspace --all-targets -- -D warnings
+
+doc-check:
+	RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
 
 fmt:
 	cargo fmt --all
@@ -80,6 +85,8 @@ check-rocq-switch:
 
 check-bridge-map:
 	./scripts/check_bridge_map.sh
+
+check-rocq-all: rocq check-rocq-switch check-axioms-strict check-assumptions check-bridge-map
 
 check-trusted:
 	./scripts/check_trusted_count.sh
@@ -125,4 +132,4 @@ careful:
 package-check:
 	cargo package --workspace --no-verify --allow-dirty
 
-check-all: fmt-check rocq check-rocq-switch check-axioms-strict check-assumptions check-bridge-map check-trusted layer2 clippy test deny machete package-check
+check-all: fmt-check doc-check check-rocq-all check-trusted layer2 clippy test deny machete package-check

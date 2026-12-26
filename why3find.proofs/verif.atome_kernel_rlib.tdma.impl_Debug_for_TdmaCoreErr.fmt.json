@@ -1,0 +1,17 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_debug_struct_field1_finish": {
+        "prover": "alt-ergo",
+        "time": 0.012
+      },
+      "vc_elim_BackSubOverflow": { "prover": "alt-ergo", "time": 0.015 },
+      "vc_elim_BadPivot": { "prover": "alt-ergo", "time": 0.012 },
+      "vc_elim_ForwardOverflow": { "prover": "alt-ergo", "time": 0.013 },
+      "vc_elim_NonFiniteInput": { "prover": "alt-ergo", "time": 0.011 },
+      "vc_fmt_TdmaCoreErr": { "prover": "alt-ergo", "time": 0.025 },
+      "vc_write_str": { "prover": "alt-ergo", "time": 0.016 }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 //! Creusot-verified Tier 3 pin-cutout geometry, CSR assembly-partition slicing (`C34`), and
-//! conformal 1D flat-interface interval overlay conservation (`C35`) (Milestone 9).
+//! conformal 1D flat-interface interval overlay conservation (`C35`).
 //!
 //! - `C34`: full and corner-truncated hexagonal pin counts ([`cutout_pin_count`]), pin-matched rim
 //!   slot counts ([`cutout_rim_count`]), round-trip local `(pin | rim(flat, slot))` decoding

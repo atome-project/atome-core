@@ -1,0 +1,170 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 121 0 128 18 *)
+
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 690 18 693 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span scontinuum = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 132 17 132 43
+let%span scontinuum'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 132 17 132 44
+let%span scontinuum'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 133 19 133 20
+let%span scontinuum'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 133 14 133 20
+let%span scontinuum'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 134 19 134 20
+let%span scontinuum'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 134 14 134 20
+let%span scontinuum'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 135 13 135 20
+let%span scontinuum'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 136 14 136 20
+let%span scontinuum'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 137 13 137 22
+let%span scontinuum'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 137 9 137 22
+let%span scontinuum'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 112 10 118 1
+let%span scontinuum'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 93 10 96 1
+let%span scontinuum'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 59 16 59 49
+let%span scontinuum'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 53 16 53 46
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+function hex_node_count_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 52 0 52 60] (nx: int) (ny: int) (nz: int) : int
+ = [%#scontinuum'12] (nx + 1) * (ny + 1) * (nz + 1)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let hex_node_count (nx: UInt64.t) (ny: UInt64.t) (nz: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:hex_node_count ensures] [%#scontinuum'10] match result with
+      | Some n -> UInt64.t'int n = hex_node_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)
+      /\ ge_log_Int (UInt64.t'int n) 1
+      | None -> gt_log_Int (hex_node_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]
+
+type t_Option_never = None'0 | Some'0 ()
+
+type t_ControlFlow_Option_never_usize = Continue UInt64.t | Break t_Option_never
+
+predicate inv_never [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_never
+
+predicate inv_Option_never (_1: t_Option_never)
+
+axiom inv_axiom [@rewrite]: forall _1: t_Option_never [inv_Option_never _1]. inv_Option_never _1
+    = match _1 with
+      | None'0 -> true
+      | Some'0 f0 -> inv_never f0
+      end
+
+predicate inv_ControlFlow_Option_never_usize (_1: t_ControlFlow_Option_never_usize)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_ControlFlow_Option_never_usize [inv_ControlFlow_Option_never_usize _1]. inv_ControlFlow_Option_never_usize _1
+    = match _1 with
+      | Continue f0 -> true
+      | Break f0 -> inv_Option_never f0
+      end
+
+let branch_Option_usize (self: t_Option_usize) (return (x: t_ControlFlow_Option_never_usize)) = any
+  [ return (result: t_ControlFlow_Option_never_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
+      | Some v -> result = Continue v
+      | None -> result = Break (None'0)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Option_never_usize) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let from_residual_Option_usize (residual: t_Option_never) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Option_never residual}
+  any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'0] result = None}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Option_never_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+function hex_node_index_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 58 0 58 75] (i: int) (j: int) (k: int) (nx: int) (ny: int) : int
+ = [%#scontinuum'11] i + (nx + 1) * (j + (ny + 1) * k)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let hex_node_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 121 0 128 18]
+  (i: UInt64.t) (j: UInt64.t) (k: UInt64.t) (nx: UInt64.t) (ny: UInt64.t) (nz: UInt64.t) (return (x: t_Option_usize)) =
+(! bb0
+  [ bb0 = s0 [ s0 = [ &_15 <- UInt64.gt i nx ] s1 | s1 = any [ br0 -> {_15 = false} (! bb2) | br1 -> {_15} (! bb6) ] ]
+  | bb2 = s0 [ s0 = [ &_18 <- UInt64.gt j ny ] s1 | s1 = any [ br0 -> {_18 = false} (! bb4) | br1 -> {_18} (! bb6) ] ]
+  | bb4 = s0 [ s0 = [ &_21 <- UInt64.gt k nz ] s1 | s1 = any [ br0 -> {_21 = false} (! bb7) | br1 -> {_21} (! bb6) ] ]
+  | bb6 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = hex_node_count [%#scontinuum] {nx} {ny} {nz} (fun (_x: t_Option_usize) -> [ &_27 <- _x ] s1)
+    | s1 = branch_Option_usize [%#scontinuum'0] {_27} (fun (_x: t_ControlFlow_Option_never_usize) -> [ &_26 <- _x ] s2)
+    | s2 = any
+      [ br0 (x0: UInt64.t) -> {_26 = Continue x0} (! bb12) | br1 (x0: t_Option_never) -> {_26 = Break x0} (! bb13) ] ]
+  | bb13 = s0
+    [ s0 = elim_Break {_26} (fun (r0: t_Option_never) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_usize [%#scontinuum'0] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb12 = s0
+    [ s0 = elim_Continue {_26} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
+    | s1 = UInt64.add [%#scontinuum'2] {nx} {[%#scontinuum'1] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &nx1 <- _x ] s2)
+    | s2 = UInt64.add [%#scontinuum'4] {ny} {[%#scontinuum'3] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &ny1 <- _x ] s3)
+    | s3 = UInt64.mul [%#scontinuum'5] {ny1} {k} (fun (_x: UInt64.t) -> [ &yk <- _x ] s4)
+    | s4 = UInt64.add [%#scontinuum'6] {j} {yk} (fun (_x: UInt64.t) -> [ &jyk <- _x ] s5)
+    | s5 = UInt64.mul [%#scontinuum'7] {nx1} {jyk} (fun (_x: UInt64.t) -> [ &_48 <- _x ] s6)
+    | s6 = UInt64.add [%#scontinuum'8] {i} {_48} (fun (_x: UInt64.t) -> [ &_46 <- _x ] s7)
+    | s7 = [ &_ret <- Some _46 ] s8
+    | s8 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & i: UInt64.t = i
+  | & j: UInt64.t = j
+  | & k: UInt64.t = k
+  | & nx: UInt64.t = nx
+  | & ny: UInt64.t = ny
+  | & nz: UInt64.t = nz
+  | & _15: bool = Any.any_l ()
+  | & _18: bool = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & _26: t_ControlFlow_Option_never_usize = Any.any_l ()
+  | & _27: t_Option_usize = Any.any_l ()
+  | & residual: t_Option_never = Any.any_l ()
+  | & val': UInt64.t = Any.any_l ()
+  | & nx1: UInt64.t = Any.any_l ()
+  | & ny1: UInt64.t = Any.any_l ()
+  | & yk: UInt64.t = Any.any_l ()
+  | & jyk: UInt64.t = Any.any_l ()
+  | & _46: UInt64.t = Any.any_l ()
+  | & _48: UInt64.t = Any.any_l () ])
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:hex_node_index ensures] [%#scontinuum'9] match result with
+      | Some idx -> UInt64.t'int i <= UInt64.t'int nx
+      /\ UInt64.t'int j <= UInt64.t'int ny
+      /\ UInt64.t'int k <= UInt64.t'int nz
+      /\ UInt64.t'int idx
+        = hex_node_index_spec (UInt64.t'int i) (UInt64.t'int j) (UInt64.t'int k) (UInt64.t'int nx) (UInt64.t'int ny)
+      /\ UInt64.t'int idx < hex_node_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)
+      | None -> gt_log_Int (UInt64.t'int i) (UInt64.t'int nx)
+      \/ gt_log_Int (UInt64.t'int j) (UInt64.t'int ny)
+      \/ gt_log_Int (UInt64.t'int k) (UInt64.t'int nz)
+      \/ gt_log_Int (hex_node_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

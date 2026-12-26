@@ -1,0 +1,8 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_brent_max_bisection_steps": { "prover": "alt-ergo", "time": 0.036 }
+    }
+  }
+}

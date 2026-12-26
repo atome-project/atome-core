@@ -1,7 +1,7 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 174 0 174 38 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 177 0 177 38 *)
 
-let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 172 11 172 46
-let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 173 10 173 73
+let%span suq_sampler = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 175 11 175 46
+let%span suq_sampler'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 176 10 176 73
 
 use real.Real
 
@@ -11,7 +11,7 @@ meta "select_lsinst" "all"
 
 constant p : Real.real
 
-function open_unit_prob_reflect [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 174 0 174 38] (p: Real.real) : ()
+function open_unit_prob_reflect [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 177 0 177 38] (p: Real.real) : ()
 
 goal vc_open_unit_prob_reflect: ([%#suq_sampler] Real.(<) Real.zero p /\ Real.(<) p Real.one)
   -> ([@stop_split] [@expl:open_unit_prob_reflect ensures] [%#suq_sampler'0] Real.(<) Real.zero (Real.(-) Real.one p)

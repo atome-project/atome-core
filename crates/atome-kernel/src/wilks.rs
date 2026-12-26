@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified Wilks order-statistic tolerance bounds (`C20`, Milestone 8c).
+//! Creusot-verified Wilks order-statistic tolerance bounds (`C20`).
 //!
 //! A one-sided 95/95 Wilks bound of order `m` is the `m`-th largest of `N` independent runs; it
 //! exceeds the 95th percentile of the output with at least 95 % confidence when
@@ -32,6 +32,7 @@ pub const WILKS_TWO_SIDED_95_95_SIZES: [usize; 2] = [93, 153];
 #[ensures(59 <= n@ && n@ < 93 ==> result@ == 1)]
 #[ensures(93 <= n@ && n@ < 124 ==> result@ == 2)]
 #[ensures(124 <= n@ ==> result@ == 3)]
+#[inline]
 #[must_use]
 #[allow(
     clippy::bool_to_int_with_if,
@@ -53,6 +54,7 @@ pub fn wilks_order_95_95(n: usize) -> usize {
 #[requires(1 <= order@ && order@ <= n@)]
 #[ensures(result@ == n@ - order@)]
 #[ensures(result@ < n@)]
+#[inline]
 #[must_use]
 pub fn wilks_upper_index(n: usize, order: usize) -> usize {
     n - order
@@ -62,6 +64,7 @@ pub fn wilks_upper_index(n: usize, order: usize) -> usize {
 #[requires(1 <= order@ && order@ <= n@)]
 #[ensures(result@ == order@ - 1)]
 #[ensures(result@ < n@)]
+#[inline]
 #[must_use]
 #[cfg_attr(
     not(creusot),
@@ -80,6 +83,7 @@ pub fn wilks_lower_index(n: usize, order: usize) -> usize {
 #[ensures(n@ < 93 ==> result@ == 0)]
 #[ensures(93 <= n@ && n@ < 153 ==> result@ == 1)]
 #[ensures(153 <= n@ ==> result@ == 2)]
+#[inline]
 #[must_use]
 #[allow(
     clippy::bool_to_int_with_if,

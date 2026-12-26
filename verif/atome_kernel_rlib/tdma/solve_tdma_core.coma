@@ -1,0 +1,1015 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 442 0 447 28 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span sslice'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 618 19 618 38
+let%span sslice'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 619 18 619 46
+let%span sslice'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 620 18 620 50
+let%span sslice'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 621 18 621 55
+let%span sslice'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 622 18 622 48
+let%span sslice'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 220 20 220 42
+let%span sslice'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 225 20 225 57
+let%span sslice'7 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 230 20 230 20
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 448 46 448 53
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 448 55 448 68
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 448 70 448 83
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 448 18 448 84
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 450 11 450 18
+let%span stdma'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 450 22 450 31
+let%span stdma'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 455 12 455 19
+let%span stdma'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 456 12 456 19
+let%span stdma'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 457 12 457 19
+let%span stdma'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 458 12 458 19
+let%span stdma'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 459 25 459 30
+let%span stdma'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 460 25 460 30
+let%span stdma'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 463 23 463 24
+let%span stdma'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 465 14 465 21
+let%span stdma'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 464 16 464 24
+let%span stdma'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 467 25 467 29
+let%span stdma'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 467 12 467 30
+let%span stdma'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 468 29 468 33
+let%span stdma'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 468 16 468 34
+let%span stdma'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 469 29 469 33
+let%span stdma'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 469 16 469 34
+let%span stdma'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 470 29 470 33
+let%span stdma'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 470 16 470 34
+let%span stdma'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 474 13 474 14
+let%span stdma'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 474 8 474 14
+let%span stdma'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 477 15 477 16
+let%span stdma'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 477 13 477 17
+let%span stdma'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 478 8 478 29
+let%span stdma'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 481 17 481 20
+let%span stdma'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 482 24 482 25
+let%span stdma'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 482 22 482 26
+let%span stdma'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 483 24 483 25
+let%span stdma'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 483 22 483 26
+let%span stdma'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 484 8 484 29
+let%span stdma'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 484 34 484 55
+let%span stdma'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 487 7 487 8
+let%span stdma'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 487 4 487 9
+let%span stdma'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 487 4 487 19
+let%span stdma'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 488 7 488 8
+let%span stdma'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 488 4 488 9
+let%span stdma'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 488 4 488 19
+let%span stdma'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 490 19 490 20
+let%span stdma'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 490 15 490 20
+let%span stdma'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 491 23 491 24
+let%span stdma'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 494 14 494 24
+let%span stdma'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 493 16 493 50
+let%span stdma'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 492 16 492 38
+let%span stdma'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 496 17 496 21
+let%span stdma'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 497 20 497 24
+let%span stdma'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 498 12 498 36
+let%span stdma'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 502 24 502 27
+let%span stdma'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 503 19 503 23
+let%span stdma'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 504 20 504 24
+let%span stdma'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 505 12 505 30
+let%span stdma'53 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 505 35 505 53
+let%span stdma'54 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 508 8 508 13
+let%span stdma'55 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 508 8 508 20
+let%span stdma'56 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 509 8 509 13
+let%span stdma'57 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 509 8 509 20
+let%span stdma'58 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 512 13 512 14
+let%span stdma'59 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 512 8 512 14
+let%span stdma'60 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 515 21 515 28
+let%span stdma'61 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 515 31 515 38
+let%span stdma'62 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 516 8 516 37
+let%span stdma'63 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 519 4 519 12
+let%span stdma'64 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 519 15 519 18
+let%span stdma'65 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 519 4 519 18
+let%span stdma'66 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 520 22 520 29
+let%span stdma'67 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 520 32 520 39
+let%span stdma'68 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 521 8 521 28
+let%span stdma'69 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 524 4 524 12
+let%span stdma'70 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 524 4 524 21
+let%span stdma'71 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 525 4 525 11
+let%span stdma'72 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 525 4 525 20
+let%span stdma'73 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 527 26 527 27
+let%span stdma'74 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 530 14 530 27
+let%span stdma'75 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 529 16 529 30
+let%span stdma'76 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 528 16 528 30
+let%span stdma'77 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 532 21 532 48
+let%span stdma'78 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 533 17 533 22
+let%span stdma'79 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 533 25 533 30
+let%span stdma'80 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 534 12 534 28
+let%span stdma'81 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 537 8 537 12
+let%span stdma'82 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 537 8 537 17
+let%span stdma'83 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 539 16 539 17
+let%span stdma'84 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 539 8 539 17
+let%span stdma'85 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 485 55 485 56
+let%span stdma'86 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 479 48 479 49
+let%span stdma'87 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 443 4 443 7
+let%span stdma'88 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 414 10 437 1
+let%span stdma'89 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 438 10 438 33
+let%span stdma'90 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 439 10 439 45
+let%span stdma'91 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 440 10 440 45
+let%span stdma'92 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 350 4 350 7
+let%span stdma'93 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 337 10 346 1
+let%span stdma'94 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 130 20 130 24
+let%span stdma'95 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 126 18 126 44
+let%span stdma'96 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 127 18 127 30
+let%span stdma'97 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 147 18 147 22
+let%span stdma'98 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 143 18 143 42
+let%span stdma'99 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 144 18 144 50
+let%span stdma'100 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 156 18 156 22
+let%span stdma'101 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 152 18 152 42
+let%span stdma'102 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 153 18 153 50
+let%span stdma'103 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 165 18 165 22
+let%span stdma'104 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 161 18 161 42
+let%span stdma'105 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 162 18 162 50
+let%span stdma'106 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 174 18 174 22
+let%span stdma'107 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 170 18 170 42
+let%span stdma'108 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 171 18 171 50
+let%span stdma'109 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 364 11 364 36
+let%span stdma'110 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 365 10 365 37
+let%span stdma'111 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 366 10 366 54
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.MutBorrow
+use creusot.prelude.Opaque
+use creusot.prelude.Any
+use int.Int
+
+let len_f64 (self: Slice64.slice Float64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+type t_ValidatedTdmaSlices
+
+type t_Option_usize = None | Some UInt64.t
+
+predicate invariant_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 47 8 47 34] (self: t_ValidatedTdmaSlices)
+
+predicate inv_ValidatedTdmaSlices (_1: t_ValidatedTdmaSlices)
+
+axiom inv_axiom: forall _1: t_ValidatedTdmaSlices [inv_ValidatedTdmaSlices _1]. inv_ValidatedTdmaSlices _1
+    -> invariant_ValidatedTdmaSlices _1
+
+function len_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 61 8 61 36] (self: t_ValidatedTdmaSlices) : int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+let validate_tdma_work_len (sys: t_ValidatedTdmaSlices) (x_len: UInt64.t) (cp_len: UInt64.t) (dp_len: UInt64.t)
+  (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:validate_tdma_work_len 'sys' type invariant] [%#stdma'92] inv_ValidatedTdmaSlices sys}
+  any
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:validate_tdma_work_len ensures] [%#stdma'93] match result with
+      | Some n -> UInt64.t'int n = len_spec sys
+      /\ ge_log_Int (UInt64.t'int n) 2
+      /\ UInt64.t'int x_len = UInt64.t'int n
+      /\ ge_log_Int (UInt64.t'int cp_len) (UInt64.t'int n) /\ ge_log_Int (UInt64.t'int dp_len) (UInt64.t'int n)
+      | None -> not (UInt64.t'int x_len = len_spec sys
+      /\ ge_log_Int (UInt64.t'int cp_len) (len_spec sys) /\ ge_log_Int (UInt64.t'int dp_len) (len_spec sys))
+      end}
+    (! return {result}) ]
+
+predicate resolve_refmut_slice_f64 [@inline:trivial] (_1: MutBorrow.t (Slice64.slice Float64.t)) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_slice_f64
+
+predicate invariant_ref_ValidatedTdmaSlices [@inline:trivial] (self: t_ValidatedTdmaSlices) =
+  [%#sinvariant] inv_ValidatedTdmaSlices self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedTdmaSlices
+
+predicate inv_ref_ValidatedTdmaSlices [@inline:trivial] (_1: t_ValidatedTdmaSlices) =
+  invariant_ref_ValidatedTdmaSlices _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedTdmaSlices
+
+let len (self: t_ValidatedTdmaSlices) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:len 'self' type invariant] [%#stdma'94] inv_ref_ValidatedTdmaSlices self}
+  any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:len ensures] ([@stop_split] [@expl:len ensures #0] [%#stdma'95] UInt64.t'int result
+      = len_spec self)
+    /\ ([@stop_split] [@expl:len ensures #1] [%#stdma'96] ge_log_Int (UInt64.t'int result) 2)}
+    (! return {result}) ]
+
+type t_TdmaCoreErr =
+  | OutputLenMismatch
+  | WorkspaceTooSmall
+  | NonFiniteInput UInt64.t
+  | BadPivot UInt64.t
+  | ForwardOverflow UInt64.t
+  | BackSubOverflow UInt64.t
+
+type t_Result_unit_TdmaCoreErr = Ok () | Err t_TdmaCoreErr
+
+let elim_Some (_x: t_Option_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Some f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+function a_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 8 68 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+
+let a (self: t_ValidatedTdmaSlices) (return (x: Slice64.slice Float64.t)) =
+{[@stop_split] [@expl:a 'self' type invariant] [%#stdma'97] inv_ref_ValidatedTdmaSlices self}
+  any
+  [ return (result: Slice64.slice Float64.t) ->
+  {[@stop_split] [@expl:a ensures] ([@stop_split] [@expl:a ensures #0] [%#stdma'98] Slice64.view result = a_spec self)
+    /\ ([@stop_split] [@expl:a ensures #1] [%#stdma'99] Seq.length (Slice64.view result) = len_spec self)}
+    (! return {result}) ]
+
+function b_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 75 8 75 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+
+let b (self: t_ValidatedTdmaSlices) (return (x: Slice64.slice Float64.t)) =
+{[@stop_split] [@expl:b 'self' type invariant] [%#stdma'100] inv_ref_ValidatedTdmaSlices self}
+  any
+  [ return (result: Slice64.slice Float64.t) ->
+  {[@stop_split] [@expl:b ensures] ([@stop_split] [@expl:b ensures #0] [%#stdma'101] Slice64.view result = b_spec self)
+    /\ ([@stop_split] [@expl:b ensures #1] [%#stdma'102] Seq.length (Slice64.view result) = len_spec self)}
+    (! return {result}) ]
+
+function c_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 82 8 82 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+
+let c (self: t_ValidatedTdmaSlices) (return (x: Slice64.slice Float64.t)) =
+{[@stop_split] [@expl:c 'self' type invariant] [%#stdma'103] inv_ref_ValidatedTdmaSlices self}
+  any
+  [ return (result: Slice64.slice Float64.t) ->
+  {[@stop_split] [@expl:c ensures] ([@stop_split] [@expl:c ensures #0] [%#stdma'104] Slice64.view result = c_spec self)
+    /\ ([@stop_split] [@expl:c ensures #1] [%#stdma'105] Seq.length (Slice64.view result) = len_spec self)}
+    (! return {result}) ]
+
+function d_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 89 8 89 39] (self: t_ValidatedTdmaSlices) : Seq.seq Float64.t
+
+let d (self: t_ValidatedTdmaSlices) (return (x: Slice64.slice Float64.t)) =
+{[@stop_split] [@expl:d 'self' type invariant] [%#stdma'106] inv_ref_ValidatedTdmaSlices self}
+  any
+  [ return (result: Slice64.slice Float64.t) ->
+  {[@stop_split] [@expl:d ensures] ([@stop_split] [@expl:d ensures #0] [%#stdma'107] Slice64.view result = d_spec self)
+    /\ ([@stop_split] [@expl:d ensures #1] [%#stdma'108] Seq.length (Slice64.view result) = len_spec self)}
+    (! return {result}) ]
+
+type t_RangeTo_usize = { end': UInt64.t }
+
+predicate in_bounds_RangeTo_usize (self: t_RangeTo_usize) (seq: Seq.seq Float64.t) =
+  [%#sslice'5] UInt64.t'int self.end' <= Seq.length seq
+
+predicate has_value_RangeTo_usize (self: t_RangeTo_usize) (seq: Seq.seq Float64.t) (out: Slice64.slice Float64.t) =
+  [%#sslice'6] Seq.([..]) seq 0 (UInt64.t'int self.end') = Slice64.view out
+
+predicate resolve_elswhere_RangeTo_usize (self: t_RangeTo_usize) (old': Seq.seq Float64.t) (fin: Seq.seq Float64.t) =
+  [%#sslice'7] forall i: int. UInt64.t'int self.end' <= i /\ i < Seq.length old' -> Seq.get old' i = Seq.get fin i
+
+let index_mut_slice_f64 (self: MutBorrow.t (Slice64.slice Float64.t)) (index: t_RangeTo_usize)
+  (return (x: MutBorrow.t (Slice64.slice Float64.t))) =
+{[@stop_split] [@expl:index_mut requires] [%#sslice'0] in_bounds_RangeTo_usize index (Slice64.view self.current)}
+  any
+  [ return (result: MutBorrow.t (Slice64.slice Float64.t)) ->
+  {[@stop_split] [@expl:index_mut_slice_f64 ensures] ([@stop_split] [@expl:index_mut ensures #0] [%#sslice'1] has_value_RangeTo_usize index (Slice64.view self.current) result.current)
+    /\ ([@stop_split] [@expl:index_mut ensures #1] [%#sslice'2] has_value_RangeTo_usize index (Slice64.view self.final) result.final)
+    /\ ([@stop_split] [@expl:index_mut ensures #2] [%#sslice'3] resolve_elswhere_RangeTo_usize index (Slice64.view self.current) (Slice64.view self.final))
+    /\ ([@stop_split] [@expl:index_mut ensures #3] [%#sslice'4] Seq.length (Slice64.view self.final)
+    = Seq.length (Slice64.view self.current))}
+    (! return {result}) ]
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate precondition_is_finite (self: ()) (args: Float64.t)
+
+axiom precondition_fndef: forall args: Float64.t [precondition_is_finite () args]. (let x = args in true)
+    -> precondition_is_finite () args
+
+predicate postcondition_is_finite (self: ()) (args: Float64.t) (result: bool)
+
+axiom postcondition_fndef:
+  forall args: Float64.t, result: bool [postcondition_is_finite () args result]. postcondition_is_finite () args result
+    -> (let x = args in true)
+
+predicate postcondition_once_is_finite (self: ()) (args: Float64.t) (result: bool) =
+  postcondition_is_finite self args result
+
+meta "rewrite_def" predicate postcondition_once_is_finite
+
+let is_finite_F (x: Float64.t) (return (x'0: bool)) =
+{[@stop_split] [@expl:is_finite requires] precondition_is_finite () x}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:is_finite ensures] postcondition_once_is_finite () x result}
+    (! return {result}) ]
+
+predicate precondition_is_valid_pivot (self: ()) (args: Float64.t)
+
+axiom precondition_fndef'0: forall args: Float64.t [precondition_is_valid_pivot () args]. (let x = args in true)
+    -> precondition_is_valid_pivot () args
+
+predicate postcondition_is_valid_pivot (self: ()) (args: Float64.t) (result: bool)
+
+axiom postcondition_fndef'0:
+  forall args: Float64.t, result: bool [postcondition_is_valid_pivot () args result]. postcondition_is_valid_pivot () args result
+    -> (let x = args in true)
+
+predicate postcondition_once_is_valid_pivot (self: ()) (args: Float64.t) (result: bool) =
+  postcondition_is_valid_pivot self args result
+
+meta "rewrite_def" predicate postcondition_once_is_valid_pivot
+
+let is_valid_pivot_F (x: Float64.t) (return (x'0: bool)) =
+{[@stop_split] [@expl:is_valid_pivot requires] precondition_is_valid_pivot () x}
+  any
+  [ return (result: bool) ->
+  {[@stop_split] [@expl:is_valid_pivot ensures] postcondition_once_is_valid_pivot () x result}
+    (! return {result}) ]
+
+type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
+
+let tdma_backsub_index (step: UInt64.t) (n: UInt64.t) (return (x: tup2_usize_usize)) =
+{[@stop_split] [@expl:tdma_backsub_index requires] [%#stdma'109] ge_log_Int (UInt64.t'int n) 2
+  /\ UInt64.t'int step < UInt64.t'int n - 1}
+  any
+  [ return (result: tup2_usize_usize) ->
+  {[@stop_split] [@expl:tdma_backsub_index ensures] ([@stop_split] [@expl:tdma_backsub_index ensures #0] [%#stdma'110] UInt64.t'int result.f0
+      = UInt64.t'int n - 2 - UInt64.t'int step)
+    /\ ([@stop_split] [@expl:tdma_backsub_index ensures #1] [%#stdma'111] UInt64.t'int result.f1
+      = UInt64.t'int result.f0 + 1
+    /\ UInt64.t'int result.f1 < UInt64.t'int n)}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let solve_tdma_core_F [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 442 0 447 28]
+  (sys: t_ValidatedTdmaSlices) (x: MutBorrow.t (Slice64.slice Float64.t))
+  (c_prime: MutBorrow.t (Slice64.slice Float64.t)) (d_prime: MutBorrow.t (Slice64.slice Float64.t))
+  (return (x'0: t_Result_unit_TdmaCoreErr)) =
+{[@stop_split] [@expl:solve_tdma_core 'sys' type invariant] [%#stdma'87] inv_ValidatedTdmaSlices sys}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = len_f64 [%#stdma] {x.current} (fun (_x: UInt64.t) -> [ &_29 <- _x ] s1)
+    | s1 = len_f64 [%#stdma'0] {c_prime.current} (fun (_x: UInt64.t) -> [ &_31 <- _x ] s2)
+    | s2 = len_f64 [%#stdma'1] {d_prime.current} (fun (_x: UInt64.t) -> [ &_33 <- _x ] s3)
+    | s3 = validate_tdma_work_len [%#stdma'2] {sys} {_29} {_31} {_33} (fun (_x: t_Option_usize) -> [ &_27 <- _x ] s4)
+    | s4 = any [ br0 -> {_27 = None} (! bb11) | br1 (x0: UInt64.t) -> {_27 = Some x0} (! bb10) ] ]
+  | bb11 = s0
+    [ s0 = -{resolve_refmut_slice_f64 d_prime}- s1
+    | s1 = -{resolve_refmut_slice_f64 c_prime}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = len_f64 [%#stdma'3] {x.current} (fun (_x: UInt64.t) -> [ &_19 <- _x ] s4)
+    | s4 = len [%#stdma'4] {sys} (fun (_x: UInt64.t) -> [ &_21 <- _x ] s5)
+    | s5 = [ &_18 <- _19 <> _21 ] s6
+    | s6 = any [ br0 -> {_18 = false} (! bb4) | br1 -> {_18} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &_24 <- OutputLenMismatch ] s1 | s1 = [ &_ret <- Err _24 ] s2 | s2 = return {_ret} ]
+  | bb4 = s0 [ s0 = [ &_25 <- WorkspaceTooSmall ] s1 | s1 = [ &_ret <- Err _25 ] s2 | s2 = return {_ret} ]
+  | bb10 = s0
+    [ s0 = elim_Some {_27} (fun (r0: UInt64.t) -> [ &n <- r0 ] s1)
+    | s1 = a [%#stdma'5] {sys} (fun (_x: Slice64.slice Float64.t) -> [ &a'0 <- _x ] s2)
+    | s2 = b [%#stdma'6] {sys} (fun (_x: Slice64.slice Float64.t) -> [ &b'0 <- _x ] s3)
+    | s3 = c [%#stdma'7] {sys} (fun (_x: Slice64.slice Float64.t) -> [ &c'0 <- _x ] s4)
+    | s4 = d [%#stdma'8] {sys} (fun (_x: Slice64.slice Float64.t) -> [ &d'0 <- _x ] s5)
+    | s5 = MutBorrow.borrow_final <Slice64.slice Float64.t> {c_prime.current} {MutBorrow.get_id c_prime}
+        (fun (_bor: MutBorrow.t (Slice64.slice Float64.t)) ->
+          [ &_46 <- _bor ] [ &c_prime <- { c_prime with current = _bor.final } ] s6)
+    | s6 = [ &_47 <- { end' = n } ] s7
+    | s7 = index_mut_slice_f64 [%#stdma'9] {_46} {_47}
+        (fun (_x: MutBorrow.t (Slice64.slice Float64.t)) -> [ &_45 <- _x ] s8)
+    | s8 = MutBorrow.borrow_final <Slice64.slice Float64.t> {_45.current} {MutBorrow.get_id _45}
+        (fun (_bor: MutBorrow.t (Slice64.slice Float64.t)) ->
+          [ &cp <- _bor ] [ &_45 <- { _45 with current = _bor.final } ] s9)
+    | s9 = MutBorrow.borrow_final <Slice64.slice Float64.t> {d_prime.current} {MutBorrow.get_id d_prime}
+        (fun (_bor: MutBorrow.t (Slice64.slice Float64.t)) ->
+          [ &_51 <- _bor ] [ &d_prime <- { d_prime with current = _bor.final } ] s10)
+    | s10 = [ &_52 <- { end' = n } ] s11
+    | s11 = index_mut_slice_f64 [%#stdma'10] {_51} {_52}
+        (fun (_x: MutBorrow.t (Slice64.slice Float64.t)) -> [ &_50 <- _x ] s12)
+    | s12 = MutBorrow.borrow_final <Slice64.slice Float64.t> {_50.current} {MutBorrow.get_id _50}
+        (fun (_bor: MutBorrow.t (Slice64.slice Float64.t)) ->
+          [ &dp <- _bor ] [ &_50 <- { _50 with current = _bor.final } ] s13)
+    | s13 = [ &k <- [%#stdma'11] (0: UInt64.t) ] s14
+    | s14 = bb18 ]
+  | bb18 = bb18invariant
+    [ bb18 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb18 ([%#stdma'12] UInt64.t'int n
+      - UInt64.t'int k)}
+      bb18invariant
+    | bb18invariant = {[@expl:loop invariant] [%#stdma'13] UInt64.t'int k <= UInt64.t'int n}
+      (! [ &variant_old_bb18 <- [%#stdma'12] UInt64.t'int n - UInt64.t'int k ] s0)
+      [ s0 = [ &_64 <- UInt64.lt k n ] s1 | s1 = any [ br0 -> {_64 = false} (! bb38) | br1 -> {_64} (! bb20) ] ]
+      [ bb20 = s0
+        [ s0 = [ &_70 <- k ] s1
+        | s1 = [ &_71 <- Slice64.length a'0 ] s2
+        | s2 = [ &_72 <- UInt64.lt _70 _71 ] s3
+        | s3 = {[@expl:index in bounds] [%#stdma'14] _72} s4
+        | s4 = Slice64.get [%#stdma'14] <Float64.t> {a'0} {_70} (fun (r: Float64.t) -> [ &_69 <- r ] s5)
+        | s5 = is_finite_F [%#stdma'15] {_69} (fun (_x: bool) -> [ &_68 <- _x ] s6)
+        | s6 = any [ br0 -> {_68 = false} (! bb24) | br1 -> {_68} (! bb23) ] ]
+      | bb23 = s0
+        [ s0 = [ &_75 <- k ] s1
+        | s1 = [ &_76 <- Slice64.length b'0 ] s2
+        | s2 = [ &_77 <- UInt64.lt _75 _76 ] s3
+        | s3 = {[@expl:index in bounds] [%#stdma'16] _77} s4
+        | s4 = Slice64.get [%#stdma'16] <Float64.t> {b'0} {_75} (fun (r: Float64.t) -> [ &_74 <- r ] s5)
+        | s5 = is_finite_F [%#stdma'17] {_74} (fun (_x: bool) -> [ &_73 <- _x ] s6)
+        | s6 = any [ br0 -> {_73 = false} (! bb28) | br1 -> {_73} (! bb27) ] ]
+      | bb27 = s0
+        [ s0 = [ &_80 <- k ] s1
+        | s1 = [ &_81 <- Slice64.length c'0 ] s2
+        | s2 = [ &_82 <- UInt64.lt _80 _81 ] s3
+        | s3 = {[@expl:index in bounds] [%#stdma'18] _82} s4
+        | s4 = Slice64.get [%#stdma'18] <Float64.t> {c'0} {_80} (fun (r: Float64.t) -> [ &_79 <- r ] s5)
+        | s5 = is_finite_F [%#stdma'19] {_79} (fun (_x: bool) -> [ &_78 <- _x ] s6)
+        | s6 = any [ br0 -> {_78 = false} (! bb32) | br1 -> {_78} (! bb31) ] ]
+      | bb31 = s0
+        [ s0 = [ &_85 <- k ] s1
+        | s1 = [ &_86 <- Slice64.length d'0 ] s2
+        | s2 = [ &_87 <- UInt64.lt _85 _86 ] s3
+        | s3 = {[@expl:index in bounds] [%#stdma'20] _87} s4
+        | s4 = Slice64.get [%#stdma'20] <Float64.t> {d'0} {_85} (fun (r: Float64.t) -> [ &_84 <- r ] s5)
+        | s5 = is_finite_F [%#stdma'21] {_84} (fun (_x: bool) -> [ &_83 <- _x ] s6)
+        | s6 = any [ br0 -> {_83 = false} (! bb36) | br1 -> {_83} (! bb35) ] ]
+      | bb35 = s0
+        [ s0 = UInt64.add [%#stdma'23] {k} {[%#stdma'22] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &k <- _x ] s1)
+        | s1 = bb18 ] ] ]
+  | bb36 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb37 ]
+  | bb32 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb37 ]
+  | bb28 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb37 ]
+  | bb24 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb37 ]
+  | bb37 = s0 [ s0 = [ &_89 <- NonFiniteInput k ] s1 | s1 = [ &_ret <- Err _89 ] s2 | s2 = return {_ret} ]
+  | bb38 = s0
+    [ s0 = [ &_93 <- [%#stdma'24] (0: UInt64.t) ] s1
+    | s1 = [ &_94 <- Slice64.length b'0 ] s2
+    | s2 = [ &_95 <- UInt64.lt _93 _94 ] s3
+    | s3 = {[@expl:index in bounds] [%#stdma'25] _95} s4
+    | s4 = Slice64.get [%#stdma'25] <Float64.t> {b'0} {_93} (fun (r: Float64.t) -> [ &b0 <- r ] s5)
+    | s5 = is_valid_pivot_F [%#stdma'26] {b0} (fun (_x: bool) -> [ &_97 <- _x ] s6)
+    | s6 = any [ br0 -> {_97 = false} (! bb42) | br1 -> {_97} (! bb41) ] ]
+  | bb41 = s0
+    [ s0 = [ &inv_b0 <- Float64.div ([%#stdma'27] (1.0: Float64.t)) b0 ] s1
+    | s1 = [ &_105 <- [%#stdma'28] (0: UInt64.t) ] s2
+    | s2 = [ &_106 <- Slice64.length c'0 ] s3
+    | s3 = [ &_107 <- UInt64.lt _105 _106 ] s4
+    | s4 = {[@expl:index in bounds] [%#stdma'29] _107} s5
+    | s5 = Slice64.get [%#stdma'29] <Float64.t> {c'0} {_105} (fun (r: Float64.t) -> [ &_104 <- r ] s6)
+    | s6 = [ &prev_cp <- Float64.mul _104 inv_b0 ] s7
+    | s7 = [ &_111 <- [%#stdma'30] (0: UInt64.t) ] s8
+    | s8 = [ &_112 <- Slice64.length d'0 ] s9
+    | s9 = [ &_113 <- UInt64.lt _111 _112 ] s10
+    | s10 = {[@expl:index in bounds] [%#stdma'31] _113} s11
+    | s11 = Slice64.get [%#stdma'31] <Float64.t> {d'0} {_111} (fun (r: Float64.t) -> [ &_110 <- r ] s12)
+    | s12 = [ &prev_dp <- Float64.mul _110 inv_b0 ] s13
+    | s13 = is_finite_F [%#stdma'32] {prev_cp} (fun (_x: bool) -> [ &_116 <- _x ] s14)
+    | s14 = any [ br0 -> {_116 = false} (! bb47) | br1 -> {_116} (! bb46) ] ]
+  | bb46 = s0
+    [ s0 = is_finite_F [%#stdma'33] {prev_dp} (fun (_x: bool) -> [ &_118 <- _x ] s1)
+    | s1 = any [ br0 -> {_118 = false} (! bb50) | br1 -> {_118} (! bb49) ] ]
+  | bb49 = s0
+    [ s0 = [ &_123 <- [%#stdma'34] (0: UInt64.t) ] s1
+    | s1 = Opaque.fresh_ptr
+        (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length cp.current}- [ &_124 <- _ptr ] s2)
+    | s2 = [ &_125 <- Slice64.slice_ptr_len _124 ] s3
+    | s3 = [ &_126 <- UInt64.lt _123 _125 ] s4
+    | s4 = {[@expl:index in bounds] [%#stdma'35] _126} s5
+    | s5 = Slice64.set [%#stdma'36] <Float64.t> {cp.current} {_123} {prev_cp}
+        (fun (r: Slice64.slice Float64.t) -> [ &cp <- { cp with current = r } ] s6)
+    | s6 = [ &_128 <- [%#stdma'37] (0: UInt64.t) ] s7
+    | s7 = Opaque.fresh_ptr
+        (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length dp.current}- [ &_129 <- _ptr ] s8)
+    | s8 = [ &_130 <- Slice64.slice_ptr_len _129 ] s9
+    | s9 = [ &_131 <- UInt64.lt _128 _130 ] s10
+    | s10 = {[@expl:index in bounds] [%#stdma'38] _131} s11
+    | s11 = Slice64.set [%#stdma'39] <Float64.t> {dp.current} {_128} {prev_dp}
+        (fun (r: Slice64.slice Float64.t) -> [ &dp <- { dp with current = r } ] s12)
+    | s12 = UInt64.sub [%#stdma'41] {n} {[%#stdma'40] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &last <- _x ] s13)
+    | s13 = [ &k'0 <- [%#stdma'42] (1: UInt64.t) ] s14
+    | s14 = [ &_old <- cp.final ] s15
+    | s15 = [ &_old'0 <- dp.final ] s16
+    | s16 = bb54 ]
+  | bb54 = bb54invariant
+    [ bb54 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb54 ([%#stdma'43] UInt64.t'int last
+      - UInt64.t'int k'0)}
+      bb54invariant
+    | bb54invariant = {[@expl:inferred invariant: unchanged value] _old'0 = dp.final}
+      {[@expl:inferred invariant: unchanged value] _old = cp.final}
+      {[@expl:loop invariant #0] [%#stdma'45] 1 <= UInt64.t'int k'0 /\ UInt64.t'int k'0 <= UInt64.t'int last}
+      {[@expl:loop invariant #1] [%#stdma'44] Seq.length (Slice64.view cp.current) = UInt64.t'int n
+      /\ Seq.length (Slice64.view dp.current) = UInt64.t'int n}
+      (! [ &variant_old_bb54 <- [%#stdma'43] UInt64.t'int last - UInt64.t'int k'0 ] s0)
+      [ s0 = [ &_147 <- UInt64.lt k'0 last ] s1 | s1 = any [ br0 -> {_147 = false} (! bb73) | br1 -> {_147} (! bb56) ] ]
+      [ bb56 = s0
+        [ s0 = [ &_151 <- k'0 ] s1
+        | s1 = [ &_152 <- Slice64.length a'0 ] s2
+        | s2 = [ &_153 <- UInt64.lt _151 _152 ] s3
+        | s3 = {[@expl:index in bounds] [%#stdma'46] _153} s4
+        | s4 = Slice64.get [%#stdma'46] <Float64.t> {a'0} {_151} (fun (r: Float64.t) -> [ &ak <- r ] s5)
+        | s5 = [ &_156 <- k'0 ] s6
+        | s6 = [ &_157 <- Slice64.length b'0 ] s7
+        | s7 = [ &_158 <- UInt64.lt _156 _157 ] s8
+        | s8 = {[@expl:index in bounds] [%#stdma'47] _158} s9
+        | s9 = Slice64.get [%#stdma'47] <Float64.t> {b'0} {_156} (fun (r: Float64.t) -> [ &_155 <- r ] s10)
+        | s10 = [ &_159 <- Float64.mul ak prev_cp ] s11
+        | s11 = [ &denom <- Float64.sub _155 _159 ] s12
+        | s12 = is_valid_pivot_F [%#stdma'48] {denom} (fun (_x: bool) -> [ &_163 <- _x ] s13)
+        | s13 = any [ br0 -> {_163 = false} (! bb61) | br1 -> {_163} (! bb60) ] ]
+      | bb60 = s0
+        [ s0 = [ &inv_denom <- Float64.div ([%#stdma'49] (1.0: Float64.t)) denom ] s1
+        | s1 = [ &_172 <- k'0 ] s2
+        | s2 = [ &_173 <- Slice64.length c'0 ] s3
+        | s3 = [ &_174 <- UInt64.lt _172 _173 ] s4
+        | s4 = {[@expl:index in bounds] [%#stdma'50] _174} s5
+        | s5 = Slice64.get [%#stdma'50] <Float64.t> {c'0} {_172} (fun (r: Float64.t) -> [ &_171 <- r ] s6)
+        | s6 = [ &cp_k <- Float64.mul _171 inv_denom ] s7
+        | s7 = [ &_179 <- k'0 ] s8
+        | s8 = [ &_180 <- Slice64.length d'0 ] s9
+        | s9 = [ &_181 <- UInt64.lt _179 _180 ] s10
+        | s10 = {[@expl:index in bounds] [%#stdma'51] _181} s11
+        | s11 = Slice64.get [%#stdma'51] <Float64.t> {d'0} {_179} (fun (r: Float64.t) -> [ &_178 <- r ] s12)
+        | s12 = [ &_182 <- Float64.mul ak prev_dp ] s13
+        | s13 = [ &_177 <- Float64.sub _178 _182 ] s14
+        | s14 = [ &dp_k <- Float64.mul _177 inv_denom ] s15
+        | s15 = is_finite_F [%#stdma'52] {cp_k} (fun (_x: bool) -> [ &_187 <- _x ] s16)
+        | s16 = any [ br0 -> {_187 = false} (! bb66) | br1 -> {_187} (! bb65) ] ]
+      | bb65 = s0
+        [ s0 = is_finite_F [%#stdma'53] {dp_k} (fun (_x: bool) -> [ &_189 <- _x ] s1)
+        | s1 = any [ br0 -> {_189 = false} (! bb69) | br1 -> {_189} (! bb68) ] ]
+      | bb68 = s0
+        [ s0 = [ &_195 <- k'0 ] s1
+        | s1 = Opaque.fresh_ptr
+            (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length cp.current}- [ &_196 <- _ptr ] s2)
+        | s2 = [ &_197 <- Slice64.slice_ptr_len _196 ] s3
+        | s3 = [ &_198 <- UInt64.lt _195 _197 ] s4
+        | s4 = {[@expl:index in bounds] [%#stdma'54] _198} s5
+        | s5 = Slice64.set [%#stdma'55] <Float64.t> {cp.current} {_195} {cp_k}
+            (fun (r: Slice64.slice Float64.t) -> [ &cp <- { cp with current = r } ] s6)
+        | s6 = [ &_200 <- k'0 ] s7
+        | s7 = Opaque.fresh_ptr
+            (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length dp.current}- [ &_201 <- _ptr ] s8)
+        | s8 = [ &_202 <- Slice64.slice_ptr_len _201 ] s9
+        | s9 = [ &_203 <- UInt64.lt _200 _202 ] s10
+        | s10 = {[@expl:index in bounds] [%#stdma'56] _203} s11
+        | s11 = Slice64.set [%#stdma'57] <Float64.t> {dp.current} {_200} {dp_k}
+            (fun (r: Slice64.slice Float64.t) -> [ &dp <- { dp with current = r } ] s12)
+        | s12 = [ &prev_cp <- cp_k ] s13
+        | s13 = [ &prev_dp <- dp_k ] s14
+        | s14 = UInt64.add [%#stdma'59] {k'0} {[%#stdma'58] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &k'0 <- _x ] s15)
+        | s15 = bb54 ] ] ]
+  | bb69 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb70 ]
+  | bb66 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb70 ]
+  | bb70 = s0 [ s0 = [ &_192 <- ForwardOverflow k'0 ] s1 | s1 = [ &_ret <- Err _192 ] s2 | s2 = return {_ret} ]
+  | bb61 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = [ &_166 <- BadPivot k'0 ] s8
+    | s8 = [ &_ret <- Err _166 ] s9
+    | s9 = return {_ret} ]
+  | bb73 = s0
+    [ s0 = [ &_209 <- last ] s1
+    | s1 = [ &_210 <- Slice64.length b'0 ] s2
+    | s2 = [ &_211 <- UInt64.lt _209 _210 ] s3
+    | s3 = {[@expl:index in bounds] [%#stdma'60] _211} s4
+    | s4 = Slice64.get [%#stdma'60] <Float64.t> {b'0} {_209} (fun (r: Float64.t) -> [ &_208 <- r ] s5)
+    | s5 = [ &_214 <- last ] s6
+    | s6 = [ &_215 <- Slice64.length a'0 ] s7
+    | s7 = [ &_216 <- UInt64.lt _214 _215 ] s8
+    | s8 = {[@expl:index in bounds] [%#stdma'61] _216} s9
+    | s9 = Slice64.get [%#stdma'61] <Float64.t> {a'0} {_214} (fun (r: Float64.t) -> [ &_213 <- r ] s10)
+    | s10 = [ &_212 <- Float64.mul _213 prev_cp ] s11
+    | s11 = [ &denom_last <- Float64.sub _208 _212 ] s12
+    | s12 = is_valid_pivot_F [%#stdma'62] {denom_last} (fun (_x: bool) -> [ &_219 <- _x ] s13)
+    | s13 = any [ br0 -> {_219 = false} (! bb78) | br1 -> {_219} (! bb77) ] ]
+  | bb77 = s0
+    [ s0 = [ &_224 <- last ] s1
+    | s1 = Opaque.fresh_ptr
+        (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length cp.current}- [ &_225 <- _ptr ] s2)
+    | s2 = [ &_226 <- Slice64.slice_ptr_len _225 ] s3
+    | s3 = [ &_227 <- UInt64.lt _224 _226 ] s4
+    | s4 = {[@expl:index in bounds] [%#stdma'63] _227} s5
+    | s5 = Slice64.set [%#stdma'65] <Float64.t> {cp.current} {_224} {[%#stdma'64] (0.0: Float64.t)}
+        (fun (r: Slice64.slice Float64.t) -> [ &cp <- { cp with current = r } ] s6)
+    | s6 = [ &_231 <- last ] s7
+    | s7 = [ &_232 <- Slice64.length d'0 ] s8
+    | s8 = [ &_233 <- UInt64.lt _231 _232 ] s9
+    | s9 = {[@expl:index in bounds] [%#stdma'66] _233} s10
+    | s10 = Slice64.get [%#stdma'66] <Float64.t> {d'0} {_231} (fun (r: Float64.t) -> [ &_230 <- r ] s11)
+    | s11 = [ &_236 <- last ] s12
+    | s12 = [ &_237 <- Slice64.length a'0 ] s13
+    | s13 = [ &_238 <- UInt64.lt _236 _237 ] s14
+    | s14 = {[@expl:index in bounds] [%#stdma'67] _238} s15
+    | s15 = Slice64.get [%#stdma'67] <Float64.t> {a'0} {_236} (fun (r: Float64.t) -> [ &_235 <- r ] s16)
+    | s16 = [ &_234 <- Float64.mul _235 prev_dp ] s17
+    | s17 = [ &_229 <- Float64.sub _230 _234 ] s18
+    | s18 = [ &next_x <- Float64.div _229 denom_last ] s19
+    | s19 = is_finite_F [%#stdma'68] {next_x} (fun (_x: bool) -> [ &_242 <- _x ] s20)
+    | s20 = any [ br0 -> {_242 = false} (! bb84) | br1 -> {_242} (! bb83) ] ]
+  | bb83 = s0
+    [ s0 = [ &_248 <- last ] s1
+    | s1 = Opaque.fresh_ptr
+        (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length dp.current}- [ &_249 <- _ptr ] s2)
+    | s2 = [ &_250 <- Slice64.slice_ptr_len _249 ] s3
+    | s3 = [ &_251 <- UInt64.lt _248 _250 ] s4
+    | s4 = {[@expl:index in bounds] [%#stdma'69] _251} s5
+    | s5 = Slice64.set [%#stdma'70] <Float64.t> {dp.current} {_248} {next_x}
+        (fun (r: Slice64.slice Float64.t) -> [ &dp <- { dp with current = r } ] s6)
+    | s6 = [ &_253 <- last ] s7
+    | s7 = Opaque.fresh_ptr
+        (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length x.current}- [ &_254 <- _ptr ] s8)
+    | s8 = [ &_255 <- Slice64.slice_ptr_len _254 ] s9
+    | s9 = [ &_256 <- UInt64.lt _253 _255 ] s10
+    | s10 = {[@expl:index in bounds] [%#stdma'71] _256} s11
+    | s11 = Slice64.set [%#stdma'72] <Float64.t> {x.current} {_253} {next_x}
+        (fun (r: Slice64.slice Float64.t) -> [ &x <- { x with current = r } ] s12)
+    | s12 = [ &step <- [%#stdma'73] (0: UInt64.t) ] s13
+    | s13 = [ &_old'1 <- x.final ] s14
+    | s14 = bb87 ]
+  | bb87 = bb87invariant
+    [ bb87 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb87 ([%#stdma'74] UInt64.t'int last
+      - UInt64.t'int step)}
+      bb87invariant
+    | bb87invariant = {[@expl:inferred invariant: unchanged value] _old'1 = x.final}
+      {[@expl:loop invariant #0] [%#stdma'76] UInt64.t'int step <= UInt64.t'int last}
+      {[@expl:loop invariant #1] [%#stdma'75] Seq.length (Slice64.view x.current) = UInt64.t'int n}
+      (! [ &variant_old_bb87 <- [%#stdma'74] UInt64.t'int last - UInt64.t'int step ] s0)
+      [ s0 = [ &_269 <- UInt64.lt step last ] s1
+      | s1 = any [ br0 -> {_269 = false} (! bb97) | br1 -> {_269} (! bb89) ] ]
+      [ bb89 = s0
+        [ s0 = tdma_backsub_index [%#stdma'77] {step} {n} (fun (_x: tup2_usize_usize) -> [ &_273 <- _x ] s1)
+        | s1 = [ &i <- _273.f0 ] s2
+        | s2 = [ &_278 <- i ] s3
+        | s3 = Opaque.fresh_ptr
+            (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length dp.current}- [ &_279 <- _ptr ] s4)
+        | s4 = [ &_280 <- Slice64.slice_ptr_len _279 ] s5
+        | s5 = [ &_281 <- UInt64.lt _278 _280 ] s6
+        | s6 = {[@expl:index in bounds] [%#stdma'78] _281} s7
+        | s7 = Slice64.get [%#stdma'78] <Float64.t> {dp.current} {_278} (fun (r: Float64.t) -> [ &_277 <- r ] s8)
+        | s8 = [ &_284 <- i ] s9
+        | s9 = Opaque.fresh_ptr
+            (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length cp.current}- [ &_285 <- _ptr ] s10)
+        | s10 = [ &_286 <- Slice64.slice_ptr_len _285 ] s11
+        | s11 = [ &_287 <- UInt64.lt _284 _286 ] s12
+        | s12 = {[@expl:index in bounds] [%#stdma'79] _287} s13
+        | s13 = Slice64.get [%#stdma'79] <Float64.t> {cp.current} {_284} (fun (r: Float64.t) -> [ &_283 <- r ] s14)
+        | s14 = [ &_282 <- Float64.mul _283 next_x ] s15
+        | s15 = [ &xi <- Float64.sub _277 _282 ] s16
+        | s16 = is_finite_F [%#stdma'80] {xi} (fun (_x: bool) -> [ &_290 <- _x ] s17)
+        | s17 = any [ br0 -> {_290 = false} (! bb95) | br1 -> {_290} (! bb94) ] ]
+      | bb94 = s0
+        [ s0 = [ &_296 <- i ] s1
+        | s1 = Opaque.fresh_ptr
+            (fun (_ptr: Opaque.ptr) -> -{Slice64.slice_ptr_len _ptr = Slice64.length x.current}- [ &_297 <- _ptr ] s2)
+        | s2 = [ &_298 <- Slice64.slice_ptr_len _297 ] s3
+        | s3 = [ &_299 <- UInt64.lt _296 _298 ] s4
+        | s4 = {[@expl:index in bounds] [%#stdma'81] _299} s5
+        | s5 = Slice64.set [%#stdma'82] <Float64.t> {x.current} {_296} {xi}
+            (fun (r: Slice64.slice Float64.t) -> [ &x <- { x with current = r } ] s6)
+        | s6 = [ &next_x <- xi ] s7
+        | s7 = UInt64.add [%#stdma'84] {step} {[%#stdma'83] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &step <- _x ] s8)
+        | s8 = bb87 ] ] ]
+  | bb95 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = [ &_293 <- BackSubOverflow i ] s8
+    | s8 = [ &_ret <- Err _293 ] s9
+    | s9 = return {_ret} ]
+  | bb97 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = [ &_ret <- Ok _302 ] s8
+    | s8 = return {_ret} ]
+  | bb84 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = [ &_245 <- ForwardOverflow last ] s8
+    | s8 = [ &_ret <- Err _245 ] s9
+    | s9 = return {_ret} ]
+  | bb78 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = [ &_222 <- BadPivot last ] s8
+    | s8 = [ &_ret <- Err _222 ] s9
+    | s9 = return {_ret} ]
+  | bb50 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb51 ]
+  | bb47 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = bb51 ]
+  | bb51 = s0
+    [ s0 = [ &_121 <- ForwardOverflow ([%#stdma'85] (0: UInt64.t)) ] s1
+    | s1 = [ &_ret <- Err _121 ] s2
+    | s2 = return {_ret} ]
+  | bb42 = s0
+    [ s0 = -{resolve_refmut_slice_f64 dp}- s1
+    | s1 = -{resolve_refmut_slice_f64 cp}- s2
+    | s2 = -{resolve_refmut_slice_f64 x}- s3
+    | s3 = -{resolve_refmut_slice_f64 _50}- s4
+    | s4 = -{resolve_refmut_slice_f64 _45}- s5
+    | s5 = -{resolve_refmut_slice_f64 d_prime}- s6
+    | s6 = -{resolve_refmut_slice_f64 c_prime}- s7
+    | s7 = [ &_100 <- BadPivot ([%#stdma'86] (0: UInt64.t)) ] s8
+    | s8 = [ &_ret <- Err _100 ] s9
+    | s9 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_TdmaCoreErr = Any.any_l ()
+  | & sys: t_ValidatedTdmaSlices = sys
+  | & x: MutBorrow.t (Slice64.slice Float64.t) = x
+  | & c_prime: MutBorrow.t (Slice64.slice Float64.t) = c_prime
+  | & d_prime: MutBorrow.t (Slice64.slice Float64.t) = d_prime
+  | & _18: bool = Any.any_l ()
+  | & _19: UInt64.t = Any.any_l ()
+  | & _21: UInt64.t = Any.any_l ()
+  | & _24: t_TdmaCoreErr = Any.any_l ()
+  | & _25: t_TdmaCoreErr = Any.any_l ()
+  | & n: UInt64.t = Any.any_l ()
+  | & _27: t_Option_usize = Any.any_l ()
+  | & _29: UInt64.t = Any.any_l ()
+  | & _31: UInt64.t = Any.any_l ()
+  | & _33: UInt64.t = Any.any_l ()
+  | & a'0: Slice64.slice Float64.t = Any.any_l ()
+  | & b'0: Slice64.slice Float64.t = Any.any_l ()
+  | & c'0: Slice64.slice Float64.t = Any.any_l ()
+  | & d'0: Slice64.slice Float64.t = Any.any_l ()
+  | & cp: MutBorrow.t (Slice64.slice Float64.t) = Any.any_l ()
+  | & _45: MutBorrow.t (Slice64.slice Float64.t) = Any.any_l ()
+  | & _46: MutBorrow.t (Slice64.slice Float64.t) = Any.any_l ()
+  | & _47: t_RangeTo_usize = Any.any_l ()
+  | & dp: MutBorrow.t (Slice64.slice Float64.t) = Any.any_l ()
+  | & _50: MutBorrow.t (Slice64.slice Float64.t) = Any.any_l ()
+  | & _51: MutBorrow.t (Slice64.slice Float64.t) = Any.any_l ()
+  | & _52: t_RangeTo_usize = Any.any_l ()
+  | & k: UInt64.t = Any.any_l ()
+  | & _64: bool = Any.any_l ()
+  | & _68: bool = Any.any_l ()
+  | & _69: Float64.t = Any.any_l ()
+  | & _70: UInt64.t = Any.any_l ()
+  | & _71: UInt64.t = Any.any_l ()
+  | & _72: bool = Any.any_l ()
+  | & _73: bool = Any.any_l ()
+  | & _74: Float64.t = Any.any_l ()
+  | & _75: UInt64.t = Any.any_l ()
+  | & _76: UInt64.t = Any.any_l ()
+  | & _77: bool = Any.any_l ()
+  | & _78: bool = Any.any_l ()
+  | & _79: Float64.t = Any.any_l ()
+  | & _80: UInt64.t = Any.any_l ()
+  | & _81: UInt64.t = Any.any_l ()
+  | & _82: bool = Any.any_l ()
+  | & _83: bool = Any.any_l ()
+  | & _84: Float64.t = Any.any_l ()
+  | & _85: UInt64.t = Any.any_l ()
+  | & _86: UInt64.t = Any.any_l ()
+  | & _87: bool = Any.any_l ()
+  | & _89: t_TdmaCoreErr = Any.any_l ()
+  | & b0: Float64.t = Any.any_l ()
+  | & _93: UInt64.t = Any.any_l ()
+  | & _94: UInt64.t = Any.any_l ()
+  | & _95: bool = Any.any_l ()
+  | & _97: bool = Any.any_l ()
+  | & _100: t_TdmaCoreErr = Any.any_l ()
+  | & inv_b0: Float64.t = Any.any_l ()
+  | & prev_cp: Float64.t = Any.any_l ()
+  | & _104: Float64.t = Any.any_l ()
+  | & _105: UInt64.t = Any.any_l ()
+  | & _106: UInt64.t = Any.any_l ()
+  | & _107: bool = Any.any_l ()
+  | & prev_dp: Float64.t = Any.any_l ()
+  | & _110: Float64.t = Any.any_l ()
+  | & _111: UInt64.t = Any.any_l ()
+  | & _112: UInt64.t = Any.any_l ()
+  | & _113: bool = Any.any_l ()
+  | & _116: bool = Any.any_l ()
+  | & _118: bool = Any.any_l ()
+  | & _121: t_TdmaCoreErr = Any.any_l ()
+  | & _123: UInt64.t = Any.any_l ()
+  | & _124: Opaque.ptr = Any.any_l ()
+  | & _125: UInt64.t = Any.any_l ()
+  | & _126: bool = Any.any_l ()
+  | & _128: UInt64.t = Any.any_l ()
+  | & _129: Opaque.ptr = Any.any_l ()
+  | & _130: UInt64.t = Any.any_l ()
+  | & _131: bool = Any.any_l ()
+  | & last: UInt64.t = Any.any_l ()
+  | & k'0: UInt64.t = Any.any_l ()
+  | & _147: bool = Any.any_l ()
+  | & ak: Float64.t = Any.any_l ()
+  | & _151: UInt64.t = Any.any_l ()
+  | & _152: UInt64.t = Any.any_l ()
+  | & _153: bool = Any.any_l ()
+  | & denom: Float64.t = Any.any_l ()
+  | & _155: Float64.t = Any.any_l ()
+  | & _156: UInt64.t = Any.any_l ()
+  | & _157: UInt64.t = Any.any_l ()
+  | & _158: bool = Any.any_l ()
+  | & _159: Float64.t = Any.any_l ()
+  | & _163: bool = Any.any_l ()
+  | & _166: t_TdmaCoreErr = Any.any_l ()
+  | & inv_denom: Float64.t = Any.any_l ()
+  | & cp_k: Float64.t = Any.any_l ()
+  | & _171: Float64.t = Any.any_l ()
+  | & _172: UInt64.t = Any.any_l ()
+  | & _173: UInt64.t = Any.any_l ()
+  | & _174: bool = Any.any_l ()
+  | & dp_k: Float64.t = Any.any_l ()
+  | & _177: Float64.t = Any.any_l ()
+  | & _178: Float64.t = Any.any_l ()
+  | & _179: UInt64.t = Any.any_l ()
+  | & _180: UInt64.t = Any.any_l ()
+  | & _181: bool = Any.any_l ()
+  | & _182: Float64.t = Any.any_l ()
+  | & _187: bool = Any.any_l ()
+  | & _189: bool = Any.any_l ()
+  | & _192: t_TdmaCoreErr = Any.any_l ()
+  | & _195: UInt64.t = Any.any_l ()
+  | & _196: Opaque.ptr = Any.any_l ()
+  | & _197: UInt64.t = Any.any_l ()
+  | & _198: bool = Any.any_l ()
+  | & _200: UInt64.t = Any.any_l ()
+  | & _201: Opaque.ptr = Any.any_l ()
+  | & _202: UInt64.t = Any.any_l ()
+  | & _203: bool = Any.any_l ()
+  | & denom_last: Float64.t = Any.any_l ()
+  | & _208: Float64.t = Any.any_l ()
+  | & _209: UInt64.t = Any.any_l ()
+  | & _210: UInt64.t = Any.any_l ()
+  | & _211: bool = Any.any_l ()
+  | & _212: Float64.t = Any.any_l ()
+  | & _213: Float64.t = Any.any_l ()
+  | & _214: UInt64.t = Any.any_l ()
+  | & _215: UInt64.t = Any.any_l ()
+  | & _216: bool = Any.any_l ()
+  | & _219: bool = Any.any_l ()
+  | & _222: t_TdmaCoreErr = Any.any_l ()
+  | & _224: UInt64.t = Any.any_l ()
+  | & _225: Opaque.ptr = Any.any_l ()
+  | & _226: UInt64.t = Any.any_l ()
+  | & _227: bool = Any.any_l ()
+  | & next_x: Float64.t = Any.any_l ()
+  | & _229: Float64.t = Any.any_l ()
+  | & _230: Float64.t = Any.any_l ()
+  | & _231: UInt64.t = Any.any_l ()
+  | & _232: UInt64.t = Any.any_l ()
+  | & _233: bool = Any.any_l ()
+  | & _234: Float64.t = Any.any_l ()
+  | & _235: Float64.t = Any.any_l ()
+  | & _236: UInt64.t = Any.any_l ()
+  | & _237: UInt64.t = Any.any_l ()
+  | & _238: bool = Any.any_l ()
+  | & _242: bool = Any.any_l ()
+  | & _245: t_TdmaCoreErr = Any.any_l ()
+  | & _248: UInt64.t = Any.any_l ()
+  | & _249: Opaque.ptr = Any.any_l ()
+  | & _250: UInt64.t = Any.any_l ()
+  | & _251: bool = Any.any_l ()
+  | & _253: UInt64.t = Any.any_l ()
+  | & _254: Opaque.ptr = Any.any_l ()
+  | & _255: UInt64.t = Any.any_l ()
+  | & _256: bool = Any.any_l ()
+  | & step: UInt64.t = Any.any_l ()
+  | & _269: bool = Any.any_l ()
+  | & i: UInt64.t = Any.any_l ()
+  | & _273: tup2_usize_usize = Any.any_l ()
+  | & xi: Float64.t = Any.any_l ()
+  | & _277: Float64.t = Any.any_l ()
+  | & _278: UInt64.t = Any.any_l ()
+  | & _279: Opaque.ptr = Any.any_l ()
+  | & _280: UInt64.t = Any.any_l ()
+  | & _281: bool = Any.any_l ()
+  | & _282: Float64.t = Any.any_l ()
+  | & _283: Float64.t = Any.any_l ()
+  | & _284: UInt64.t = Any.any_l ()
+  | & _285: Opaque.ptr = Any.any_l ()
+  | & _286: UInt64.t = Any.any_l ()
+  | & _287: bool = Any.any_l ()
+  | & _290: bool = Any.any_l ()
+  | & _293: t_TdmaCoreErr = Any.any_l ()
+  | & _296: UInt64.t = Any.any_l ()
+  | & _297: Opaque.ptr = Any.any_l ()
+  | & _298: UInt64.t = Any.any_l ()
+  | & _299: bool = Any.any_l ()
+  | & _302: () = Any.any_l ()
+  | & _old: Slice64.slice Float64.t = Any.any_l ()
+  | & _old'0: Slice64.slice Float64.t = Any.any_l ()
+  | & _old'1: Slice64.slice Float64.t = Any.any_l ()
+  | & variant_old_bb18: int = Any.any_l ()
+  | & variant_old_bb54: int = Any.any_l ()
+  | & variant_old_bb87: int = Any.any_l () ])
+  [ return (result: t_Result_unit_TdmaCoreErr) ->
+  {[@stop_split] [@expl:solve_tdma_core_F ensures] ([@stop_split] [@expl:solve_tdma_core ensures #0] [%#stdma'88] match result with
+        | Ok () -> Seq.length (Slice64.view x.current) = len_spec sys
+        /\ ge_log_Int (Seq.length (Slice64.view c_prime.current)) (len_spec sys)
+        /\ ge_log_Int (Seq.length (Slice64.view d_prime.current)) (len_spec sys)
+        | Err (OutputLenMismatch) -> Seq.length (Slice64.view x.current) <> len_spec sys
+        | Err (WorkspaceTooSmall) -> Seq.length (Slice64.view x.current) = len_spec sys
+        /\ (Seq.length (Slice64.view c_prime.current) < len_spec sys
+        \/ Seq.length (Slice64.view d_prime.current) < len_spec sys)
+        | Err (NonFiniteInput row) -> Seq.length (Slice64.view x.current) = len_spec sys
+        /\ ge_log_Int (Seq.length (Slice64.view c_prime.current)) (len_spec sys)
+        /\ ge_log_Int (Seq.length (Slice64.view d_prime.current)) (len_spec sys) /\ UInt64.t'int row < len_spec sys
+        | Err (BadPivot row) -> Seq.length (Slice64.view x.current) = len_spec sys
+        /\ ge_log_Int (Seq.length (Slice64.view c_prime.current)) (len_spec sys)
+        /\ ge_log_Int (Seq.length (Slice64.view d_prime.current)) (len_spec sys) /\ UInt64.t'int row < len_spec sys
+        | Err (ForwardOverflow row) -> Seq.length (Slice64.view x.current) = len_spec sys
+        /\ ge_log_Int (Seq.length (Slice64.view c_prime.current)) (len_spec sys)
+        /\ ge_log_Int (Seq.length (Slice64.view d_prime.current)) (len_spec sys) /\ UInt64.t'int row < len_spec sys
+        | Err (BackSubOverflow row) -> Seq.length (Slice64.view x.current) = len_spec sys
+        /\ ge_log_Int (Seq.length (Slice64.view c_prime.current)) (len_spec sys)
+        /\ ge_log_Int (Seq.length (Slice64.view d_prime.current)) (len_spec sys) /\ UInt64.t'int row < len_spec sys
+        end)
+    /\ ([@stop_split] [@expl:solve_tdma_core ensures #1] [%#stdma'89] Seq.length (Slice64.view x.final)
+      = Seq.length (Slice64.view x.current))
+    /\ ([@stop_split] [@expl:solve_tdma_core ensures #2] [%#stdma'90] Seq.length (Slice64.view c_prime.final)
+      = Seq.length (Slice64.view c_prime.current))
+    /\ ([@stop_split] [@expl:solve_tdma_core ensures #3] [%#stdma'91] Seq.length (Slice64.view d_prime.final)
+    = Seq.length (Slice64.view d_prime.current))}
+    (! return {result}) ]

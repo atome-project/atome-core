@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 //! Creusot-verified slab partitions and sorted CSR row windows for the slab-parallel coarse
-//! `ILU(0)` (Milestone 7 performance pass, `C26`).
+//! `ILU(0)` (`C26`).
 //!
 //! The coarse CMFD and NEM/NLI accelerators split the `n` rows of a scalar operator into `S`
 //! contiguous slabs and factor / sweep each slab on its own core, keeping only the couplings
@@ -24,19 +24,19 @@ use creusot_std::prelude::*;
 #[logic]
 #[requires(1 <= c && a * c <= b * c)]
 #[ensures(a <= b)]
-pub fn mul_le_cancel(a: Int, b: Int, c: Int) {}
+fn mul_le_cancel(a: Int, b: Int, c: Int) {}
 
 /// Proves `a < b` from `a * c < b * c` and `c >= 1`.
 #[logic]
 #[requires(1 <= c && a * c < b * c)]
 #[ensures(a < b)]
-pub fn mul_lt_cancel(a: Int, b: Int, c: Int) {}
+fn mul_lt_cancel(a: Int, b: Int, c: Int) {}
 
 /// Proves `a * c <= b * c` from `a <= b` and `c >= 0`.
 #[logic]
 #[requires(a <= b && 0 <= c)]
 #[ensures(a * c <= b * c)]
-pub fn mul_le_mono(a: Int, b: Int, c: Int) {}
+fn mul_le_mono(a: Int, b: Int, c: Int) {}
 
 /// Chunk length `c = ceil(n / slabs)` and slab count `n_s = ceil(n / c)` of an `n`-row
 /// partition, or `None` when `n == 0` or `slabs == 0`.

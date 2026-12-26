@@ -1,0 +1,140 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 238 0 238 86 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span scontinuum = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 239 7 239 20
+let%span scontinuum'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 239 24 239 36
+let%span scontinuum'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 240 15 240 20
+let%span scontinuum'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 242 14 242 27
+let%span scontinuum'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 243 23 243 24
+let%span scontinuum'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 247 14 247 23
+let%span scontinuum'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 245 16 245 16
+let%span scontinuum'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 244 16 244 26
+let%span scontinuum'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 249 16 249 26
+let%span scontinuum'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 250 16 250 25
+let%span scontinuum'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 251 12 251 48
+let%span scontinuum'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 254 13 254 14
+let%span scontinuum'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 254 8 254 14
+let%span scontinuum'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 252 19 252 24
+let%span scontinuum'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 256 4 256 8
+let%span scontinuum'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 231 11 231 32
+let%span scontinuum'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 232 10 232 73
+let%span scontinuum'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 67 8 69 30
+let%span scontinuum'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 224 10 224 70
+let%span scontinuum'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 82 8 84 73
+
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+let len_u32 (self: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate contact_pair_valid_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 65 0 65 77] (master: int) (slave: int) (n_faces: int) =
+  [%#scontinuum'16] 0 <= master /\ master < n_faces /\ 0 <= slave /\ slave < n_faces /\ master <> slave
+
+let validate_contact_pair (master: UInt64.t) (slave: UInt64.t) (n_faces: UInt64.t) (return (x: bool)) = any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_contact_pair ensures] [%#scontinuum'17] result
+    = contact_pair_valid_spec (UInt64.t'int master) (UInt64.t'int slave) (UInt64.t'int n_faces)}
+    (! return {result}) ]
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+predicate contact_pairs_valid_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 76 0 80 9] (n_faces: int) (masters: Seq.seq UInt32.t) (slaves: Seq.seq UInt32.t) =
+  [%#scontinuum'18] Seq.length masters = Seq.length slaves
+  /\ (forall p: int. 0 <= p /\ p < Seq.length masters
+    -> contact_pair_valid_spec (UInt32.t'int (Seq.get masters p)) (UInt32.t'int (Seq.get slaves p)) n_faces)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_contact_pairs [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/continuum.rs" 238 0 238 86]
+  (n_faces: UInt64.t) (masters: Slice64.slice UInt32.t) (slaves: Slice64.slice UInt32.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_contact_pairs requires] [%#scontinuum'14] UInt64.t'int n_faces <= UInt32.t'int const_MAX}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = len_u32 [%#scontinuum] {masters} (fun (_x: UInt64.t) -> [ &_12 <- _x ] s1)
+    | s1 = len_u32 [%#scontinuum'0] {slaves} (fun (_x: UInt64.t) -> [ &_14 <- _x ] s2)
+    | s2 = [ &_11 <- _12 <> _14 ] s3
+    | s3 = any [ br0 -> {_11 = false} (! bb4) | br1 -> {_11} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &_ret <- [%#scontinuum'1] false ] s1 | s1 = return {_ret} ]
+  | bb4 = s0
+    [ s0 = len_u32 [%#scontinuum'2] {masters} (fun (_x: UInt64.t) -> [ &len <- _x ] s1)
+    | s1 = [ &p <- [%#scontinuum'3] (0: UInt64.t) ] s2
+    | s2 = bb6 ]
+  | bb6 = bb6invariant
+    [ bb6 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb6 ([%#scontinuum'4] UInt64.t'int len
+      - UInt64.t'int p)}
+      bb6invariant
+    | bb6invariant = {[@expl:loop invariant #0] [%#scontinuum'6] UInt64.t'int p <= UInt64.t'int len}
+      {[@expl:loop invariant #1] [%#scontinuum'5] forall q: int. 0 <= q /\ q < UInt64.t'int p
+        -> contact_pair_valid_spec (UInt32.t'int (Seq.get (Slice64.view masters) q)) (UInt32.t'int (Seq.get (Slice64.view slaves) q)) (UInt64.t'int n_faces)}
+      (! [ &variant_old_bb6 <- [%#scontinuum'4] UInt64.t'int len - UInt64.t'int p ] s0)
+      [ s0 = [ &_34 <- UInt64.lt p len ] s1 | s1 = any [ br0 -> {_34 = false} (! bb14) | br1 -> {_34} (! bb8) ] ]
+      [ bb8 = s0
+        [ s0 = [ &_39 <- p ] s1
+        | s1 = [ &_40 <- Slice64.length masters ] s2
+        | s2 = [ &_41 <- UInt64.lt _39 _40 ] s3
+        | s3 = {[@expl:index in bounds] [%#scontinuum'7] _41} s4
+        | s4 = Slice64.get [%#scontinuum'7] <UInt32.t> {masters} {_39} (fun (r: UInt32.t) -> [ &_38 <- r ] s5)
+        | s5 = [ &m <- UInt64.of_int (UInt32.t'int _38) ] s6
+        | s6 = [ &_44 <- p ] s7
+        | s7 = [ &_45 <- Slice64.length slaves ] s8
+        | s8 = [ &_46 <- UInt64.lt _44 _45 ] s9
+        | s9 = {[@expl:index in bounds] [%#scontinuum'8] _46} s10
+        | s10 = Slice64.get [%#scontinuum'8] <UInt32.t> {slaves} {_44} (fun (r: UInt32.t) -> [ &_43 <- r ] s11)
+        | s11 = [ &s <- UInt64.of_int (UInt32.t'int _43) ] s12
+        | s12 = validate_contact_pair [%#scontinuum'9] {m} {s} {n_faces} (fun (_x: bool) -> [ &_48 <- _x ] s13)
+        | s13 = any [ br0 -> {_48 = false} (! bb13) | br1 -> {_48} (! bb12) ] ]
+      | bb12 = s0
+        [ s0 = UInt64.add [%#scontinuum'11] {p} {[%#scontinuum'10] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &p <- _x ] s1)
+        | s1 = bb6 ] ] ]
+  | bb13 = s0 [ s0 = [ &_ret <- [%#scontinuum'12] false ] s1 | s1 = return {_ret} ]
+  | bb14 = s0 [ s0 = [ &_ret <- [%#scontinuum'13] true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & n_faces: UInt64.t = n_faces
+  | & masters: Slice64.slice UInt32.t = masters
+  | & slaves: Slice64.slice UInt32.t = slaves
+  | & _11: bool = Any.any_l ()
+  | & _12: UInt64.t = Any.any_l ()
+  | & _14: UInt64.t = Any.any_l ()
+  | & len: UInt64.t = Any.any_l ()
+  | & p: UInt64.t = Any.any_l ()
+  | & _34: bool = Any.any_l ()
+  | & m: UInt64.t = Any.any_l ()
+  | & _38: UInt32.t = Any.any_l ()
+  | & _39: UInt64.t = Any.any_l ()
+  | & _40: UInt64.t = Any.any_l ()
+  | & _41: bool = Any.any_l ()
+  | & s: UInt64.t = Any.any_l ()
+  | & _43: UInt32.t = Any.any_l ()
+  | & _44: UInt64.t = Any.any_l ()
+  | & _45: UInt64.t = Any.any_l ()
+  | & _46: bool = Any.any_l ()
+  | & _48: bool = Any.any_l ()
+  | & variant_old_bb6: int = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_contact_pairs ensures] [%#scontinuum'15] result
+    = contact_pairs_valid_spec (UInt64.t'int n_faces) (Slice64.view masters) (Slice64.view slaves)}
+    (! return {result}) ]

@@ -6,11 +6,28 @@
 //! sweep) and a [`BatchSolver`] that turns a batch of inputs into a batch of outputs. The runner
 //! cuts the replicas into batches of at most [`BatchSolver::max_batch`], keeps them in replica
 //! order and summarizes every output. Three solvers implement the trait:
-//! - [`ReplicaLoop`]: independent single-core solves (Phase 1), in parallel or one by one;
-//! - the GPU replica sessions and the warp-batched kernels of `atome-cli` (Phases 1 and 2).
+//! - [`ReplicaLoop`]: independent single-core solves, in parallel or one by one;
+//! - GPU replica sessions and warp-batched kernels supplied by downstream runners.
 //!
 //! Because a replica's input is a pure function of the seed and its index, and every solve is
 //! deterministic, a replica re-solved alone reproduces its ensemble result.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_uq::{ReplicaLoop, ReplicaSolver, UqError, run_ensemble};
+//!
+//! struct Double;
+//! impl ReplicaSolver for Double {
+//!     fn output_names(&self) -> Vec<String> { vec!["y".to_owned()] }
+//!     fn solve(&self, _r: usize, x: &[f64]) -> Result<Vec<f64>, UqError> { Ok(vec![2.0 * x[0]]) }
+//! }
+//!
+//! let mut solver = ReplicaLoop { solver: &Double, parallel: false };
+//! let run = run_ensemble(&["x".to_owned()], vec![vec![1.0], vec![3.0]], &mut solver)?;
+//! assert_eq!(run.outputs, vec![vec![2.0], vec![6.0]]);
+//! # Ok::<(), UqError>(())
+//! ```
 
 use std::fmt::Write as _;
 use std::time::Instant;
@@ -174,7 +191,9 @@ impl EnsembleRun {
     /// One row per replica: `replica,seed,<inputs>,<outputs>`.
     #[must_use]
     pub fn replicas_csv(&self, seed: u64) -> String {
-        let mut csv = String::from("replica,seed");
+        let cols = 2 + self.param_names.len() + self.output_names.len();
+        let mut csv = String::with_capacity((self.inputs.len() + 1) * cols * 20);
+        csv.push_str("replica,seed");
         for p in &self.param_names {
             let _ = write!(csv, ",{p}");
         }
@@ -196,30 +215,32 @@ impl EnsembleRun {
     /// each parameter.
     #[must_use]
     pub fn summary_csv(&self, seed: u64) -> String {
-        let mut csv = String::from(
+        let est_row = 160 + self.param_names.len() * 12;
+        let mut csv = String::with_capacity(200 + self.summaries.len() * est_row);
+        csv.push_str(
             "output,n_replicas,seed,mean,std,wilks_order,lower_95_95,upper_95_95,two_sided_wilks_order,two_sided_lower_95_95,two_sided_upper_95_95",
         );
         for p in &self.param_names {
             let _ = write!(csv, ",spearman_{p}");
         }
         csv.push_str(",wall_s,batches\n");
-        let bound =
-            |b: Option<f64>| b.map_or_else(|| "NA".to_owned(), |v| format!("{v:.10e}"));
+        let write_bound = |out: &mut String, b: Option<f64>| match b {
+            Some(v) => {
+                let _ = write!(out, ",{v:.10e}");
+            }
+            None => out.push_str(",NA"),
+        };
         for s in &self.summaries {
             let _ = write!(
                 csv,
-                "{},{},{seed},{:.10e},{:.6e},{},{},{},{},{},{}",
-                s.name,
-                self.summarized,
-                s.moments.mean,
-                s.moments.std,
-                s.wilks.order,
-                bound(s.wilks.lower),
-                bound(s.wilks.upper),
-                s.wilks_two_sided.order,
-                bound(s.wilks_two_sided.lower),
-                bound(s.wilks_two_sided.upper)
+                "{},{},{seed},{:.10e},{:.6e},{}",
+                s.name, self.summarized, s.moments.mean, s.moments.std, s.wilks.order,
             );
+            write_bound(&mut csv, s.wilks.lower);
+            write_bound(&mut csv, s.wilks.upper);
+            let _ = write!(csv, ",{}", s.wilks_two_sided.order);
+            write_bound(&mut csv, s.wilks_two_sided.lower);
+            write_bound(&mut csv, s.wilks_two_sided.upper);
             for r in &s.spearman {
                 let _ = write!(csv, ",{r:.4}");
             }

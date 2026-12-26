@@ -13,10 +13,10 @@ For problem statements, see [`PROBLEM.md`](PROBLEM.md). For theorem mappings and
 ```mermaid
 flowchart TD
     L1["Layer 1: rocq/theories/ (Rocq 9.3.1, Flocq 4.2.2, Interval 4.11.5)"]
-    L1M["7 modules, 191 Qed., 0 Admitted, 50/50 headline theorems audited"]
-    BR["Seam check: scripts/check_bridge_map.sh (50/50 bijection)"]
+    L1M["9 modules, 201 Qed., 0 Admitted, 60/60 headline theorems audited"]
+    BR["Seam check: scripts/check_bridge_map.sh (60/60 bijection, 16 local files)"]
     L2A["Layer 2a: crates/atome-kernel/ (unsafe_code = forbid)"]
-    L2AM["229 Creusot proofs, 11 Kani harnesses, 0 trusted attributes"]
+    L2AM["250 Creusot proofs, 18 Kani harnesses, 0 trusted attributes"]
     L2B["Layer 2b: layer2_rust/simd_lane/ (unsafe_code = forbid)"]
     L2BM["34 Creusot proofs, 1 Kani harness, 10 locked trusted FP methods"]
     TCB["Residual TCB: Rocq kernel, stdlib axioms, rustc/LLVM, Why3/SMT, CBMC"]
@@ -39,18 +39,18 @@ flowchart TD
 
 ## 2. Layer 1 — Rocq Proof & Audit Pipeline
 
-Layer 1 builds out-of-tree under `rocq/_build/` via Dune (`3.21` / `rocq 0.11`) inside the `atome-rocq` `opam` switch locked by `rocq/atome-rocq.opam.switch` (override locally with `ROCQ_SWITCH=<name>`).
+Layer 1 builds out-of-tree under `rocq/_build/` via Dune (`3.21` / `rocq 0.11`) inside the `atome-rocq` `opam` switch locked by `rocq/atome-rocq.opam.switch` (override locally with `ROCQ_SWITCH=<name>`). Run all five checks with `make check-rocq-all`.
 
 <div align="center">
 
 ```mermaid
 flowchart TD
-    TH["rocq/theories/L1_1..L1_7.v (canonical 80-col banners)"]
+    TH["rocq/theories/L1_1..L1_9.v (canonical 80-col banners)"]
     SW["scripts/check_rocq_switch.sh (10/10 opam lock)"]
     BUILD["make rocq (dune build under rocq/_build/)"]
     STY["scripts/check_rocq_style.sh (SPDX, 80-col, unique sections)"]
-    AX["scripts/check_rocq_axioms.sh --strict (191 Qed., 0 Admitted)"]
-    AS["scripts/check_rocq_assumptions.sh (50/50, 300s timeout)"]
+    AX["scripts/check_rocq_axioms.sh --strict (201 Qed., 0 Admitted)"]
+    AS["scripts/check_rocq_assumptions.sh (60/60, 300s timeout)"]
 
     SW --> BUILD
     TH --> STY
@@ -100,10 +100,12 @@ flowchart TD
 flowchart TD
     PUSH["PR / Push"]
     J1["rust-and-proofs (ubuntu + macos): scripts/ci.sh + package-check"]
-    J2["rocq-replay (ubuntu): switch lock, dune build, 50/50 assumptions"]
-    J3["hygiene (ubuntu): shellcheck, cargo-deny, cargo-machete"]
-    J4["msrv (ubuntu, Rust 1.89.0): workspace check"]
-    J5["kani-verify (ubuntu, Kani 0.68.0): 11 core + 1 simd_lane"]
+    J2["rocq-replay (ubuntu): switch lock, dune build, 60/60 assumptions"]
+    J3["creusot-replay (ubuntu container): 250 core + 34 simd_lane proofs"]
+    J4["hygiene (ubuntu): shellcheck, cargo-deny, cargo-machete"]
+    J5["msrv (ubuntu, Rust 1.89.0): workspace check"]
+    J6["kani-verify (ubuntu, Kani 0.68.0): 18 core + 1 simd_lane"]
+    J7["windows-check (windows): check, test, doc-test"]
     GATE["ci-gate (single required status check)"]
 
     PUSH --> J1
@@ -111,11 +113,15 @@ flowchart TD
     PUSH --> J3
     PUSH --> J4
     PUSH --> J5
+    PUSH --> J6
+    PUSH --> J7
     J1 --> GATE
     J2 --> GATE
     J3 --> GATE
     J4 --> GATE
     J5 --> GATE
+    J6 --> GATE
+    J7 --> GATE
 ```
 
 </div>

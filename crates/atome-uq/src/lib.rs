@@ -4,11 +4,12 @@
 //!
 //! An ensemble solves a forward model many times with perturbed inputs. This crate holds
 //! everything that does not depend on a specific physics domain:
-//! - [`sampling`]: seeded, replayable draws (`C19`), simple random or Latin-hypercube, turned
-//!   into strictly positive multipliers, optionally correlated through a [`covariance`] factor;
+//! - [`sampling`]: seeded, replayable draws (`atome_kernel::uq_sampler`), simple random or
+//!   Latin-hypercube, turned into strictly positive multipliers, optionally correlated through
+//!   a [`covariance`] factor;
 //! - [`covariance`]: PSD clipping and Cholesky factors of relative covariance matrices;
-//! - [`stats`]: moments, one-sided and simultaneous two-sided 95/95 Wilks bounds (`C20`),
-//!   Spearman rank sensitivities and fan-chart envelopes of time series;
+//! - [`stats`]: moments, one-sided and simultaneous two-sided 95/95 Wilks bounds
+//!   (`atome_kernel::wilks`), Spearman rank sensitivities and fan-chart envelopes of time series;
 //! - [`ensemble`]: the runner over a [`BatchSolver`], implemented by CPU loops, GPU replica
 //!   sessions, and batched kernels;
 //! - [`search`]: Brent root finding of a control parameter, steppable so a whole batch of
@@ -62,6 +63,8 @@
 //! # Ok(())
 //! # }
 //! ```
+
+// - modules section                                                                  - //
 
 pub mod covariance;
 pub mod ensemble;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified sorted-axis bracket search (Milestone 1, `C2`).
+//! Creusot-verified sorted-axis bracket search (`C2`).
 //!
 //! Provides panic-free binary search over strictly ascending `u64` axes (clamping cleanly
 //! to the first/last interval at endpoints) and supporting real-arithmetic interpolation

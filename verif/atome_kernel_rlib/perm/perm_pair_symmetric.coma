@@ -1,14 +1,14 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 35 0 35 61 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 34 0 34 61 *)
 
-let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 33 11 33 34
-let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 34 10 34 33
-let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 23 8 27 60
+let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 32 11 32 34
+let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 33 10 33 33
+let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 22 8 26 60
 
 use creusot.int.UInt64
 use seq.Seq
 use int.Int
 
-predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 21 0 21 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
+predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 20 0 20 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
   [%#sperm'1] Seq.length perm = Seq.length inv
   /\ (forall i: int. 0 <= i /\ i < Seq.length perm
       -> UInt64.t'int (Seq.get perm i) < Seq.length inv
@@ -24,7 +24,7 @@ constant perm : Seq.seq UInt64.t
 
 constant inv : Seq.seq UInt64.t
 
-function perm_pair_symmetric [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 35 0 35 61] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) : ()
+function perm_pair_symmetric [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 34 0 34 61] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) : ()
 
 goal vc_perm_pair_symmetric: ([%#sperm] is_perm_pair perm inv)
   -> ([@stop_split] [@expl:perm_pair_symmetric ensures] [%#sperm'0] is_perm_pair inv perm)

@@ -68,7 +68,7 @@
               { "prover": "alt-ergo", "time": 0.037 },
               { "prover": "z3", "time": 0.011 },
               { "prover": "alt-ergo", "time": 0.174 },
-              { "prover": "cvc5", "time": 0.013 },
+              { "prover": "cvc5", "time": 0.703 },
               { "prover": "cvc5", "time": 0.047 },
               { "prover": "alt-ergo", "time": 0.095 },
               { "prover": "alt-ergo", "time": 0.033 },
@@ -88,7 +88,7 @@
               { "prover": "alt-ergo", "time": 0.037 },
               { "prover": "alt-ergo", "time": 0.038 },
               { "prover": "z3", "time": 0.012 },
-              { "prover": "z3", "time": 0.615 },
+              { "prover": "alt-ergo", "time": 0.133 },
               { "prover": "z3", "time": 0.08 },
               { "prover": "cvc5", "time": 0.053 },
               {

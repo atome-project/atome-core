@@ -1,0 +1,133 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 93 8 98 25 *)
+
+(* csr::witness::ValidatedCsr<'a> *)
+
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 99 25 99 35
+let%span scsr'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 99 49 99 57
+let%span scsr'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 102 15 102 60
+let%span scsr'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 98 13 98 25
+let%span scsr'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 75 18 86 9
+let%span scsr'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 215 11 215 32
+let%span scsr'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 216 11 216 31
+let%span scsr'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 217 10 217 66
+let%span scsr'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 187 8 191 84
+let%span scsr'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 50 24 50 36
+let%span scsr'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 57 24 57 36
+let%span scsr'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 64 24 64 36
+let%span scsr'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 71 24 71 37
+let%span scsr'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 38 16 40 89
+
+use creusot.int.UInt64
+use creusot.int.UInt32
+use creusot.slice.Slice64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+constant const_MAX'0: UInt32.t = (4294967295: UInt32.t)
+
+type t_ValidatedCsr = {
+  n_rows: UInt64.t;
+  n_cols: UInt64.t;
+  indptr: Slice64.slice UInt32.t;
+  indices: Slice64.slice UInt32.t }
+
+type t_Option_ValidatedCsr = None | Some t_ValidatedCsr
+
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 185 0 185 87] (n_rows'0: int) (n_cols'0: int) (indptr'0: Seq.seq UInt32.t) (indices'0: Seq.seq UInt32.t) =
+  [%#scsr'7] Seq.length indptr'0 = n_rows'0 + 1
+  /\ UInt32.t'int (Seq.get indptr'0 0) = 0
+  /\ UInt32.t'int (Seq.get indptr'0 n_rows'0) = Seq.length indices'0
+  /\ (forall r: int. 0 <= r /\ r < n_rows'0
+      -> UInt32.t'int (Seq.get indptr'0 r) <= UInt32.t'int (Seq.get indptr'0 (r + 1)))
+  /\ (forall k: int. 0 <= k /\ k < Seq.length indices'0 -> UInt32.t'int (Seq.get indices'0 k) < n_cols'0)
+
+let validate_csr (n_rows'0: UInt64.t) (n_cols'0: UInt64.t) (indptr'0: Slice64.slice UInt32.t)
+  (indices'0: Slice64.slice UInt32.t) (return (x: bool)) =
+{[@stop_split] [@expl:validate_csr requires] ([@stop_split] [@expl:validate_csr requires #0] [%#scsr'4] UInt64.t'int n_rows'0
+    < UInt64.t'int const_MAX)
+  /\ ([@stop_split] [@expl:validate_csr requires #1] [%#scsr'5] UInt64.t'int n_cols'0 <= UInt32.t'int const_MAX'0)}
+  any
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_csr ensures] [%#scsr'6] result
+    = csr_valid (UInt64.t'int n_rows'0) (UInt64.t'int n_cols'0) (Slice64.view indptr'0) (Slice64.view indices'0)}
+    (! return {result}) ]
+
+predicate invariant_ValidatedCsr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 36 8 36 34] (self: t_ValidatedCsr) =
+  [%#scsr'12] UInt64.t'int self.n_rows < UInt64.t'int const_MAX
+  /\ UInt64.t'int self.n_cols <= UInt32.t'int const_MAX'0
+  /\ csr_valid (UInt64.t'int self.n_rows) (UInt64.t'int self.n_cols) (Slice64.view self.indptr) (Slice64.view self.indices)
+
+predicate inv_ValidatedCsr (_1: t_ValidatedCsr)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedCsr [inv_ValidatedCsr _1]. inv_ValidatedCsr _1
+    = invariant_ValidatedCsr _1
+
+predicate inv_Option_ValidatedCsr (_1: t_Option_ValidatedCsr)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_Option_ValidatedCsr [inv_Option_ValidatedCsr _1]. inv_Option_ValidatedCsr _1
+    = match _1 with
+      | None -> true
+      | Some f0 -> inv_ValidatedCsr f0
+      end
+
+function n_rows_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 49 8 49 39] (self: t_ValidatedCsr) : int
+ = [%#scsr'8] UInt64.t'int self.n_rows
+
+function n_cols_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 56 8 56 39] (self: t_ValidatedCsr) : int
+ = [%#scsr'9] UInt64.t'int self.n_cols
+
+function indptr_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 63 8 63 44] (self: t_ValidatedCsr) : Seq.seq UInt32.t
+ = [%#scsr'10] Slice64.view self.indptr
+
+function indices_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 70 8 70 45] (self: t_ValidatedCsr) : Seq.seq UInt32.t
+ = [%#scsr'11] Slice64.view self.indices
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 93 8 98 25]
+  (n_rows'0: UInt64.t) (n_cols'0: UInt64.t) (indptr'0: Slice64.slice UInt32.t) (indices'0: Slice64.slice UInt32.t)
+  (return (x: t_Option_ValidatedCsr)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_11 <- n_rows'0 = ([%#scsr] const_MAX) ] s1
+    | s1 = any [ br0 -> {_11 = false} (! bb2) | br1 -> {_11} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = [ &_15 <- UInt64.of_int (UInt32.t'int ([%#scsr'0] const_MAX'0)) ] s1
+    | s1 = [ &_13 <- UInt64.gt n_cols'0 _15 ] s2
+    | s2 = any [ br0 -> {_13 = false} (! bb5) | br1 -> {_13} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = validate_csr [%#scsr'1] {n_rows'0} {n_cols'0} {indptr'0} {indices'0} (fun (_x: bool) -> [ &_17 <- _x ] s1)
+    | s1 = any [ br0 -> {_17 = false} (! bb8) | br1 -> {_17} (! bb7) ] ]
+  | bb7 = s0
+    [ s0 = [ &_22 <- { n_rows = n_rows'0; n_cols = n_cols'0; indptr = indptr'0; indices = indices'0 } ] s1
+    | s1 = [ &_ret <- Some _22 ] s2
+    | s2 = return {_ret} ]
+  | bb8 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_ValidatedCsr = Any.any_l ()
+  | & n_rows'0: UInt64.t = n_rows'0
+  | & n_cols'0: UInt64.t = n_cols'0
+  | & indptr'0: Slice64.slice UInt32.t = indptr'0
+  | & indices'0: Slice64.slice UInt32.t = indices'0
+  | & _11: bool = Any.any_l ()
+  | & _13: bool = Any.any_l ()
+  | & _15: UInt64.t = Any.any_l ()
+  | & _17: bool = Any.any_l ()
+  | & _22: t_ValidatedCsr = Any.any_l () ])
+  [ return (result: t_Option_ValidatedCsr) ->
+  {[@stop_split] [@expl:new ensures] ([@stop_split] [@expl:new result type invariant] [%#scsr'2] inv_Option_ValidatedCsr result)
+    /\ ([@stop_split] [@expl:new ensures] [%#scsr'3] match result with
+      | Some csr -> UInt64.t'int n_rows'0 < UInt64.t'int const_MAX
+      /\ UInt64.t'int n_cols'0 <= UInt32.t'int const_MAX'0
+      /\ csr_valid (UInt64.t'int n_rows'0) (UInt64.t'int n_cols'0) (Slice64.view indptr'0) (Slice64.view indices'0)
+      /\ n_rows_spec csr = UInt64.t'int n_rows'0
+      /\ n_cols_spec csr = UInt64.t'int n_cols'0
+      /\ indptr_spec csr = Slice64.view indptr'0 /\ indices_spec csr = Slice64.view indices'0
+      | None -> not (UInt64.t'int n_rows'0 < UInt64.t'int const_MAX
+      /\ UInt64.t'int n_cols'0 <= UInt32.t'int const_MAX'0
+      /\ csr_valid (UInt64.t'int n_rows'0) (UInt64.t'int n_cols'0) (Slice64.view indptr'0) (Slice64.view indices'0))
+      end)}
+    (! return {result}) ]

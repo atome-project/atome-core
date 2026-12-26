@@ -201,11 +201,23 @@ pub fn pav_expand_block_indices(
     Some(out)
 }
 
-/// Computes the `L2`-optimal non-decreasing Pool Adjacent Violators (`PAV`) projection of `y`,
-/// verifying block-count conservation via [`pav_expand_block_indices`].
+/// Computes the `L2`-optimal non-decreasing Pool Adjacent Violators (`PAV`) projection of `y`
+/// in `O(n)` time using compact block stacks (`vals`, `sums`, `cnts`), verifying block-count
+/// conservation via Creusot-proved [`validate_pav_blocks`] before expanding directly into the
+/// output buffer.
 ///
 /// # Errors
-/// Returns [`SolverErr::InvalidInput`] if any entry of `y` is non-finite.
+/// Returns [`SolverErr::InvalidInput`] if any entry of `y` is non-finite or a block merge
+/// overflows IEEE-754 `f64`.
+///
+/// # Examples
+/// ```
+/// use atome_kernel::atg_pav::pav_increasing_f64;
+///
+/// let proj = pav_increasing_f64(&[1.0, 3.0, 1.0, 4.0])?;
+/// assert_eq!(proj, vec![1.0, 2.0, 2.0, 4.0]);
+/// # Ok::<(), atome_kernel::SolverErr>(())
+/// ```
 #[cfg(not(creusot))]
 pub fn pav_increasing_f64(y: &[f64]) -> Result<Vec<f64>, SolverErr> {
     let n = y.len();
@@ -219,32 +231,43 @@ pub fn pav_increasing_f64(y: &[f64]) -> Result<Vec<f64>, SolverErr> {
     if n <= 1 {
         return Ok(y.to_vec());
     }
-    let mut vals = std::vec![0.0_f64; n];
-    let mut wts = std::vec![0.0_f64; n];
-    let mut cnts = std::vec![0_usize; n];
-    let mut n_blocks = 0_usize;
+    let mut vals: Vec<f64> = Vec::with_capacity(n);
+    let mut sums: Vec<f64> = Vec::with_capacity(n);
+    let mut cnts: Vec<usize> = Vec::with_capacity(n);
     for &yi in y {
-        let top = n_blocks;
-        vals[top] = yi;
-        wts[top] = 1.0;
-        cnts[top] = 1;
-        n_blocks += 1;
-        while n_blocks > 1 && vals[n_blocks - 2] > vals[n_blocks - 1] {
-            let w1 = wts[n_blocks - 2];
-            let w2 = wts[n_blocks - 1];
-            vals[n_blocks - 2] =
-                pav_merge_step_f64(vals[n_blocks - 2], w1, vals[n_blocks - 1], w2)?;
-            wts[n_blocks - 2] = w1 + w2;
-            cnts[n_blocks - 2] += cnts[n_blocks - 1];
-            n_blocks -= 1;
+        let mut cur_val = yi;
+        let mut cur_sum = yi;
+        let mut cur_cnt = 1_usize;
+        while let Some(&prev_val) = vals.last()
+            && prev_val > cur_val
+        {
+            vals.pop();
+            let prev_sum = sums.pop().unwrap_or(0.0);
+            let prev_cnt = cnts.pop().unwrap_or(0);
+            let next_cnt = prev_cnt + cur_cnt;
+            let next_sum = prev_sum + cur_sum;
+            let merged = next_sum / crate::cast::usize_to_f64(next_cnt);
+            if !merged.is_finite() {
+                return Err(SolverErr::InvalidInput(
+                    "pav_increasing_f64 block merge overflowed IEEE-754 f64".to_string(),
+                ));
+            }
+            cur_val = merged;
+            cur_sum = next_sum;
+            cur_cnt = next_cnt;
         }
+        vals.push(cur_val);
+        sums.push(cur_sum);
+        cnts.push(cur_cnt);
     }
-    let block_of = pav_expand_block_indices(&cnts, n_blocks, n).ok_or_else(|| {
-        SolverErr::InvalidInput("C44: PAV block partition check failed".to_string())
-    })?;
+    if !validate_pav_blocks(&cnts, cnts.len(), n) {
+        return Err(SolverErr::InvalidInput(
+            "C44: PAV block partition check failed".to_string(),
+        ));
+    }
     let mut out = Vec::with_capacity(n);
-    for b in block_of {
-        out.push(vals[b]);
+    for (&val, &cnt) in vals.iter().zip(&cnts) {
+        out.resize(out.len() + cnt, val);
     }
     Ok(out)
 }
@@ -254,6 +277,7 @@ pub fn pav_increasing_f64(y: &[f64]) -> Result<Vec<f64>, SolverErr> {
 /// # Errors
 /// Returns [`SolverErr::InvalidInput`] on non-finite `x`/`lo`/`hi` or `lo > hi`.
 #[cfg(not(creusot))]
+#[inline]
 pub fn pav_clamp_f64(x: f64, lo: f64, hi: f64) -> Result<f64, SolverErr> {
     if !x.is_finite() || !lo.is_finite() || !hi.is_finite() || lo > hi {
         return Err(SolverErr::InvalidInput(
@@ -280,7 +304,7 @@ pub fn pav_increasing_clamped_f64(
     }
     let mut out = pav_increasing_f64(y)?;
     for slot in &mut out {
-        *slot = pav_clamp_f64(*slot, lo, hi)?;
+        *slot = slot.clamp(lo, hi);
     }
     Ok(out)
 }
@@ -290,6 +314,7 @@ pub fn pav_increasing_clamped_f64(
 /// # Errors
 /// Returns [`SolverErr::InvalidInput`] on non-finite values, non-positive weights, or overflow.
 #[cfg(not(creusot))]
+#[inline]
 pub fn pav_merge_step_f64(v1: f64, w1: f64, v2: f64, w2: f64) -> Result<f64, SolverErr> {
     if !v1.is_finite()
         || !v2.is_finite()

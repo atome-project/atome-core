@@ -12,7 +12,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BUILD_THEORIES="${ROOT_DIR}/rocq/_build/default/theories"
 ROCQ_SWITCH="${ROCQ_SWITCH:-atome-rocq}"
-EXPECTED_THEOREMS="${EXPECTED_THEOREMS:-50}"
+EXPECTED_THEOREMS="${EXPECTED_THEOREMS:-60}"
 
 if [[ ! -d "${BUILD_THEORIES}" ]]; then
   echo "error: Dune build output not found at '${BUILD_THEORIES}' — run 'make rocq' first." >&2
@@ -82,7 +82,9 @@ From AtomeCore Require Import
   L1_4_WilksScreen
   L1_5_F32Precond
   L1_6_GpuReductions
-  L1_7_PrefixPerm.
+  L1_7_PrefixPerm
+  L1_8_XyzIndexing
+  L1_9_ContinuumAdjoint.
 
 Print Assumptions OzakiZ.ozaki_guard_bits_ge_b_plus_2.
 Print Assumptions OzakiZ.ozaki_i32_slice_no_overflow.
@@ -140,6 +142,18 @@ Print Assumptions perm_pair_symmetric.
 Print Assumptions perm_pair_injective.
 Print Assumptions perm_pair_bijection_count.
 Print Assumptions perm_pair_out_of_range_count.
+
+Print Assumptions xyz_index_lt_count.
+Print Assumptions xyz_coords_index_roundtrip.
+Print Assumptions xyz_index_coords_roundtrip.
+Print Assumptions xyz_index_injective.
+Print Assumptions xyz_face_count_exact.
+
+Print Assumptions deform_volume_scaling_pos.
+Print Assumptions deform_idempotent_from_ref.
+Print Assumptions contact_penalty_signorini_nonneg_compl.
+Print Assumptions sparse_adjoint_dot_duality.
+Print Assumptions sparse_vjp_directional_deriv.
 EOF
 
 OUT_FILE="${TMP_DIR}/assumptions.out"

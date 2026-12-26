@@ -1,0 +1,88 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 349 0 354 18 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 355 12 355 21
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 350 4 350 7
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 337 10 346 1
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 130 20 130 24
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 126 18 126 44
+let%span stdma'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 127 18 127 30
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_ValidatedTdmaSlices
+
+predicate invariant_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 47 8 47 34] (self: t_ValidatedTdmaSlices)
+
+predicate inv_ValidatedTdmaSlices (_1: t_ValidatedTdmaSlices)
+
+axiom inv_axiom: forall _1: t_ValidatedTdmaSlices [inv_ValidatedTdmaSlices _1]. inv_ValidatedTdmaSlices _1
+    -> invariant_ValidatedTdmaSlices _1
+
+predicate invariant_ref_ValidatedTdmaSlices [@inline:trivial] (self: t_ValidatedTdmaSlices) =
+  [%#sinvariant] inv_ValidatedTdmaSlices self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedTdmaSlices
+
+predicate inv_ref_ValidatedTdmaSlices [@inline:trivial] (_1: t_ValidatedTdmaSlices) =
+  invariant_ref_ValidatedTdmaSlices _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedTdmaSlices
+
+function len_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 61 8 61 36] (self: t_ValidatedTdmaSlices) : int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+let len (self: t_ValidatedTdmaSlices) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:len 'self' type invariant] [%#stdma'2] inv_ref_ValidatedTdmaSlices self}
+  any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:len ensures] ([@stop_split] [@expl:len ensures #0] [%#stdma'3] UInt64.t'int result
+      = len_spec self)
+    /\ ([@stop_split] [@expl:len ensures #1] [%#stdma'4] ge_log_Int (UInt64.t'int result) 2)}
+    (! return {result}) ]
+
+type t_Option_usize = None | Some UInt64.t
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_tdma_work_len [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 349 0 354 18]
+  (sys: t_ValidatedTdmaSlices) (x_len: UInt64.t) (cp_len: UInt64.t) (dp_len: UInt64.t) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:validate_tdma_work_len 'sys' type invariant] [%#stdma'0] inv_ValidatedTdmaSlices sys}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = len [%#stdma] {sys} (fun (_x: UInt64.t) -> [ &n <- _x ] s1)
+    | s1 = [ &_12 <- x_len = n ] s2
+    | s2 = any [ br0 -> {_12 = false} (! bb8) | br1 -> {_12} (! bb2) ] ]
+  | bb2 = s0
+    [ s0 = [ &_15 <- UInt64.ge cp_len n ] s1 | s1 = any [ br0 -> {_15 = false} (! bb8) | br1 -> {_15} (! bb3) ] ]
+  | bb3 = s0
+    [ s0 = [ &_18 <- UInt64.ge dp_len n ] s1 | s1 = any [ br0 -> {_18 = false} (! bb8) | br1 -> {_18} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- Some n ] s1 | s1 = return {_ret} ]
+  | bb8 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & sys: t_ValidatedTdmaSlices = sys
+  | & x_len: UInt64.t = x_len
+  | & cp_len: UInt64.t = cp_len
+  | & dp_len: UInt64.t = dp_len
+  | & n: UInt64.t = Any.any_l ()
+  | & _12: bool = Any.any_l ()
+  | & _15: bool = Any.any_l ()
+  | & _18: bool = Any.any_l () ])
+  [ return (result: t_Option_usize) ->
+  {[@stop_split] [@expl:validate_tdma_work_len ensures] [%#stdma'1] match result with
+      | Some n -> UInt64.t'int n = len_spec sys
+      /\ ge_log_Int (UInt64.t'int n) 2
+      /\ UInt64.t'int x_len = UInt64.t'int n
+      /\ ge_log_Int (UInt64.t'int cp_len) (UInt64.t'int n) /\ ge_log_Int (UInt64.t'int dp_len) (UInt64.t'int n)
+      | None -> not (UInt64.t'int x_len = len_spec sys
+      /\ ge_log_Int (UInt64.t'int cp_len) (len_spec sys) /\ ge_log_Int (UInt64.t'int dp_len) (len_spec sys))
+      end}
+    (! return {result}) ]

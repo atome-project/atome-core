@@ -1,8 +1,8 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 0 32 59 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 35 0 35 59 *)
 
-let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 29 11 29 49
-let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 30 10 30 33
-let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 31 10 31 26
+let%span sbatch_layout = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 11 32 49
+let%span sbatch_layout'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 33 10 33 33
+let%span sbatch_layout'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 34 10 34 26
 
 use int.Int
 
@@ -18,7 +18,7 @@ constant y : int
 
 constant y_n : int
 
-function radix_step_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 32 0 32 59] (x: int) (x_n: int) (y: int) (y_n: int) : ()
+function radix_step_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/batch_layout.rs" 35 0 35 59] (x: int) (x_n: int) (y: int) (y_n: int) : ()
 
 goal vc_radix_step_bound: ([%#sbatch_layout] 0 <= x /\ x < x_n /\ 0 <= y /\ y < y_n)
   -> ([@stop_split] [@expl:radix_step_bound ensures] ([@stop_split] [@expl:radix_step_bound ensures #0] [%#sbatch_layout'0] x

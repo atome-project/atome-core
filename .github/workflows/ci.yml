@@ -78,7 +78,7 @@ jobs:
           opam install --yes --jobs="$(nproc)" ${PKGS}
       - name: Verify installed opam versions match rocq/atome-rocq.opam.switch
         run: opam exec -- make check-rocq-switch
-      - name: Build Rocq proofs out-of-tree (Dune) & audit 50 headline theorems
+      - name: Build Rocq proofs out-of-tree (Dune) & audit 60 headline theorems
         run: |
           opam exec -- make rocq
           make check-axioms-strict
@@ -130,11 +130,23 @@ jobs:
         run: |
           cargo install --locked kani-verifier --version "${KANI_VERSION}"
           cargo kani setup
-      - name: Run all 11 Kani harnesses in atome-kernel
+      - name: Run all 18 Kani harnesses in atome-kernel
         run: cargo +stable kani -p atome-kernel -j --output-format terse
       - name: Run Kani harness in layer2_rust (atome-simd-lane)
         working-directory: layer2_rust
         run: cargo +stable kani --workspace --output-format terse
+
+  # Gate 6: executes once ghcr.io/atome-project/creusot-why3:0.16 is published
+  # by atome-ci-images (visibility set to Public).
+  creusot-replay:
+    name: Creusot 0.16 / Why3 Replay (Gate 6)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/creusot-why3:0.16
+    steps:
+      - uses: actions/checkout@v6
+      - run: make creusot
+      - run: make layer2
 
   windows-check:
     name: Windows Build & Test (pure Rust)
@@ -150,24 +162,27 @@ jobs:
       - run: cargo test --workspace --locked
       - run: cargo test --workspace --doc --locked
 
-  # Single required aggregator check for branch protection. (Creusot Why3 replay runs
-  # locally via `make creusot` / `make layer2` until the shared GHCR image is published.)
+  # Single required aggregator check for branch protection.
+  # Note: semver-checks promotes from informational to blocking once 0.1.0 lands
+  # on crates.io; creusot-replay executes once atome-ci-images publishes GHCR.
   ci-gate:
     name: Required CI Gate
     if: always()
-    needs: [rust-and-proofs, rocq-replay, hygiene, msrv, kani-verify, windows-check]
+    needs: [rust-and-proofs, rocq-replay, creusot-replay, hygiene, msrv, kani-verify, windows-check]
     runs-on: ubuntu-latest
     steps:
       - name: Require all CI jobs to succeed
         run: |
           echo "rust-and-proofs=${{ needs.rust-and-proofs.result }}"
           echo "rocq-replay=${{ needs.rocq-replay.result }}"
+          echo "creusot-replay=${{ needs.creusot-replay.result }}"
           echo "hygiene=${{ needs.hygiene.result }}"
           echo "msrv=${{ needs.msrv.result }}"
           echo "kani-verify=${{ needs.kani-verify.result }}"
           echo "windows-check=${{ needs.windows-check.result }}"
           test "${{ needs.rust-and-proofs.result }}" = "success"
           test "${{ needs.rocq-replay.result }}" = "success"
+          test "${{ needs.creusot-replay.result }}" = "success"
           test "${{ needs.hygiene.result }}" = "success"
           test "${{ needs.msrv.result }}" = "success"
           test "${{ needs.kani-verify.result }}" = "success"

@@ -1,13 +1,12 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified permutation pairs for fill-reducing reorderings (Milestone 7 preparation, C15).
+//! Creusot-verified permutation pairs for fill-reducing reorderings (`C15`).
 //!
 //! Scope: `C15` proves that [`validate_perm_pair`] is equivalent to the bijection predicate
 //! `is_perm_pair` (every entry in range, `inv[perm[i]] == i` and `perm[inv[j]] == j`). The
 //! envelope Cholesky's reverse Cuthill-McKee ordering (`atome-neutronics`) builds its inverse with
 //! [`invert_permutation`], which is translation-validated by this proven check before any factor
-//! row is gathered through it; future nested-dissection and hex-lattice renumberings (M7a/M7b)
-//! reuse the same guard.
+//! row is gathered through it; nested-dissection and hex-lattice renumberings reuse the same guard.
 
 use creusot_std::prelude::*;
 

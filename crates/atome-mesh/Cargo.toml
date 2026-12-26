@@ -15,7 +15,7 @@ documentation = "https://docs.rs/atome-mesh"
 readme = "README.md"
 keywords.workspace = true
 categories.workspace = true
-description = "Unified RZ, Hex2D, and HexZ mesh topology and thermal expansion for Atome"
+description = "Unified RZ, Hex2D, HexZ, XYZ, and pin-cutout mesh topology, thermal expansion, and 3D continuum deformation/contact for Atome"
 exclude = [
   "why3find.proofs/",
   "verif/",
@@ -30,6 +30,10 @@ exclude = [
 [dependencies]
 atome-kernel = { path = "../atome-kernel", version = "0.1.0" }
 thiserror.workspace = true
+
+# dev
+[dev-dependencies]
+atome-viz = { path = "../atome-viz", version = "0.1.0" }
 
 
 # - lints section                                                                      - #

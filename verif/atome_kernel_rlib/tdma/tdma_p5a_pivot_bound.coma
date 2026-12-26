@@ -1,20 +1,20 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 79 0 79 77 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 300 0 300 77 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
-let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 73 10 73 11
-let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 74 11 74 34
-let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 75 11 75 32
-let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 76 10 76 47
-let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 77 10 77 61
-let%span stdma'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 78 10 78 68
-let%span stdma'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 66 11 66 57
-let%span stdma'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 67 10 67 26
-let%span stdma'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 38 8 38 24
-let%span stdma'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 53 10 53 11
-let%span stdma'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 56 8 60 9
-let%span stdma'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 55 68 57
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 294 10 294 11
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 295 11 295 34
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 296 11 296 32
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 297 10 297 47
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 298 10 298 61
+let%span stdma'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 299 10 299 68
+let%span stdma'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 287 11 287 57
+let%span stdma'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 288 10 288 26
+let%span stdma'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 259 8 259 24
+let%span stdma'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 274 10 274 11
+let%span stdma'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 277 8 281 9
+let%span stdma'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 289 51 289 53
 
 use real.Real
 use seq.Seq
@@ -32,7 +32,7 @@ predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [
 
 meta "rewrite_def" predicate gt_log_Real
 
-predicate tdma_p5a_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 36 0 36 71] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) =
+predicate tdma_p5a_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 257 0 257 71] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) =
   [%#stdma'7] let n = Seq.length a in ge_log_Int n 2
   /\ Seq.length b = n
   /\ Seq.length c = n
@@ -44,7 +44,7 @@ predicate tdma_p5a_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-cor
       -> ge_log_Real (Seq.get b k) (Real.(-) (Real.(-_) (Seq.get a k)) (Seq.get c k)))
   /\ gt_log_Real (Seq.get b (n - 1)) (Real.(-_) (Seq.get a (n - 1)))
 
-function tdma_pivot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 54 0 54 75] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) (k: int) : Real.real
+function tdma_pivot [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 275 0 275 75] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) (k: int) : Real.real
 
 axiom tdma_pivot_def:
   forall a: Seq.seq Real.real, b: Seq.seq Real.real, c: Seq.seq Real.real, k: int [tdma_pivot a b c k]. tdma_pivot a b c k
@@ -63,7 +63,7 @@ predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
 
 meta "rewrite_def" predicate well_founded_relation_Int
 
-function lemma_pos_mul_div_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 68 0 68 54] (x: Real.real) (y: Real.real) (z: Real.real) : ()
+function lemma_pos_mul_div_le [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 289 0 289 50] (x: Real.real) (y: Real.real) (z: Real.real) : ()
  = [%#stdma'10] ()
 
 axiom lemma_pos_mul_div_le_spec: forall x: Real.real, y: Real.real, z: Real.real. ([%#stdma'5] gt_log_Real x Real.zero
@@ -81,7 +81,7 @@ constant c : Seq.seq Real.real
 
 constant k : int
 
-function tdma_p5a_pivot_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 79 0 79 77] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) (k: int) : ()
+function tdma_p5a_pivot_bound [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 300 0 300 77] (a: Seq.seq Real.real) (b: Seq.seq Real.real) (c: Seq.seq Real.real) (k: int) : ()
 
 goal vc_tdma_p5a_pivot_bound: ([%#stdma'0] tdma_p5a_valid a b c)
   -> ([%#stdma'1] 0 <= k /\ k < Seq.length a)

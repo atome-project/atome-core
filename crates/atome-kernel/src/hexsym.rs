@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified 120° rotational symmetry of the hexagonal lattice (Milestone 7a, `C23`).
+//! Creusot-verified 120° rotational symmetry of the hexagonal lattice (`C23`).
 //!
 //! Hexagons carry axial coordinates `(q, r)` (cube coordinates `(q, r, -q - r)`), the hexagonal
 //! ring of `(q, r)` is `max(|q|, |r|, |q + r|)`, the 120° rotation about the central hexagon is
@@ -195,6 +195,7 @@ pub fn sector120_index_unique(p: (Int, Int), s: (Int, Int)) {
 /// Whether `(q, r)` lies in the fundamental 120° sector. Total on `i32`: `q + r >= 0` is tested
 /// as `q >= -r` under `r > 0`, which cannot overflow.
 #[ensures(result == in_sector120((q@, r@)))]
+#[inline]
 #[must_use]
 pub fn sector120_contains(q: i32, r: i32) -> bool {
     (q == 0 && r == 0) || (r > 0 && q >= -r)
@@ -202,6 +203,7 @@ pub fn sector120_contains(q: i32, r: i32) -> bool {
 
 /// Whether `(q, r)` lies in the coordinate domain `|q|, |r| <= HEX_COORD_MAX`.
 #[ensures(result == coord_in_domain((q@, r@)))]
+#[inline]
 #[must_use]
 #[allow(
     clippy::manual_range_contains,
@@ -216,6 +218,7 @@ pub fn hex_coord_in_domain(q: i32, r: i32) -> bool {
     Some(m) => coord_in_domain((q@, r@)) && m@ == hex_ring_of((q@, r@)),
     None => !coord_in_domain((q@, r@)),
 })]
+#[inline]
 #[must_use]
 pub fn hex_ring_checked(q: i32, r: i32) -> Option<i32> {
     if !hex_coord_in_domain(q, r) {
@@ -236,6 +239,7 @@ pub fn hex_ring_checked(q: i32, r: i32) -> Option<i32> {
         && hex_ring_of((t.0@, t.1@)) == hex_ring_of((q@, r@)),
     None => !coord_in_domain((q@, r@)),
 })]
+#[inline]
 #[must_use]
 pub fn hex_rotate120(q: i32, r: i32) -> Option<(i32, i32)> {
     if !hex_coord_in_domain(q, r) {
@@ -247,6 +251,14 @@ pub fn hex_rotate120(q: i32, r: i32) -> Option<(i32, i32)> {
 
 /// Canonical fundamental-sector representative of the `R120` orbit of `(q, r)` (the orbit image
 /// inside the sector, `(q, r)` itself when already there), or `None` outside the domain.
+///
+/// # Examples
+/// ```
+/// use atome_kernel::hexsym::{hex_sector120_canonical, hex_sector120_index};
+///
+/// assert_eq!(hex_sector120_canonical(1, 0), Some((-1, 1)));
+/// assert_eq!(hex_sector120_index(-1, 1), Some(2));
+/// ```
 #[ensures(match result {
     Some(c) => coord_in_domain((q@, r@))
         && in_sector120((c.0@, c.1@))
@@ -257,6 +269,7 @@ pub fn hex_rotate120(q: i32, r: i32) -> Option<(i32, i32)> {
         && (in_sector120((q@, r@)) ==> (c.0@, c.1@) == (q@, r@)),
     None => !coord_in_domain((q@, r@)),
 })]
+#[inline]
 #[must_use]
 pub fn hex_sector120_canonical(q: i32, r: i32) -> Option<(i32, i32)> {
     if !hex_coord_in_domain(q, r) {
@@ -291,6 +304,7 @@ pub fn hex_sector120_canonical(q: i32, r: i32) -> Option<(i32, i32)> {
         || !coord_in_domain((q@, r@))
         || hex_ring_of((q@, r@)) > HEX_COORD_MAX@,
 })]
+#[inline]
 #[must_use]
 pub fn hex_sector120_index(q: i32, r: i32) -> Option<i32> {
     if !sector120_contains(q, r) {

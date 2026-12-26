@@ -1,0 +1,53 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 36 13 36 31 *)
+
+(* <tdma::witness::ValidatedTdmaSlices<'a> as std::clone::Clone> *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 36 13 36 31
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 49 16 52 53
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use seq.Seq
+use int.Int
+
+type t_ValidatedTdmaSlices = {
+  a: Slice64.slice Float64.t;
+  b: Slice64.slice Float64.t;
+  c: Slice64.slice Float64.t;
+  d: Slice64.slice Float64.t }
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate invariant_ValidatedTdmaSlices [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 47 8 47 34] (self: t_ValidatedTdmaSlices) =
+  [%#stdma'0] ge_log_Int (Seq.length (Slice64.view self.b)) 2
+  /\ Seq.length (Slice64.view self.a) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.c) = Seq.length (Slice64.view self.b)
+  /\ Seq.length (Slice64.view self.d) = Seq.length (Slice64.view self.b)
+
+predicate inv_ValidatedTdmaSlices (_1: t_ValidatedTdmaSlices)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedTdmaSlices [inv_ValidatedTdmaSlices _1]. inv_ValidatedTdmaSlices _1
+    = invariant_ValidatedTdmaSlices _1
+
+predicate invariant_ref_ValidatedTdmaSlices [@inline:trivial] (self: t_ValidatedTdmaSlices) =
+  [%#sinvariant] inv_ValidatedTdmaSlices self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedTdmaSlices
+
+predicate inv_ref_ValidatedTdmaSlices [@inline:trivial] (_1: t_ValidatedTdmaSlices) =
+  invariant_ref_ValidatedTdmaSlices _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedTdmaSlices
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines: forall self: t_ValidatedTdmaSlices. inv_ref_ValidatedTdmaSlices self
+    -> ([%#stdma] inv_ref_ValidatedTdmaSlices self)
+    /\ (forall result: t_ValidatedTdmaSlices. ([%#stdma] inv_ValidatedTdmaSlices result)
+      -> inv_ValidatedTdmaSlices result)

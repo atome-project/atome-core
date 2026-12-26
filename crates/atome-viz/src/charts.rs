@@ -5,6 +5,17 @@
 //! Every SVG chart goes through one renderer (`render_chart_svg`) that draws lines, shaded
 //! bands, empirical CDF staircases and vertical reference lines with the shared report
 //! typography of the crate root, so all report figures keep the same legible style.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_viz::charts::write_line_chart_svg;
+//!
+//! let path = std::env::temp_dir().join("atome_viz_doctest_charts_mod.svg");
+//! write_line_chart_svg(&path, "Power", "t [s]", "P [rel]", &[(0.0, 1.0), (1.0, 0.9)])?;
+//! let _ = std::fs::remove_file(&path);
+//! # Ok::<(), atome_viz::VizError>(())
+//! ```
 
 use std::fmt::Write as _;
 use std::fs;
@@ -17,7 +28,7 @@ use crate::{
     FONT_AXIS_TITLE, FONT_LEGEND, FONT_MIN, FONT_TICK, FONT_TITLE, GRID_STROKE,
     SERIES_COLORS, SVG_FONT_STACK, VizError, cast, ensure_parent_dir, escape_xml,
     estimate_text_width, fit_font_size, fit_nice_x_ticks, format_tick_label, nice_ticks,
-    render_svg_rich_text, strip_rich_text_plain,
+    push_escaped_xml, render_svg_rich_text, strip_rich_text_plain,
 };
 
 // - structures section                                                               - //
@@ -74,23 +85,8 @@ pub struct EcdfSpec<'a> {
 
 // - functions section                                                                - //
 
-/// Computes finite `(min, max)` bounds across `vals`, padding degenerate constant series by ±10%.
-fn padded_bounds(vals: impl Iterator<Item = f64>) -> Result<(f64, f64), VizError> {
-    let mut min_v = f64::INFINITY;
-    let mut max_v = f64::NEG_INFINITY;
-    for v in vals {
-        if !v.is_finite() {
-            return Err(VizError::InvalidData(format!(
-                "non-finite chart coordinate: {v}"
-            )));
-        }
-        if v < min_v {
-            min_v = v;
-        }
-        if v > max_v {
-            max_v = v;
-        }
-    }
+/// Pads degenerate constant `[min_v, max_v]` bounds by ±10% and checks finite ranges.
+fn finalize_padded_bounds(min_v: f64, max_v: f64) -> Result<(f64, f64), VizError> {
     if min_v > max_v {
         return Err(VizError::InvalidData(
             "chart series must not be empty".to_owned(),
@@ -115,6 +111,26 @@ fn padded_bounds(vals: impl Iterator<Item = f64>) -> Result<(f64, f64), VizError
     } else {
         Ok((min_v, max_v))
     }
+}
+
+/// Computes finite `(min, max)` bounds across `vals`, padding degenerate constant series by ±10%.
+fn padded_bounds(vals: impl Iterator<Item = f64>) -> Result<(f64, f64), VizError> {
+    let mut min_v = f64::INFINITY;
+    let mut max_v = f64::NEG_INFINITY;
+    for v in vals {
+        if !v.is_finite() {
+            return Err(VizError::InvalidData(format!(
+                "non-finite chart coordinate: {v}"
+            )));
+        }
+        if v < min_v {
+            min_v = v;
+        }
+        if v > max_v {
+            max_v = v;
+        }
+    }
+    finalize_padded_bounds(min_v, max_v)
 }
 
 /// Finite `(min, max)` data extents along the horizontal and vertical axes.
@@ -231,10 +247,28 @@ impl<'a> Mark<'a> {
     }
 }
 
-/// Aggregates finite x/y extents over all `marks`, validating non-emptiness and band lengths.
+/// Updates streaming `(min_v, max_v)` bounds with finiteness checking.
+#[inline]
+fn track_bound(v: f64, min_v: &mut f64, max_v: &mut f64) -> Result<(), VizError> {
+    if !v.is_finite() {
+        return Err(VizError::InvalidData(format!(
+            "non-finite chart coordinate: {v}"
+        )));
+    }
+    if v < *min_v {
+        *min_v = v;
+    }
+    if v > *max_v {
+        *max_v = v;
+    }
+    Ok(())
+}
+
+/// Aggregates finite x/y extents over all `marks` in a single zero-allocation pass.
 fn marks_bounds(marks: &[Mark<'_>]) -> Result<ChartBounds, VizError> {
-    let mut xs: Vec<f64> = Vec::new();
-    let mut ys: Vec<f64> = Vec::new();
+    let (mut x_min, mut x_max) = (f64::INFINITY, f64::NEG_INFINITY);
+    let (mut y_min, mut y_max) = (f64::INFINITY, f64::NEG_INFINITY);
+    let mut has_y = false;
     for m in marks {
         match *m {
             Mark::Line { spec, .. } => {
@@ -243,12 +277,18 @@ fn marks_bounds(marks: &[Mark<'_>]) -> Result<ChartBounds, VizError> {
                         "chart series must not be empty".to_owned(),
                     ));
                 }
-                xs.extend(spec.points.iter().map(|&(x, _)| x));
-                ys.extend(spec.points.iter().map(|&(_, y)| y));
+                has_y = true;
+                for &(x, y) in spec.points {
+                    track_bound(x, &mut x_min, &mut x_max)?;
+                    track_bound(y, &mut y_min, &mut y_max)?;
+                }
             }
             Mark::Steps { points, .. } => {
-                xs.extend(points.iter().map(|&(x, _)| x));
-                ys.extend(points.iter().map(|&(_, y)| y));
+                for &(x, y) in points {
+                    has_y = true;
+                    track_bound(x, &mut x_min, &mut x_max)?;
+                    track_bound(y, &mut y_min, &mut y_max)?;
+                }
             }
             Mark::Band(b) => {
                 if b.x.len() < 2
@@ -263,21 +303,25 @@ fn marks_bounds(marks: &[Mark<'_>]) -> Result<ChartBounds, VizError> {
                         b.upper.len()
                     )));
                 }
-                xs.extend_from_slice(b.x);
-                ys.extend_from_slice(b.lower);
-                ys.extend_from_slice(b.upper);
+                has_y = true;
+                for &x in b.x {
+                    track_bound(x, &mut x_min, &mut x_max)?;
+                }
+                for &y in b.lower.iter().chain(b.upper) {
+                    track_bound(y, &mut y_min, &mut y_max)?;
+                }
             }
-            Mark::VLine(v) => xs.push(v.x),
+            Mark::VLine(v) => track_bound(v.x, &mut x_min, &mut x_max)?,
         }
     }
-    if ys.is_empty() {
+    if !has_y {
         return Err(VizError::InvalidData(
             "chart series must not be empty".to_owned(),
         ));
     }
     Ok(ChartBounds {
-        x: padded_bounds(xs.into_iter())?,
-        y: padded_bounds(ys.into_iter())?,
+        x: finalize_padded_bounds(x_min, x_max)?,
+        y: finalize_padded_bounds(y_min, y_max)?,
     })
 }
 
@@ -630,35 +674,43 @@ impl Mapper {
             y_hi: layout.y_hi,
         }
     }
+    #[inline]
     fn x(&self, x: f64) -> f64 {
         self.px + self.pw * ((x - self.x_lo) / (self.x_hi - self.x_lo))
     }
+    #[inline]
     fn y(&self, y: f64) -> f64 {
         self.py + self.ph * (1.0 - (y - self.y_lo) / (self.y_hi - self.y_lo))
     }
-    fn polyline(&self, pts: impl Iterator<Item = (f64, f64)>) -> String {
-        let mut out = String::with_capacity(256);
+    fn push_polyline(&self, out: &mut String, pts: impl Iterator<Item = (f64, f64)>) {
         for (i, (x, y)) in pts.enumerate() {
             if i > 0 {
                 out.push(' ');
             }
             let _ = write!(out, "{:.2},{:.2}", self.x(x), self.y(y));
         }
-        out
     }
 }
 
 /// Emits a translucent polygon envelope between `b.upper` and `b.lower` plus crisp edge strokes.
 fn write_band(svg: &mut String, map: &Mapper, b: &BandSpec<'_>) {
-    let upper = map.polyline(b.x.iter().copied().zip(b.upper.iter().copied()));
+    let mut upper = String::with_capacity(b.x.len() * 16);
+    map.push_polyline(&mut upper, b.x.iter().copied().zip(b.upper.iter().copied()));
+    let mut lower = String::with_capacity(b.x.len() * 16);
+    map.push_polyline(&mut lower, b.x.iter().copied().zip(b.lower.iter().copied()));
+    svg.push_str(r#"    <polygon points=""#);
+    svg.push_str(&upper);
+    svg.push(' ');
     // Reverse the lower edge so the closed polygon traces the perimeter without a bow-tie chord.
-    let lower_rev = map.polyline(b.x.iter().copied().zip(b.lower.iter().copied()).rev());
-    let lower = map.polyline(b.x.iter().copied().zip(b.lower.iter().copied()));
+    map.push_polyline(svg, b.x.iter().copied().zip(b.lower.iter().copied()).rev());
+    svg.push_str(r#"" fill=""#);
+    push_escaped_xml(svg, b.color);
+    svg.push_str(r#"" fill-opacity="0.20" stroke="none"/>"#);
+    svg.push('\n');
     let col = escape_xml(b.color);
     let _ = writeln!(
         svg,
-        r#"    <polygon points="{upper} {lower_rev}" fill="{col}" fill-opacity="0.20" stroke="none"/>
-    <polyline points="{upper}" fill="none" stroke="{col}" stroke-opacity="0.85" stroke-width="1.6"/>
+        r#"    <polyline points="{upper}" fill="none" stroke="{col}" stroke-opacity="0.85" stroke-width="1.6"/>
     <polyline points="{lower}" fill="none" stroke="{col}" stroke-opacity="0.85" stroke-width="1.6"/>"#
     );
 }
@@ -666,7 +718,8 @@ fn write_band(svg: &mut String, map: &Mapper, b: &BandSpec<'_>) {
 /// Emits a right-continuous ECDF staircase path spanning `[px, px + pw]` from `y = 0` to `y = 1`.
 fn write_steps(svg: &mut String, map: &Mapper, color: &str, points: &[(f64, f64)]) {
     // Staircase: flat at 0 from the left edge, a riser at each sample, flat at 1 to the right edge.
-    let mut d = format!("M{:.2},{:.2}", map.px, map.y(0.0));
+    let mut d = String::with_capacity(points.len() * 32 + 48);
+    let _ = write!(d, "M{:.2},{:.2}", map.px, map.y(0.0));
     let mut prev_y = 0.0_f64;
     for &(x, y) in points {
         let _ = write!(
@@ -680,11 +733,12 @@ fn write_steps(svg: &mut String, map: &Mapper, color: &str, points: &[(f64, f64)
         prev_y = y;
     }
     let _ = write!(d, " L{:.2},{:.2}", map.px + map.pw, map.y(prev_y));
-    let _ = writeln!(
-        svg,
-        r#"    <path d="{d}" fill="none" stroke="{col}" stroke-width="3.0" stroke-linejoin="miter"/>"#,
-        col = escape_xml(color),
-    );
+    svg.push_str(r#"    <path d=""#);
+    svg.push_str(&d);
+    svg.push_str(r#"" fill="none" stroke=""#);
+    push_escaped_xml(svg, color);
+    svg.push_str(r#"" stroke-width="3.0" stroke-linejoin="miter"/>"#);
+    svg.push('\n');
 }
 
 /// Draws marks in painter's order: shaded bands, curves/steps/vlines, plot frame, then cross markers.
@@ -699,7 +753,8 @@ fn write_marks(svg: &mut String, layout: &ChartLayout, marks: &[Mark<'_>]) {
     for m in marks {
         match *m {
             Mark::Line { spec, dashed, fill } => {
-                let pts = map.polyline(spec.points.iter().copied());
+                let mut pts = String::with_capacity(spec.points.len() * 16);
+                map.push_polyline(&mut pts, spec.points.iter().copied());
                 let col = escape_xml(spec.color);
                 if fill && spec.points.len() >= 2 {
                     let x_first = map.x(spec.points[0].0);

@@ -5,6 +5,17 @@
 //! Centralizes the tiny set of widening, checked narrowing, and bounded floating-point
 //! conversions needed across Atome's index, FFI, and visualization boundaries so arbitrary
 //! silent `as` casts remain forbidden everywhere else via `clippy::as_conversions`.
+//!
+//! # Examples
+//!
+//! ```
+//! use atome_kernel::cast::{f64_to_u8_clamped, u32_to_usize, usize_to_u32};
+//!
+//! assert_eq!(u32_to_usize(7), 7_usize);
+//! assert_eq!(usize_to_u32(42), Ok(42_u32));
+//! assert_eq!(f64_to_u8_clamped(300.0), 255);
+//! assert_eq!(f64_to_u8_clamped(f64::NAN), 0);
+//! ```
 
 use crate::units::SolverErr;
 

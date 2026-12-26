@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 0 45 46 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 0 45 42 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
@@ -25,7 +25,7 @@ constant b : int
 
 constant n : int
 
-function high_digit_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 0 45 46] (a: int) (b: int) (n: int) : ()
+function high_digit_step [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/uq_sampler.rs" 45 0 45 42] (a: int) (b: int) (n: int) : ()
 
 goal vc_high_digit_step: ([%#suq_sampler] ge_log_Int a (b + 1) /\ gt_log_Int n 0)
   -> ([@stop_split] [@expl:high_digit_step ensures] [%#suq_sampler'0] ge_log_Int (a * n) (b * n + n))

@@ -2,7 +2,7 @@
 
 //! Operational critical search: Brent root finding of a control parameter.
 //!
-//! In the operational mode of M8c every replica trims its control bank until `k_eff = 1` before
+//! In operational critical search, every replica trims its control bank until `k_eff = 1` before
 //! the quantities of interest are evaluated. [`BrentSearch`] is Brent's method (inverse quadratic
 //! interpolation, secant and bisection steps, Brent 1973) written as a state machine: it proposes
 //! the next point, the caller solves it and reports the value. A batch of replicas therefore
@@ -249,6 +249,15 @@ impl BrentSearch {
 ///
 /// # Errors
 /// Returns the errors of [`BrentSearch`] and of `value`.
+///
+/// # Examples
+/// ```
+/// use atome_uq::critical_search;
+///
+/// let root = critical_search(|x| Ok(x * x - 2.0), 1.0, 2.0, 0.0, 1.0e-12, 1.0e-12, 60)?;
+/// assert!((root.position - std::f64::consts::SQRT_2).abs() < 1.0e-11);
+/// # Ok::<(), atome_uq::UqError>(())
+/// ```
 pub fn critical_search<F>(
     mut value: F,
     lo: f64,

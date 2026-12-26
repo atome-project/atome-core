@@ -1,9 +1,9 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 124 0 124 48 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 131 0 131 48 *)
 
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span slib = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 121 11 121 27
-let%span slib'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 122 11 122 27
-let%span slib'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 123 10 123 30
+let%span slib = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 128 11 128 27
+let%span slib'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 129 11 129 27
+let%span slib'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 130 10 130 30
 
 use real.Real
 
@@ -19,7 +19,7 @@ constant x : Real.real
 
 constant y : Real.real
 
-function smoke_positive_real_sum [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 124 0 124 48] (x: Real.real) (y: Real.real) : ()
+function smoke_positive_real_sum [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/lib.rs" 131 0 131 48] (x: Real.real) (y: Real.real) : ()
 
 goal vc_smoke_positive_real_sum: ([%#slib] gt_log_Real x Real.zero)
   -> ([%#slib'0] gt_log_Real y Real.zero)

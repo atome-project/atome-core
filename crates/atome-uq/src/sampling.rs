@@ -1,22 +1,22 @@
 // SPDX-License-Identifier: MIT
 
-//! Seeded, replayable ensemble draws (`C19`).
+//! Seeded, replayable ensemble draws (`atome_kernel::uq_sampler`).
 //!
 //! Every random number is a pure function of `(seed, replica, parameter, draw)`:
 //! `atome_kernel::uq_sampler` mixes the seed with a proved-injective counter through `SplitMix64`.
-//! A replica's multipliers can therefore be recomputed alone, which the Phase 1 oracle and the
-//! batched parity gate need.
+//! A replica's multipliers can therefore be recomputed alone, which reference oracles and
+//! batched parity gates require.
 //!
 //! Two schemes:
 //! - [`Scheme::Random`]: independent uniforms. The Wilks 95/95 bounds of [`crate::stats`] assume
 //!   independent identically distributed runs, so this is the scheme for tolerance limits.
 //! - [`Scheme::LatinHypercube`]: one replica per stratum of each parameter (Fisher–Yates
-//!   permutations checked by `C15`'s proved `invert_permutation`). It lowers the variance of means
-//!   and rank sensitivities; its order statistics are not covered by Wilks' theorem.
+//!   permutations verified by `atome_kernel::perm::invert_permutation`). It lowers the variance
+//!   of means and rank sensitivities; its order statistics are not covered by Wilks' theorem.
 //!
 //! Each uniform becomes a standard normal `z = Φ⁻¹(u)` (Acklam), optionally correlated through a
 //! [`CovarianceFactor`] (`z → L z`), and then a multiplier `1 + σ z` clamped into `[lo, hi]` with
-//! `0 < lo`, so every perturbed quantity stays positive (`C19`'s Kani bound).
+//! `0 < lo`, so every perturbed quantity stays strictly positive (Kani-checked in `atome-kernel`).
 
 use atome_kernel::cast::{u64_to_usize, usize_to_u32, usize_to_u64};
 use atome_kernel::perm::invert_permutation;
@@ -216,19 +216,24 @@ impl Design {
         .ok_or_else(|| UqError::InvalidInput("draw counter out of range".to_owned()))
     }
 
-    /// Strata permutation of parameter `p` (Fisher–Yates on its own draws), checked to be a
-    /// bijection of `0..n` by `C15`'s `invert_permutation`.
-    fn lhs_permutation(&self, p: usize) -> Result<Vec<usize>, UqError> {
-        let mut perm: Vec<usize> = (0..self.n_replicas).collect();
+    /// Fills `perm` with the strata permutation of parameter `p` (Fisher–Yates on its own draws),
+    /// verified to be a bijection of `0..n` by `atome_kernel::perm::invert_permutation`.
+    fn fill_lhs_permutation(
+        &self,
+        p: usize,
+        perm: &mut Vec<usize>,
+    ) -> Result<(), UqError> {
+        perm.clear();
+        perm.extend(0..self.n_replicas);
         for i in (1..self.n_replicas).rev() {
             let c = self.counter(i, p, 1)?;
             let j = u64_to_usize(lhs_swap_index(draw_word(self.seed, c), to_u64(i)?))
                 .map_err(|e| UqError::InvalidInput(format!("{e:?}")))?;
             perm.swap(i, j);
         }
-        invert_permutation(&perm)
+        invert_permutation(perm)
             .map_err(|e| UqError::InvalidInput(format!("LHS permutation: {e:?}")))?;
-        Ok(perm)
+        Ok(())
     }
 
     /// The uniforms of every replica, `[replica][parameter]`, each strictly inside `(0, 1)`.
@@ -240,6 +245,11 @@ impl Design {
         let n_u32 = usize_to_u32(self.n_replicas)
             .map_err(|_| UqError::InvalidInput("too many replicas".to_owned()))?;
         let mut out = vec![Vec::with_capacity(self.params.len()); self.n_replicas];
+        let mut perm = if matches!(self.scheme, Scheme::LatinHypercube) {
+            Vec::with_capacity(self.n_replicas)
+        } else {
+            Vec::new()
+        };
         for p in 0..self.params.len() {
             match self.scheme {
                 Scheme::Random => {
@@ -249,7 +259,7 @@ impl Design {
                     }
                 }
                 Scheme::LatinHypercube => {
-                    let perm = self.lhs_permutation(p)?;
+                    self.fill_lhs_permutation(p, &mut perm)?;
                     for (r, row) in out.iter_mut().enumerate() {
                         let c = self.counter(r, p, 0)?;
                         let stratum = usize_to_u32(perm[r])
@@ -267,17 +277,23 @@ impl Design {
     /// # Errors
     /// Returns [`UqError::InvalidInput`] for an invalid design.
     pub fn normals(&self) -> Result<Vec<Vec<f64>>, UqError> {
-        Ok(self
-            .uniforms()?
-            .into_iter()
-            .map(|row| {
-                let z: Vec<f64> = row.into_iter().map(inverse_normal_cdf).collect();
-                match &self.correlation {
-                    Some(f) => f.correlate(&z),
-                    None => z,
+        let mut out = self.uniforms()?;
+        if let Some(f) = &self.correlation {
+            let mut z_scratch = vec![0.0_f64; self.params.len()];
+            for row in &mut out {
+                for (dst, &u) in z_scratch.iter_mut().zip(row.iter()) {
+                    *dst = inverse_normal_cdf(u);
                 }
-            })
-            .collect())
+                f.correlate_into(&z_scratch, row);
+            }
+        } else {
+            for row in &mut out {
+                for slot in row.iter_mut() {
+                    *slot = inverse_normal_cdf(*slot);
+                }
+            }
+        }
+        Ok(out)
     }
 
     /// Relative standard deviation of parameter `p` (the factor's when correlated).
@@ -313,6 +329,14 @@ impl Design {
 
 /// Acklam's rational approximation of the standard normal quantile (relative error below
 /// `1.2e-9` on `(0, 1)`). Returns `f64::NAN` if `p` is not strictly inside `(0, 1)`.
+///
+/// # Examples
+/// ```
+/// use atome_uq::inverse_normal_cdf;
+///
+/// assert!(inverse_normal_cdf(0.5).abs() < 1.0e-15);
+/// assert!((inverse_normal_cdf(0.975) - 1.959_963_984_540_054).abs() < 1.0e-8);
+/// ```
 #[must_use]
 pub fn inverse_normal_cdf(p: f64) -> f64 {
     const A: [f64; 6] = [

@@ -6,6 +6,7 @@
 [workspace]
 resolver = "2"
 members = [
+  "simd_arch",
   "simd_lane",
 ]
 
@@ -24,7 +25,7 @@ default-members = ["atome-simd-lane"]
 
 [workspace.lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)', 'cfg(kani)'] }
-unsafe_code = "forbid"
+unsafe_code = "deny"
 missing_docs = "warn"
 trivial_casts = "warn"
 trivial_numeric_casts = "warn"

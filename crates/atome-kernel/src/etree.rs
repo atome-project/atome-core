@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified elimination-forest invariants for supernodal / multifrontal factorizations
-//! (Milestone 7 preparation, C22).
+//! Creusot-verified elimination-forest invariants for supernodal / multifrontal factorizations (`C22`).
 //!
 //! Scope: `C22` proves that [`validate_postorder_forest`] is equivalent to
 //! `is_postorder_forest` (every supernode's parent is a later supernode, or the root sentinel

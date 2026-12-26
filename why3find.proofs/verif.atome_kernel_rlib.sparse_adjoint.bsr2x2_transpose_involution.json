@@ -1,0 +1,12 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_bsr2x2_transpose_block_T": { "prover": "alt-ergo", "time": 0.011 },
+      "vc_bsr2x2_transpose_involution_T": {
+        "prover": "alt-ergo",
+        "time": 0.015
+      }
+    }
+  }
+}

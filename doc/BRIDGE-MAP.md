@@ -1,12 +1,12 @@
 # Machine-Checked Layer 1 ↔ Layer 2 Bridge Map (`atome-core`)
 
-Maps **all `50/50` audited Layer 1 Rocq headline theorems** (verified against `scripts/check_rocq_assumptions.sh`, `rocq/theories/*.v`, and local artifacts by `scripts/check_bridge_map.sh`) to the `atome-kernel` modules and isolated `layer2_rust/simd_lane/` harnesses inside `atome-core`.
+Maps **all `60/60` audited Layer 1 Rocq headline theorems** (verified against `scripts/check_rocq_assumptions.sh`, `rocq/theories/*.v`, and local artifacts by `scripts/check_bridge_map.sh`) to the `atome-kernel` modules and isolated `layer2_rust/simd_lane/` harnesses inside `atome-core`.
 
-> **Semantic seam status:** Semi-automated (`doc/BRIDGE-MAP.md` `50/50` bijection check in CI + bounded `Kani` harnesses + `#[trusted]` count lock). Automated `Real`-to-`f64` refinement from Rocq to Rust is out of scope. Layer 3 CUDA `ExprDag` equivalence lives in `atome-nuclear`.
+> **Semantic seam status:** Semi-automated (`doc/BRIDGE-MAP.md` `60/60` bijection check in CI + bounded `Kani` harnesses + `#[trusted]` count lock). Automated `Real`-to-`f64` refinement from Rocq to Rust is out of scope. Layer 3 CUDA `ExprDag` equivalence lives in `atome-nuclear`.
 
 ---
 
-## 1. Complete 50-Theorem Layer 1 → `atome-kernel` Map
+## 1. Complete 60-Theorem Layer 1 → `atome-kernel` Map
 
 | Layer 1 Rocq Theorem | Module | Rust Target (`atome-core`) | Key Hypothesis / Caveat |
 | :--- | :--- | :--- | :--- |
@@ -60,6 +60,16 @@ Maps **all `50/50` audited Layer 1 Rocq headline theorems** (verified against `s
 | `perm_pair_injective` | `rocq/theories/L1_7_PrefixPerm.v` | `crates/atome-kernel/src/perm.rs` | Forward map injectivity over `0..n` |
 | `perm_pair_bijection_count` | `rocq/theories/L1_7_PrefixPerm.v` | `crates/atome-kernel/src/perm.rs` | Exact multiplicity `1` for `k < length perm` |
 | `perm_pair_out_of_range_count` | `rocq/theories/L1_7_PrefixPerm.v` | `crates/atome-kernel/src/perm.rs` | Exact multiplicity `0` for `k >= length perm` |
+| `xyz_index_lt_count` | `rocq/theories/L1_8_XyzIndexing.v` | `crates/atome-kernel/src/xyz.rs` | Constructive bound `xyz_index < nx * ny * nz` (`C48`) |
+| `xyz_coords_index_roundtrip` | `rocq/theories/L1_8_XyzIndexing.v` | `crates/atome-kernel/src/xyz.rs` | Left inverse `xyz_coords(xyz_index(i,j,k)) = (i,j,k)` |
+| `xyz_index_coords_roundtrip` | `rocq/theories/L1_8_XyzIndexing.v` | `crates/atome-kernel/src/xyz.rs` | Right inverse `xyz_index(xyz_coords(idx)) = idx` |
+| `xyz_index_injective` | `rocq/theories/L1_8_XyzIndexing.v` | `crates/atome-kernel/src/xyz.rs` | Distinct valid `(i, j, k)` yield distinct linear indices |
+| `xyz_face_count_exact` | `rocq/theories/L1_8_XyzIndexing.v` | `crates/atome-kernel/src/xyz.rs` | Exact `3*nx*ny*nz + ny*nz + nx*nz + nx*ny` for `nx,ny,nz >= 1` |
+| `deform_volume_scaling_pos` | `rocq/theories/L1_9_ContinuumAdjoint.v` | `crates/atome-kernel/src/continuum.rs` | Positive Jacobian determinant preserves positive element volume (`C57`) |
+| `deform_idempotent_from_ref` | `rocq/theories/L1_9_ContinuumAdjoint.v` | `crates/atome-kernel/src/continuum.rs` | Displacement applied from immutable reference config is idempotent (`C57`) |
+| `contact_penalty_signorini_nonneg_compl` | `rocq/theories/L1_9_ContinuumAdjoint.v` | `crates/atome-kernel/src/continuum.rs` | Signorini penalty pressure satisfies non-negativity & complementarity (`C57`) |
+| `sparse_adjoint_dot_duality` | `rocq/theories/L1_9_ContinuumAdjoint.v` | `crates/atome-kernel/src/sparse_adjoint.rs` | Exact discrete adjoint identity `<A x, y> = <x, A^T y>` (`C58`) |
+| `sparse_vjp_directional_deriv` | `rocq/theories/L1_9_ContinuumAdjoint.v` | `crates/atome-kernel/src/sparse_adjoint.rs` | Exact sparse VJP directional derivative linearity (`C58`) |
 
 ---
 
@@ -68,4 +78,4 @@ Maps **all `50/50` audited Layer 1 Rocq headline theorems** (verified against `s
 | Layer Obligation | File | Proof / Test Mechanism |
 | :--- | :--- | :--- |
 | **SIMD Lane Congruence** | `layer2_rust/simd_lane/src/lib.rs` | Creusot (`34` proofs; `10` `#[trusted]` FP leaf methods locked by `scripts/check_trusted_count.sh`) + `check_simd4_matches_scalar_axpy_f64` |
-| **In-Kernel Contracts** | `crates/atome-kernel/src/` | Creusot (`229` proofs, `0` `#[trusted]`) + `11` Kani harnesses + `unsafe_code = "forbid"` |
+| **In-Kernel Contracts** | `crates/atome-kernel/src/` | Creusot (`250` proofs, `0` `#[trusted]`) + `18` Kani harnesses + `unsafe_code = "forbid"` |

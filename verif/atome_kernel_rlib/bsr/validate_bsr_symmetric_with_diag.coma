@@ -18,7 +18,7 @@ let%span sbsr'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates
 let%span sbsr'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 45 8 45 8
 let%span sbsr'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 58 8 58 8
 let%span sbsr'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/bsr.rs" 25 8 25 8
-let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 19 8 23 84
+let%span scsr = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 187 8 191 84
 
 use creusot.int.UInt64
 use creusot.slice.Slice64
@@ -29,7 +29,7 @@ use int.Int
 
 constant const_MAX: UInt32.t = (4294967295: UInt32.t)
 
-predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 17 0 17 87] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
+predicate csr_valid [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/csr.rs" 185 0 185 87] (n_rows: int) (n_cols: int) (indptr: Seq.seq UInt32.t) (indices: Seq.seq UInt32.t) =
   [%#scsr] Seq.length indptr = n_rows + 1
   /\ UInt32.t'int (Seq.get indptr 0) = 0
   /\ UInt32.t'int (Seq.get indptr n_rows) = Seq.length indices

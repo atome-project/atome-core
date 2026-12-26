@@ -1,0 +1,219 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 197 35 197 40 *)
+
+(* <tdma::TdmaCoreErr as std::fmt::Debug> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span stdma = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 197 35 197 40
+let%span stdma'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 222 8 222 18
+let%span stdma'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 217 8 217 18
+let%span stdma'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 212 8 212 18
+let%span stdma'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 207 8 207 18
+
+use creusot.int.UInt64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_TdmaCoreErr =
+  | OutputLenMismatch
+  | WorkspaceTooSmall
+  | NonFiniteInput UInt64.t
+  | BadPivot UInt64.t
+  | ForwardOverflow UInt64.t
+  | BackSubOverflow UInt64.t
+
+let elim_BackSubOverflow (_x: t_TdmaCoreErr) (return (row: UInt64.t)) = any
+  [ _k (row: UInt64.t) -> {BackSubOverflow row = _x} (! return {row})
+  | _chk -> (! {[@expl:elim BackSubOverflow] match _x with
+      | BackSubOverflow _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+type dyn_Debug
+
+function dyn_Debug_of_ref_usize (x: UInt64.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field1_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field1_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+let elim_ForwardOverflow (_x: t_TdmaCoreErr) (return (row: UInt64.t)) = any
+  [ _k (row: UInt64.t) -> {ForwardOverflow row = _x} (! return {row})
+  | _chk -> (! {[@expl:elim ForwardOverflow] match _x with
+      | ForwardOverflow _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_BadPivot (_x: t_TdmaCoreErr) (return (row: UInt64.t)) = any
+  [ _k (row: UInt64.t) -> {BadPivot row = _x} (! return {row})
+  | _chk -> (! {[@expl:elim BadPivot] match _x with
+      | BadPivot _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_NonFiniteInput (_x: t_TdmaCoreErr) (return (row: UInt64.t)) = any
+  [ _k (row: UInt64.t) -> {NonFiniteInput row = _x} (! return {row})
+  | _chk -> (! {[@expl:elim NonFiniteInput] match _x with
+      | NonFiniteInput _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let write_str (self: MutBorrow.t t_Formatter) (data: string) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:write_str 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_TdmaCoreErr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 197 35 197 40]
+  (self: t_TdmaCoreErr) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt 'f' type invariant] [%#stdma] inv_refmut_Formatter f}
+  (! bb0
+  [ bb0 = any
+    [ br0 -> {self = OutputLenMismatch} (! bb12)
+    | br1 -> {self = WorkspaceTooSmall} (! bb11)
+    | br2 (x0: UInt64.t) -> {self = NonFiniteInput x0} (! bb10)
+    | br3 (x0: UInt64.t) -> {self = BadPivot x0} (! bb9)
+    | br4 (x0: UInt64.t) -> {self = ForwardOverflow x0} (! bb8)
+    | br5 (x0: UInt64.t) -> {self = BackSubOverflow x0} (! bb7) ]
+  | bb7 = s0
+    [ s0 = elim_BackSubOverflow {self} (fun (rrow: UInt64.t) -> [ &__self_0'2 <- rrow ] s1)
+    | s1 = [ &_40 <- [%#stdma] "BackSubOverflow" ] s2
+    | s2 = [ &_42 <- [%#stdma'0] "row" ] s3
+    | s3 = [ &_45 <- __self_0'2 ] s4
+    | s4 = [ &_43 <- dyn_Debug_of_ref_usize _45 ] s5
+    | s5 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_38 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s6)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s6 = debug_struct_field1_finish [%#stdma] {_38} {_40} {_42} {_43}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s7)
+    | s7 = s8 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s8 = -{resolve_refmut_Formatter f}- s9
+    | s9 = return {_ret} ]
+  | bb8 = s0
+    [ s0 = elim_ForwardOverflow {self} (fun (rrow: UInt64.t) -> [ &__self_0'1 <- rrow ] s1)
+    | s1 = [ &_31 <- [%#stdma] "ForwardOverflow" ] s2
+    | s2 = [ &_33 <- [%#stdma'1] "row" ] s3
+    | s3 = [ &_36 <- __self_0'1 ] s4
+    | s4 = [ &_34 <- dyn_Debug_of_ref_usize _36 ] s5
+    | s5 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_29 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s6)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s6 = debug_struct_field1_finish [%#stdma] {_29} {_31} {_33} {_34}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s7)
+    | s7 = s8 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s8 = -{resolve_refmut_Formatter f}- s9
+    | s9 = return {_ret} ]
+  | bb9 = s0
+    [ s0 = elim_BadPivot {self} (fun (rrow: UInt64.t) -> [ &__self_0'0 <- rrow ] s1)
+    | s1 = [ &_22 <- [%#stdma] "BadPivot" ] s2
+    | s2 = [ &_24 <- [%#stdma'2] "row" ] s3
+    | s3 = [ &_27 <- __self_0'0 ] s4
+    | s4 = [ &_25 <- dyn_Debug_of_ref_usize _27 ] s5
+    | s5 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_20 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s6)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s6 = debug_struct_field1_finish [%#stdma] {_20} {_22} {_24} {_25}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s7)
+    | s7 = s8 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s8 = -{resolve_refmut_Formatter f}- s9
+    | s9 = return {_ret} ]
+  | bb10 = s0
+    [ s0 = elim_NonFiniteInput {self} (fun (rrow: UInt64.t) -> [ &__self_0 <- rrow ] s1)
+    | s1 = [ &_13 <- [%#stdma] "NonFiniteInput" ] s2
+    | s2 = [ &_15 <- [%#stdma'3] "row" ] s3
+    | s3 = [ &_18 <- __self_0 ] s4
+    | s4 = [ &_16 <- dyn_Debug_of_ref_usize _18 ] s5
+    | s5 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_11 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s6)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s6 = debug_struct_field1_finish [%#stdma] {_11} {_13} {_15} {_16}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s7)
+    | s7 = s8 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s8 = -{resolve_refmut_Formatter f}- s9
+    | s9 = return {_ret} ]
+  | bb11 = s0
+    [ s0 = [ &_9 <- [%#stdma] "WorkspaceTooSmall" ] s1
+    | s1 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_7 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s2)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s2 = write_str [%#stdma] {_7} {_9} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s3)
+    | s3 = s4 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s4 = -{resolve_refmut_Formatter f}- s5
+    | s5 = return {_ret} ]
+  | bb12 = s0
+    [ s0 = [ &_6 <- [%#stdma] "OutputLenMismatch" ] s1
+    | s1 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_4 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s2)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s2 = write_str [%#stdma] {_4} {_6} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s3)
+    | s3 = s4 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s4 = -{resolve_refmut_Formatter f}- s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_TdmaCoreErr = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _4: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _6: string = Any.any_l ()
+  | & _7: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _9: string = Any.any_l ()
+  | & __self_0: UInt64.t = Any.any_l ()
+  | & _11: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _13: string = Any.any_l ()
+  | & _15: string = Any.any_l ()
+  | & _16: dyn_Debug = Any.any_l ()
+  | & _18: UInt64.t = Any.any_l ()
+  | & __self_0'0: UInt64.t = Any.any_l ()
+  | & _20: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _22: string = Any.any_l ()
+  | & _24: string = Any.any_l ()
+  | & _25: dyn_Debug = Any.any_l ()
+  | & _27: UInt64.t = Any.any_l ()
+  | & __self_0'1: UInt64.t = Any.any_l ()
+  | & _29: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _31: string = Any.any_l ()
+  | & _33: string = Any.any_l ()
+  | & _34: dyn_Debug = Any.any_l ()
+  | & _36: UInt64.t = Any.any_l ()
+  | & __self_0'2: UInt64.t = Any.any_l ()
+  | & _38: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _40: string = Any.any_l ()
+  | & _42: string = Any.any_l ()
+  | & _43: dyn_Debug = Any.any_l ()
+  | & _45: UInt64.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

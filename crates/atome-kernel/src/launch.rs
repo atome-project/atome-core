@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified CUDA launch contracts (`C30`, Milestone 8b): the checks the host runs before
+//! Creusot-verified CUDA launch contracts (`C30`): the checks the host runs before
 //! every kernel launch of `atome-cuda` (`launch::CheckedLaunch`), so a launch whose arguments do not
 //! cover the kernel's indexing is refused instead of reading or writing out of bounds.
 //!

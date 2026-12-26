@@ -14,9 +14,15 @@ BEGIN {
     files = 0
 }
 FNR == 1 {
-    if (files > 0 && in_unsafe) {
-        printf "%s: unclosed UNSAFE banner at EOF\n", prev_file
-        issues++
+    if (files > 0) {
+        if (in_unsafe) {
+            printf "%s: unclosed UNSAFE banner at EOF\n", prev_file
+            issues++
+        }
+        if (file_sections == 0) {
+            printf "%s: missing section banner\n", prev_file
+            issues++
+        }
     }
     prev_file = FILENAME
     files++
@@ -25,6 +31,8 @@ FNR == 1 {
     unsafe_has_safety = 0
     expect_safety = 0
     in_block_comment = 0
+    file_sections = 0
+    delete seen_sections
 
     expected_spdx = is_toml ? "# SPDX-License-Identifier: MIT" : "// SPDX-License-Identifier: MIT"
     line1 = $0
@@ -46,6 +54,20 @@ FNR == 1 {
                 printf "%s:%d: TOML banner length %d != 90\n", FILENAME, FNR, length(line)
                 issues++
             }
+            if (line ~ /^# - .* - #$/) {
+                file_sections++
+                name = line
+                sub(/^# - /, "", name)
+                sub(/ +- #$/, "", name)
+                if (name !~ /^[a-z][a-z0-9 ]* section$/) {
+                    printf "%s:%d: non-canonical TOML section banner `%s`\n", FILENAME, FNR, name
+                    issues++
+                }
+                if (seen_sections[name]++) {
+                    printf "%s:%d: duplicate TOML section banner `%s`\n", FILENAME, FNR, name
+                    issues++
+                }
+            }
         }
         next
     }
@@ -56,6 +78,20 @@ FNR == 1 {
         if (length(line) != 90) {
             printf "%s:%d: banner length %d != 90\n", FILENAME, FNR, length(line)
             issues++
+        }
+        if (line ~ /^\/\/ - .* - \/\/$/) {
+            file_sections++
+            name = line
+            sub(/^\/\/ - /, "", name)
+            sub(/ +- \/\/$/, "", name)
+            if (name !~ /^[a-z][a-z0-9 ]* section$/) {
+                printf "%s:%d: non-canonical section banner `%s`\n", FILENAME, FNR, name
+                issues++
+            }
+            if (seen_sections[name]++) {
+                printf "%s:%d: duplicate section banner `%s`\n", FILENAME, FNR, name
+                issues++
+            }
         }
         next
     }
@@ -135,9 +171,15 @@ FNR == 1 {
     }
 }
 END {
-    if (files > 0 && in_unsafe) {
-        printf "%s: unclosed UNSAFE banner at EOF\n", prev_file
-        issues++
+    if (files > 0) {
+        if (in_unsafe) {
+            printf "%s: unclosed UNSAFE banner at EOF\n", prev_file
+            issues++
+        }
+        if (file_sections == 0) {
+            printf "%s: missing section banner\n", prev_file
+            issues++
+        }
     }
     printf "AUDITED %d files, %d banners (%d UNSAFE), %d issues\n", files, banners, unsafe_banners, issues
     exit (issues > 0 ? 1 : 0)
@@ -157,7 +199,7 @@ while IFS= read -r f; do
 done < <(find "$RUST_ROOT/crates" -name target -prune -o -maxdepth 2 -name 'Cargo.toml' -print | sort)
 while IFS= read -r f; do
     file_list+=("$f")
-done < <(find "$RUST_ROOT/crates" -name target -prune -o \( -path '*/src/*.rs' -o -path '*/tests/*.rs' -o -name 'build.rs' \) -print | sort)
+done < <(find "$RUST_ROOT/crates" -name target -prune -o \( -path '*/src/*.rs' -o -path '*/tests/*.rs' -o -path '*/benches/*.rs' -o -name 'build.rs' \) -print | sort)
 if [[ -d "$RUST_ROOT/layer2_rust" ]]; then
     file_list+=("$RUST_ROOT/layer2_rust/Cargo.toml")
     while IFS= read -r f; do

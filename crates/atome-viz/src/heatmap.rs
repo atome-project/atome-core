@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: MIT
 
 //! Pure-Rust publication-grade vector SVG heatmaps for cylindrical `RZ` and unstructured/hexagonal
-//! polygonal 2D reactor cores (`ATOME-REPORT-01` visual verification layer).
+//! polygonal 2D meshes.
 //!
 //! Includes perceptually uniform sRGB lookup tables, adaptive `RZ` output (per-cell vector rects,
 //! run-length-merged rows, or nearest-sampled base64 PNG), fixed- and mixed-arity polygon maps
-//! with a 2× supersampled triangle rasterizer, a deterministic collinear sweep for T-junction-free
-//! inter-region borders, and discrete categorical swatch maps.
+//! with a 2× supersampled triangle rasterizer (downsampled in place to avoid a second RGBA buffer),
+//! flat sorted edge/collinear sweep-line extraction (avoiding `BTreeMap` node overhead) for
+//! T-junction-free inter-region borders, zero-allocation `#rrggbb` color formatting, and discrete
+//! categorical swatch maps.
 
-use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::fs;
 use std::path::Path;
@@ -160,6 +161,7 @@ const CATEGORICAL_PALETTE: [[u8; 3]; 8] = [
 ];
 
 /// Piecewise-linear sRGB interpolation across `stops` for normalized `t` clamped to `[0.0, 1.0]`.
+#[inline]
 fn lerp_lut(stops: &[[u8; 3]], t: f64) -> [u8; 3] {
     let tc = t.clamp(0.0, 1.0);
     let max_idx = stops.len() - 1;
@@ -182,6 +184,7 @@ fn lerp_lut(stops: &[[u8; 3]], t: f64) -> [u8; 3] {
 }
 
 /// Maps `value` on `[lo, hi]` to sRGB via `cmap` (`f64::NAN` maps to `NO_DATA_RGB`).
+#[inline]
 fn sample_rgb(cmap: ColorMap, value: f64, lo: f64, hi: f64) -> [u8; 3] {
     // NaN marks a cell without a value (e.g. a non-fuel assembly in a power map).
     if value.is_nan() {
@@ -206,9 +209,18 @@ fn sample_rgb(cmap: ColorMap, value: f64, lo: f64, hi: f64) -> [u8; 3] {
     }
 }
 
+/// Writes an `[r, g, b]` triplet as lowercase `#rrggbb` directly into `out` (zero allocation).
+#[inline]
+fn push_hex_color(out: &mut String, rgb: [u8; 3]) {
+    let _ = write!(out, "#{:02x}{:02x}{:02x}", rgb[0], rgb[1], rgb[2]);
+}
+
 /// Formats an `[r, g, b]` triplet as a lowercase `#rrggbb` SVG hex color string.
+#[cfg(test)]
 fn hex_color(rgb: [u8; 3]) -> String {
-    format!("#{:02x}{:02x}{:02x}", rgb[0], rgb[1], rgb[2])
+    let mut out = String::with_capacity(7);
+    push_hex_color(&mut out, rgb);
+    out
 }
 
 /// Color range of the finite values; NaN cells (no data) are skipped, infinities rejected.
@@ -372,12 +384,10 @@ fn write_svg_header_and_title(
     for i in 0..=stops {
         let frac = cast::usize_to_f64(i) / cast::usize_to_f64(stops);
         let v = layout.v_lo + frac * (layout.v_hi - layout.v_lo);
-        let col = hex_color(sample_rgb(spec.colormap, v, layout.v_lo, layout.v_hi));
         let pct = 100.0 * frac;
-        let _ = writeln!(
-            svg,
-            r#"      <stop offset="{pct:.2}%" stop-color="{col}"/>"#
-        );
+        let _ = write!(svg, r#"      <stop offset="{pct:.2}%" stop-color=""#);
+        push_hex_color(svg, sample_rgb(spec.colormap, v, layout.v_lo, layout.v_hi));
+        svg.push_str("\"/>\n");
     }
     let w_f = cast::usize_to_f64(w);
     let cx = 0.5 * w_f;
@@ -526,33 +536,39 @@ const B64_TABLE: &[u8; 64] =
 
 /// Encodes raw bytes as standard RFC 4648 base64 with `=` padding.
 fn encode_base64(bytes: &[u8]) -> String {
-    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
-    for chunk in bytes.chunks(3) {
-        let b0 = u32::from(chunk[0]);
-        let b1 = u32::from(*chunk.get(1).unwrap_or(&0));
-        let b2 = u32::from(*chunk.get(2).unwrap_or(&0));
-        let trip = (b0 << 16) | (b1 << 8) | b2;
-        out.push(char::from(
-            B64_TABLE[usize::try_from((trip >> 18) & 0x3f).unwrap_or(0)],
-        ));
-        out.push(char::from(
-            B64_TABLE[usize::try_from((trip >> 12) & 0x3f).unwrap_or(0)],
-        ));
-        out.push(if chunk.len() > 1 {
-            char::from(B64_TABLE[usize::try_from((trip >> 6) & 0x3f).unwrap_or(0)])
-        } else {
-            '='
-        });
-        out.push(if chunk.len() > 2 {
-            char::from(B64_TABLE[usize::try_from(trip & 0x3f).unwrap_or(0)])
-        } else {
-            '='
-        });
+    let mut out = Vec::with_capacity(bytes.len().div_ceil(3) * 4);
+    let (chunks, rem) = bytes.as_chunks::<3>();
+    for &[b0, b1, b2] in chunks {
+        out.extend_from_slice(&[
+            B64_TABLE[usize::from(b0 >> 2)],
+            B64_TABLE[usize::from(((b0 & 0x03) << 4) | (b1 >> 4))],
+            B64_TABLE[usize::from(((b1 & 0x0f) << 2) | (b2 >> 6))],
+            B64_TABLE[usize::from(b2 & 0x3f)],
+        ]);
     }
-    out
+    match rem {
+        [b0] => {
+            out.extend_from_slice(&[
+                B64_TABLE[usize::from(b0 >> 2)],
+                B64_TABLE[usize::from((b0 & 0x03) << 4)],
+                b'=',
+                b'=',
+            ]);
+        }
+        [b0, b1] => {
+            out.extend_from_slice(&[
+                B64_TABLE[usize::from(b0 >> 2)],
+                B64_TABLE[usize::from(((b0 & 0x03) << 4) | (b1 >> 4))],
+                B64_TABLE[usize::from((b1 & 0x0f) << 2)],
+                b'=',
+            ]);
+        }
+        _ => {}
+    }
+    String::from_utf8(out).unwrap_or_default()
 }
 
-/// Compresses an 8-bit pixel buffer as a lossless PNG (`Compression::Best`) and returns base64.
+/// Compresses an 8-bit pixel buffer as a lossless PNG (`Compression::Default`) and returns base64.
 fn encode_png_base64(
     width: usize,
     height: usize,
@@ -563,12 +579,12 @@ fn encode_png_base64(
         .map_err(|_| VizError::Render("PNG width overflow".to_owned()))?;
     let h_u32 = u32::try_from(height)
         .map_err(|_| VizError::Render("PNG height overflow".to_owned()))?;
-    let mut buf = Vec::new();
+    let mut buf = Vec::with_capacity(pixels.len() / 2 + 128);
     {
         let mut encoder = png::Encoder::new(&mut buf, w_u32, h_u32);
         encoder.set_color(color_type);
         encoder.set_depth(png::BitDepth::Eight);
-        encoder.set_compression(png::Compression::Best);
+        encoder.set_compression(png::Compression::Default);
         let mut writer = encoder
             .write_header()
             .map_err(|e| VizError::Render(format!("PNG header: {e}")))?;
@@ -645,34 +661,47 @@ fn write_rz_rle_rows(
     let nz = z_edges.len() - 1;
     let (r_lo, r_hi, z_lo, z_hi) = (layout.x_lo, layout.x_hi, layout.y_lo, layout.y_hi);
     let (v_lo, v_hi) = (layout.v_lo, layout.v_hi);
+    let r_scale = layout.pw / (r_hi - r_lo);
+    let z_scale = layout.ph / (z_hi - z_lo);
+    let x_coords: Vec<f64> = r_edges
+        .iter()
+        .map(|&r| layout.px + (r - r_lo) * r_scale)
+        .collect();
     for iz in 0..nz {
         let z0 = z_edges[iz];
         let z1 = z_edges[iz + 1];
-        let y_top = layout.py + layout.ph * (1.0 - (z1 - z_lo) / (z_hi - z_lo));
-        let y_bot = layout.py + layout.ph * (1.0 - (z0 - z_lo) / (z_hi - z_lo));
+        let y_top = layout.py + layout.ph - (z1 - z_lo) * z_scale;
+        let y_bot = layout.py + layout.ph - (z0 - z_lo) * z_scale;
         let y_overlap = if iz + 1 < nz { 0.4 } else { 0.0 };
         let y_draw = y_top - y_overlap;
         let rect_h = (y_bot - y_top).max(0.2) + y_overlap;
 
+        let row = &values[iz * nr..(iz + 1) * nr];
         let mut ir = 0_usize;
+        let mut fill = sample_rgb(colormap, row[0], v_lo, v_hi);
         while ir < nr {
-            let fill = sample_rgb(colormap, values[iz * nr + ir], v_lo, v_hi);
             let mut end = ir + 1;
-            while end < nr
-                && sample_rgb(colormap, values[iz * nr + end], v_lo, v_hi) == fill
-            {
+            let mut next_fill = fill;
+            while end < nr {
+                let c = sample_rgb(colormap, row[end], v_lo, v_hi);
+                if c != fill {
+                    next_fill = c;
+                    break;
+                }
                 end += 1;
             }
-            let x0 = layout.px + layout.pw * ((r_edges[ir] - r_lo) / (r_hi - r_lo));
-            let x1 = layout.px + layout.pw * ((r_edges[end] - r_lo) / (r_hi - r_lo));
+            let x0 = x_coords[ir];
+            let x1 = x_coords[end];
             let x_overlap = if end < nr { 0.4 } else { 0.0 };
             let rect_w = (x1 - x0).max(0.2) + x_overlap;
-            let fill_hex = hex_color(fill);
-            let _ = writeln!(
+            let _ = write!(
                 svg,
-                r#"      <rect x="{x0:.2}" y="{y_draw:.2}" width="{rect_w:.2}" height="{rect_h:.2}" fill="{fill_hex}"/>"#
+                r#"      <rect x="{x0:.2}" y="{y_draw:.2}" width="{rect_w:.2}" height="{rect_h:.2}" fill=""#
             );
+            push_hex_color(svg, fill);
+            svg.push_str("\"/>\n");
             ir = end;
+            fill = next_fill;
         }
     }
 }
@@ -815,16 +844,15 @@ pub fn write_rz_heatmap_svg_range(
                 let x0 = layout.px + layout.pw * ((r0 - r_lo) / (r_hi - r_lo));
                 let x1 = layout.px + layout.pw * ((r1 - r_lo) / (r_hi - r_lo));
                 let rect_w = (x1 - x0).max(0.2);
-                let fill = hex_color(sample_rgb(
-                    spec.colormap,
-                    values[iz * nr + ir],
-                    v_lo,
-                    v_hi,
-                ));
-                let _ = writeln!(
+                let _ = write!(
                     svg,
-                    r#"      <rect x="{x0:.2}" y="{y_top:.2}" width="{rect_w:.2}" height="{rect_h:.2}" fill="{fill}"/>"#
+                    r#"      <rect x="{x0:.2}" y="{y_top:.2}" width="{rect_w:.2}" height="{rect_h:.2}" fill=""#
                 );
+                push_hex_color(
+                    &mut svg,
+                    sample_rgb(spec.colormap, values[iz * nr + ir], v_lo, v_hi),
+                );
+                svg.push_str("\"/>\n");
             }
         }
     } else if use_png {
@@ -858,7 +886,7 @@ fn compute_polygon_bounds(
     points_2d: &[[f64; 2]],
     verts_per_cell: usize,
     cell_vertices: &[u32],
-    values: &[f64],
+    n_cells: usize,
     region_ids: Option<&[usize]>,
 ) -> Result<(f64, f64, f64, f64), VizError> {
     if points_2d.is_empty() || verts_per_cell < 3 {
@@ -867,7 +895,6 @@ fn compute_polygon_bounds(
                 .to_owned(),
         ));
     }
-    let n_cells = values.len();
     if cell_vertices.len() != n_cells * verts_per_cell {
         return Err(VizError::InvalidData(format!(
             "cell_vertices length ({}) != n_cells * verts_per_cell ({})",
@@ -925,48 +952,49 @@ fn write_polygon_region_interfaces(
     layout: &HeatmapLayout,
     scale: f64,
 ) {
-    enum EdgeOwners {
-        One(usize),
-        Two(usize, usize),
-        Many,
-    }
-    // Ordered map: interface lines are emitted in a deterministic `(u, v)` order, so repeated
-    // renders of the same core produce byte-identical SVGs.
-    let mut edge_owners: BTreeMap<(u32, u32), EdgeOwners> = BTreeMap::new();
-    for cell_i in 0..regs.len() {
-        let base = cell_i * verts_per_cell;
-        let verts = &cell_vertices[base..base + verts_per_cell];
+    let mut edges: Vec<(u64, usize)> =
+        Vec::with_capacity(regs.len().saturating_mul(verts_per_cell));
+    for (cell_i, verts) in cell_vertices
+        .chunks_exact(verts_per_cell)
+        .enumerate()
+        .take(regs.len())
+    {
         for e in 0..verts_per_cell {
             let u = verts[e];
             let v = verts[(e + 1) % verts_per_cell];
-            edge_owners
-                .entry((u.min(v), u.max(v)))
-                .and_modify(|o| {
-                    *o = match *o {
-                        EdgeOwners::One(a) => EdgeOwners::Two(a, cell_i),
-                        EdgeOwners::Two(_, _) | EdgeOwners::Many => EdgeOwners::Many,
-                    };
-                })
-                .or_insert(EdgeOwners::One(cell_i));
+            let key = (u64::from(u.min(v)) << 32) | u64::from(u.max(v));
+            edges.push((key, cell_i));
         }
     }
+    // Sort by packed canonical `(u << 32) | v` for deterministic emission with 1-word compares.
+    edges.sort_unstable_by_key(|&(key, _)| key);
     let map_x = |x: f64| -> f64 { layout.px + (x - layout.x_lo) * scale };
     let map_y = |y: f64| -> f64 { layout.py + layout.ph - (y - layout.y_lo) * scale };
-    for ((u, v), owners) in edge_owners {
-        if let EdgeOwners::Two(a, b) = owners
-            && regs[a] != regs[b]
-        {
-            let p0 = points_2d[cast::u32_to_usize(u)];
-            let p1 = points_2d[cast::u32_to_usize(v)];
-            let _ = writeln!(
-                svg,
-                r##"    <line x1="{:.2}" y1="{:.2}" x2="{:.2}" y2="{:.2}" stroke="#0f172a" stroke-opacity="0.82" stroke-width="1.5" stroke-linecap="round"/>"##,
-                map_x(p0[0]),
-                map_y(p0[1]),
-                map_x(p1[0]),
-                map_y(p1[1])
-            );
+    let mut i = 0_usize;
+    while i < edges.len() {
+        let (key, a) = edges[i];
+        let mut j = i + 1;
+        while j < edges.len() && edges[j].0 == key {
+            j += 1;
         }
+        if j - i == 2 {
+            let b = edges[i + 1].1;
+            if regs[a] != regs[b] {
+                let u = u32::try_from(key >> 32).unwrap_or(0);
+                let v = u32::try_from(key & 0xffff_ffff).unwrap_or(0);
+                let p0 = points_2d[cast::u32_to_usize(u)];
+                let p1 = points_2d[cast::u32_to_usize(v)];
+                let _ = writeln!(
+                    svg,
+                    r##"    <line x1="{:.2}" y1="{:.2}" x2="{:.2}" y2="{:.2}" stroke="#0f172a" stroke-opacity="0.82" stroke-width="1.5" stroke-linecap="round"/>"##,
+                    map_x(p0[0]),
+                    map_y(p0[1]),
+                    map_x(p1[0]),
+                    map_y(p1[1])
+                );
+            }
+        }
+        i = j;
     }
 }
 
@@ -978,8 +1006,9 @@ fn tri_edge(ax: f64, ay: f64, bx: f64, by: f64, px: f64, py: f64) -> f64 {
 
 /// Rasterizes one triangle into a 2× supersampled RGBA buffer over its floored/ceiled bbox.
 ///
-/// Winding-invariant test accepts both CW and CCW triangles; a negative area-scaled slack lets
-/// shared edges cover boundary subpixel centers so adjacent triangles never leave pinhole cracks.
+/// Canonicalizes winding once and steps the three affine edge functions incrementally across each
+/// scanline; a negative area-scaled slack lets shared edges cover boundary subpixel centers so
+/// adjacent triangles never leave pinhole cracks.
 fn rasterize_triangle_ss2(
     ss_buf: &mut [u8],
     ss_w: usize,
@@ -987,8 +1016,12 @@ fn rasterize_triangle_ss2(
     tri: [[f64; 2]; 3],
     fill: [u8; 3],
 ) {
-    let [p0, p1, p2] = tri;
-    let area2 = tri_edge(p0[0], p0[1], p1[0], p1[1], p2[0], p2[1]).abs();
+    let [p0, mut p1, mut p2] = tri;
+    let mut area2 = tri_edge(p0[0], p0[1], p1[0], p1[1], p2[0], p2[1]);
+    if area2 < 0.0 {
+        std::mem::swap(&mut p1, &mut p2);
+        area2 = -area2;
+    }
     let eps = -1.0e-4 * area2.max(1.0);
     let min_x = p0[0].min(p1[0]).min(p2[0]).floor();
     let max_x = p0[0].max(p1[0]).max(p2[0]).ceil();
@@ -998,67 +1031,118 @@ fn rasterize_triangle_ss2(
     let ix1 = cast::f64_to_usize_nonneg(max_x).min(ss_w);
     let iy0 = cast::f64_to_usize_nonneg(min_y).min(ss_h);
     let iy1 = cast::f64_to_usize_nonneg(max_y).min(ss_h);
+    if ix0 >= ix1 || iy0 >= iy1 {
+        return;
+    }
+    // Affine edge increments: d(tri_edge)/dx = by - ay, d(tri_edge)/dy = ax - bx.
+    let dx0 = p1[1] - p0[1];
+    let dy0 = p0[0] - p1[0];
+    let dx1 = p2[1] - p1[1];
+    let dy1 = p1[0] - p2[0];
+    let dx2 = p0[1] - p2[1];
+    let dy2 = p2[0] - p0[0];
+    let x0 = cast::usize_to_f64(ix0) + 0.5;
+    let y0 = cast::usize_to_f64(iy0) + 0.5;
+    let mut e0_row = tri_edge(p0[0], p0[1], p1[0], p1[1], x0, y0);
+    let mut e1_row = tri_edge(p1[0], p1[1], p2[0], p2[1], x0, y0);
+    let mut e2_row = tri_edge(p2[0], p2[1], p0[0], p0[1], x0, y0);
+    let rgba = [fill[0], fill[1], fill[2], 255];
     for iy in iy0..iy1 {
-        let py = cast::usize_to_f64(iy) + 0.5;
-        let row_off = iy * ss_w;
-        for ix in ix0..ix1 {
-            let px = cast::usize_to_f64(ix) + 0.5;
-            let e0 = tri_edge(p0[0], p0[1], p1[0], p1[1], px, py);
-            let e1 = tri_edge(p1[0], p1[1], p2[0], p2[1], px, py);
-            let e2 = tri_edge(p2[0], p2[1], p0[0], p0[1], px, py);
-            let inside = (e0 >= eps && e1 >= eps && e2 >= eps)
-                || (e0 <= -eps && e1 <= -eps && e2 <= -eps);
-            if inside {
-                let dst = (row_off + ix) * 4;
-                ss_buf[dst] = fill[0];
-                ss_buf[dst + 1] = fill[1];
-                ss_buf[dst + 2] = fill[2];
-                ss_buf[dst + 3] = 255;
+        let mut e0 = e0_row;
+        let mut e1 = e1_row;
+        let mut e2 = e2_row;
+        let row_slice = &mut ss_buf[(iy * ss_w + ix0) * 4..(iy * ss_w + ix1) * 4];
+        for px_out in row_slice.as_chunks_mut::<4>().0 {
+            if e0 >= eps && e1 >= eps && e2 >= eps {
+                *px_out = rgba;
             }
+            e0 += dx0;
+            e1 += dx1;
+            e2 += dx2;
         }
+        e0_row += dy0;
+        e1_row += dy1;
+        e2_row += dy2;
     }
 }
 
-/// Box-downsamples a 2× supersampled RGBA buffer to `(out_w, out_h)`, averaging covered subpixels.
+/// Box-downsamples a 2× supersampled RGBA buffer in place into its first `out_w * out_h * 4`
+/// bytes, averaging covered subpixels (zero extra RGBA buffer allocation).
 ///
 /// RGB channels average only opaque hits to avoid dark fringes; alpha stores rounded coverage.
-fn downsample_ss2_rgba(ss_buf: &[u8], out_w: usize, out_h: usize) -> Vec<u8> {
+fn downsample_ss2_rgba_in_place(ss_buf: &mut [u8], out_w: usize, out_h: usize) {
     let ss_w = out_w * 2;
-    let mut out = vec![0_u8; out_w * out_h * 4];
     for oy in 0..out_h {
-        let sy0 = oy * 2;
+        let row0 = oy * 2 * ss_w;
+        let row1 = row0 + ss_w;
+        let out_row = oy * out_w;
         for ox in 0..out_w {
-            let sx0 = ox * 2;
+            let sx = ox * 2;
+            let s00 = (row0 + sx) * 4;
+            let s01 = s00 + 4;
+            let s10 = (row1 + sx) * 4;
+            let s11 = s10 + 4;
+            let dst = (out_row + ox) * 4;
+            // Fast path: all four subpixels opaque -> shift-average with zero division.
+            if (ss_buf[s00 + 3] & ss_buf[s01 + 3] & ss_buf[s10 + 3] & ss_buf[s11 + 3]) > 0
+            {
+                let r = (u16::from(ss_buf[s00])
+                    + u16::from(ss_buf[s01])
+                    + u16::from(ss_buf[s10])
+                    + u16::from(ss_buf[s11]))
+                    >> 2;
+                let g = (u16::from(ss_buf[s00 + 1])
+                    + u16::from(ss_buf[s01 + 1])
+                    + u16::from(ss_buf[s10 + 1])
+                    + u16::from(ss_buf[s11 + 1]))
+                    >> 2;
+                let b = (u16::from(ss_buf[s00 + 2])
+                    + u16::from(ss_buf[s01 + 2])
+                    + u16::from(ss_buf[s10 + 2])
+                    + u16::from(ss_buf[s11 + 2]))
+                    >> 2;
+                ss_buf[dst] = u8::try_from(r).unwrap_or(255);
+                ss_buf[dst + 1] = u8::try_from(g).unwrap_or(255);
+                ss_buf[dst + 2] = u8::try_from(b).unwrap_or(255);
+                ss_buf[dst + 3] = 255;
+                continue;
+            }
             let mut r_sum = 0_u16;
             let mut g_sum = 0_u16;
             let mut b_sum = 0_u16;
-            let mut cov = 0_u16;
-            for dy in 0..2 {
-                let row = (sy0 + dy) * ss_w;
-                for dx in 0..2 {
-                    let src = (row + sx0 + dx) * 4;
-                    if ss_buf[src + 3] > 0 {
-                        r_sum += u16::from(ss_buf[src]);
-                        g_sum += u16::from(ss_buf[src + 1]);
-                        b_sum += u16::from(ss_buf[src + 2]);
-                        cov += 1;
-                    }
+            let mut cov = 0_u8;
+            for src in [s00, s01, s10, s11] {
+                if ss_buf[src + 3] > 0 {
+                    r_sum += u16::from(ss_buf[src]);
+                    g_sum += u16::from(ss_buf[src + 1]);
+                    b_sum += u16::from(ss_buf[src + 2]);
+                    cov += 1;
                 }
             }
-            if let (Some(r), Some(g), Some(b)) = (
-                r_sum.checked_div(cov),
-                g_sum.checked_div(cov),
-                b_sum.checked_div(cov),
-            ) {
-                let dst = (oy * out_w + ox) * 4;
-                out[dst] = u8::try_from(r).unwrap_or(255);
-                out[dst + 1] = u8::try_from(g).unwrap_or(255);
-                out[dst + 2] = u8::try_from(b).unwrap_or(255);
-                out[dst + 3] = u8::try_from((cov * 255 + 2) / 4).unwrap_or(255);
-            }
+            let out_px = match cov {
+                1 => [
+                    u8::try_from(r_sum).unwrap_or(255),
+                    u8::try_from(g_sum).unwrap_or(255),
+                    u8::try_from(b_sum).unwrap_or(255),
+                    64,
+                ],
+                2 => [
+                    u8::try_from(r_sum >> 1).unwrap_or(255),
+                    u8::try_from(g_sum >> 1).unwrap_or(255),
+                    u8::try_from(b_sum >> 1).unwrap_or(255),
+                    128,
+                ],
+                3 => [
+                    u8::try_from(r_sum / 3).unwrap_or(255),
+                    u8::try_from(g_sum / 3).unwrap_or(255),
+                    u8::try_from(b_sum / 3).unwrap_or(255),
+                    191,
+                ],
+                _ => [0, 0, 0, 0],
+            };
+            ss_buf[dst..dst + 4].copy_from_slice(&out_px);
         }
     }
-    out
 }
 
 /// Borrowed view over fixed-arity polygon cells and their scalar values for rendering helpers.
@@ -1104,8 +1188,13 @@ fn render_polygon_png_base64(
             rasterize_triangle_ss2(&mut ss_buf, ss_w, ss_h, [a, b, c], fill);
         }
     }
-    let rgba = downsample_ss2_rgba(&ss_buf, out_w, out_h);
-    encode_png_base64(out_w, out_h, png::ColorType::Rgba, &rgba)
+    downsample_ss2_rgba_in_place(&mut ss_buf, out_w, out_h);
+    encode_png_base64(
+        out_w,
+        out_h,
+        png::ColorType::Rgba,
+        &ss_buf[..out_w * out_h * 4],
+    )
 }
 
 /// Emits fixed-arity SVG `<polygon>` elements (same-color stroke hides cracks when edges are off).
@@ -1150,15 +1239,14 @@ fn write_vector_polygons(
             }
             let _ = write!(pts_buf, "{:.2},{:.2}", map_x(x), map_y(y));
         }
-        let fill = hex_color(sample_rgb(spec.colormap, val, layout.v_lo, layout.v_hi));
-        if spec.show_cell_edges {
-            let _ = writeln!(svg, r#"      <polygon points="{pts_buf}" fill="{fill}"/>"#);
-        } else {
-            let _ = writeln!(
-                svg,
-                r#"      <polygon points="{pts_buf}" fill="{fill}" stroke="{fill}"/>"#
-            );
+        let fill = sample_rgb(spec.colormap, val, layout.v_lo, layout.v_hi);
+        let _ = write!(svg, r#"      <polygon points="{pts_buf}" fill=""#);
+        push_hex_color(svg, fill);
+        if !spec.show_cell_edges {
+            svg.push_str(r#"" stroke=""#);
+            push_hex_color(svg, fill);
         }
+        svg.push_str("\"/>\n");
     }
 }
 
@@ -1179,6 +1267,15 @@ pub struct PolygonMesh2d<'a> {
 ///
 /// # Errors
 /// Returns [`VizError::InvalidData`] if `values` is empty, contains non-finite values, or `lower_q` is out of `[0, 1)`.
+///
+/// # Examples
+/// ```
+/// use atome_viz::heatmap::quantile_lower_range;
+///
+/// let (lo, hi) = quantile_lower_range(&[10.0, 20.0, 30.0, 40.0, 50.0], 0.25)?;
+/// assert_eq!((lo, hi), (20.0, 50.0));
+/// # Ok::<(), atome_viz::VizError>(())
+/// ```
 pub fn quantile_lower_range(
     values: &[f64],
     lower_q: f64,
@@ -1193,19 +1290,26 @@ pub fn quantile_lower_range(
             "lower_q ({lower_q}) must lie in [0, 1)"
         )));
     }
+    let mut v_min = f64::INFINITY;
+    let mut v_hi = f64::NEG_INFINITY;
     for &v in values {
         if !v.is_finite() {
             return Err(VizError::InvalidData(format!(
                 "non-finite value in quantile range: {v}"
             )));
         }
+        v_min = v_min.min(v);
+        v_hi = v_hi.max(v);
     }
-    let mut sorted = values.to_vec();
-    sorted.sort_by(f64::total_cmp);
-    let max_i = sorted.len() - 1;
+    let max_i = values.len() - 1;
     let idx = cast::f64_to_usize_nonneg((lower_q * cast::usize_to_f64(max_i)).floor())
         .min(max_i);
-    let (v_min, v_lo, v_hi) = (sorted[0], sorted[idx], sorted[max_i]);
+    if idx == 0 {
+        return Ok((v_min, v_hi));
+    }
+    // O(N) quickselect avoids a full O(N log N) sort when only the lower quantile is needed.
+    let mut scratch = values.to_vec();
+    let (_, &mut v_lo, _) = scratch.select_nth_unstable_by(idx, f64::total_cmp);
     if (v_hi - v_lo).abs() <= 1.0e-12 * v_hi.abs().max(1.0) {
         Ok((v_min, v_hi))
     } else {
@@ -1269,7 +1373,7 @@ pub fn write_polygon_heatmap_svg_range(
         points_2d,
         verts_per_cell,
         cell_vertices,
-        values,
+        values.len(),
         region_ids,
     )?;
     let (v_lo, v_hi, cb_ticks) =
@@ -1526,15 +1630,14 @@ fn write_vector_mixed_polygons(
             }
             let _ = write!(pts_buf, "{:.2},{:.2}", map_x(x), map_y(y));
         }
-        let fill = hex_color(sample_rgb(spec.colormap, val, layout.v_lo, layout.v_hi));
-        if spec.show_cell_edges {
-            let _ = writeln!(svg, r#"      <polygon points="{pts_buf}" fill="{fill}"/>"#);
-        } else {
-            let _ = writeln!(
-                svg,
-                r#"      <polygon points="{pts_buf}" fill="{fill}" stroke="{fill}"/>"#
-            );
+        let fill = sample_rgb(spec.colormap, val, layout.v_lo, layout.v_hi);
+        let _ = write!(svg, r#"      <polygon points="{pts_buf}" fill=""#);
+        push_hex_color(svg, fill);
+        if !spec.show_cell_edges {
+            svg.push_str(r#"" stroke=""#);
+            push_hex_color(svg, fill);
         }
+        svg.push_str("\"/>\n");
     }
     let _ = writeln!(svg, "    </g>");
 }
@@ -1610,14 +1713,24 @@ fn canonical_line_frame(p0: [f64; 2], p1: [f64; 2]) -> Option<LineSegmentProj> {
 
 /// Quantized canonical line key `(ux * 1e6, uy * 1e6, d * 1e4)`.
 type LineKey = (i64, i64, i64);
-/// Collinear directed segment intervals `(t_lo, t_hi, sign)` along one canonical line.
-type DirectedSegs = Vec<(f64, f64, i32)>;
+
+/// Flat directed edge entry tagged by `(region_id, LineKey)` for sweep-line cancellation.
+struct RegLineSeg {
+    reg: usize,
+    key: LineKey,
+    t_lo: f64,
+    t_hi: f64,
+    sign: i32,
+    ux: f64,
+    uy: f64,
+    d: f64,
+}
 
 /// Extracts clean inter-region boundary lines across variable-arity polygons including T-junctions.
 ///
-/// Projects CCW-oriented cell edges into `(region_id, LineKey)` buckets, sweeps sorted endpoint
-/// events to cancel opposing internal edges (`bal == 0`), then merges surviving collinear intervals
-/// and emits them in deterministic `BTreeMap` order.
+/// Projects CCW-oriented cell edges into a flat sorted buffer keyed by `(region_id, LineKey)`,
+/// sweeps contiguous runs to cancel opposing internal edges (`bal == 0`), then merges surviving
+/// collinear intervals and emits them in deterministic `LineKey` order.
 fn write_mixed_polygon_region_interfaces(
     svg: &mut String,
     mesh: &MixedPolygonMesh2d<'_>,
@@ -1625,11 +1738,7 @@ fn write_mixed_polygon_region_interfaces(
     layout: &HeatmapLayout,
     scale: f64,
 ) {
-    // Accumulate CCW-directed edges per `(region_id, canonical_line)` so shared internal edges
-    // (including T-junctions where a pin edge splits across two rim segments) cancel to zero.
-    let mut reg_lines: BTreeMap<(usize, LineKey), DirectedSegs> = BTreeMap::new();
-    let mut line_frames: BTreeMap<LineKey, (f64, f64, f64)> = BTreeMap::new();
-
+    let mut reg_lines: Vec<RegLineSeg> = Vec::with_capacity(mesh.cell_vertices.len());
     for (cell_i, &reg) in regs.iter().enumerate() {
         let s = cast::u32_to_usize(mesh.cell_vert_offsets[cell_i]);
         let e = cast::u32_to_usize(mesh.cell_vert_offsets[cell_i + 1]);
@@ -1650,24 +1759,40 @@ fn write_mixed_polygon_region_interfaces(
                     quantize_line_coord(proj.uy, 1.0e6),
                     quantize_line_coord(proj.d, 1.0e4),
                 );
-                line_frames.entry(key).or_insert((proj.ux, proj.uy, proj.d));
-                reg_lines
-                    .entry((reg, key))
-                    .or_default()
-                    .push((proj.t_lo, proj.t_hi, proj.sign));
+                reg_lines.push(RegLineSeg {
+                    reg,
+                    key,
+                    t_lo: proj.t_lo,
+                    t_hi: proj.t_hi,
+                    sign: proj.sign,
+                    ux: proj.ux,
+                    uy: proj.uy,
+                    d: proj.d,
+                });
             }
         }
     }
+    reg_lines.sort_unstable_by_key(|seg| (seg.reg, seg.key));
 
     let eps = 1.0e-4_f64;
-    let mut surviving: BTreeMap<LineKey, Vec<(f64, f64)>> = BTreeMap::new();
+    let mut surviving: Vec<(LineKey, f64, f64, f64, f64, f64)> = Vec::new();
     let mut events: Vec<(f64, i32)> = Vec::new();
-    for ((_reg, key), segs) in reg_lines {
+    let mut g = 0_usize;
+    while g < reg_lines.len() {
+        let reg = reg_lines[g].reg;
+        let key = reg_lines[g].key;
+        let ux = reg_lines[g].ux;
+        let uy = reg_lines[g].uy;
+        let d = reg_lines[g].d;
+        let mut h = g;
         events.clear();
-        for (t_lo, t_hi, sign) in segs {
-            events.push((t_lo, sign));
-            events.push((t_hi, -sign));
+        while h < reg_lines.len() && reg_lines[h].reg == reg && reg_lines[h].key == key {
+            let seg = &reg_lines[h];
+            events.push((seg.t_lo, seg.sign));
+            events.push((seg.t_hi, -seg.sign));
+            h += 1;
         }
+        g = h;
         events.sort_by(|a, b| a.0.total_cmp(&b.0));
         let mut idx = 0_usize;
         let mut bal = 0_i32;
@@ -1683,43 +1808,57 @@ fn write_mixed_polygon_region_interfaces(
                 idx += 1;
             }
             if bal != 0 && (t0 - prev_t) > eps {
-                surviving.entry(key).or_default().push((prev_t, t0));
+                surviving.push((key, prev_t, t0, ux, uy, d));
             }
             bal += delta;
             prev_t = t0;
         }
     }
+    drop(reg_lines);
+    drop(events);
 
+    surviving.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.total_cmp(&b.1)));
     let map_x = |x: f64| -> f64 { layout.px + (x - layout.x_lo) * scale };
     let map_y = |y: f64| -> f64 { layout.py + layout.ph - (y - layout.y_lo) * scale };
-    for (key, mut segs) in surviving {
-        let Some(&(ux, uy, d)) = line_frames.get(&key) else {
-            continue;
-        };
-        segs.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let mut merged: Vec<(f64, f64)> = Vec::with_capacity(segs.len());
-        for (ta, tb) in segs {
-            if let Some(last) = merged.last_mut()
-                && ta <= last.1 + eps
-            {
-                last.1 = last.1.max(tb);
+    let mut s = 0_usize;
+    while s < surviving.len() {
+        let (key, _, _, ux, uy, d) = surviving[s];
+        let mut cur_a = surviving[s].1;
+        let mut cur_b = surviving[s].2;
+        let mut e = s + 1;
+        while e < surviving.len() && surviving[e].0 == key {
+            let ta = surviving[e].1;
+            let tb = surviving[e].2;
+            if ta <= cur_b + eps {
+                cur_b = cur_b.max(tb);
             } else {
-                merged.push((ta, tb));
+                let p0 = [ux * cur_a - uy * d, uy * cur_a + ux * d];
+                let p1 = [ux * cur_b - uy * d, uy * cur_b + ux * d];
+                let _ = writeln!(
+                    svg,
+                    r##"    <line x1="{:.2}" y1="{:.2}" x2="{:.2}" y2="{:.2}" stroke="#0f172a" stroke-opacity="0.88" stroke-width="1.4" stroke-linecap="round"/>"##,
+                    map_x(p0[0]),
+                    map_y(p0[1]),
+                    map_x(p1[0]),
+                    map_y(p1[1])
+                );
+                cur_a = ta;
+                cur_b = tb;
             }
+            e += 1;
         }
-        for (ta, tb) in merged {
-            // Invert orthonormal frame: p = t * u + d * n with u = (ux, uy), n = (-uy, ux).
-            let p0 = [ux * ta - uy * d, uy * ta + ux * d];
-            let p1 = [ux * tb - uy * d, uy * tb + ux * d];
-            let _ = writeln!(
-                svg,
-                r##"    <line x1="{:.2}" y1="{:.2}" x2="{:.2}" y2="{:.2}" stroke="#0f172a" stroke-opacity="0.88" stroke-width="1.4" stroke-linecap="round"/>"##,
-                map_x(p0[0]),
-                map_y(p0[1]),
-                map_x(p1[0]),
-                map_y(p1[1])
-            );
-        }
+        // Invert orthonormal frame: p = t * u + d * n with u = (ux, uy), n = (-uy, ux).
+        let p0 = [ux * cur_a - uy * d, uy * cur_a + ux * d];
+        let p1 = [ux * cur_b - uy * d, uy * cur_b + ux * d];
+        let _ = writeln!(
+            svg,
+            r##"    <line x1="{:.2}" y1="{:.2}" x2="{:.2}" y2="{:.2}" stroke="#0f172a" stroke-opacity="0.88" stroke-width="1.4" stroke-linecap="round"/>"##,
+            map_x(p0[0]),
+            map_y(p0[1]),
+            map_x(p1[0]),
+            map_y(p1[1])
+        );
+        s = e;
     }
 }
 
@@ -1933,13 +2072,17 @@ fn write_categorical_axes_and_legend(
         ((ph - 2.0 * LEG_HEAD_FONT) / cast::usize_to_f64(n_items)).clamp(32.0, 44.0);
     for (idx, &(rgb, label)) in spec.legend.iter().enumerate() {
         let ry = hdr_y + 14.0 + cast::usize_to_f64(idx) * row_step;
-        let fill = hex_color(rgb);
         let tx = leg_x + LEG_SWATCH + 10.0;
         let ty = ry + 0.5 * LEG_SWATCH + 0.35 * LEG_ITEM_FONT;
         let lbl = render_svg_rich_text(label, LEG_ITEM_FONT);
+        let _ = write!(
+            svg,
+            r#"    <rect x="{leg_x:.2}" y="{ry:.2}" width="{LEG_SWATCH:.1}" height="{LEG_SWATCH:.1}" rx="3" fill=""#
+        );
+        push_hex_color(svg, rgb);
         let _ = writeln!(
             svg,
-            r##"    <rect x="{leg_x:.2}" y="{ry:.2}" width="{LEG_SWATCH:.1}" height="{LEG_SWATCH:.1}" rx="3" fill="{fill}" stroke="#0f172a" stroke-width="0.8"/>
+            r##"" stroke="#0f172a" stroke-width="0.8"/>
     <text x="{tx:.2}" y="{ty:.2}" font-size="{LEG_ITEM_FONT:.1}" font-weight="500" fill="#0f172a">{lbl}</text>"##
         );
     }
@@ -2028,12 +2171,11 @@ pub fn write_categorical_polygon_map_svg(
             "categorical map requires non-empty legend".to_owned(),
         ));
     }
-    let vals_dummy = vec![0.0_f64; categories.len()];
     let dom = compute_polygon_bounds(
         points_2d,
         verts_per_cell,
         cell_vertices,
-        &vals_dummy,
+        categories.len(),
         spec.region_ids,
     )?;
     if let Some(&bad) = categories.iter().find(|&&c| c >= spec.legend.len()) {
@@ -2116,15 +2258,14 @@ pub fn write_categorical_polygon_map_svg(
             }
             let _ = write!(pts_buf, "{:.2},{:.2}", map_x(x), map_y(y));
         }
-        let fill = hex_color(spec.legend[cat].0);
-        if spec.heatmap.show_cell_edges {
-            let _ = writeln!(svg, r#"      <polygon points="{pts_buf}" fill="{fill}"/>"#);
-        } else {
-            let _ = writeln!(
-                svg,
-                r#"      <polygon points="{pts_buf}" fill="{fill}" stroke="{fill}"/>"#
-            );
+        let fill = spec.legend[cat].0;
+        let _ = write!(svg, r#"      <polygon points="{pts_buf}" fill=""#);
+        push_hex_color(&mut svg, fill);
+        if !spec.heatmap.show_cell_edges {
+            svg.push_str(r#"" stroke=""#);
+            push_hex_color(&mut svg, fill);
         }
+        svg.push_str("\"/>\n");
     }
     let _ = writeln!(svg, "    </g>");
     if let Some(regs) = spec.region_ids {

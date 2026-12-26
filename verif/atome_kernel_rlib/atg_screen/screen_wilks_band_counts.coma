@@ -1,28 +1,28 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 157 0 161 41 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 158 0 162 41 *)
 
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
 let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 165 14 165 29
-let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 166 15 166 39
-let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 167 24 167 25
-let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 167 28 167 29
-let%span satg_screen'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 168 15 168 49
-let%span satg_screen'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 169 24 169 25
-let%span satg_screen'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 169 28 169 29
-let%span satg_screen'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 170 21 170 43
-let%span satg_screen'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 180 21 180 43
-let%span satg_screen'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 143 10 155 1
+let%span satg_screen = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 166 14 166 29
+let%span satg_screen'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 167 15 167 39
+let%span satg_screen'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 168 24 168 25
+let%span satg_screen'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 168 28 168 29
+let%span satg_screen'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 169 15 169 49
+let%span satg_screen'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 170 24 170 25
+let%span satg_screen'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 170 28 170 29
+let%span satg_screen'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 171 21 171 43
+let%span satg_screen'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 181 21 181 43
+let%span satg_screen'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 144 10 156 1
 let%span swilks = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 30 10 30 39
 let%span swilks'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 31 10 31 34
 let%span swilks'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 32 10 32 46
 let%span swilks'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 33 10 33 47
 let%span swilks'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 34 10 34 36
-let%span swilks'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 79 10 79 43
-let%span swilks'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 80 10 80 34
-let%span swilks'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 81 10 81 47
-let%span swilks'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 82 10 82 36
+let%span swilks'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 82 10 82 43
+let%span swilks'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 83 10 83 34
+let%span swilks'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 84 10 84 47
+let%span swilks'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/wilks.rs" 85 10 85 36
 
 use creusot.int.UInt64
 use creusot.prelude.Any
@@ -94,7 +94,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let screen_wilks_band_counts [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 157 0 161 41]
+let screen_wilks_band_counts [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/atg_screen.rs" 158 0 162 41]
   (n_tot: UInt64.t) (n_pilot: UInt64.t) (margin: UInt64.t) (return (x: t_Option_tup4_usize_usize_usize_usize)) = (! bb0
   [ bb0 = s0
     [ s0 = [ &_8 <- UInt64.ge n_pilot n_tot ] s1 | s1 = any [ br0 -> {_8 = false} (! bb2) | br1 -> {_8} (! bb1) ] ]

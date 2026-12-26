@@ -15,7 +15,7 @@ documentation = "https://docs.rs/atome-uq"
 readme = "README.md"
 keywords.workspace = true
 categories.workspace = true
-description = "Ensemble engine for Atome: seeded sampling (C19), correlated covariance factors, Wilks 95/95 statistics (C20), batched critical searches"
+description = "Physics-agnostic uncertainty quantification engine: seeded SRS/LHS sampling, PSD covariance factors, Wilks 95/95 statistics, and batched Brent search"
 exclude = [
   "why3find.proofs/",
   "verif/",

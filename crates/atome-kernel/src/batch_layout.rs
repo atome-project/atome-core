@@ -1,17 +1,16 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified batched GPU buffer layout `[group][cell][comp][replica]` (Milestone 8c,
-//! `C21`, proved ahead of M8b/M8c).
+//! Creusot-verified batched GPU buffer layout `[group][cell][comp][replica]` (`C21`).
 //!
-//! Multigroup flux vectors of `B` simultaneous core replicas (`B = 1` for the M8b single-core
-//! solver, `B <= 64` for the M8c warp-batched ensembles) are stored replica-fastest, so the `B`
+//! Multigroup flux vectors of `B` simultaneous core replicas (`B = 1` for the single-core
+//! solver, `B <= 64` for warp-batched ensembles) are stored replica-fastest, so the `B`
 //! lanes of a warp load adjacent words. `C21` proves:
 //! 1. [`batch_total`] returns the exact element count `G * N * K * B` or `None` (zero
 //!    dimension, `B > 64`, or `usize` overflow);
 //! 2. [`batch_offset`] returns `((g * N + c) * K + k) * B + r`, strictly below the total, for
 //!    every in-range coordinate, so no address computation can overflow or leave the buffer;
 //! 3. [`batch_decode`] inverts it (mixed-radix bijection between coordinates and offsets);
-//! 4. the lane-batched PCG's batch arrays (M8c Phase 2): [`lane_slot`] and [`table_slot`] stay
+//! 4. for lane-batched PCG batch arrays, [`lane_slot`] and [`table_slot`] stay
 //!    below their array sizes for at most [`MAX_BATCH`] lanes, and [`lane_mask`] has one `0`/`1`
 //!    flag per lane, `1` exactly for the active lanes.
 
@@ -24,7 +23,11 @@ pub const MAX_BATCH: usize = 64;
 
 // - functions section                                                                - //
 
-/// Proves the mixed-radix step bound `x * y_n + y < x_n * y_n` for `0 <= x < x_n`, `0 <= y < y_n`.
+/// Proves the mixed-radix step bound `x * y_n + y < x_n * y_n` for `0 <= x < x_n`,
+/// `0 <= y < y_n`.
+///
+/// Exported as a public Creusot `#[logic]` proof contract shared with downstream
+/// verified indexing kernels (such as `atome-nuclear-kernel`).
 #[logic]
 #[requires(0 <= x && x < x_n && 0 <= y && y < y_n)]
 #[ensures(x * y_n + y < x_n * y_n)]
@@ -35,7 +38,7 @@ pub fn radix_step_bound(x: Int, x_n: Int, y: Int, y_n: Int) {}
 #[logic]
 #[requires(0 <= x && 1 <= y)]
 #[ensures(x <= x * y)]
-pub fn mul_ge_factor(x: Int, y: Int) {}
+pub(crate) fn mul_ge_factor(x: Int, y: Int) {}
 
 /// Exact element count `n_groups * n_cells * n_comp * batch`, or `None` when a dimension is
 /// zero, `batch > MAX_BATCH`, or the product overflows `usize`.
@@ -205,7 +208,7 @@ pub fn lane_mask(active: &[bool]) -> Option<Vec<i32>> {
     Some(out)
 }
 
-// - constants section                                                                - //
+// - lane table constants section                                                     - //
 
 /// Number of per-lane vector/scatter pointer tables in [`batched_vec_slot_min_len`] (`C36`).
 pub const VEC_TABLE_SLOTS: usize = 14;
@@ -214,7 +217,7 @@ pub const MAT_TABLE_SLOTS: usize = 2;
 /// Register-tile lane width used by the shared-base `CompactSp3` CUDA kernels (`C47`).
 pub const SHARED_BASE_TILE_LANES: usize = 4;
 
-// - functions section                                                                - //
+// - lane table functions section                                                     - //
 
 /// Minimum required device buffer element count for slot `slot` of the lane-batched vector
 /// pointer table (`C36`, `atome-cuda/src/sp3_gpu/resident/batched.rs`), or `None` if `slot` is

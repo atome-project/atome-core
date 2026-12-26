@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified unified cell-face mesh graph invariants (Milestone 2, `C4`).
+//! Creusot-verified unified cell-face mesh graph invariants (`C4`).
 //!
 //! Defines the `mesh_graph_valid` predicate ensuring owner/neighbor indices stay strictly
 //! below `n_cells < u32::MAX`, interior faces connect distinct cells, and boundary faces use

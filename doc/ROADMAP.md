@@ -7,19 +7,21 @@ This roadmap covers the **physics-agnostic** numerical foundation (`atome-kernel
 ## Milestones
 
 ### M15 (`v0.1.0`) — Physics-Agnostic Split *(Status: Complete)*
-- Separated `atome-core` (4 general crates: `atome-kernel`, `atome-mesh`, `atome-uq`, `atome-viz`; `229` Creusot proofs, `11` Kani harnesses) from `atome-nuclear`.
-- Removed `atome-data` dependency from `atome-mesh`; moved `VtkGeometryData` and pure hexagonal symmetry helpers into `atome-mesh`.
+- Separated `atome-core` (`4` general crates: `atome-kernel`, `atome-mesh`, `atome-uq`, `atome-viz`; `229` Creusot proofs and `11` Kani harnesses at split) from `atome-nuclear`.
+- Removed the `atome-data` dependency from `atome-mesh`; moved `VtkGeometryData` and pure hexagonal symmetry helpers into `atome-mesh`.
 
-### M11 (`v0.2.0`) — Layered Formal Verification *(Status: Next — in [`atome-proof-layering`](https://github.com/atome-project/atome-proof-layering))*
-- Discharge `Rocq` Layer 1 theorems covering Ozaki arithmetic, TT+dyadic quantization, PAV monotonicity, and conditional Wilks screening.
-- Prototype opaque-op SIMD `Lane` traits and host panic-freedom audits for `atome-kernel`, `atome-mesh`, and `atome-uq`.
+### M11 (`v0.2.0`) — Layered Formal Verification & Hardening *(Status: Substantially complete in `atome-core` — awaiting live GHCR Creusot CI run & post-`0.1.0` `semver-checks`)*
+- Shipped directly in `atome-core`: `9` Rocq modules (`AtomeCore`, **`60/60`** audited headline theorems, **`201 Qed.`**, `0 Admitted`), structured 3D `XYZ` indexing and polyhedral face-graph contracts (`xyz.rs`, `face_graph.rs`), continuum deformation/contact and differentiable sparse adjoint contracts (`continuum.rs`, `sparse_adjoint.rs`), verified Brent–Dekker root finding (`brent.rs`), Criterion baseline microbenchmarks (`kernel_bench.rs`), **`250 + 34`** Creusot proofs (`layer2_rust/simd_lane/` with `10` locked `#[trusted]` FP methods), **`18 + 1`** Kani harnesses, **`171`** workspace tests (`131` unit/integration + `40` doc-tests) + `3` `simd_lane` tests, [`BRIDGE-MAP.md`](BRIDGE-MAP.md) (`60/60`), and deepened [`TCB-BOUNDARIES.md`](TCB-BOUNDARIES.md).
+- Remaining `0.2.0` closure items (post-`0.1.0` blocking `semver-checks`, live execution of `creusot-replay` once `ghcr.io/atome-project/creusot-why3:0.16` publishes): see [`M20-XYZ-SPEC.md`](M20-XYZ-SPEC.md) and [`TODO.md`](TODO.md).
 
-### M20 (`v0.4.0`) — General 3D `XYZ` & Unstructured Meshes *(Status: Planned)*
-- Add Cartesian `XYZ` finite-volume meshes alongside `RZ` and hexagonal meshes in `atome-mesh`.
-- Extend Creusot/Kani contracts for 3D structured indexing and general face-graph topology checks.
+### M20 (`v0.4.0`) — General 3D `XYZ` & Polyhedral Face-Graph Meshes *(Status: Complete in `atome-core` — see [`M20-XYZ-SPEC.md`](M20-XYZ-SPEC.md))*
+- Implemented Cartesian `XYZ` finite-volume meshes (`Xyz3dMesh`) with `VTK_HEXAHEDRON` (`12`) export alongside `RZ`, hexagonal, and pin-cutout meshes in `atome-mesh`.
+- Completed Creusot/Kani/Rocq verification (`xyz.rs`, `face_graph.rs`, `L1_8_XyzIndexing.v`) for 3D structured indexing and general face-graph topology checks.
 
-### M30 (`v0.8.0`) — Continuum Mechanics & Multi-Physics Mesh Primitives *(Status: Planned)*
-- Support non-uniform 3D mesh deformation and contact-interface primitives reusable by CFD and thermo-mechanics solvers.
+> **Note (`M25` / `v0.6.0`):** `M25` (`v0.6.0`) requires no new physics-agnostic primitives in `atome-core` — its nuclear-domain 2D/1D MOC and multi-cycle burnup features consume `atome-core`'s `M15`/`M20` crates as-is.
 
-### M35 (`v1.0.0`) — Differentiable Sparse Linear Algebra *(Status: Planned)*
-- Add verified sparse transpose/adjoint primitives supporting gradient-based optimization across physics domains.
+### M30 (`v0.8.0`) — Continuum Mechanics & Multi-Physics Mesh Primitives *(Status: Implemented in `atome-core`)*
+- Added verified non-uniform 3D hexahedral nodal deformation (`DeformationField3d`) and Signorini/Coulomb/thermal contact-interface primitives (`ContactInterface`, `crates/atome-kernel/src/continuum.rs`, `crates/atome-mesh/src/continuum.rs`, `L1_9_ContinuumAdjoint.v`).
+
+### M35 (`v1.0.0`) — Differentiable Sparse Linear Algebra *(Status: Implemented in `atome-core`)*
+- Added verified CSR and `2×2` BSR sparse transpose, adjoint SpMV (`A^T y`), VJP `(dx, dvalues)`, and implicit-solve sensitivity primitives (`crates/atome-kernel/src/sparse_adjoint.rs`, `L1_9_ContinuumAdjoint.v`).

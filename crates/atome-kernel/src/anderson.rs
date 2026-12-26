@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Creusot-verified Anderson Acceleration ring-buffer indexing & depth bounds (Milestone 5, C13).
+//! Creusot-verified Anderson Acceleration ring-buffer indexing & depth bounds (`C13`).
 //!
 //! Single source of truth for `ATOME-SPEC-02` Sec. 5.3 (`alg:anderson-picard`):
 //! - Proves Anderson history depth `m_k = min(iter_k, m_aa)` satisfies `0 <= m_k <= iter_k`

@@ -10,4 +10,4 @@ Verifies lane-for-lane scalar↔SIMD loop equivalence across **every** slice len
   3. `envelope_accum_step_generic<L: Lane>` (2-row step)
   4. `select_clamp_generic<L: Lane>` (lane-masked lower clamp)
 - **Silicon validation:** exact `f64::to_bits()` differential tests across `n ∈ {0, 1, 2, 3, 4, 5, 7, 8, 9, 15, 16, 17, 63, 64, 65}` covering normal values, subnormals, `±0.0`, `±Inf`, and `NaN`, plus Kani harness `check_simd4_matches_scalar_axpy_f64` (non-unit `alpha = 1.5_f64`).
-- **Checks:** `2/2` silicon unit tests, **`34` Creusot proof files** (`0` unproved goals), `1` Kani harness.
+- **Checks:** `3` tests (`2` silicon unit tests + `1` doc-test), **`34` Creusot proof files** (`0` unproved goals), `1` Kani harness.

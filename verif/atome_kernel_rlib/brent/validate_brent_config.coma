@@ -1,0 +1,37 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 107 0 112 9 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sbrent = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 113 16 113 17
+let%span sbrent'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 113 4 113 64
+let%span sbrent'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 105 10 105 83
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_brent_config [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/brent.rs" 107 0 112 9]
+  (max_iter: UInt64.t) (x_tol_nonneg: bool) (f_tol_nonneg: bool) (has_pos_tol: bool) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_10 <- UInt64.ge max_iter ([%#sbrent] (1: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_10 = false} (! bb5) | br1 -> {_10} (! bb1) ] ]
+  | bb1 = any [ br0 -> {x_tol_nonneg = false} (! bb5) | br1 -> {x_tol_nonneg} (! bb2) ]
+  | bb2 = any [ br0 -> {f_tol_nonneg = false} (! bb5) | br1 -> {f_tol_nonneg} (! bb3) ]
+  | bb3 = s0 [ s0 = [ &_ret <- has_pos_tol ] s1 | s1 = return {_ret} ]
+  | bb5 = s0 [ s0 = [ &_ret <- [%#sbrent'0] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & max_iter: UInt64.t = max_iter
+  | & x_tol_nonneg: bool = x_tol_nonneg
+  | & f_tol_nonneg: bool = f_tol_nonneg
+  | & has_pos_tol: bool = has_pos_tol
+  | & _10: bool = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:validate_brent_config ensures] [%#sbrent'1] result
+    = (ge_log_Int (UInt64.t'int max_iter) 1 /\ x_tol_nonneg /\ f_tol_nonneg /\ has_pos_tol)}
+    (! return {result}) ]

@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: MIT
 
-//! Ensemble statistics: moments, one-sided 95/95 Wilks bounds (`C20`), Spearman rank
-//! sensitivities and fan-chart envelopes of time series.
+//! Ensemble statistics: moments, one-sided and simultaneous two-sided 95/95 Wilks bounds
+//! (`atome_kernel::wilks`), Spearman rank sensitivities, and fan-chart envelopes of time series.
 
 use atome_kernel::cast::usize_to_f64;
 use atome_kernel::wilks::{
-    wilks_lower_95_95, wilks_order_95_95,
-    wilks_two_sided_95_95 as kernel_wilks_two_sided_95_95, wilks_upper_95_95,
+    wilks_lower_index, wilks_order_95_95, wilks_two_sided_order_95_95, wilks_upper_index,
 };
 
 // - constants section                                                                - //
@@ -52,69 +51,141 @@ pub struct WilksBounds {
     pub upper: Option<f64>,
 }
 
-/// Computes one-sided and two-sided 95/95 Wilks bounds from an already-validated sorted slice.
-fn wilks_pair_from_sorted(sorted: &[f64]) -> (WilksBounds, WilksBounds) {
-    let one_sided = WilksBounds {
-        order: wilks_order_95_95(sorted.len()),
-        lower: wilks_lower_95_95(sorted),
-        upper: wilks_upper_95_95(sorted),
+/// Empty Wilks bounds returned when the sample is too small or contains a non-finite entry.
+const EMPTY_WILKS: WilksBounds = WilksBounds {
+    order: 0,
+    lower: None,
+    upper: None,
+};
+
+/// Single-pass `O(N)` zero-allocation selection of the `order`-th smallest and `order`-th largest
+/// finite entries (`1 <= order <= 3`) using IEEE-754 `f64::total_cmp`. Returns `None` if any
+/// entry in `v` is non-finite.
+fn wilks_extremes_finite(v: &[f64], order: usize) -> Option<(f64, f64)> {
+    debug_assert!((1..=3).contains(&order) && v.len() >= order);
+    let n = v.len();
+    let lo_slot = wilks_lower_index(n, order);
+    let hi_slot = n - 1 - wilks_upper_index(n, order);
+    let last = order - 1;
+    let mut small = [f64::INFINITY; 3];
+    let mut large = [f64::NEG_INFINITY; 3];
+    for &x in v {
+        if !x.is_finite() {
+            return None;
+        }
+        if x.total_cmp(&small[last]).is_lt() {
+            small[last] = x;
+            let mut i = last;
+            while i > 0 && small[i].total_cmp(&small[i - 1]).is_lt() {
+                small.swap(i, i - 1);
+                i -= 1;
+            }
+        }
+        if x.total_cmp(&large[last]).is_gt() {
+            large[last] = x;
+            let mut i = last;
+            while i > 0 && large[i].total_cmp(&large[i - 1]).is_gt() {
+                large.swap(i, i - 1);
+                i -= 1;
+            }
+        }
+    }
+    Some((small[lo_slot], large[hi_slot]))
+}
+
+/// Computes one-sided and two-sided 95/95 Wilks bounds directly from `v` and an already-sorted
+/// ascending index permutation `sorted_idx` (reused from [`ranks_into`] with zero extra sort).
+fn wilks_pair_from_sorted_indices(
+    v: &[f64],
+    sorted_idx: &[usize],
+) -> (WilksBounds, WilksBounds) {
+    let n = v.len();
+    if n == 0 || !v[sorted_idx[0]].is_finite() || !v[sorted_idx[n - 1]].is_finite() {
+        return (EMPTY_WILKS, EMPTY_WILKS);
+    }
+    let one_order = wilks_order_95_95(n);
+    let one_sided = if one_order == 0 {
+        EMPTY_WILKS
+    } else {
+        WilksBounds {
+            order: one_order,
+            lower: Some(v[sorted_idx[wilks_lower_index(n, one_order)]]),
+            upper: Some(v[sorted_idx[wilks_upper_index(n, one_order)]]),
+        }
     };
-    let two_sided = match kernel_wilks_two_sided_95_95(sorted) {
-        Some((order, lo, hi)) => WilksBounds {
-            order,
-            lower: Some(lo),
-            upper: Some(hi),
-        },
-        None => WilksBounds {
-            order: 0,
-            lower: None,
-            upper: None,
-        },
+    let two_order = wilks_two_sided_order_95_95(n);
+    let two_sided = if two_order == 0 {
+        EMPTY_WILKS
+    } else {
+        WilksBounds {
+            order: two_order,
+            lower: Some(v[sorted_idx[wilks_lower_index(n, two_order)]]),
+            upper: Some(v[sorted_idx[wilks_upper_index(n, two_order)]]),
+        }
     };
     (one_sided, two_sided)
 }
 
-/// One-sided 95/95 Wilks bounds of `v` (indices proved in range by `C20`).
+/// One-sided 95/95 Wilks bounds of `v` (indices verified in range by `atome_kernel::wilks`).
 /// Returns empty bounds (`order = 0`, `None`) if any sample is non-finite (`NaN`/`±Inf`).
 #[must_use]
 pub fn wilks_95_95(v: &[f64]) -> WilksBounds {
-    if v.iter().any(|x| !x.is_finite()) {
-        return WilksBounds {
-            order: 0,
-            lower: None,
-            upper: None,
-        };
+    let order = wilks_order_95_95(v.len());
+    if order == 0 {
+        return EMPTY_WILKS;
     }
-    let mut sorted = v.to_vec();
-    sorted.sort_by(f64::total_cmp);
-    wilks_pair_from_sorted(&sorted).0
+    match wilks_extremes_finite(v, order) {
+        Some((lo, hi)) => WilksBounds {
+            order,
+            lower: Some(lo),
+            upper: Some(hi),
+        },
+        None => EMPTY_WILKS,
+    }
 }
 
 /// Simultaneous two-sided 95/95 Wilks tolerance interval `[X_(m), X_(N-m+1)]` of `v` under
 /// i.i.d. simple random sampling (order 0 below `93` runs, order 1 for `93..153`, order 2 for
-/// `N >= 153`). Reuses the `C20`-verified index helpers [`wilks_lower_index`] and
-/// [`wilks_upper_index`]. Returns empty bounds if any sample is non-finite (`NaN`/`±Inf`).
+/// `N >= 153`). Reuses the Creusot-verified index helpers
+/// [`atome_kernel::wilks::wilks_lower_index`] and [`atome_kernel::wilks::wilks_upper_index`].
+/// Returns empty bounds if any sample is non-finite (`NaN`/`±Inf`).
+///
+/// # Examples
+/// ```
+/// use atome_uq::stats::wilks_two_sided_95_95;
+///
+/// let samples: Vec<f64> = (1..=93).map(f64::from).collect();
+/// let bounds = wilks_two_sided_95_95(&samples);
+/// assert_eq!(bounds.order, 1);
+/// assert_eq!((bounds.lower, bounds.upper), (Some(1.0), Some(93.0)));
+/// ```
 #[must_use]
 pub fn wilks_two_sided_95_95(v: &[f64]) -> WilksBounds {
-    if v.iter().any(|x| !x.is_finite()) {
-        return WilksBounds {
-            order: 0,
-            lower: None,
-            upper: None,
-        };
+    let order = wilks_two_sided_order_95_95(v.len());
+    if order == 0 {
+        return EMPTY_WILKS;
     }
-    let mut sorted = v.to_vec();
-    sorted.sort_by(f64::total_cmp);
-    wilks_pair_from_sorted(&sorted).1
+    match wilks_extremes_finite(v, order) {
+        Some((lo, hi)) => WilksBounds {
+            order,
+            lower: Some(lo),
+            upper: Some(hi),
+        },
+        None => EMPTY_WILKS,
+    }
 }
 
-/// Mid-ranks `1..=n` of `v` (exact average rank across tied values so constant slices yield uniform ranks).
-#[must_use]
-pub fn ranks(v: &[f64]) -> Vec<f64> {
-    let mut idx: Vec<usize> = (0..v.len()).collect();
-    idx.sort_by(|&a, &b| v[a].total_cmp(&v[b]).then(a.cmp(&b)));
-    let mut r = vec![0.0; v.len()];
-    let mut start = 0usize;
+/// Writes mid-ranks `1..=n` of `v` into `out`, reusing `idx` as scratch space (zero alloc when
+/// callers keep buffers across repeated columns). Leaves `idx` sorted ascending by `v[i]`.
+fn ranks_into(v: &[f64], idx: &mut Vec<usize>, out: &mut Vec<f64>) {
+    idx.clear();
+    idx.extend(0..v.len());
+    // `.then(a.cmp(&b))` defines a strict total order, so unstable sort matches stable sort
+    // identically without allocating a merge buffer.
+    idx.sort_unstable_by(|&a, &b| v[a].total_cmp(&v[b]).then(a.cmp(&b)));
+    out.clear();
+    out.resize(v.len(), 0.0);
+    let mut start = 0_usize;
     while start < idx.len() {
         let val = v[idx[start]];
         let mut end = start + 1;
@@ -124,10 +195,18 @@ pub fn ranks(v: &[f64]) -> Vec<f64> {
         // Average of 1-based ranks `(start + 1)..=end` is `(start + 1 + end) / 2.0`.
         let mid_rank = 0.5 * usize_to_f64(start + 1 + end);
         for &i in &idx[start..end] {
-            r[i] = mid_rank;
+            out[i] = mid_rank;
         }
         start = end;
     }
+}
+
+/// Mid-ranks `1..=n` of `v` (exact average rank across tied values so constant slices yield uniform ranks).
+#[must_use]
+pub fn ranks(v: &[f64]) -> Vec<f64> {
+    let mut idx = Vec::with_capacity(v.len());
+    let mut r = Vec::with_capacity(v.len());
+    ranks_into(v, &mut idx, &mut r);
     r
 }
 
@@ -150,9 +229,23 @@ pub fn pearson(a: &[f64], b: &[f64]) -> f64 {
 }
 
 /// Spearman rank correlation of two equal-length samples.
+///
+/// # Examples
+/// ```
+/// use atome_uq::stats::spearman;
+///
+/// let x = [1.0, 2.0, 3.0, 4.0];
+/// let y = [10.0, 20.0, 40.0, 80.0];
+/// assert!((spearman(&x, &y) - 1.0).abs() < 1.0e-12);
+/// ```
 #[must_use]
 pub fn spearman(a: &[f64], b: &[f64]) -> f64 {
-    pearson(&ranks(a), &ranks(b))
+    let mut idx = Vec::with_capacity(a.len().max(b.len()));
+    let mut ra = Vec::with_capacity(a.len());
+    let mut rb = Vec::with_capacity(b.len());
+    ranks_into(a, &mut idx, &mut ra);
+    ranks_into(b, &mut idx, &mut rb);
+    pearson(&ra, &rb)
 }
 
 /// Statistics of one output quantity over an ensemble.
@@ -183,8 +276,12 @@ pub fn summarize(
     summarize_rows(names, &input_refs, &output_refs)
 }
 
-/// Slice-borrowed counterpart to [`summarize`] used by [`Ensemble::summarize_finite`] to avoid
-/// cloning surviving replica rows.
+/// Slice-borrowed counterpart to [`summarize`] used by [`crate::EnsembleRun::summarize_finite`]
+/// to avoid cloning surviving replica rows.
+///
+/// Precomputes all input-parameter mid-ranks once into a flat contiguous `n_params * n_in_rows`
+/// buffer and reuses `col`/`idx_scratch` across every output column to avoid per-column heap
+/// allocations and duplicate sorting.
 #[must_use]
 pub(crate) fn summarize_rows(
     names: &[String],
@@ -192,36 +289,44 @@ pub(crate) fn summarize_rows(
     outputs: &[&[f64]],
 ) -> Vec<OutputSummary> {
     let n_params = inputs.first().map_or(0, |r| r.len());
-    let param_ranks: Vec<Vec<f64>> = (0..n_params)
-        .map(|p| {
-            let col: Vec<f64> = inputs.iter().map(|r| r[p]).collect();
-            ranks(&col)
-        })
-        .collect();
+    let n_rows = inputs.len().max(outputs.len());
+    let n_in_rows = inputs.len();
+    let mut col = Vec::with_capacity(n_rows);
+    let mut idx_scratch = Vec::with_capacity(n_rows);
+    let mut param_ranks = Vec::with_capacity(n_params * n_in_rows);
+    let mut r_buf = Vec::with_capacity(n_in_rows);
+    for p in 0..n_params {
+        col.clear();
+        col.extend(inputs.iter().map(|r| r[p]));
+        ranks_into(&col, &mut idx_scratch, &mut r_buf);
+        param_ranks.extend_from_slice(&r_buf);
+    }
+    drop(r_buf);
+    let mut y_ranks = Vec::with_capacity(outputs.len());
     names
         .iter()
         .enumerate()
         .map(|(o, name)| {
-            let mut y: Vec<f64> = outputs.iter().map(|r| r[o]).collect();
-            let y_ranks = ranks(&y);
-            let m = moments(&y);
-            let (wilks, wilks_two_sided) = if y.iter().any(|x| !x.is_finite()) {
-                let empty = WilksBounds {
-                    order: 0,
-                    lower: None,
-                    upper: None,
-                };
-                (empty, empty)
+            col.clear();
+            col.extend(outputs.iter().map(|r| r[o]));
+            ranks_into(&col, &mut idx_scratch, &mut y_ranks);
+            let m = moments(&col);
+            let (wilks, wilks_two_sided) =
+                wilks_pair_from_sorted_indices(&col, &idx_scratch);
+            let spearman = if n_in_rows == 0 {
+                vec![f64::NAN; n_params]
             } else {
-                y.sort_by(f64::total_cmp);
-                wilks_pair_from_sorted(&y)
+                param_ranks
+                    .chunks_exact(n_in_rows)
+                    .map(|xr| pearson(xr, &y_ranks))
+                    .collect()
             };
             OutputSummary {
                 name: name.clone(),
                 moments: m,
                 wilks,
                 wilks_two_sided,
-                spearman: param_ranks.iter().map(|xr| pearson(xr, &y_ranks)).collect(),
+                spearman,
             }
         })
         .collect()
@@ -242,6 +347,16 @@ pub struct FanChart {
 
 /// Fan chart of `series` (`[replica][time]`, every replica on the shared `time` grid). Each
 /// time's bounds are its own order statistics, so the envelope is pointwise.
+///
+/// # Examples
+/// ```
+/// use atome_uq::stats::fan_chart;
+///
+/// let time = [0.0, 1.0];
+/// let series: Vec<Vec<f64>> = (1..=59).map(|r| vec![f64::from(r), 2.0 * f64::from(r)]).collect();
+/// let chart = fan_chart(&time, &series);
+/// assert_eq!(chart.upper, vec![Some(59.0), Some(118.0)]);
+/// ```
 #[must_use]
 pub fn fan_chart(time: &[f64], series: &[Vec<f64>]) -> FanChart {
     let mut chart = FanChart {
@@ -250,10 +365,13 @@ pub fn fan_chart(time: &[f64], series: &[Vec<f64>]) -> FanChart {
         lower: Vec::with_capacity(time.len()),
         upper: Vec::with_capacity(time.len()),
     };
+    let mut col = Vec::with_capacity(series.len());
     for t in 0..time.len() {
-        let col: Vec<f64> = series.iter().filter_map(|s| s.get(t).copied()).collect();
+        col.clear();
+        col.extend(series.iter().filter_map(|s| s.get(t).copied()));
+        let mean = col.iter().sum::<f64>() / usize_to_f64(col.len());
         let w = wilks_95_95(&col);
-        chart.mean.push(moments(&col).mean);
+        chart.mean.push(mean);
         chart.lower.push(w.lower);
         chart.upper.push(w.upper);
     }

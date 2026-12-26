@@ -1,0 +1,24 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 197 9 197 27 *)
+
+(* <tdma::TdmaCoreErr as std::clone::Clone> *)
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_TdmaCoreErr =
+  | OutputLenMismatch
+  | WorkspaceTooSmall
+  | NonFiniteInput UInt64.t
+  | BadPivot UInt64.t
+  | ForwardOverflow UInt64.t
+  | BackSubOverflow UInt64.t
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_TdmaCoreErr [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/tdma.rs" 197 9 197 27]
+  (self: t_TdmaCoreErr) (return (x: t_TdmaCoreErr)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_TdmaCoreErr = Any.any_l () | & self: t_TdmaCoreErr = self ])
+  [ return (result: t_TdmaCoreErr) -> (! return {result}) ]

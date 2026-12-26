@@ -1,0 +1,16 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_branch_Option_usize": { "prover": "alt-ergo", "time": 0.011 },
+      "vc_elim_Break": { "prover": "alt-ergo", "time": 0.011 },
+      "vc_elim_Continue": { "prover": "alt-ergo", "time": 0.011 },
+      "vc_from_residual_Option_usize": {
+        "prover": "alt-ergo",
+        "time": 0.011
+      },
+      "vc_hex_node_count": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_hex_node_index": { "prover": "z3", "time": 0.032 }
+    }
+  }
+}

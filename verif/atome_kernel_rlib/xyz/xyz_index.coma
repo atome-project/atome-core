@@ -1,0 +1,174 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 113 0 120 18 *)
+
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 690 18 693 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sxyz = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 124 17 124 43
+let%span sxyz'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 124 17 124 44
+let%span sxyz'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 125 13 125 19
+let%span sxyz'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 126 14 126 20
+let%span sxyz'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 127 13 127 21
+let%span sxyz'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 127 9 127 21
+let%span sxyz'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 102 10 110 1
+let%span sxyz'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 58 10 64 1
+let%span sxyz'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 43 16 43 37
+let%span sxyz'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 37 16 37 28
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Option_usize = None | Some UInt64.t
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+function xyz_cell_count_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 36 0 36 60] (nx: int) (ny: int) (nz: int) : int
+ = [%#sxyz'8] nx * ny * nz
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let xyz_cell_count (nx: UInt64.t) (ny: UInt64.t) (nz: UInt64.t) (return (x: t_Option_usize)) = any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:xyz_cell_count ensures] [%#sxyz'6] match result with
+      | Some n -> ge_log_Int (UInt64.t'int nx) 1
+      /\ ge_log_Int (UInt64.t'int ny) 1
+      /\ ge_log_Int (UInt64.t'int nz) 1
+      /\ UInt64.t'int n = xyz_cell_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)
+      /\ ge_log_Int (UInt64.t'int n) 1
+      | None -> UInt64.t'int nx = 0
+      \/ UInt64.t'int ny = 0
+      \/ UInt64.t'int nz = 0
+      \/ gt_log_Int (xyz_cell_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]
+
+type t_Option_never = None'0 | Some'0 ()
+
+type t_ControlFlow_Option_never_usize = Continue UInt64.t | Break t_Option_never
+
+predicate inv_never [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_never
+
+predicate inv_Option_never (_1: t_Option_never)
+
+axiom inv_axiom [@rewrite]: forall _1: t_Option_never [inv_Option_never _1]. inv_Option_never _1
+    = match _1 with
+      | None'0 -> true
+      | Some'0 f0 -> inv_never f0
+      end
+
+predicate inv_ControlFlow_Option_never_usize (_1: t_ControlFlow_Option_never_usize)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_ControlFlow_Option_never_usize [inv_ControlFlow_Option_never_usize _1]. inv_ControlFlow_Option_never_usize _1
+    = match _1 with
+      | Continue f0 -> true
+      | Break f0 -> inv_Option_never f0
+      end
+
+let branch_Option_usize (self: t_Option_usize) (return (x: t_ControlFlow_Option_never_usize)) = any
+  [ return (result: t_ControlFlow_Option_never_usize) ->
+  {[@stop_split] [@expl:branch_Option_usize ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_usize result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
+      | Some v -> result = Continue v
+      | None -> result = Break (None'0)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Option_never_usize) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let from_residual_Option_usize (residual: t_Option_never) (return (x: t_Option_usize)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Option_never residual}
+  any
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'0] result = None}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Option_never_usize) (return (f0: UInt64.t)) = any
+  [ _k (f0: UInt64.t) -> {Continue f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+function xyz_index_spec [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 42 0 42 70] (i: int) (j: int) (k: int) (nx: int) (ny: int) : int
+ = [%#sxyz'7] i + nx * (j + ny * k)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let xyz_index [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/xyz.rs" 113 0 120 18]
+  (i: UInt64.t) (j: UInt64.t) (k: UInt64.t) (nx: UInt64.t) (ny: UInt64.t) (nz: UInt64.t) (return (x: t_Option_usize)) =
+(! bb0
+  [ bb0 = s0 [ s0 = [ &_15 <- UInt64.ge i nx ] s1 | s1 = any [ br0 -> {_15 = false} (! bb2) | br1 -> {_15} (! bb6) ] ]
+  | bb2 = s0 [ s0 = [ &_18 <- UInt64.ge j ny ] s1 | s1 = any [ br0 -> {_18 = false} (! bb4) | br1 -> {_18} (! bb6) ] ]
+  | bb4 = s0 [ s0 = [ &_21 <- UInt64.ge k nz ] s1 | s1 = any [ br0 -> {_21 = false} (! bb7) | br1 -> {_21} (! bb6) ] ]
+  | bb6 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = xyz_cell_count [%#sxyz] {nx} {ny} {nz} (fun (_x: t_Option_usize) -> [ &_27 <- _x ] s1)
+    | s1 = branch_Option_usize [%#sxyz'0] {_27} (fun (_x: t_ControlFlow_Option_never_usize) -> [ &_26 <- _x ] s2)
+    | s2 = any
+      [ br0 (x0: UInt64.t) -> {_26 = Continue x0} (! bb12) | br1 (x0: t_Option_never) -> {_26 = Break x0} (! bb13) ] ]
+  | bb13 = s0
+    [ s0 = elim_Break {_26} (fun (r0: t_Option_never) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_usize [%#sxyz'0] {residual} (fun (_x: t_Option_usize) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb12 = s0
+    [ s0 = elim_Continue {_26} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s1)
+    | s1 = UInt64.mul [%#sxyz'1] {ny} {k} (fun (_x: UInt64.t) -> [ &yk <- _x ] s2)
+    | s2 = UInt64.add [%#sxyz'2] {j} {yk} (fun (_x: UInt64.t) -> [ &jyk <- _x ] s3)
+    | s3 = UInt64.mul [%#sxyz'3] {nx} {jyk} (fun (_x: UInt64.t) -> [ &_44 <- _x ] s4)
+    | s4 = UInt64.add [%#sxyz'4] {i} {_44} (fun (_x: UInt64.t) -> [ &_42 <- _x ] s5)
+    | s5 = [ &_ret <- Some _42 ] s6
+    | s6 = return {_ret} ] ]
+  [ & _ret: t_Option_usize = Any.any_l ()
+  | & i: UInt64.t = i
+  | & j: UInt64.t = j
+  | & k: UInt64.t = k
+  | & nx: UInt64.t = nx
+  | & ny: UInt64.t = ny
+  | & nz: UInt64.t = nz
+  | & _15: bool = Any.any_l ()
+  | & _18: bool = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & _26: t_ControlFlow_Option_never_usize = Any.any_l ()
+  | & _27: t_Option_usize = Any.any_l ()
+  | & residual: t_Option_never = Any.any_l ()
+  | & val': UInt64.t = Any.any_l ()
+  | & yk: UInt64.t = Any.any_l ()
+  | & jyk: UInt64.t = Any.any_l ()
+  | & _42: UInt64.t = Any.any_l ()
+  | & _44: UInt64.t = Any.any_l () ])
+  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:xyz_index ensures] [%#sxyz'5] match result with
+      | Some idx -> ge_log_Int (UInt64.t'int nx) 1
+      /\ ge_log_Int (UInt64.t'int ny) 1
+      /\ ge_log_Int (UInt64.t'int nz) 1
+      /\ UInt64.t'int i < UInt64.t'int nx
+      /\ UInt64.t'int j < UInt64.t'int ny
+      /\ UInt64.t'int k < UInt64.t'int nz
+      /\ UInt64.t'int idx
+        = xyz_index_spec (UInt64.t'int i) (UInt64.t'int j) (UInt64.t'int k) (UInt64.t'int nx) (UInt64.t'int ny)
+      /\ UInt64.t'int idx < xyz_cell_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)
+      | None -> ge_log_Int (UInt64.t'int i) (UInt64.t'int nx)
+      \/ ge_log_Int (UInt64.t'int j) (UInt64.t'int ny)
+      \/ ge_log_Int (UInt64.t'int k) (UInt64.t'int nz)
+      \/ UInt64.t'int nx = 0
+      \/ UInt64.t'int ny = 0
+      \/ UInt64.t'int nz = 0
+      \/ gt_log_Int (xyz_cell_count_spec (UInt64.t'int nx) (UInt64.t'int ny) (UInt64.t'int nz)) (UInt64.t'int const_MAX)
+      end}
+    (! return {result}) ]

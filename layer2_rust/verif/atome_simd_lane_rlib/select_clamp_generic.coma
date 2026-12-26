@@ -1,59 +1,59 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 474 0 474 76 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 497 0 497 76 *)
 
-let%span slib = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 475 12 475 19
-let%span slib'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 476 12 476 22
-let%span slib'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 477 13 477 28
-let%span slib'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 478 16 478 23
-let%span slib'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 486 14 486 21
-let%span slib'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 487 10 487 15
-let%span slib'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 484 16 484 16
-let%span slib'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 483 16 483 30
-let%span slib'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 482 16 482 32
-let%span slib'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 481 16 481 24
-let%span slib'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 488 17 488 30
-let%span slib'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 489 18 489 34
-let%span slib'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 490 8 490 25
-let%span slib'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 491 8 491 14
-let%span slib'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 500 14 500 21
-let%span slib'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 498 16 498 16
-let%span slib'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 497 16 497 30
-let%span slib'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 496 16 496 32
-let%span slib'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 495 16 495 24
-let%span slib'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 502 17 502 39
-let%span slib'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 503 31 503 55
-let%span slib'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 503 18 503 56
-let%span slib'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 504 8 504 25
-let%span slib'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 505 13 505 14
-let%span slib'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 505 8 505 14
-let%span slib'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 470 11 470 33
-let%span slib'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 471 10 471 37
-let%span slib'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 472 10 472 10
-let%span slib'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 130 15 130 38
-let%span slib'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 131 14 131 46
-let%span slib'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 124 14 124 14
-let%span slib'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 178 14 178 129
-let%span slib'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 140 15 140 38
-let%span slib'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 141 14 141 41
-let%span slib'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 142 14 142 47
-let%span slib'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 143 14 143 14
-let%span slib'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 54 15 54 50
-let%span slib'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 89 17 89 21
-let%span slib'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 89 23 89 32
-let%span slib'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 63 13 63 17
-let%span slib'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 59 15 59 50
-let%span slib'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 115 8 115 14
-let%span slib'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 110 8 110 9
-let%span slib'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 45 14 45 38
-let%span slib'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 46 14 46 26
-let%span slib'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 51 24 51 28
-let%span slib'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 50 14 50 14
-let%span slib'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 56 41 56 45
-let%span slib'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 55 14 55 14
-let%span slib'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 89 43 89 47
-let%span slib'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 86 14 86 14
-let%span slib'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 60 14 60 41
-let%span slib'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 61 14 61 14
-let%span slib'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 62 14 62 14
+let%span slib = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 498 12 498 19
+let%span slib'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 499 12 499 22
+let%span slib'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 500 13 500 28
+let%span slib'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 501 16 501 23
+let%span slib'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 509 14 509 21
+let%span slib'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 510 10 510 15
+let%span slib'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 507 16 507 16
+let%span slib'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 506 16 506 30
+let%span slib'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 505 16 505 32
+let%span slib'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 504 16 504 24
+let%span slib'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 511 17 511 30
+let%span slib'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 512 18 512 34
+let%span slib'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 513 8 513 25
+let%span slib'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 514 8 514 14
+let%span slib'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 523 14 523 21
+let%span slib'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 521 16 521 16
+let%span slib'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 520 16 520 30
+let%span slib'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 519 16 519 32
+let%span slib'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 518 16 518 24
+let%span slib'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 525 17 525 39
+let%span slib'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 526 31 526 55
+let%span slib'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 526 18 526 56
+let%span slib'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 527 8 527 25
+let%span slib'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 528 13 528 14
+let%span slib'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 528 8 528 14
+let%span slib'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 493 11 493 33
+let%span slib'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 494 10 494 37
+let%span slib'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 495 10 495 10
+let%span slib'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 153 15 153 38
+let%span slib'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 154 14 154 46
+let%span slib'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 147 14 147 14
+let%span slib'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 201 14 201 129
+let%span slib'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 163 15 163 38
+let%span slib'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 164 14 164 41
+let%span slib'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 165 14 165 47
+let%span slib'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 166 14 166 14
+let%span slib'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 77 15 77 50
+let%span slib'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 112 17 112 21
+let%span slib'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 112 23 112 32
+let%span slib'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 86 13 86 17
+let%span slib'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 82 15 82 50
+let%span slib'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 138 8 138 14
+let%span slib'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 133 8 133 9
+let%span slib'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 68 14 68 38
+let%span slib'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 69 14 69 26
+let%span slib'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 74 24 74 28
+let%span slib'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 73 14 73 14
+let%span slib'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 79 41 79 45
+let%span slib'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 78 14 78 14
+let%span slib'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 112 43 112 47
+let%span slib'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 109 14 109 14
+let%span slib'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 83 14 83 41
+let%span slib'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 84 14 84 14
+let%span slib'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 85 14 85 14
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
@@ -77,7 +77,7 @@ predicate precondition_width (self: ()) (args: ())
 axiom precondition_fndef: forall args: () [precondition_width () args]. (let () = args in true)
     -> precondition_width () args
 
-constant lanes_L [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 38 4 38 22] : int
+constant lanes_L [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 61 4 61 22] : int
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
 
@@ -108,7 +108,7 @@ axiom precondition_fndef'0: forall args: Float64.t [precondition_splat () args].
 
 predicate inv_L (_1: t_L)
 
-function lane_at_L [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 42 4 42 36] (self: t_L) (k: int) : Float64.t
+function lane_at_L [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 65 4 65 36] (self: t_L) (k: int) : Float64.t
 
 predicate postcondition_splat (self: ()) (args: Float64.t) (result: t_L)
 
@@ -135,9 +135,9 @@ predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
 
 meta "rewrite_def" predicate well_founded_relation_Int
 
-function fp_select [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 338 0 338 71] (_cond: bool) (_when_true: Float64.t) (_when_false: Float64.t) : Float64.t
+function fp_select [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 361 0 361 71] (_cond: bool) (_when_true: Float64.t) (_when_false: Float64.t) : Float64.t
 
-predicate fp_gt [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 344 0 344 38] (_a: Float64.t) (_b: Float64.t)
+predicate fp_gt [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 367 0 367 38] (_a: Float64.t) (_b: Float64.t)
 
 type tup2_ref_slice_f64_usize = { f0: Slice64.slice Float64.t; f1: UInt64.t }
 
@@ -234,7 +234,7 @@ let store_L (self: t_L) (dst: MutBorrow.t (Slice64.slice Float64.t)) (base: UInt
 
 type t_ScalarLane = { f0'2: Float64.t }
 
-function lane_at_ScalarLane [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 114 4 114 36] (self: t_ScalarLane) (_k: int) : Float64.t
+function lane_at_ScalarLane [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 137 4 137 36] (self: t_ScalarLane) (_k: int) : Float64.t
  = [%#slib'40] self.f0'2
 
 let load_ScalarLane (src: Slice64.slice Float64.t) (base: UInt64.t) (return (x: t_ScalarLane)) =
@@ -278,7 +278,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let select_clamp_generic_L [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 474 0 474 76]
+let select_clamp_generic_L [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/layer2_rust/simd_lane/src/lib.rs" 497 0 497 76]
   (floor: Float64.t) (x: Slice64.slice Float64.t) (out: MutBorrow.t (Slice64.slice Float64.t)) (return (x'0: ())) =
 {[@stop_split] [@expl:select_clamp_generic requires] [%#slib'24] Seq.length (Slice64.view x)
   = Seq.length (Slice64.view out.current)}

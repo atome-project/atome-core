@@ -25,8 +25,8 @@ let%span sslab'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crate
 let%span sslab'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 77 13 77 14
 let%span sslab'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 77 8 77 14
 let%span sslab'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 43 10 47 1
-let%span sslab'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 27 45 27 47
-let%span sslab'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 45 33 47
+let%span sslab'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 27 41 27 43
+let%span sslab'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 41 33 43
 
 use creusot.int.UInt64
 use int.ComputerDivision
@@ -37,13 +37,13 @@ type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
 
 type t_Option_tup2_usize_usize = None | Some tup2_usize_usize
 
-function mul_le_cancel [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 27 0 27 44] (a: int) (b: int) (c: int) : ()
+function mul_le_cancel [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 27 0 27 40] (a: int) (b: int) (c: int) : ()
  = [%#sslab'24] ()
 
 axiom mul_le_cancel_spec: forall a: int, b: int, c: int. ([%#sslab'15] 1 <= c /\ a * c <= b * c)
     -> ([%#sslab'16] a <= b)
 
-function mul_lt_cancel [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 0 33 44] (a: int) (b: int) (c: int) : ()
+function mul_lt_cancel [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/slab.rs" 33 0 33 40] (a: int) (b: int) (c: int) : ()
  = [%#sslab'25] ()
 
 axiom mul_lt_cancel_spec: forall a: int, b: int, c: int. ([%#sslab'19] 1 <= c /\ a * c < b * c) -> ([%#sslab'20] a < b)

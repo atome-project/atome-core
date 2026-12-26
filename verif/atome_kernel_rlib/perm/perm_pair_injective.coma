@@ -1,16 +1,16 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 43 0 43 77 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 42 0 42 77 *)
 
-let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 39 11 39 34
-let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 40 11 40 63
-let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 41 11 41 29
-let%span sperm'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 42 10 42 16
-let%span sperm'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 23 8 27 60
+let%span sperm = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 38 11 38 34
+let%span sperm'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 39 11 39 63
+let%span sperm'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 40 11 40 29
+let%span sperm'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 41 10 41 16
+let%span sperm'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 22 8 26 60
 
 use creusot.int.UInt64
 use seq.Seq
 use int.Int
 
-predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 21 0 21 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
+predicate is_perm_pair [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 20 0 20 62] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) =
   [%#sperm'3] Seq.length perm = Seq.length inv
   /\ (forall i: int. 0 <= i /\ i < Seq.length perm
       -> UInt64.t'int (Seq.get perm i) < Seq.length inv
@@ -30,7 +30,7 @@ constant a : int
 
 constant b : int
 
-function perm_pair_injective [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 43 0 43 77] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (a: int) (b: int) : ()
+function perm_pair_injective [#"/Users/ugo/Info_projet_perso/atome-project/atome-core/crates/atome-kernel/src/perm.rs" 42 0 42 77] (perm: Seq.seq UInt64.t) (inv: Seq.seq UInt64.t) (a: int) (b: int) : ()
 
 goal vc_perm_pair_injective: ([%#sperm] is_perm_pair perm inv)
   -> ([%#sperm'0] 0 <= a /\ a < Seq.length perm /\ 0 <= b /\ b < Seq.length perm)
