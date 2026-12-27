@@ -21,7 +21,7 @@ This document defines the six verification gates enforced on **`atome-core`** an
   - Status: **`9` Rocq files, `201 Qed.` total, `0 Admitted`**, **`10/10`** pinned `opam` packages, **`60/60`** headline theorems audited (`19` closed, `41` stdlib-classical, `0` disallowed; `300 s` timeout guard), and **`60/60`** bijection + **`16`** local files + **`1`** harness in [`BRIDGE-MAP.md`](BRIDGE-MAP.md).
 - [x] **Gate 2 — Layer 2 Regression, Deductive Replay & Bounded Model Checking:**
   - Verified by `make creusot && make layer2 && make kani && make test`.
-  - Status: **`250`** in-kernel Creusot proofs + **`34`** `simd_lane` Creusot proofs (`verif/` + `why3find.proofs/` committed), **`18 + 1`** Kani harnesses verified, **`171`** workspace tests (`131` unit/integration + `40` doc-tests), and **`3`** `simd_lane` tests (`2` unit + `1` doc-test) green.
+  - Status: **`274`** in-kernel Creusot proofs + **`34`** `simd_lane` Creusot proofs (`verif/` + `why3find.proofs/` committed), **`18 + 3`** Kani harnesses verified, **`171`** workspace tests (`131` unit/integration + `40` doc-tests), and **`3`** `simd_lane` tests (`2` unit + `1` doc-test) green.
 - [x] **Gate 3 — Safety & `#[trusted]` TCB Lock:**
   - Verified by `Cargo.toml` (`unsafe_code = "forbid"`) and `make check-trusted`.
   - Status: **`0`** `unsafe` blocks workspace-wide, **`0`** `#[trusted]` inside published `crates/`, and exact **`10`** `#[trusted]` FP leaf methods inside `layer2_rust/simd_lane/src/lib.rs`.
@@ -31,4 +31,4 @@ This document defines the six verification gates enforced on **`atome-core`** an
 - [x] **Gate 5 — Honest TCB, Hypotheses & Caveat Alignment:**
   - Status: Every trust assumption, dynamic-range hypothesis, and probabilistic caveat is documented consistently in [`TCB-BOUNDARIES.md`](TCB-BOUNDARIES.md) and [`BRIDGE-MAP.md`](BRIDGE-MAP.md).
 - [ ] **Gate 6 — Automated Creusot Replay in CI (Wired; Awaiting GHCR Publish):**
-  - `ci.yml` wires `rust-and-proofs` (Linux + macOS), `rocq-replay`, `creusot-replay` (`ghcr.io/atome-project/creusot-why3:0.16`), `hygiene`, `msrv` (`1.89.0`), `kani-verify` (`18 + 1` harnesses), and `windows-check` into `ci-gate`. Live `creusot-replay` CI execution awaits publishing `atome-ci-images` to GHCR (visibility set to Public); `cargo creusot --replay` continues to pass locally via `make creusot` / `make layer2`.
+  - `ci.yml` wires `rust-and-proofs` (Linux + macOS), `rocq-replay`, `creusot-replay` (`ghcr.io/atome-project/creusot-why3:0.16`), `hygiene`, `msrv` (`1.89.0`), `kani-verify` (`18 + 3` harnesses), and `windows-check` into `ci-gate`. Live `creusot-replay` CI execution awaits publishing `atome-ci-images` to GHCR (visibility set to Public); `cargo creusot --replay` continues to pass locally via `make creusot` / `make layer2`.

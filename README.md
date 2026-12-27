@@ -16,8 +16,8 @@ All nuclear-specific verified kernels, physics solvers, reactor families (`atome
 ## Verified Baseline
 
 - **Layer 1 Rocq proofs:** `9` modules (`AtomeCore`, **`60/60`** audited headline theorems, **`201` total `Qed.`** incl. `141` internal helper lemmas, `0 Admitted`, `10/10` locked opam packages) in `rocq/theories/` (`make check-rocq-all`).
-- **Layer 2 Creusot deductive proofs:** **`250`** proved files in `atome-kernel` (`0` `#[trusted]`, `make creusot`) + **`34`** in isolated `layer2_rust/simd_lane/` (`10` locked `#[trusted]` FP leaf methods, `make layer2`).
-- **Layer 2 Kani symbolic `f64` harnesses:** **`18`** harnesses in `atome-kernel` (`make kani`) + **`1`** in `layer2_rust/simd_lane/` (`make layer2`).
+- **Layer 2 Creusot deductive proofs:** **`274`** proved files in `atome-kernel` (`0` `#[trusted]`, `make creusot`) + **`35`** in isolated `layer2_rust/simd_lane/` (`10` locked `#[trusted]` FP leaf methods, `make layer2`).
+- **Layer 2 Kani symbolic `f64` harnesses:** **`18`** harnesses in `atome-kernel` (`make kani`) + **`3`** in `layer2_rust/simd_lane/` (`make layer2`).
 - **Automated test suite:** **`176`** workspace tests (`131` unit/integration + `45` doc-tests) across `4` crates (`make test`), plus **`3`** tests (`2` unit + `1` doc-test) in `layer2_rust/simd_lane/`.
 - **Safety & lints:** `unsafe_code = "forbid"` workspace-wide (`0` `unsafe` blocks), zero warnings under `CARGO_ENCODED_RUSTFLAGS="-Dwarnings"`, `clippy --workspace --all-targets -- -D warnings`, and `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`, plus exact 90-col Rust/TOML & 80-col Rocq style checkers.
 
@@ -48,7 +48,7 @@ make cov                # Generate lcov.info coverage report (cargo-llvm-cov)
 make careful            # Extra nightly stdlib/UB assertions (cargo-careful)
 make package-check      # Verify crates.io package tarballs (cargo package --workspace)
 make check-all          # Full local gate: fmt-check, doc-check, check-rocq-all, check-trusted, layer2, clippy, test, deny, machete, package-check
-make creusot            # Replay all 250 Creusot proof files in atome-kernel
+make creusot            # Replay all 274 Creusot proof files in atome-kernel
 make kani               # Run all 18 Kani bounded model checks (cargo +stable kani)
 make rocq               # Build all 9 Rocq Layer 1 modules (AtomeCore, Dune out-of-tree)
 make check-rocq-switch  # Verify 10/10 pinned opam packages match rocq/atome-rocq.opam.switch
@@ -66,15 +66,15 @@ make layer2             # Test, clippy, Creusot-replay (34), and Kani-check (1) 
 
 | Path | Contents |
 | :--- | :--- |
-| [`crates/atome-kernel/`](crates/atome-kernel/README.md) | Physics-agnostic verified discrete, algebraic, continuum, and adjoint kernels (`35` submodules, `250` Creusot proofs, `18` Kani harnesses, `0` `#[trusted]`) |
+| [`crates/atome-kernel/`](crates/atome-kernel/README.md) | Physics-agnostic verified discrete, algebraic, continuum, and adjoint kernels (`35` submodules, `274` Creusot proofs, `18` Kani harnesses, `0` `#[trusted]`) |
 | [`crates/atome-mesh/`](crates/atome-mesh/README.md) | Unified `RZ`, `Hex2D`, `HexZ`, `Xyz3dMesh`, conformal Voronoi cutouts, 3D continuum deformation/contact, and `VtkGeometryData` |
 | [`crates/atome-uq/`](crates/atome-uq/README.md) | Seeded SRS/LHS sampling, PSD-clipped `CovarianceFactor`, Wilks `95/95` bounds, Spearman ranks, fan charts, and lockstep Brent search |
 | [`crates/atome-viz/`](crates/atome-viz/README.md) | Vector SVG and HiDPI PNG `plotters` charts, adaptive `RZ`/polygon heatmaps, parallel `.vtu`/`.pvd` export, and CSV telemetry |
-| `verif/` | Replayed Creusot `0.16` / Why3 `.coma` verification modules (`250` files) |
-| `why3find.proofs/` | Replayed Why3 proof session records (`250` `.json` files) |
+| `verif/` | Replayed Creusot `0.16` / Why3 `.coma` verification modules (`274` files) |
+| `why3find.proofs/` | Replayed Why3 proof session records (`274` `.json` files) |
 | `deny.toml` | `cargo-deny` v2 policy (licenses, advisories, bans, sources) |
 | [`rocq/`](rocq/README.md) | Layer 1 `AtomeCore` Rocq `9.3.1` + Flocq + Interval proofs (`9` files, `60/60` headline theorems, `201 Qed.`, `0 Admitted`) |
-| [`layer2_rust/`](layer2_rust/README.md) | Isolated `atome-simd-lane` Layer 2 verification workspace (`34` Creusot proofs, `1` Kani harness, `10` locked `#[trusted]` FP leaf methods) |
+| [`layer2_rust/`](layer2_rust/README.md) | Isolated `atome-simd-lane` Layer 2 verification workspace (`34` Creusot proofs, `3` Kani harnesses, `10` locked `#[trusted]` FP leaf methods) |
 | `doc/` | [`OVERVIEW.md`](doc/OVERVIEW.md), [`PROBLEM.md`](doc/PROBLEM.md), [`PROOF-LAYERS.md`](doc/PROOF-LAYERS.md), [`BRIDGE-MAP.md`](doc/BRIDGE-MAP.md), [`TCB-BOUNDARIES.md`](doc/TCB-BOUNDARIES.md), [`TESTING-AND-PROMOTION.md`](doc/TESTING-AND-PROMOTION.md), [`ARCHITECTURE-GUIDE.md`](doc/ARCHITECTURE-GUIDE.md), [`M20-XYZ-SPEC.md`](doc/M20-XYZ-SPEC.md), [`TODO.md`](doc/TODO.md), [`DONE-MILESTONES.md`](doc/DONE-MILESTONES.md), [`ROADMAP.md`](doc/ROADMAP.md), and [`doc/LICENSE`](doc/LICENSE) |
 | [`SECURITY.md`](SECURITY.md) | Private vulnerability disclosure policy and zero-`unsafe` safety posture |
 | `scripts/` | Rust/Rocq style, strict axiom, `Print Assumptions`, opam switch lock, bridge-map, `#[trusted]` TCB lock, and CI runner scripts |

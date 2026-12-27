@@ -28,12 +28,12 @@ exclude = [
 
 # runtime
 [dependencies]
-atome-kernel = { path = "../atome-kernel", version = "0.1.0" }
+atome-kernel = { path = "../atome-kernel", version = "0.2.0" }
 thiserror.workspace = true
 
 # dev
 [dev-dependencies]
-atome-viz = { path = "../atome-viz", version = "0.1.0" }
+atome-viz = { path = "../atome-viz", version = "0.2.0" }
 
 
 # - lints section                                                                      - #

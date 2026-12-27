@@ -1,6 +1,6 @@
 # Implementation TODO — `atome-core` (`dev/0.2.0` → `1.0.0`)
 
-Actionable, milestone-ordered checklist for **`atome-core`** on branch `dev/0.2.0` (`main` stays frozen for the `v0.1.0` crates.io release).
+Actionable, milestone-ordered checklist for **`atome-core`** on branch `dev/0.2.0` (`v0.1.0` is tagged on `main` at `2d54f95`; `dev/0.2.0` is staged for `v0.2.0` merge).
 
 For the technical spec, see [`M20-XYZ-SPEC.md`](M20-XYZ-SPEC.md); for live gates, see [`TESTING-AND-PROMOTION.md`](TESTING-AND-PROMOTION.md); for the theorem bijection, see [`BRIDGE-MAP.md`](BRIDGE-MAP.md).
 
@@ -48,5 +48,5 @@ For the technical spec, see [`M20-XYZ-SPEC.md`](M20-XYZ-SPEC.md); for live gates
 | :--- | :---: | :--- |
 | `atome-nuclear` | **No** (`dev/0.2.0`) | `Xyz3dMesh`, `continuum`, and `sparse_adjoint` consumed by `atome-pwr`/`atome-htgr`/`atome-neutronics` on `dev/0.2.0`; `0.1.0` publish drops pre-publish CI patches |
 | `atome-mc` | **No** | Consumes unchanged `0.1.0` contracts (activates on `crates.io` publish; offline `MC-2` ACE+HDF5, `MC-3` collision/Woodcock, and `MC-4` ICSBEP decks complete) |
-| `atome-ndgen` | **No** | Shares `SplitMix64` stream specification (`C19`) for deterministic URR probability tables (`116/116` tests + `217 Qed.` verified offline) |
+| `atome-ndgen` | **No** | Shares `SplitMix64` stream specification (`C19`) for deterministic URR probability tables (`130/130` tests + `217 Qed.` verified offline) |
 | `atome-results` | **No** | Cartesian VTU export verified in `vera-model`; all offline study runners, `scorecard` (`12/12`), and `9/9` Typst PDFs green |

@@ -28,7 +28,7 @@ exclude = [
 
 # runtime
 [dependencies]
-atome-kernel = { path = "../atome-kernel", version = "0.1.0" }
+atome-kernel = { path = "../atome-kernel", version = "0.2.0" }
 rayon = "1.12"
 thiserror.workspace = true
 

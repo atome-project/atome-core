@@ -17,7 +17,7 @@
 ├── SECURITY.md                           # Private disclosure and safety posture
 ├── deny.toml                             # cargo-deny v2 license, advisory, ban, and source policy
 ├── crates/
-│   ├── atome-kernel/                     # Zero-runtime-dep verified indexing, sparse/adjoint, continuum, UQ, GPU-layout, ATG kernels (250 Creusot, 18 Kani, 0 #[trusted])
+│   ├── atome-kernel/                     # Zero-runtime-dep verified indexing, sparse/adjoint, continuum, UQ, GPU-layout, ATG kernels (274 Creusot, 18 Kani, 0 #[trusted])
 │   ├── atome-mesh/                       # RZ, Hex2D, HexZ, Xyz3dMesh, conformal Voronoi cutouts, 3D deformation/contact, VtkGeometryData
 │   ├── atome-uq/                         # Seeded SRS/LHS sampling, PSD CovarianceFactor, Wilks 95/95, Spearman, fan charts, lockstep Brent search
 │   └── atome-viz/                        # Plotters SVG/PNG charts, adaptive RZ/polygon heatmaps, parallel VTU/PVD export, CSV telemetry
@@ -34,11 +34,11 @@
 │   ├── TCB-BOUNDARIES.md                 # Trust matrix, non-goals, caveats
 │   ├── TESTING-AND-PROMOTION.md          # Six verification gates and live audit status
 │   └── TODO.md                           # Actionable dev/0.2.0 -> 1.0.0 checklist
-├── layer2_rust/                          # Isolated atome-simd-lane Creusot/Kani workspace (34 proofs, 1 Kani, 10 #[trusted])
+├── layer2_rust/                          # Isolated atome-simd-lane Creusot/Kani workspace (34 proofs, 3 Kani, 10 #[trusted])
 ├── rocq/                                 # Out-of-tree Dune Rocq 9.3.1 AtomeCore (9 files, 60 headline theorems, 201 Qed.)
 ├── scripts/                              # Style, axiom, assumption, switch, bridge, trusted & CI checks
-├── verif/                                # Replayed Creusot 0.16 / Why3 .coma files (250 files)
-└── why3find.proofs/                      # Replayed Creusot 0.16 / Why3 proof artifacts (250 *.json files)
+├── verif/                                # Replayed Creusot 0.16 / Why3 .coma files (274 files)
+└── why3find.proofs/                      # Replayed Creusot 0.16 / Why3 proof artifacts (274 *.json files)
 ```
 
 ---

@@ -8,7 +8,7 @@ For the actionable step-by-step checklist, see [`TODO.md`](TODO.md). For live ve
 
 ## 1. `0.2.0` Hardening & Gate 6 Closure
 
-`atome-core` ships `9` Rocq modules (`60/60` audited headline theorems, `201 Qed.`, `0 Admitted`), `250 + 34` Creusot proofs (`0` `#[trusted]` in `crates/`, `10` locked `#[trusted]` FP methods in `layer2_rust/simd_lane/`), `18 + 1` Kani harnesses, and `171` workspace tests (`131` unit/integration + `40` doc-tests) plus `3` `simd_lane` tests. The `0.2.0` engineering items are:
+`atome-core` ships `9` Rocq modules (`60/60` audited headline theorems, `201 Qed.`, `0 Admitted`), `274 + 34` Creusot proofs (`0` `#[trusted]` in `crates/`, `10` locked `#[trusted]` FP methods in `layer2_rust/simd_lane/`), `18 + 3` Kani harnesses, and `171` workspace tests (`131` unit/integration + `40` doc-tests) plus `3` `simd_lane` tests. The `0.2.0` engineering items are:
 
 1. **Gate 6 — Automated Creusot Replay in CI:**
    - `.github/workflows/ci.yml` wires the `creusot-replay` job (`ghcr.io/atome-project/creusot-why3:0.16`) into `ci-gate` to run `make creusot && make layer2`; live CI execution awaits initial GHCR image publication by `atome-ci-images`.
@@ -51,7 +51,7 @@ For the actionable step-by-step checklist, see [`TODO.md`](TODO.md). For live ve
   - `VtkGeometryData` export emitting standard VTK hexahedral cells (`VTK_HEXAHEDRON = 12`) compatible with `atome-viz` VTU/PVD writers.
 - **Verification & Acceptance Gates:**
   - Round-trip integration test (`build -> validate -> expand -> VTU -> parse back`) and 3D Method of Manufactured Solutions (MMS) order-2 finite-volume Laplacian convergence test under `crates/atome-mesh/tests/xyz_mesh_integration.rs`.
-  - **Zero regression:** All existing `RZ`, `Hex2D`, `HexZ`, and `PinCutout*` tests, `250 + 34` Creusot proofs, `18 + 1` Kani harnesses, and `60/60` Rocq theorems stay green.
+  - **Zero regression:** All existing `RZ`, `Hex2D`, `HexZ`, and `PinCutout*` tests, `274 + 34` Creusot proofs, `18 + 3` Kani harnesses, and `60/60` Rocq theorems stay green.
   - **`#![forbid(unsafe_code)]`:** Preserved workspace-wide across all crates and `layer2_rust/`.
 
 ---

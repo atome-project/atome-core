@@ -78,4 +78,4 @@ Maps **all `60/60` audited Layer 1 Rocq headline theorems** (verified against `s
 | Layer Obligation | File | Proof / Test Mechanism |
 | :--- | :--- | :--- |
 | **SIMD Lane Congruence** | `layer2_rust/simd_lane/src/lib.rs` | Creusot (`34` proofs; `10` `#[trusted]` FP leaf methods locked by `scripts/check_trusted_count.sh`) + `check_simd4_matches_scalar_axpy_f64` |
-| **In-Kernel Contracts** | `crates/atome-kernel/src/` | Creusot (`250` proofs, `0` `#[trusted]`) + `18` Kani harnesses + `unsafe_code = "forbid"` |
+| **In-Kernel Contracts** | `crates/atome-kernel/src/` | Creusot (`274` proofs, `0` `#[trusted]`) + `18` Kani harnesses + `unsafe_code = "forbid"` |
