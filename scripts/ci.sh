@@ -11,11 +11,12 @@ for s in "$REPO_ROOT"/scripts/*; do
   [[ -f "$s" ]] && bash -n "$s"
 done
 
-echo "==> (b) Rocq style, strict axiom scan, bridge map & trusted TCB lock"
+echo "==> (b) Rocq style, strict axiom scan, bridge map, trusted TCB lock & status claims"
 "$REPO_ROOT/scripts/check_rocq_style.sh"
 "$REPO_ROOT/scripts/check_rocq_axioms.sh" --strict
 "$REPO_ROOT/scripts/check_bridge_map.sh"
 "$REPO_ROOT/scripts/check_trusted_count.sh"
+"$REPO_ROOT/scripts/check_status_claims.sh"
 
 echo "==> (c) Rust formatting, style check, Clippy, and tests (root + layer2_rust)"
 export CARGO_ENCODED_RUSTFLAGS="${CARGO_ENCODED_RUSTFLAGS:--Dwarnings}"
@@ -41,6 +42,7 @@ fi
 echo "==> (e) Creusot deductive proof replay (atome-kernel + layer2_rust)"
 if command -v cargo-creusot >/dev/null 2>&1; then
   cargo creusot --replay -p atome-kernel
+  "$REPO_ROOT/scripts/check_creusot_warnings.sh"
   (cd layer2_rust && cargo creusot --replay)
 elif [ "${ATOME_REQUIRE_CREUSOT:-0}" = "1" ]; then
   echo "error: cargo-creusot not installed and ATOME_REQUIRE_CREUSOT=1" >&2

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 ROCQ_SWITCH ?= atome-rocq
 
-.PHONY: help build test clippy doc-check fmt fmt-check package-check check-all creusot kani layer2 rocq rocq-clean check-axioms check-axioms-strict check-assumptions check-rocq-switch check-bridge-map check-rocq-all check-trusted deny machete nextest msrv-check semver-check cov careful
+.PHONY: help build test clippy doc-check fmt fmt-check package-check check-all creusot kani layer2 rocq rocq-clean check-axioms check-axioms-strict check-assumptions check-rocq-switch check-bridge-map check-rocq-all check-trusted check-creusot-warnings check-status-claims deny machete nextest msrv-check semver-check cov careful
 
 help:
 	@echo "atome-core Makefile targets:"
@@ -20,6 +20,8 @@ help:
 	@echo "  check-bridge-map     Verify doc/BRIDGE-MAP.md matches Rocq theorems and local harnesses"
 	@echo "  check-rocq-all       Run rocq, check-rocq-switch, check-axioms-strict, check-assumptions, check-bridge-map"
 	@echo "  check-trusted        Verify 0 #[trusted] in crates/ and exact 10 in layer2_rust/simd_lane/"
+	@echo "  check-creusot-warnings Lock Creusot frontend warning census (0/0)"
+	@echo "  check-status-claims  Verify README/BRIDGE-MAP status claims match live counts"
 	@echo "  layer2               Test, clippy, Creusot-replay (34), and Kani-check (1) layer2_rust/"
 	@echo "  deny                 Check advisories, bans, licenses, and sources (cargo-deny)"
 	@echo "  machete              Check for unused dependencies (cargo-machete)"
@@ -30,7 +32,7 @@ help:
 	@echo "  semver-check         Check public API semver compatibility"
 	@echo "  cov                  Generate lcov.info coverage report (cargo-llvm-cov)"
 	@echo "  careful              Run tests with extra nightly stdlib/UB checks"
-	@echo "  creusot              Replay all 250 Creusot proofs in atome-kernel"
+	@echo "  creusot              Replay all 274 Creusot proofs in atome-kernel"
 	@echo "  kani                 Run all 18 Kani harnesses in atome-kernel"
 
 build:
@@ -91,6 +93,12 @@ check-rocq-all: rocq check-rocq-switch check-axioms-strict check-assumptions che
 check-trusted:
 	./scripts/check_trusted_count.sh
 
+check-creusot-warnings:
+	./scripts/check_creusot_warnings.sh
+
+check-status-claims:
+	./scripts/check_status_claims.sh
+
 layer2:
 	cd layer2_rust && cargo test --workspace
 	cd layer2_rust && cargo clippy --workspace --all-targets -- -D warnings
@@ -132,4 +140,4 @@ careful:
 package-check:
 	cargo package --workspace --no-verify --allow-dirty
 
-check-all: fmt-check doc-check check-rocq-all check-trusted layer2 clippy test deny machete package-check
+check-all: fmt-check doc-check check-rocq-all check-trusted check-status-claims check-creusot-warnings layer2 clippy test deny machete package-check
