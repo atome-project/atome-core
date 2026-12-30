@@ -21,6 +21,9 @@ use creusot_std::logic::real::Real;
 use creusot_std::prelude::*;
 
 #[cfg(not(creusot))]
+use std::fmt;
+
+#[cfg(not(creusot))]
 use crate::units::SolverErr;
 
 // - types section                                                                    - //
@@ -221,6 +224,34 @@ pub enum TdmaCoreErr {
         /// Row index where back-substitution produced a non-finite value.
         row: usize,
     },
+}
+
+#[cfg(not(creusot))]
+impl fmt::Display for TdmaCoreErr {
+    // required functions
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::OutputLenMismatch => write!(f, "TDMA output length mismatch"),
+            Self::WorkspaceTooSmall => write!(f, "TDMA workspace too small"),
+            Self::NonFiniteInput { row } => {
+                write!(f, "TDMA non-finite input at row {row}")
+            }
+            Self::BadPivot { row } => {
+                write!(f, "TDMA invalid or singular pivot at row {row}")
+            }
+            Self::ForwardOverflow { row } => {
+                write!(f, "TDMA forward-elimination overflow at row {row}")
+            }
+            Self::BackSubOverflow { row } => {
+                write!(f, "TDMA back-substitution overflow at row {row}")
+            }
+        }
+    }
+}
+
+#[cfg(not(creusot))]
+impl std::error::Error for TdmaCoreErr {
+    // empty impl
 }
 
 /// Zero-sized native `f64` implementation of [`TdmaFloatOps`] for runtime execution.
@@ -679,5 +710,37 @@ mod tests {
 
         assert!(ValidatedTdmaSlices::new(&[0.0], &[2.0], &[0.0], &[1.0]).is_none());
         assert!(ValidatedTdmaSlices::new(&[0.0, -1.0], &b, &c, &d).is_none());
+    }
+
+    #[test]
+    fn tdma_core_err_display_and_error() {
+        let cases = [
+            (
+                TdmaCoreErr::OutputLenMismatch,
+                "TDMA output length mismatch",
+            ),
+            (TdmaCoreErr::WorkspaceTooSmall, "TDMA workspace too small"),
+            (
+                TdmaCoreErr::NonFiniteInput { row: 2 },
+                "TDMA non-finite input at row 2",
+            ),
+            (
+                TdmaCoreErr::BadPivot { row: 1 },
+                "TDMA invalid or singular pivot at row 1",
+            ),
+            (
+                TdmaCoreErr::ForwardOverflow { row: 3 },
+                "TDMA forward-elimination overflow at row 3",
+            ),
+            (
+                TdmaCoreErr::BackSubOverflow { row: 0 },
+                "TDMA back-substitution overflow at row 0",
+            ),
+        ];
+        for (err, expected) in cases {
+            assert_eq!(err.to_string(), expected);
+            let dyn_err: &dyn std::error::Error = &err;
+            assert!(dyn_err.source().is_none());
+        }
     }
 }
