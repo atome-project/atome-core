@@ -104,7 +104,7 @@ jobs:
       ATOME_REQUIRE_CREUSOT: "1"
     steps:
       - uses: actions/checkout@v6
-      - run: make creusot
+      - run: cargo creusot --replay -j 2 -p atome-kernel || cargo creusot -j 2 -p atome-kernel
       - run: make check-creusot-warnings
       - run: make layer2
 
