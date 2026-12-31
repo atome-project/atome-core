@@ -9,7 +9,7 @@ use atome_kernel::atg_pav::pav_increasing_f64;
 use atome_kernel::hexsym::{
     hex_ring_checked, hex_sector120_canonical, hex_sector120_index,
 };
-use atome_kernel::tdma::solve_tdma_f64;
+use atome_kernel::tdma::{solve_tdma_batch4_f64, solve_tdma_f64};
 use atome_kernel::transpose::csr_transpose_u32_map;
 use criterion::{Criterion, criterion_group, criterion_main};
 
@@ -120,6 +120,36 @@ fn bench_tdma_solve(c: &mut Criterion) {
                 black_box(&mut x),
                 black_box(&mut cp),
                 black_box(&mut dp),
+            );
+            let _ = black_box(res);
+        });
+    });
+
+    let mut a4 = vec![[-1.0_f64; 4]; n];
+    a4[0] = [0.0; 4];
+    let b4 = vec![[4.0_f64; 4]; n];
+    let mut c4 = vec![[-1.0_f64; 4]; n];
+    c4[n - 1] = [0.0; 4];
+    let d4: Vec<[f64; 4]> = (0..n)
+        .map(|i| {
+            let base = 1.0 + 0.01 * f64::from(u32::try_from(i).unwrap_or(0));
+            [base, base + 0.1, base + 0.2, base + 0.3]
+        })
+        .collect();
+    let mut x4 = vec![[0.0_f64; 4]; n];
+    let mut cp4 = vec![[0.0_f64; 4]; n];
+    let mut dp4 = vec![[0.0_f64; 4]; n];
+
+    c.bench_function("tdma_solve_batch4", |bench| {
+        bench.iter(|| {
+            let res = solve_tdma_batch4_f64(
+                black_box(&a4),
+                black_box(&b4),
+                black_box(&c4),
+                black_box(&d4),
+                black_box(&mut x4),
+                black_box(&mut cp4),
+                black_box(&mut dp4),
             );
             let _ = black_box(res);
         });
