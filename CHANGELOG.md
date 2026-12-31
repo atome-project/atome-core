@@ -16,6 +16,16 @@ The initial public crates.io release **`0.1.0`** packages the post-split, Creuso
 
 ---
 
+## [0.2.0] - 2026-12-31
+
+### Added & Changed
+- **Layered verification closure & CI:** `9` Rocq modules / `60/60` headline theorems / `201 Qed.`, `274 + 34` Creusot `.coma` proofs with live CI `creusot-replay` (`ghcr.io/atome-project/creusot-why3:0.16`), and `18 + 3 = 21` Kani harnesses.
+- **3D meshes, continuum mechanics & sparse adjoints:** Added 3D Cartesian `XYZ` finite-volume meshes (`Xyz3dMesh`, `VTK_HEXAHEDRON`), checked 3D indexing (`atome-kernel::xyz`), polyhedral face-graph validation (`atome-kernel::face_graph`), 3D hexahedral nodal deformation & Signorini/Coulomb/thermal surface contact (`atome-kernel::continuum`, `atome-mesh::continuum`), and differentiable CSR / `2×2` BSR sparse transpose, adjoint SpMV, VJP, and implicit-solve sensitivity kernels (`atome-kernel::sparse_adjoint`).
+- **CPU Pass 3 micro-optimizations:** Batched Thomas solver (`tdma_solve_batch4`, `3.1×/sys` at `5.07 IPC` / `66.8%` TMA Useful) and `pav_increasing_f64` (`-66%` L1D store misses, `53.0%` TMA Useful).
+- **Error, logging & documentation hygiene:** Implemented `TdmaCoreErr` `Display`/`Error` and `UqError::Kernel`, standardized script stderr/`ERR` trap handling, added crate-root doc-tests, and kept MSRV `1.89`.
+
+---
+
 ## [0.1.0] — Initial Public Release (Physics-Agnostic Split & Creusot `0.16`)
 
 ### Added & Changed

@@ -573,6 +573,166 @@ pub fn solve_tdma_core<F: TdmaFloatOps>(
     Ok(())
 }
 
+/// Validates lengths and finiteness for all 4 lanes of a batched TDMA solve.
+#[cfg(not(creusot))]
+fn validate_batch4_inputs(
+    a: &[[f64; 4]],
+    b: &[[f64; 4]],
+    c: &[[f64; 4]],
+    d: &[[f64; 4]],
+    x_len: usize,
+    cp_len: usize,
+    dp_len: usize,
+) -> Result<usize, SolverErr> {
+    let n = a.len();
+    if n < 2
+        || b.len() != n
+        || c.len() != n
+        || d.len() != n
+        || x_len != n
+        || cp_len < n
+        || dp_len < n
+    {
+        return Err(tdma_invalid(|| {
+            format!(
+                "TDMA batch4 requires equal lengths >= 2 (n={n}, b={}, c={}, d={}, x={x_len}, cp={cp_len}, dp={dp_len})",
+                b.len(),
+                c.len(),
+                d.len()
+            )
+        }));
+    }
+    for k in 0..n {
+        for lane in 0..4 {
+            if !a[k][lane].is_finite()
+                || !b[k][lane].is_finite()
+                || !c[k][lane].is_finite()
+                || !d[k][lane].is_finite()
+            {
+                return Err(tdma_invalid(|| {
+                    format!("TDMA batch4 non-finite input at row {k} lane {lane}")
+                }));
+            }
+        }
+    }
+    Ok(n)
+}
+
+/// Solves 4 independent tridiagonal systems simultaneously using packed
+/// `[f64; 4]` lanes so LLVM auto-vectorizes across lanes and breaks the scalar
+/// Thomas forward/back-substitution latency chain (`solve_tdma_core` untouched).
+///
+/// # Errors
+/// Returns `SolverErr::InvalidInput` on length/workspace mismatch or non-finite
+/// inputs, or `SolverErr::NonConverged` if any lane encounters a pivot
+/// `<= TDMA_PIVOT_EPS` or a non-finite intermediate/solution entry.
+#[cfg(not(creusot))]
+pub fn solve_tdma_batch4_f64(
+    a: &[[f64; 4]],
+    b: &[[f64; 4]],
+    c: &[[f64; 4]],
+    d: &[[f64; 4]],
+    x: &mut [[f64; 4]],
+    c_prime: &mut [[f64; 4]],
+    d_prime: &mut [[f64; 4]],
+) -> Result<(), SolverErr> {
+    let n = validate_batch4_inputs(a, b, c, d, x.len(), c_prime.len(), d_prime.len())?;
+
+    let mut prev_cp = [0.0_f64; 4];
+    let mut prev_dp = [0.0_f64; 4];
+    for lane in 0..4 {
+        let b0 = b[0][lane];
+        if !NativeTdmaF64::is_valid_pivot(b0) {
+            return Err(tdma_nonconv(|| {
+                format!("TDMA batch4 singular pivot at row 0 lane {lane}: b0={b0}")
+            }));
+        }
+        let inv_b0 = 1.0 / b0;
+        let cp0 = c[0][lane] * inv_b0;
+        let dp0 = d[0][lane] * inv_b0;
+        if !cp0.is_finite() || !dp0.is_finite() {
+            return Err(tdma_nonconv(|| {
+                format!("TDMA batch4 overflow at row 0 lane {lane}")
+            }));
+        }
+        prev_cp[lane] = cp0;
+        prev_dp[lane] = dp0;
+    }
+    c_prime[0] = prev_cp;
+    d_prime[0] = prev_dp;
+
+    let last = n - 1;
+    for k in 1..last {
+        let mut cur_cp = [0.0_f64; 4];
+        let mut cur_dp = [0.0_f64; 4];
+        for lane in 0..4 {
+            let ak = a[k][lane];
+            let denom = b[k][lane] - ak * prev_cp[lane];
+            if !NativeTdmaF64::is_valid_pivot(denom) {
+                return Err(tdma_nonconv(|| {
+                    format!(
+                        "TDMA batch4 singular pivot at row {k} lane {lane}: denom={denom}"
+                    )
+                }));
+            }
+            let inv_denom = 1.0 / denom;
+            let cp_k = c[k][lane] * inv_denom;
+            let dp_k = (d[k][lane] - ak * prev_dp[lane]) * inv_denom;
+            if !cp_k.is_finite() || !dp_k.is_finite() {
+                return Err(tdma_nonconv(|| {
+                    format!("TDMA batch4 forward overflow at row {k} lane {lane}")
+                }));
+            }
+            cur_cp[lane] = cp_k;
+            cur_dp[lane] = dp_k;
+        }
+        c_prime[k] = cur_cp;
+        d_prime[k] = cur_dp;
+        prev_cp = cur_cp;
+        prev_dp = cur_dp;
+    }
+
+    let mut next_x = [0.0_f64; 4];
+    for lane in 0..4 {
+        let denom_last = b[last][lane] - a[last][lane] * prev_cp[lane];
+        if !NativeTdmaF64::is_valid_pivot(denom_last) {
+            return Err(tdma_nonconv(|| {
+                format!(
+                    "TDMA batch4 singular pivot at row {last} lane {lane}: denom={denom_last}"
+                )
+            }));
+        }
+        let xl = (d[last][lane] - a[last][lane] * prev_dp[lane]) / denom_last;
+        if !xl.is_finite() {
+            return Err(tdma_nonconv(|| {
+                format!("TDMA batch4 overflow at row {last} lane {lane}")
+            }));
+        }
+        next_x[lane] = xl;
+    }
+    c_prime[last] = [0.0; 4];
+    d_prime[last] = next_x;
+    x[last] = next_x;
+
+    for i in (0..last).rev() {
+        let cpi = c_prime[i];
+        let dpi = d_prime[i];
+        let mut xi = [0.0_f64; 4];
+        for lane in 0..4 {
+            let v = dpi[lane] - cpi[lane] * next_x[lane];
+            if !v.is_finite() {
+                return Err(tdma_nonconv(|| {
+                    format!("TDMA batch4 back-sub overflow at row {i} lane {lane}")
+                }));
+            }
+            xi[lane] = v;
+        }
+        x[i] = xi;
+        next_x = xi;
+    }
+    Ok(())
+}
+
 /// Solves a pre-validated tridiagonal system `a[i]*x[i-1] + b[i]*x[i] + c[i]*x[i+1] = d[i]`
 /// into caller-supplied workspace slices `c_prime` and `d_prime`.
 ///
@@ -742,5 +902,59 @@ mod tests {
             let dyn_err: &dyn std::error::Error = &err;
             assert!(dyn_err.source().is_none());
         }
+    }
+
+    #[test]
+    fn batch4_matches_scalar_bitwise_and_fails_closed() {
+        let n = 12_usize;
+        let mut a4 = std::vec![[0.0_f64; 4]; n];
+        let mut b4 = std::vec![[0.0_f64; 4]; n];
+        let mut c4 = std::vec![[0.0_f64; 4]; n];
+        let mut d4 = std::vec![[0.0_f64; 4]; n];
+        for k in 0..n {
+            for lane in 0..4 {
+                let lf = f64::from(u32::try_from(lane + 1).expect("lane"));
+                let kf = f64::from(u32::try_from(k).expect("k"));
+                a4[k][lane] = if k == 0 { 0.0 } else { -1.0 - 0.05 * lf };
+                b4[k][lane] = 4.0 + 0.25 * lf + 0.01 * kf;
+                c4[k][lane] = if k + 1 == n { 0.0 } else { -1.0 - 0.03 * lf };
+                d4[k][lane] = 1.0 + 0.1 * lf + 0.05 * kf;
+            }
+        }
+        let mut x4 = std::vec![[0.0_f64; 4]; n];
+        let mut cp4 = std::vec![[0.0_f64; 4]; n];
+        let mut dp4 = std::vec![[0.0_f64; 4]; n];
+        super::solve_tdma_batch4_f64(&a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4)
+            .expect("batch4 ok");
+
+        for lane in 0..4 {
+            let a: Vec<f64> = a4.iter().map(|v| v[lane]).collect();
+            let b: Vec<f64> = b4.iter().map(|v| v[lane]).collect();
+            let c: Vec<f64> = c4.iter().map(|v| v[lane]).collect();
+            let d: Vec<f64> = d4.iter().map(|v| v[lane]).collect();
+            let sys = ValidatedTdmaSlices::new(&a, &b, &c, &d).expect("valid");
+            let mut xs = std::vec![0.0_f64; n];
+            let mut cps = std::vec![0.0_f64; n];
+            let mut dps = std::vec![0.0_f64; n];
+            solve_tdma_validated_f64(sys, &mut xs, &mut cps, &mut dps)
+                .expect("scalar ok");
+            for k in 0..n {
+                assert_eq!(x4[k][lane].to_bits(), xs[k].to_bits());
+            }
+        }
+
+        // Singular pivot in a single lane fails closed.
+        b4[0][2] = 0.0;
+        assert!(
+            super::solve_tdma_batch4_f64(&a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4)
+                .is_err()
+        );
+        // NaN input fails closed.
+        b4[0][2] = 4.75;
+        d4[1][0] = f64::NAN;
+        assert!(
+            super::solve_tdma_batch4_f64(&a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4)
+                .is_err()
+        );
     }
 }
