@@ -77,6 +77,41 @@ pub(crate) fn new_fast_map<K, V>(capacity: usize) -> FastMap<K, V> {
 /// Tuple `(volumes, centroids, faces)` returned by internal mesh geometry builders.
 pub(crate) type BuiltMeshGeom = (Vec<f64>, Vec<[f64; 3]>, Vec<FaceDescriptor>);
 
+/// Implements the standard slice/count accessors of [`GeometryEngine`] for meshes storing
+/// `volumes`, `centroids`, `regions`, and `faces` directly.
+macro_rules! impl_geometry_accessors {
+    ($buckling:expr) => {
+        fn num_cells(&self) -> usize {
+            self.volumes.len()
+        }
+
+        fn cell_volumes(&self) -> &[f64] {
+            &self.volumes
+        }
+
+        fn cell_centroids(&self) -> &[[f64; 3]] {
+            &self.centroids
+        }
+
+        fn cell_regions(&self) -> &[usize] {
+            &self.regions
+        }
+
+        fn faces(&self) -> &[FaceDescriptor] {
+            &self.faces
+        }
+
+        fn faces_mut(&mut self) -> &mut [FaceDescriptor] {
+            &mut self.faces
+        }
+
+        fn axial_buckling_sq(&self) -> Option<f64> {
+            $buckling(self)
+        }
+    };
+}
+pub(crate) use impl_geometry_accessors;
+
 /// Pure VTK unstructured geometry data produced by [`GeometryEngine`] for `atome-viz`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct VtkGeometryData {

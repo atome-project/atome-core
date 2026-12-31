@@ -924,10 +924,8 @@ mod tests {
         let mut x4 = std::vec![[0.0_f64; 4]; n];
         let mut cp4 = std::vec![[0.0_f64; 4]; n];
         let mut dp4 = std::vec![[0.0_f64; 4]; n];
-        super::solve_tdma_batch4_f64(
-            &a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4,
-        )
-        .expect("batch4 ok");
+        super::solve_tdma_batch4_f64(&a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4)
+            .expect("batch4 ok");
 
         for lane in 0..4 {
             let a: Vec<f64> = a4.iter().map(|v| v[lane]).collect();
@@ -948,19 +946,15 @@ mod tests {
         // Singular pivot in a single lane fails closed.
         b4[0][2] = 0.0;
         assert!(
-            super::solve_tdma_batch4_f64(
-                &a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4
-            )
-            .is_err()
+            super::solve_tdma_batch4_f64(&a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4)
+                .is_err()
         );
         // NaN input fails closed.
         b4[0][2] = 4.75;
         d4[1][0] = f64::NAN;
         assert!(
-            super::solve_tdma_batch4_f64(
-                &a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4
-            )
-            .is_err()
+            super::solve_tdma_batch4_f64(&a4, &b4, &c4, &d4, &mut x4, &mut cp4, &mut dp4)
+                .is_err()
         );
     }
 }

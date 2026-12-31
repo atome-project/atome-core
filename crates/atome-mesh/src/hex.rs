@@ -1092,33 +1092,7 @@ impl Hex2dMesh {
 }
 
 impl GeometryEngine for Hex2dMesh {
-    fn num_cells(&self) -> usize {
-        self.volumes.len()
-    }
-
-    fn cell_volumes(&self) -> &[f64] {
-        &self.volumes
-    }
-
-    fn cell_centroids(&self) -> &[[f64; 3]] {
-        &self.centroids
-    }
-
-    fn cell_regions(&self) -> &[usize] {
-        &self.regions
-    }
-
-    fn faces(&self) -> &[FaceDescriptor] {
-        &self.faces
-    }
-
-    fn faces_mut(&mut self) -> &mut [FaceDescriptor] {
-        &mut self.faces
-    }
-
-    fn axial_buckling_sq(&self) -> Option<f64> {
-        self.axial_buckling_sq
-    }
+    crate::engine::impl_geometry_accessors!(|s: &Self| s.axial_buckling_sq);
 
     fn cmfd_spatial_block(&self) -> usize {
         self.cells_per_hex()
@@ -1233,33 +1207,7 @@ impl HexZMesh {
 }
 
 impl GeometryEngine for HexZMesh {
-    fn num_cells(&self) -> usize {
-        self.volumes.len()
-    }
-
-    fn cell_volumes(&self) -> &[f64] {
-        &self.volumes
-    }
-
-    fn cell_centroids(&self) -> &[[f64; 3]] {
-        &self.centroids
-    }
-
-    fn cell_regions(&self) -> &[usize] {
-        &self.regions
-    }
-
-    fn faces(&self) -> &[FaceDescriptor] {
-        &self.faces
-    }
-
-    fn faces_mut(&mut self) -> &mut [FaceDescriptor] {
-        &mut self.faces
-    }
-
-    fn axial_buckling_sq(&self) -> Option<f64> {
-        None
-    }
+    crate::engine::impl_geometry_accessors!(|_s: &Self| None);
 
     fn cmfd_spatial_block(&self) -> usize {
         self.base_2d.cells_per_hex()
